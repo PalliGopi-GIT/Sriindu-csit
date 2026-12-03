@@ -74,7 +74,7 @@ axe is an automated check only. No manual keyboard or screen-reader pass was per
 
 ## LFS integrity
 
-`git-lfs-fsck.txt` records `git lfs fsck` → `Git LFS fsck OK`, 70 LFS files in the index, and `git count-objects -vH` showing 84.46 KiB of local Git objects. Media bytes live in `.git/lfs`, not in the repository object database.
+`git-lfs-fsck.txt` records `git lfs fsck` → `Git LFS fsck OK`, 72 LFS index entries (70 application media + 2 audit screenshots), and `git count-objects -vH`. The 84.46 KiB object-DB figure was captured before the docs commit; the docs add roughly 2.5 MiB of ordinary Git objects (mostly compressed Lighthouse/HAR evidence). Media bytes live in `.git/lfs`, not in the repository object database.
 
 ## Route checks
 

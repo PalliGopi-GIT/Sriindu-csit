@@ -95,10 +95,12 @@ Full data: `docs/audit/media-inventory.csv`.
 
 | Metric | Value |
 |---|---:|
-| Tracked media files | **70** |
-| Total bytes | **53,916,994 B** |
-| Total size | **53.92 MB / 51.42 MiB** |
-| Git LFS usage in active tree | **51.42 MiB** |
+| Application media files | **70** |
+| Audit screenshots (docs evidence, LFS-tracked) | **2** (245,766 B) |
+| LFS entries in index after WP0 docs | **72** |
+| Total application media bytes | **53,916,994 B** |
+| Total application media size | **53.92 MB / 51.42 MiB** |
+| Git LFS usage in active app tree | **51.42 MiB** |
 | Files with LFS OID matching SHA-256 | **70/70** |
 | Live files with matching Content-Length | **70/70** |
 
@@ -117,6 +119,8 @@ Full data: `docs/audit/media-inventory.csv`.
 | `image/gif` | 1 | 56,613 | 0.06 |
 | `image/svg+xml` | 17 | 191,198 | 0.19 |
 | `video/mp4` | 3 | 27,284,506 | 27.28 |
+
+The 70 application media files are the audit subject. The two viewport screenshots in `docs/audit/evidence/screenshots/` are documentation, not app media; they are LFS-tracked only because the repository's `.gitattributes` applies LFS patterns to all `*.jpg` paths.
 
 ### 3.2 Largest files
 
@@ -137,7 +141,7 @@ Full data: `docs/audit/media-inventory.csv`.
 
 | Check | Status | Evidence |
 |---|---|---|
-| LFS integrity | **PASSED** | `git lfs fsck` → `Git LFS fsck OK`; 70/70 LFS OIDs match SHA-256 |
+| LFS integrity | **PASSED** | `git lfs fsck` → `Git LFS fsck OK`; 70/70 application media OIDs match SHA-256. The WP0 docs add 2 LFS-tracked screenshots (245,766 B), so `git lfs ls-files` now reports 72 entries. |
 | LFS pointer content in working tree | **PASSED (none)** | Every file is real bytes; no pointer files |
 | Live media delivery | **PASSED** | 70/70 HEAD 200 with exact local `Content-Length`; hero PNG and videos sampled as real payloads |
 | File-extension/MIME consistency | **FAILED (1 file)** | `Assets/Faculty/Chairman.jpg` contains **GIF** bytes (`image/gif`, 300×300, 56,613 B); live serves it as `image/jpeg` because of the `.jpg` extension. Adding `X-Content-Type-Options: nosniff` in WP1 must not break it — rename/convert first. |

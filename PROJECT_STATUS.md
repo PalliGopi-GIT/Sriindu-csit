@@ -1,6 +1,6 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 2026-12-03 21:34 IST (UTC+05:30)
+**Last updated:** 2026-12-03 21:36 IST (UTC+05:30)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
 > **Read me first.** Any replacement agent must read the master instruction document, this file, and `docs/audit/baseline.md`, then verify the Git state below before doing any work. Do not start WP1/WP2, deploy, rotate keys, rewrite history, force-push, or delete media without explicit owner approval.
@@ -12,6 +12,7 @@
 | Item | Value |
 |---|---|
 | Project | Sri Indu CSIT department website upgrade |
+| Master instruction document | `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md` — “AGENTS.md — Sri Indu CSIT Department Platform (v2 upgrade)”, prepared 2026-12-03. **Outside the repo; not tracked.** Read it first; do not edit it. |
 | Active work package | **WP0 — Baseline & Safety Audit** |
 | WP0 status | **COMPLETE (read-only audit + docs), awaiting owner gate approval** |
 | WP1 status | **NOT STARTED — approval required** |
@@ -22,9 +23,9 @@
 | Base HEAD | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`) |
 | Local `main` | `759c167` |
 | `origin/main` | `d5898de` |
-| Working tree at last update | Clean after the status finalization commit; no application file modified; no deletions |
+| Working tree at last update | Clean after the latest docs commit; no application file modified; no deletions |
 | WP0 audit commit | `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) |
-| Status commit | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (`docs: add PROJECT_STATUS handover`) |
+| Status/handover commits | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (finalizes commit record), plus this corrections commit; run `git log --oneline d5898de..HEAD` |
 | Push status | **Not pushed** |
 
 **Bottom line:** the live legacy site is complete and media-intact, but it fails the v2 performance, accessibility, SEO, security-header, and backend-protection goals. The baseline is recorded with evidence; no fixes have been applied.
@@ -243,8 +244,9 @@ Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner
 ### 10.1 Identity and media
 
 - Live app files match HEAD after line-ending normalization: `index.html` normalized SHA-256 `2d5989e7a0de69de7cda6a19b39aa9f5d95041d08c8fcf5e0291a7c9eccf249c`; `style.css` `4ebe168c…`; `script.js` `a188c745…`.
-- **70/70** media files: live `200`, exact `Content-Length` match, no pointer files.
-- Media total **53,916,994 B / 51.42 MiB**; Git object DB only **84.46 KiB**.
+- **70/70** application media files: live `200`, exact `Content-Length` match, no pointer files.
+- Application media total **53,916,994 B / 51.42 MiB**. The WP0 docs add 2 LFS-tracked screenshots (245,766 B), so the index has **72** LFS entries; `git lfs fsck` is still OK.
+- Git object DB was **84.46 KiB before the docs commit**; the docs add roughly 2.5 MiB of ordinary loose objects (evidence files).
 - MIME: 41 JPEG (22.57 MB), 8 PNG (3.81 MB), 17 SVG (191 KB), 1 GIF (56.6 KB), 3 MP4 (27.28 MB).
 - 7 images >1 MB; 2 images >2 MB; 3 videos total; largest is 21,709,872 B (`Traditional day Video-1.mp4`, 109.834 s).
 - 25 images contain EXIF; 1 contains GPS (`Assets/Laboratories/Class Room3.jpg`).
@@ -320,16 +322,17 @@ Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner
 | No application changes | **PASSED** | Only `docs/` + this file added |
 | No deploy/domain/billing/history/LFS changes | **PASSED** | No destructive or production action |
 | Live HTML/CSS/JS identity | **PASSED** | `live-identity.json`; normalized hashes equal |
-| LFS integrity | **PASSED** | `git-lfs-fsck.txt`; 70/70 OIDs match |
+| LFS integrity | **PASSED** | `git-lfs-fsck.txt`; 70/70 application OIDs match; 72 LFS entries incl. 2 docs screenshots |
 | Live media delivery | **PASSED** | `live-assets-head.json`; 70/70 200 + exact length |
 | Route rendering | **PASSED** | `route-checks.json`; 15/15 expected, 1 documented fallback |
 | Media inventory | **PASSED** | `media-inventory.csv`; 70 rows |
 | Content inventory | **PASSED** | `content-inventory.md`; 15 views |
 | Local reference integrity | **PASSED** | 67 refs resolved; 5 orphans listed |
 | Lighthouse mobile performance | **FAILED** | 71 vs ≥90 target |
-| Lighthouse desktop performance | **FAILED** | 77 vs ≥90 target |
+| Lighthouse desktop performance | **FAILED (reference)** | 77; master sets a mobile ≥90 target only, desktop measured for comparison |
 | Lighthouse accessibility | **FAILED** | 93/94 vs ≥95 target |
-| Lighthouse SEO (structural) | **FAILED** | Score 100 is shallow; canonical/routes/robots fail |
+| Lighthouse SEO score (mobile target ≥90) | **PASSED** | Median 100; the audit is shallow and does not prove structural SEO |
+| Structural SEO requirements | **FAILED** | Canonical/routes/robots/sitemap/OG targets fail despite the score |
 | axe WCAG scan | **FAILED** | 20 nodes across real views |
 | Security headers | **FAILED** | HSTS only |
 | AI endpoint protection | **FAILED** | No rate/origin/cap/timeout |
@@ -359,15 +362,14 @@ Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner
 
 - Base: `d5898de0e219ed2b556a442c3e9ee8384cfb6c31`.
 - **WP0 audit docs commit:** `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) — 27 docs/evidence files, no application files.
-- **Status commit:** `b8dc02e8e6397042b8f77c5a27989b27540a1251` (`docs: add PROJECT_STATUS handover`).
-- **Finalization commit:** the commit that updates this section; `git log -1 -- PROJECT_STATUS.md` identifies it. Worktree is clean after it.
-- Final state: `upgrade/v2`, no push, no deploy.
+- **Status/handover commits:** `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (commit record), plus the corrections commit that contains this line. List them with `git log --oneline d5898de..HEAD`.
+- Final state: `upgrade/v2`, clean tree, no push, no deploy.
 
 > After the commits, verify with `git status --short --branch` and `git log --oneline -3`. If either shows application files or an unexpected branch, stop and report.
 
 ### 12.2 Exact next steps for the next agent
 
-1. **Read** the master instruction document and this file. Note: at `d5898de` no project `AGENTS.md` is tracked in this repository; the master document must be obtained from its authoritative location. Do not treat this file as a substitute.
+1. **Read** the master instruction document first: `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md` — “AGENTS.md — Sri Indu CSIT Department Platform (v2 upgrade)” (prepared 2026-12-03). It is **not tracked in this repository** at `d5898de`; do not treat this file as a substitute. If the owner has moved it, ask for the canonical location. Then read this file and `docs/audit/baseline.md`.
 2. **Verify state:** `git status --short --branch`, `git rev-parse --abbrev-ref HEAD`, `git log --oneline -3`, `git rev-parse HEAD`. Expect `upgrade/v2`, clean tree, base `d5898de` plus docs commits.
 3. **Do not start WP1 or WP2** until the owner explicitly approves the scope. Do not deploy.
 4. If WP1 is approved, follow the master document’s WP1 scope. A proposed order (not approved) is: AI endpoint protection → security headers → canonical/robots/sitemap/404 → image/video loading → accessibility fixes. Treat each as a separate verified change.
@@ -387,6 +389,20 @@ git lfs ls-files | Measure-Object -Line
 ```
 
 Do not run commands that modify remotes, history, LFS, or production.
+
+### 12.4 §15.5 report template (from the master document)
+
+```text
+Work package / branch / commit(s)
+Implemented (with file paths)
+Checks run: PASSED / FAILED / NOT RUN / BLOCKED + evidence
+Measured numbers (tool, conditions) vs baseline
+Decisions made (link ADR) and assumptions
+Unfinished / risks / known limits
+Needs owner approval before continuing
+```
+
+Use this exact structure at every gate. Do not claim a plan or schema as implemented.
 
 ---
 
@@ -476,7 +492,7 @@ The master instructions use qualitative grades, not an invented composite. Basel
 - Media consent/privacy is unverified; GPS EXIF is a privacy risk.
 - Content claims are unverified; publishing corrections without sources risks misinformation.
 - Owner account access is required for Vercel/GitHub settings.
-- No project `AGENTS.md` is present in the repo; master instructions live outside it.
+- No project `AGENTS.md` is tracked in the repo; the master instruction document lives outside it at `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md`. Confirm/copy it into the repo for durable handoff.
 - Branch is unpushed; work exists only locally and in this workspace.
 
 ---
@@ -495,12 +511,13 @@ The master instructions use qualitative grades, not an invented composite. Basel
 | 8 | Research & Publications page: build or remove | Current nav lands on Home |
 | 9 | Blogspot/Drive/Photos ownership and permission | 12 Blogspot links dead; destinations duplicated |
 | 10 | AI usage/spend limits and abuse policy | No server-side spend cap |
+| 11 | Place the master `AGENTS.md` in the repo or confirm its canonical location | Current copy is external at `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md` |
 
 ---
 
 ## 17. Handover checklist
 
-- [ ] Read master instruction document (authoritative).
+- [ ] Read master instruction document at `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md` (authoritative).
 - [ ] Read `PROJECT_STATUS.md` and `docs/audit/baseline.md`.
 - [ ] Run `git status`, `git log -3`, `git rev-parse HEAD`; confirm `upgrade/v2`.
 - [ ] Confirm no app files changed by WP0.

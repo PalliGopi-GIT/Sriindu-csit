@@ -1,16 +1,19 @@
-﻿Captured: 2026-12-03T21:28:30.4639628+05:30
+﻿Captured: 2026-12-03T21:34:19.0242619+05:30
 Command: git lfs fsck
 Git LFS fsck OK
 
 Command: git lfs ls-files | Measure-Object -Line
-70 LFS files in index
+72 LFS files in index (70 application media + 2 audit screenshots)
 
 Command: git count-objects -vH
-count: 103
-size: 84.46 KiB
+count: 144
+size: 2.58 MiB
 in-pack: 0
 packs: 0
 size-pack: 0 bytes
 prune-packable: 0
 garbage: 0
 size-garbage: 0 bytes
+
+Command: Get-ChildItem docs/audit/evidence/screenshots | Measure-Object Length -Sum
+245766 bytes in 2 audit screenshots
