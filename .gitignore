@@ -1,7 +1,44 @@
-.env 
+# Local environment and secrets
+.env
 .env.local
+.env.*.local
+.env.development
 .env.production
-api/.env 
-.claude/ 
-node_modules/ 
-api/node_modules/ 
+!.env.example
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Payload / media
+media/
+tests/fixtures/generated/
+
+# Neon CLI
+.neon
+
+# Vercel
+.vercel/
+
+# Test and coverage output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local Lighthouse reports and temporary runner configuration
+.lighthouseci/
+.wp2-lhci.json

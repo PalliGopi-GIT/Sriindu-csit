@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens ported from the legacy site's style.css `:root` block.
+ * Colours are unchanged so the v2 site keeps the department's identity;
+ * typography uses a system stack (no Google Fonts request) until the
+ * self-hosted font decision is approved.
+ */
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #0f2b82;
+  --color-brand-900: #172554;
+
+  --color-cyan-accent: #06b6d4;
+  --color-amber-accent: #f59e0b;
+  --color-emerald-accent: #10b981;
+  --color-rose-accent: #f43f5e;
+
+  --color-ink: #0f172a;
+  --color-ink-muted: #64748b;
+  --color-ink-subtle: #94a3b8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-body: #f8fafc;
+  --color-line: #e2e8f0;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+
+  --shadow-card: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.04);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-body text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

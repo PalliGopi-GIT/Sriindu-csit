@@ -1,0 +1,53 @@
+import type { GlobalConfig } from 'payload'
+
+import { anyone, isAdmin } from '@/access'
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  admin: {
+    group: 'Configuration',
+  },
+  access: {
+    read: anyone,
+    update: isAdmin,
+  },
+  fields: [
+    {
+      name: 'departmentName',
+      type: 'text',
+      defaultValue: 'Department of Computer Science & Information Technology',
+      required: true,
+    },
+    {
+      name: 'collegeName',
+      type: 'text',
+      defaultValue: 'Sri Indu College of Engineering & Technology',
+      required: true,
+    },
+    {
+      name: 'canonicalBaseUrl',
+      type: 'text',
+      defaultValue: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+      required: true,
+      admin: {
+        description:
+          'Configurable until the owner approves the final public domain. Do not guess a production origin.',
+      },
+    },
+    {
+      name: 'contactEmail',
+      type: 'email',
+      admin: { description: 'Publish only after the department confirms the address.' },
+    },
+    {
+      name: 'contactPhone',
+      type: 'text',
+      admin: { description: 'Publish only after the department confirms the number.' },
+    },
+    {
+      name: 'address',
+      type: 'textarea',
+      admin: { description: 'Publish only after the department confirms the address.' },
+    },
+  ],
+}

@@ -1,0 +1,162 @@
+import { APIError } from 'payload'
+import type { Access, CollectionConfig, Where } from 'payload'
+
+import { adminOnlyField, isAdmin, publisherOnlyField } from '@/access'
+import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
+import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
+import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
+import { setCreatedBy } from '@/payload/hooks/setCreatedBy'
+
+const readFaculty: Access = ({ req }) => {
+  const user = req.user as AuthUser | null
+  if (!isActive(user)) {
+    const where: Where = { _status: { equals: 'published' } }
+    return where
+  }
+  if (canPublish(user)) return true
+  const where: Where = {
+    or: [{ _status: { equals: 'published' } }, { createdBy: { equals: user.id } }],
+  }
+  if (user.role === 'editor') return where
+  if (user.role === 'faculty') {
+    const own: Where = {
+      or: [{ _status: { equals: 'published' } }, { user: { equals: user.id } }],
+    }
+    return own
+  }
+  return false
+}
+
+const updateFaculty: Access = ({ req }) => {
+  const user = req.user as AuthUser | null
+  if (!isActive(user)) return false
+  if (canPublish(user)) return true
+  if (user.role === 'editor') {
+    const where: Where = { createdBy: { equals: user.id } }
+    return where
+  }
+  if (user.role === 'faculty') {
+    const where: Where = { user: { equals: user.id } }
+    return where
+  }
+  return false
+}
+
+export const Faculty: CollectionConfig = {
+  slug: 'faculty',
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'designation', 'workflowStatus', 'verificationStatus', 'updatedAt'],
+    group: 'People',
+  },
+  access: {
+    create: ({ req }) => canEditContent(req.user as AuthUser | null),
+    read: readFaculty,
+    update: updateFaculty,
+    delete: isAdmin,
+  },
+  versions: {
+    drafts: true,
+    maxPerDoc: 20,
+  },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: { description: 'Lowercase URL slug, for example: p-manasa.' },
+    },
+    { name: 'designation', type: 'text', required: true },
+    {
+      name: 'qualifications',
+      type: 'text',
+      admin: { description: 'Record only qualifications that have been verified.' },
+    },
+    { name: 'specialization', type: 'text' },
+    { name: 'bio', type: 'textarea' },
+    {
+      name: 'email',
+      type: 'email',
+      access: {
+        read: ({ req, doc }) =>
+          Boolean(req.user) ||
+          (doc as { emailApproved?: boolean } | undefined)?.emailApproved === true,
+        update: ({ req }) => Boolean(req.user),
+      },
+      admin: { description: 'Publish only with the staff member’s consent.' },
+    },
+    {
+      name: 'emailApproved',
+      type: 'checkbox',
+      defaultValue: false,
+      access: { create: publisherOnlyField, update: publisherOnlyField },
+      admin: { description: 'Tick only when the address may be shown publicly.' },
+    },
+    { name: 'photo', type: 'relationship', relationTo: 'media' },
+    {
+      name: 'user',
+      type: 'relationship',
+      relationTo: 'users',
+      unique: true,
+      access: { create: publisherOnlyField, update: publisherOnlyField },
+      admin: { description: 'Optional staff login that owns this profile.' },
+    },
+    {
+      name: 'verificationStatus',
+      type: 'select',
+      required: true,
+      defaultValue: 'unverified',
+      access: { create: publisherOnlyField, update: publisherOnlyField },
+      options: [
+        { label: 'Verified source on file', value: 'verified' },
+        { label: 'Pending verification', value: 'pending' },
+        { label: 'Unverified', value: 'unverified' },
+      ],
+      index: true,
+    },
+    {
+      name: 'displayOrder',
+      type: 'number',
+      defaultValue: 100,
+      admin: { description: 'Lower numbers appear first.' },
+    },
+    {
+      name: 'workflowStatus',
+      type: 'select',
+      required: true,
+      defaultValue: 'draft',
+      options: WORKFLOW_STATUSES.map((value) => ({ label: value.replace('_', ' '), value })),
+      index: true,
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'publishedAt',
+      type: 'date',
+      admin: { readOnly: true, position: 'sidebar' },
+    },
+    {
+      name: 'createdBy',
+      type: 'relationship',
+      relationTo: 'users',
+      access: { update: adminOnlyField },
+      admin: { readOnly: true, position: 'sidebar' },
+    },
+  ],
+  hooks: {
+    beforeChange: [
+      setCreatedBy,
+      enforceWorkflow,
+      ({ data, originalDoc }) => {
+        if (data._status === 'published' && (data.verificationStatus ?? originalDoc?.verificationStatus) !== 'verified') {
+          throw new APIError('Verify the faculty record before publishing.', 400)
+        }
+        return data
+      },
+    ],
+    afterChange: [auditWorkflowChange],
+  },
+  timestamps: true,
+}

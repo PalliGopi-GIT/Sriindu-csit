@@ -1,0 +1,85 @@
+import 'dotenv/config'
+
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+import type { Plugin } from 'payload'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+
+import { Announcements } from './collections/Announcements'
+import { AuditLogs } from './collections/AuditLogs'
+import { Events } from './collections/Events'
+import { Faculty } from './collections/Faculty'
+import { Media } from './collections/Media'
+import { Users } from './collections/Users'
+import { SiteSettings } from './globals/SiteSettings'
+import { env } from './lib/env'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+const plugins: Plugin[] = []
+const origin = process.env.SITE_ORIGIN || env.NEXT_PUBLIC_SITE_URL
+
+if (env.S3_BUCKET && env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY) {
+  plugins.push(
+    s3Storage({
+      collections: {
+        media: {
+          prefix: 'media',
+          disableLocalStorage: true,
+        },
+      },
+      bucket: env.S3_BUCKET,
+      config: {
+        region: env.S3_REGION || 'auto',
+        ...(env.S3_ENDPOINT ? { endpoint: env.S3_ENDPOINT } : {}),
+        forcePathStyle: env.S3_FORCE_PATH_STYLE === 'true',
+        credentials: {
+          accessKeyId: env.S3_ACCESS_KEY_ID,
+          secretAccessKey: env.S3_SECRET_ACCESS_KEY,
+        },
+      },
+    }),
+  )
+}
+
+const migration = process.argv.some((arg) => /^migrate(?::|$)/.test(arg))
+const connectionString = migration ? env.DATABASE_URL_UNPOOLED : env.DATABASE_URL
+if (!connectionString) throw new Error('Direct migration URL required')
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    meta: {
+      titleSuffix: ' — CSIT Administration',
+    },
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+  },
+  collections: [Users, Media, Faculty, Announcements, Events, AuditLogs],
+  globals: [SiteSettings],
+  editor: lexicalEditor(),
+  secret: env.PAYLOAD_SECRET,
+  serverURL: origin,
+  cors: [origin],
+  csrf: [origin],
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: postgresAdapter({
+    pool: {
+      connectionString,
+    },
+    migrationDir: path.resolve(dirname, '../db/migrations'),
+    push: false,
+  }),
+  sharp,
+  plugins,
+  defaultDepth: 1,
+})

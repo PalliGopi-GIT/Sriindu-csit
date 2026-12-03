@@ -1,23 +1,23 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 2026-12-03 21:37 IST (UTC+05:30)
+**Last updated:** 3 December 2026 (WP2 continuation)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
 > **Read me first.** Any replacement agent must read the master instruction document, this file, and `docs/audit/baseline.md`, then verify the Git state below before doing any work. Do not start WP1/WP2, deploy, rotate keys, rewrite history, force-push, or delete media without explicit owner approval.
 
 ---
 
-## 1. Current status
+## 1. Status (WP2 checkpoint at end; following WP0 evidence is historical)
 
 | Item | Value |
 |---|---|
 | Project | Sri Indu CSIT department website upgrade |
-| Master instruction document | `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md` — “AGENTS.md — Sri Indu CSIT Department Platform (v2 upgrade)”, prepared 2026-12-03. **Outside the repo; not tracked.** Read it first; do not edit it. |
-| Active work package | **WP0 — Baseline & Safety Audit** |
+| Master instruction document | Tracked repository AGENTS.md |
+| Active work package | WP2 foundation and spike |
 | WP0 status | **COMPLETE (read-only audit + docs), awaiting owner gate approval** |
 | WP1 status | **NOT STARTED — approval required** |
-| WP2 status | **NOT STARTED — approval required** |
-| Application code | **Unchanged** (`index.html`, `script.js`, `style.css`, `api/`, `Assets/`, `vercel.json`) |
+| WP2 status | **In progress. Current checkpoint at end of file.** |
+| Application code | Legacy site in legacy/. WP2 source in src/. |
 | Production deployment by this work | **None** |
 | Branch | `upgrade/v2` |
 | Base HEAD | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`) |
@@ -533,3 +533,31 @@ The master instructions use qualitative grades, not an invented composite. Basel
 ---
 
 **End of WP0 status.** Stop here until the owner approves WP1/WP2.
+
+## WP2 continuation - 3 December 2026
+
+Owner authorized continuation through the WP2 gate. Branch upgrade/v2 at 0d11829 has the prior uncommitted Next/Payload foundation and lockfile. Build and browser outcomes await verification. Next: inspect test isolation, check temporary Neon, then run the acceptance suite.
+
+PASSED npm run db:check and verify:migration. Both Neon endpoints connected to Postgres 17.12 with 19 public tables and the initial migration in batch 1. Fixture counts: 3 notices, 2 faculty, 1 event, 3 media, 4 users. Runtime currently uses the owner DB role. All declared direct dependencies installed. Node 22.23.2 is below package engine 22.23.5. Existing .next/BUILD_ID found. Next: test runtime and browser.
+
+PASSED lint, typecheck and 21 unit tests. Confirmed project sriindu-csit-wp2 (Singapore). Prior production artifact serves the public routes. Playwright exposed contact contrast and a faculty image 500. Next: fix upload naming and contact contrast, verify the browser, storage and CMS workflows.
+
+PASSED all 10 Vitest integration tests (31.48 s). Initial browser suite: 9 passed, contact contrast failed. Neon bucket listing BLOCKED: storage requires a claimed project. Owner notified. Next: repair media, verify fresh migration and repeat browser checks.
+
+Implemented early upload naming, restricted approval fields, removed the inaccessible contact-page footer note, and made Payload migration commands select the direct URL. Existing synthetic media bytes restored locally after validating SHA-256. Added CI with a disposable Postgres service and browser checks for image bytes, login, publication and archive. Validation in progress.
+
+PASSED fresh npm run build (8 static pages). Created a separate wp2_replay_1796316953897 database in the synthetic project, applied the initial migration twice, verified its schema and seeded it. All four commands exited 0. All 31 Vitest checks passed on this replay. Added scope checks for private uploads, trusted staff provisioning and faculty verification. Recheck after these changes.
+
+Browser rerun confirmed contact contrast, faculty portrait and both event images pass. The new staff test logged in but its API request lacked a same-origin header and returned 403. Retesting with the request origin used by browsers and the preview server origin configured.
+
+Proposed architecture and outstanding hosted checks recorded in docs/adr/0001-wp2-cms.md. The free temporary project requires an owner claim for storage. WP3 remains gated.
+
+PASSED production build after the access changes, all 32 Vitest tests on the replay database, and npm ci --dry-run against the registry. This includes private media defaults and refusing to publish unverified faculty.
+
+PASSED Chromium 12/12 (24.6 s) against the rebuilt local production server and replay database. Staff signed in, published a draft through the authenticated REST API, viewed its public URL and archived it back to a 404. Four axe scans passed, both album originals returned images, and the faculty portrait decoded. Linkinator: 28 checked, 0 broken.
+
+Lighthouse CI completed (one local Chromium run per route). / performance 0.89, accessibility 1; /announcements performance 0.92, accessibility 1. Home missed the 0.90 performance warning threshold. Synthetic local measurements are not comparable to the WP0 live media baseline.
+
+Runtime dependency audit reported eight findings (3 high, 5 moderate). The high findings share the happy-dom dependency through the rich-text editor. Testing a scoped override to patched 21.0.4 with the pinned Payload version.
+
+PASSED runtime dependency re-audit after the scoped happy-dom override: 0 critical, 0 high, 5 moderate. The remaining entries trace to the Postgres adapter migration tooling and npm reports no fix. A Lexical withDOM parse using the patched package passed. Final suite will use Node 22.23.5 from the npm cache.

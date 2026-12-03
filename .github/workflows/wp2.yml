@@ -1,0 +1,44 @@
+name: WP2 verification
+on:
+  pull_request:
+  push:
+    branches: [upgrade/v2]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: wp2_ci
+          POSTGRES_PASSWORD: disposable-ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://postgres:disposable-ci@localhost:5432/wp2_ci
+      DATABASE_URL_UNPOOLED: postgresql://postgres:disposable-ci@localhost:5432/wp2_ci
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Generate disposable fixture secrets
+        run: |
+          echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "SEED_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run migrate && npm run migrate && npm run verify:migration
+      - run: npm run seed
+      - run: npm run lint && npm run typecheck && npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx start-server-and-test start http://localhost:3000 'npm run test:e2e'
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3000
+      - run: npm run link-check
+      - run: npm run lhci

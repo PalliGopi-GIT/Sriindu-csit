@@ -1,0 +1,74 @@
+import 'dotenv/config'
+
+import { Client } from 'pg'
+
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL
+
+if (!url) throw new Error('DATABASE_URL is not configured')
+
+const requiredTables = [
+  'users',
+  'media',
+  'faculty',
+  'announcements',
+  'events',
+  'audit_logs',
+  'site_settings',
+  'payload_migrations',
+  '_announcements_v',
+  '_faculty_v',
+  '_events_v',
+]
+
+const client = new Client({ connectionString: url })
+let failures = 0
+
+try {
+  await client.connect()
+
+  const tables = await client.query<{ table_name: string }>(
+    `select table_name from information_schema.tables where table_schema = 'public'`,
+  )
+  const found = new Set(tables.rows.map((row) => row.table_name))
+
+  for (const table of requiredTables) {
+    if (found.has(table)) {
+      console.log(`table ${table}: PASSED`)
+    } else {
+      failures += 1
+      console.log(`table ${table}: MISSING`)
+    }
+  }
+
+  const migrations = await client.query<{ name: string; batch: number }>(
+    `select name, batch from payload_migrations order by id`,
+  )
+  console.log(`applied migrations: ${migrations.rowCount}`)
+  for (const row of migrations.rows) {
+    console.log(`  ${row.name} (batch ${row.batch})`)
+  }
+  if (migrations.rowCount === 0) failures += 1
+
+  const counts = await client.query<{
+    announcements: string
+    faculty: string
+    events: string
+    media: string
+    users: string
+  }>(`
+    select
+      (select count(*)::text from announcements) as announcements,
+      (select count(*)::text from faculty) as faculty,
+      (select count(*)::text from events) as events,
+      (select count(*)::text from media) as media,
+      (select count(*)::text from users) as users
+  `)
+  console.log(`rows: ${JSON.stringify(counts.rows[0])}`)
+} catch (error) {
+  failures += 1
+  console.error(error instanceof Error ? error.message : error)
+} finally {
+  await client.end().catch(() => undefined)
+}
+
+process.exit(failures === 0 ? 0 : 1)
