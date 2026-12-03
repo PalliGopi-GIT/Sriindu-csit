@@ -1,0 +1,379 @@
+[
+  {
+    "name": "home",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/",
+    "status": 200,
+    "final_url": "https://sriindu-csit.vercel.app/",
+    "headers": {
+      "accept-ranges": "bytes",
+      "access-control-allow-origin": "*",
+      "age": "354151",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-disposition": "inline",
+      "content-length": "106049",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:51 GMT",
+      "etag": "\"4ce283984ff16c75e44aec6c87f89049\"",
+      "last-modified": "Sun, 29 Nov 2026 13:22:20 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::l2f4m-1796312691762-96e8be1c928b",
+      "connection": "close"
+    }
+  },
+  {
+    "name": "home-http",
+    "method": "GET",
+    "url": "http://sriindu-csit.vercel.app/",
+    "status": 200,
+    "final_url": "https://sriindu-csit.vercel.app/",
+    "headers": {
+      "accept-ranges": "bytes",
+      "access-control-allow-origin": "*",
+      "age": "354151",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-disposition": "inline",
+      "content-length": "106049",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:51 GMT",
+      "etag": "\"4ce283984ff16c75e44aec6c87f89049\"",
+      "last-modified": "Sun, 29 Nov 2026 13:22:20 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::dl5dp-1796312691886-43327d51fdac",
+      "connection": "close"
+    }
+  },
+  {
+    "name": "path/faculty",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/faculty",
+    "status": 404,
+    "final_url": "https://sriindu-csit.vercel.app/faculty",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "79",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:51 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-error": "NOT_FOUND",
+      "x-vercel-id": "bom1::6qrmm-1796312691971-dc69b8e6149f",
+      "connection": "close"
+    },
+    "body": "The page could not be found\n\nNOT_FOUND\n\nbom1::6qrmm-1796312691971-dc69b8e6149f\n"
+  },
+  {
+    "name": "path/robots.txt",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/robots.txt",
+    "status": 404,
+    "final_url": "https://sriindu-csit.vercel.app/robots.txt",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "79",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:52 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-error": "NOT_FOUND",
+      "x-vercel-id": "bom1::9cjc8-1796312692075-abb38600f3df",
+      "connection": "close"
+    },
+    "body": "The page could not be found\n\nNOT_FOUND\n\nbom1::9cjc8-1796312692075-abb38600f3df\n"
+  },
+  {
+    "name": "path/sitemap.xml",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/sitemap.xml",
+    "status": 404,
+    "final_url": "https://sriindu-csit.vercel.app/sitemap.xml",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "79",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:52 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-error": "NOT_FOUND",
+      "x-vercel-id": "bom1::fdhjf-1796312692168-ccdffe5821cf",
+      "connection": "close"
+    },
+    "body": "The page could not be found\n\nNOT_FOUND\n\nbom1::fdhjf-1796312692168-ccdffe5821cf\n"
+  },
+  {
+    "name": "path/favicon.ico",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/favicon.ico",
+    "status": 404,
+    "final_url": "https://sriindu-csit.vercel.app/favicon.ico",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "79",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:52 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-error": "NOT_FOUND",
+      "x-vercel-id": "bom1::k255v-1796312692498-cb51c9169ea5",
+      "connection": "close"
+    },
+    "body": "The page could not be found\n\nNOT_FOUND\n\nbom1::k255v-1796312692498-cb51c9169ea5\n"
+  },
+  {
+    "name": "path/admin",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/admin",
+    "status": 404,
+    "final_url": "https://sriindu-csit.vercel.app/admin",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "79",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:52 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-error": "NOT_FOUND",
+      "x-vercel-id": "bom1::z4bwz-1796312692593-54632b0d4cac",
+      "connection": "close"
+    },
+    "body": "The page could not be found\n\nNOT_FOUND\n\nbom1::z4bwz-1796312692593-54632b0d4cac\n"
+  },
+  {
+    "name": "path/definitely-not-a-route",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/definitely-not-a-route",
+    "status": 404,
+    "final_url": "https://sriindu-csit.vercel.app/definitely-not-a-route",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-length": "79",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Thu, 03 Dec 2026 15:44:52 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-error": "NOT_FOUND",
+      "x-vercel-id": "bom1::l2f4m-1796312692664-402647e065b3",
+      "connection": "close"
+    },
+    "body": "The page could not be found\n\nNOT_FOUND\n\nbom1::l2f4m-1796312692664-402647e065b3\n"
+  },
+  {
+    "name": "api-stream-options",
+    "method": "OPTIONS",
+    "url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "status": 405,
+    "final_url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:54 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::2pssw-1796312692728-c8f6c2921049",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Method not allowed\"}"
+  },
+  {
+    "name": "api-stream-get",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "status": 405,
+    "final_url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:54 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::9h6kp-1796312694407-b2a970d205a4",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Method not allowed\"}"
+  },
+  {
+    "name": "api-stream-empty",
+    "method": "POST",
+    "url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "status": 400,
+    "final_url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:54 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::rcdwv-1796312694565-964459de51f6",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Please enter a message.\"}"
+  },
+  {
+    "name": "api-stream-invalid-json",
+    "method": "POST",
+    "url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "status": 400,
+    "final_url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:54 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::j4w2j-1796312694667-7d3790b90380",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Invalid request body.\"}"
+  },
+  {
+    "name": "api-stream-oversize",
+    "method": "POST",
+    "url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "status": 400,
+    "final_url": "https://sriindu-csit.vercel.app/api/chat/stream",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:54 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::thpq8-1796312694787-64926b8ec382",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Message is too long (max 2000 characters).\"}"
+  },
+  {
+    "name": "api-study-options",
+    "method": "OPTIONS",
+    "url": "https://sriindu-csit.vercel.app/api/study/chat",
+    "status": 405,
+    "final_url": "https://sriindu-csit.vercel.app/api/study/chat",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:54 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::xp88f-1796312694900-97ba833994d3",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Method not allowed\"}"
+  },
+  {
+    "name": "api-study-get",
+    "method": "GET",
+    "url": "https://sriindu-csit.vercel.app/api/study/chat",
+    "status": 405,
+    "final_url": "https://sriindu-csit.vercel.app/api/study/chat",
+    "headers": {
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:55 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::mjsbd-1796312695093-0296d2f17452",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Method not allowed\"}"
+  },
+  {
+    "name": "api-study-empty",
+    "method": "POST",
+    "url": "https://sriindu-csit.vercel.app/api/study/chat",
+    "status": 400,
+    "final_url": "https://sriindu-csit.vercel.app/api/study/chat",
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 15:44:55 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::bom1::9cjc8-1796312695227-d93ac4aa805f",
+      "connection": "close",
+      "transfer-encoding": "chunked"
+    },
+    "body": "{\"error\":\"Please enter a message.\"}"
+  },
+  {
+    "name": "canonical-root",
+    "method": "GET",
+    "url": "https://sriindu.ac.in/csit/",
+    "status": 200,
+    "final_url": "https://sriindu.ac.in/csit/",
+    "headers": {
+      "date": "Thu, 03 Dec 2026 15:44:55 GMT",
+      "server": "Apache",
+      "link": "<https://sriindu.ac.in/wp-json/>; rel=\"https://api.w.org/\", <https://sriindu.ac.in/wp-json/wp/v2/pages/6617>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://sriindu.ac.in/?p=6617>; rel=shortlink",
+      "upgrade": "h2,h2c",
+      "connection": "Upgrade, close",
+      "vary": "Accept-Encoding",
+      "x-endurance-cache-level": "0",
+      "x-nginx-cache": "WordPress",
+      "transfer-encoding": "chunked",
+      "content-type": "text/html; charset=UTF-8"
+    }
+  },
+  {
+    "name": "canonical-og-image",
+    "method": "GET",
+    "url": "https://sriindu.ac.in/csit/Assets/Campus/Main%20Block.png",
+    "status": 404,
+    "final_url": "https://sriindu.ac.in/csit/Assets/Campus/Main%20Block.png",
+    "headers": {
+      "date": "Thu, 03 Dec 2026 15:44:56 GMT",
+      "server": "Apache",
+      "expires": "Wed, 11 Jan 1984 05:00:00 GMT",
+      "cache-control": "no-cache, must-revalidate, max-age=0, no-store, private",
+      "link": "<https://sriindu.ac.in/wp-json/>; rel=\"https://api.w.org/\"",
+      "upgrade": "h2,h2c",
+      "connection": "Upgrade, close",
+      "vary": "Accept-Encoding",
+      "x-endurance-cache-level": "0",
+      "x-nginx-cache": "WordPress",
+      "transfer-encoding": "chunked",
+      "content-type": "text/html; charset=UTF-8"
+    },
+    "body": "<!DOCTYPE html>\n<html class=\"no-js\" lang=\"en-US\">\n\n<!-- head -->\n<head>\n\n<!-- meta -->\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">\n<meta name=\"description\" content=\"Sri Indu College of Engineering & Technology\" />\n\n<link rel=\"shortcut icon\" href=\"https://sriindu.ac.in/wp-content/uploads/2018/08/favicon.png\" type=\"image/x-icon\" />\t\n\n<!-- wp_head() -->\n<title>Page not found &#8211; Sri Indu College of Engineering &amp; Technology</title>\n<!-- script | dynamic -->\n<script id=\"mfn-dnmc-config-js\">\n//<![CDATA[\nwindow.mfn = {mobile_init:1240,nicescroll:40,parallax:\"translate3d\",responsive:1,retina_js:0};\nwindow.mfn_prettyphoto = {d"
+  },
+  {
+    "name": "canonical-robots",
+    "method": "GET",
+    "url": "https://sriindu.ac.in/robots.txt",
+    "status": 200,
+    "final_url": "https://sriindu.ac.in/robots.txt",
+    "headers": {
+      "date": "Thu, 03 Dec 2026 15:44:56 GMT",
+      "server": "Apache",
+      "link": "<https://sriindu.ac.in/wp-json/>; rel=\"https://api.w.org/\"",
+      "upgrade": "h2,h2c",
+      "connection": "Upgrade, close",
+      "vary": "Accept-Encoding",
+      "x-endurance-cache-level": "0",
+      "x-nginx-cache": "WordPress",
+      "transfer-encoding": "chunked",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://sriindu.ac.in/wp-sitemap.xml\n"
+  }
+]

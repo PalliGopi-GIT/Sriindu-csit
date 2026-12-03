@@ -1,0 +1,280 @@
+{
+  "missing": [],
+  "orphans": [
+    "Assets/Gallery/Boys Group Photo.jpeg",
+    "Assets/Gallery/Venkat sir Invitation.jpeg",
+    "Assets/Logos/Bridgestone-Logo.svg",
+    "Assets/Logos/Hetero-Logo.svg",
+    "Assets/Logos/Virtusa_Logo.svg"
+  ],
+  "refs": [
+    [
+      "img",
+      "Assets/Campus/Campus2.JPG"
+    ],
+    [
+      "img",
+      "Assets/Campus/Campus3.JPG"
+    ],
+    [
+      "img",
+      "Assets/Campus/Campus4.JPG"
+    ],
+    [
+      "img",
+      "Assets/Campus/Campus5.JPG"
+    ],
+    [
+      "img",
+      "Assets/Campus/Main Block.png"
+    ],
+    [
+      "img",
+      "Assets/Campus/Sri indu logo.png"
+    ],
+    [
+      "img",
+      "Assets/Faculty/Chairman.jpg"
+    ],
+    [
+      "img",
+      "Assets/Faculty/Glory maam.png"
+    ],
+    [
+      "img",
+      "Assets/Faculty/HOD SIR.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Faculty/Manasa maam.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Faculty/Soujanya ma'am.png"
+    ],
+    [
+      "img",
+      "Assets/Faculty/Sudha maam.png"
+    ],
+    [
+      "img",
+      "Assets/Faculty/Sumanjali maam.png"
+    ],
+    [
+      "img",
+      "Assets/Faculty/Venu sir.png"
+    ],
+    [
+      "img",
+      "Assets/Gallery/2nd Csit Group Photo(M).jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Boys Group Photo(M).jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Faculty AO.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Faculty Group Photo.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Freshers Decoration.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Group Photo 2.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Group Photo 3.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Group Photo 4.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Group Photo 5.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Gallery/Hod Invitation.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Class Room1.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Class Room2.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Class Room3.jpg"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Class Room4.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/LAB-I.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/LAB-III.jpeg"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/LAB-VI.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Lab-II.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Lab-IV.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Lab-V.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library1.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library2.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library3.jpg"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library4.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library5.jpg"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library6.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library7.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library8.jpg"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Library9.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Seminar Hall1.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Seminar Hall2.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Seminar Hall3.JPG"
+    ],
+    [
+      "img",
+      "Assets/Laboratories/Seminar Hall4.JPG"
+    ],
+    [
+      "img",
+      "Assets/Logos/Accenture-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Amazon-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Capgemini-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Cognizant-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/HCL-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Hexaware-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/IBM-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Infosys_logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/LTIMindtree_Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/LeetCode.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/RoadMap.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Tata_Consultancy-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Tech_Mahindra-Logo.svg"
+    ],
+    [
+      "img",
+      "Assets/Logos/Wipro-Primary-Logo.svg"
+    ],
+    [
+      "link",
+      "Assets/Campus/Srindulogo.png"
+    ],
+    [
+      "link",
+      "style.css"
+    ],
+    [
+      "script",
+      "script.js"
+    ],
+    [
+      "source",
+      "Assets/Gallery/Certificate Presentation.mp4"
+    ],
+    [
+      "source",
+      "Assets/Gallery/Traditional day Video-1.mp4"
+    ],
+    [
+      "source",
+      "Assets/Gallery/Traditional day Video-2.mp4"
+    ]
+  ]
+}

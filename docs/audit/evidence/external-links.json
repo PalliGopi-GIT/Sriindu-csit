@@ -1,0 +1,200 @@
+[
+  {
+    "url": "https://drive.google.com/file/d/1zro6sqTUrrB3J6-9GX1kys0LIVyQUGuo/view?usp=sharing",
+    "status": 200,
+    "final": "https://drive.google.com/file/d/1zro6sqTUrrB3J6-9GX1kys0LIVyQUGuo/view?usp=sharing",
+    "error": null
+  },
+  {
+    "url": "https://leetcode.com/studyplan/leetcode-75/",
+    "status": 403,
+    "final": "https://leetcode.com/studyplan/leetcode-75/",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "url": "https://maps.app.goo.gl/WrkxHVudXZ8xvhG76",
+    "status": 200,
+    "final": "https://www.google.com/maps/place/Sri+Indu+College+Of+Engineering+%26+Technology/@17.210076,78.611913,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcba7026afcf5f3:0xb723bcd10c488269!8m2!3d17.210076!4d78.611913!16s%2Fg%2F11hd1r3tk4?entry=tts&g_ep=EgoyMDI2MDYwMS4wIPu8ASoASAFQAw%3D%3D&skid=e4324862-3b81-477d-bf0d-b2d81aaf5e5a",
+    "error": null
+  },
+  {
+    "url": "https://neetcode.io/roadmap",
+    "status": 200,
+    "final": "https://neetcode.io/roadmap",
+    "error": null
+  },
+  {
+    "url": "https://opensource.learnapart.online/#roadmaps",
+    "status": 200,
+    "final": "https://opensource.learnapart.online/#roadmaps",
+    "error": null
+  },
+  {
+    "url": "https://photos.app.goo.gl/yxMgRu1By8AqQ8jK6",
+    "status": 200,
+    "final": "https://photos.google.com/share/AF1QipN5DvBql_-2b8yrYc3Gp2COoA8XMtD6RzfI3ng3BAF6vc-cv_2mebSjR6ye37s8pA?key=RVVVMHBFZmxpX3ZyUkZVRjhZaDBhRW8tVlNFWHlR",
+    "error": null
+  },
+  {
+    "url": "https://photos.app.goo.gl/zBYYXAuqBh8TJwnV8",
+    "status": 200,
+    "final": "https://photos.google.com/share/AF1QipNkXxdeNh3cSEDLotXQLW7Dq4BCY83uSsCJT1MBEmMUmlJJFNk2E4iEu4sVsiOaGg?key=X0gtOHNBOUtrMXFaaDBhN1JFZHE3YnpHYmh6Mzhn",
+    "error": null
+  },
+  {
+    "url": "https://sriindu.ac.in/wp-content/uploads/2026/08/ACADEMIC-YEAR-2026-27-ACADEMIC-CALENDAR-II-YEAR-BTECH-I-II-SEM.pdf",
+    "status": 200,
+    "final": "https://sriindu.ac.in/wp-content/uploads/2026/08/ACADEMIC-YEAR-2026-27-ACADEMIC-CALENDAR-II-YEAR-BTECH-I-II-SEM.pdf",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/2025/07/1-1-and-1-2-pyq-of-bee-pps-m12-edc.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/2025/07/1-1-and-1-2-pyq-of-bee-pps-m12-edc.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/2025/07/2-1-and-2-2-pyq-of-ds-ade-coa-oops-coi.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/2025/07/2-1-and-2-2-pyq-of-ds-ade-coa-oops-coi.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/2026/03/3-2-pyq.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/2026/03/3-2-pyq.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/ade-analog-and-digital-electronics.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/ade-analog-and-digital-electronics.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/ap-applied-physics.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/p/ap-applied-physics.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/atcd.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/atcd.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/basic-electrical-engineering-bee-notes.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/p/basic-electrical-engineering-bee-notes.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/coa-computer-organization-and.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/coa-computer-organization-and.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/computer-networks-cn-notes.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/computer-networks-cn-notes.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/daa-notes.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/daa-notes.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/data-structures-ds-notes.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/data-structures-ds-notes.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/dbms-database-management-system-notes.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/dbms-database-management-system-notes.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/ec-engineering-chemistry-notes.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/p/ec-engineering-chemistry-notes.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/ewsengineering-workshop-it-workshop.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/p/ewsengineering-workshop-it-workshop.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/m2-ode.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/p/m2-ode.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/matrices-and-calculus-m1-notes.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/matrices-and-calculus-m1-notes.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/oops-through-java-notes.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/oops-through-java-notes.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/os-operating-system-notes.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/os-operating-system-notes.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/pps.html",
+    "status": 200,
+    "final": "https://stucsit.blogspot.com/p/pps.html",
+    "error": null
+  },
+  {
+    "url": "https://stucsit.blogspot.com/p/se-software-engineering.html",
+    "status": 404,
+    "final": "https://stucsit.blogspot.com/p/se-software-engineering.html",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems/",
+    "status": 200,
+    "final": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
+    "error": null
+  },
+  {
+    "url": "https://www.aixploria.com/en/",
+    "status": 200,
+    "final": "https://www.aixploria.com/en/",
+    "error": null
+  },
+  {
+    "url": "https://www.codechef.com/",
+    "status": 200,
+    "final": "https://www.codechef.com/",
+    "error": null
+  },
+  {
+    "url": "https://www.geeksforgeeks.org/",
+    "status": 200,
+    "final": "https://www.geeksforgeeks.org/",
+    "error": null
+  },
+  {
+    "url": "https://www.overleaf.com/latex/templates/jakes-resume/syzsqbzwjvdc",
+    "status": 404,
+    "final": "https://www.overleaf.com/latex/templates/jakes-resume/syzsqbzwjvdc",
+    "error": "HTTP Error 404: Not Found"
+  }
+]
