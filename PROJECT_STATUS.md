@@ -1,6 +1,6 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 2026-12-03 21:36 IST (UTC+05:30)
+**Last updated:** 2026-12-03 21:37 IST (UTC+05:30)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
 > **Read me first.** Any replacement agent must read the master instruction document, this file, and `docs/audit/baseline.md`, then verify the Git state below before doing any work. Do not start WP1/WP2, deploy, rotate keys, rewrite history, force-push, or delete media without explicit owner approval.
@@ -25,7 +25,9 @@
 | `origin/main` | `d5898de` |
 | Working tree at last update | Clean after the latest docs commit; no application file modified; no deletions |
 | WP0 audit commit | `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) |
-| Status/handover commits | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (finalizes commit record), plus this corrections commit; run `git log --oneline d5898de..HEAD` |
+| Status/handover commits | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (commit record) |
+| Latest WP0 content commit | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1` (`docs: correct WP0 LFS counts and record master-doc location`) |
+| Current HEAD | The commit containing this status update; run `git rev-parse HEAD` |
 | Push status | **Not pushed** |
 
 **Bottom line:** the live legacy site is complete and media-intact, but it fails the v2 performance, accessibility, SEO, security-header, and backend-protection goals. The baseline is recorded with evidence; no fixes have been applied.
@@ -152,7 +154,8 @@ Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner
 | `origin/main` | `d5898de` |
 | Remote | `https://github.com/PalliGopi-GIT/Sriindu-csit.git` (public) |
 | Tracking/push | `upgrade/v2` is local and **not pushed** |
-| Worktree at last update | Clean after the status finalization commit; tracked application files unchanged |
+| Latest WP0 content commit | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1` |
+| Worktree at last update | Clean before this status update; tracked application files unchanged |
 | App-file diff vs base | **None** |
 | Deletions | **None** |
 
@@ -362,7 +365,7 @@ Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner
 
 - Base: `d5898de0e219ed2b556a442c3e9ee8384cfb6c31`.
 - **WP0 audit docs commit:** `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) — 27 docs/evidence files, no application files.
-- **Status/handover commits:** `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (commit record), plus the corrections commit that contains this line. List them with `git log --oneline d5898de..HEAD`.
+- **Status/handover commits:** `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (commit record), `4c3322129e3cb29e44ce75c34d4dd40dda1217c1` (LFS counts/master-doc corrections), plus the final status refresh commit that contains this line. List them with `git log --oneline d5898de..HEAD`.
 - Final state: `upgrade/v2`, clean tree, no push, no deploy.
 
 > After the commits, verify with `git status --short --branch` and `git log --oneline -3`. If either shows application files or an unexpected branch, stop and report.
