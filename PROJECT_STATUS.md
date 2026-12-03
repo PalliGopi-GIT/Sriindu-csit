@@ -1,6 +1,6 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 2026-12-03 21:33 IST (UTC+05:30)
+**Last updated:** 2026-12-03 21:34 IST (UTC+05:30)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
 > **Read me first.** Any replacement agent must read the master instruction document, this file, and `docs/audit/baseline.md`, then verify the Git state below before doing any work. Do not start WP1/WP2, deploy, rotate keys, rewrite history, force-push, or delete media without explicit owner approval.
@@ -22,8 +22,9 @@
 | Base HEAD | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`) |
 | Local `main` | `759c167` |
 | `origin/main` | `d5898de` |
-| Working tree at last update | `PROJECT_STATUS.md` untracked; `docs/` committed; no tracked application file modified; no deletions |
+| Working tree at last update | Clean after the status finalization commit; no application file modified; no deletions |
 | WP0 audit commit | `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) |
+| Status commit | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (`docs: add PROJECT_STATUS handover`) |
 | Push status | **Not pushed** |
 
 **Bottom line:** the live legacy site is complete and media-intact, but it fails the v2 performance, accessibility, SEO, security-header, and backend-protection goals. The baseline is recorded with evidence; no fixes have been applied.
@@ -150,7 +151,7 @@ Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner
 | `origin/main` | `d5898de` |
 | Remote | `https://github.com/PalliGopi-GIT/Sriindu-csit.git` (public) |
 | Tracking/push | `upgrade/v2` is local and **not pushed** |
-| Worktree at last update | `PROJECT_STATUS.md` untracked; `docs/` committed in `12be11b`; tracked application files clean |
+| Worktree at last update | Clean after the status finalization commit; tracked application files unchanged |
 | App-file diff vs base | **None** |
 | Deletions | **None** |
 
@@ -358,8 +359,9 @@ Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner
 
 - Base: `d5898de0e219ed2b556a442c3e9ee8384cfb6c31`.
 - **WP0 audit docs commit:** `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) — 27 docs/evidence files, no application files.
-- Status finalization commit: pending at time of writing; it updates this section and commits `PROJECT_STATUS.md`.
-- Expected final state: `upgrade/v2` clean, no push, no deploy.
+- **Status commit:** `b8dc02e8e6397042b8f77c5a27989b27540a1251` (`docs: add PROJECT_STATUS handover`).
+- **Finalization commit:** the commit that updates this section; `git log -1 -- PROJECT_STATUS.md` identifies it. Worktree is clean after it.
+- Final state: `upgrade/v2`, no push, no deploy.
 
 > After the commits, verify with `git status --short --branch` and `git log --oneline -3`. If either shows application files or an unexpected branch, stop and report.
 
