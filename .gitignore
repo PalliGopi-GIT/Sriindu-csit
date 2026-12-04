@@ -43,3 +43,5 @@ Thumbs.db
 .lighthouseci/
 .wp2-lhci.json
 docs/audit/evidence/lighthouse-wp2/
+docs/audit/evidence/lighthouse-wp4-cold/
+docs/audit/evidence/lighthouse-wp4-warm/

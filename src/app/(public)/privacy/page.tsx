@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Privacy',
   description: 'Privacy statement for the CSIT department site (draft).',
+  alternates: { canonical: '/privacy' },
 }
 
 export default function PrivacyPage() {

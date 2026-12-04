@@ -7,16 +7,9 @@ import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
 import { setCreatedBy } from '@/payload/hooks/setCreatedBy'
 
-const publicEventWhere = (): Where => {
-  const now = new Date().toISOString()
-  return {
-    and: [
-      { _status: { equals: 'published' } },
-      { workflowStatus: { equals: 'published' } },
-      { or: [{ startDate: { exists: false } }, { startDate: { less_than_equal: now } }] },
-    ],
-  }
-}
+const publicEventWhere = (): Where => ({
+  and: [{ _status: { equals: 'published' } }, { workflowStatus: { equals: 'published' } }],
+})
 
 const readEvents: Access = ({ req }) => {
   const user = req.user as AuthUser | null

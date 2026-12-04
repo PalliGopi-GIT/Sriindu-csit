@@ -6,6 +6,16 @@ const pages = [
   { path: '/announcements', name: 'announcements' },
   { path: '/faculty', name: 'faculty' },
   { path: '/contact', name: 'contact' },
+  { path: '/about', name: 'about' },
+  { path: '/academics', name: 'academics' },
+  { path: '/infrastructure', name: 'infrastructure' },
+  { path: '/placements', name: 'placements' },
+  { path: '/resources', name: 'resources' },
+  { path: '/events', name: 'events' },
+  { path: '/gallery', name: 'gallery' },
+  { path: '/achievements', name: 'achievements' },
+  { path: '/search?q=synthetic', name: 'search' },
+  { path: '/igris', name: 'igris' },
 ]
 
 for (const target of pages) {

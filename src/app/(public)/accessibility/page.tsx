@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Accessibility',
   description: 'Accessibility statement for the CSIT department site (draft).',
+  alternates: { canonical: '/accessibility' },
 }
 
 export default function AccessibilityPage() {

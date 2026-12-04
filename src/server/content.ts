@@ -8,6 +8,7 @@ import type {
   Achievement,
   Announcement,
   Company,
+  Event,
   Facility,
   Faculty,
   GalleryAlbum,
@@ -89,6 +90,23 @@ export async function getPublishedFaculty(): Promise<Faculty[]> {
   } catch {
     console.error('[content] faculty unavailable')
     return []
+  }
+}
+
+export async function getFacultyBySlug(slug: string): Promise<Faculty | null> {
+  try {
+    const payload = await client()
+    const result = await payload.find({
+      collection: 'faculty',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 1,
+      overrideAccess: false,
+    })
+    return result.docs[0] ?? null
+  } catch {
+    console.error('[content] faculty profile unavailable')
+    return null
   }
 }
 
@@ -326,6 +344,231 @@ export async function getPublishedAchievements(limit = 50): Promise<Achievement[
     return result.docs
   } catch {
     console.error('[content] achievements unavailable')
+    return []
+  }
+}
+
+export async function getPublishedEvents(limit = 50): Promise<Event[]> {
+  try {
+    const payload = await client()
+    const result = await payload.find({
+      collection: 'events',
+      limit,
+      depth: 1,
+      sort: '-startDate',
+      overrideAccess: false,
+    })
+    return result.docs
+  } catch {
+    console.error('[content] events unavailable')
+    return []
+  }
+}
+
+export async function getUpcomingEvents(limit = 3): Promise<Event[]> {
+  try {
+    const payload = await client()
+    const result = await payload.find({
+      collection: 'events',
+      where: { startDate: { greater_than_equal: new Date().toISOString() } },
+      limit,
+      depth: 1,
+      sort: 'startDate',
+      overrideAccess: false,
+    })
+    return result.docs
+  } catch {
+    console.error('[content] upcoming events unavailable')
+    return []
+  }
+}
+
+/** Split published events into upcoming and past, newest first for past. */
+export function splitEventsByStart(events: Event[]): { upcoming: Event[]; past: Event[] } {
+  const now = Date.now()
+  const startTime = (value: string | null | undefined): number => {
+    if (!value) return 0
+    const time = new Date(value).getTime()
+    return Number.isNaN(time) ? 0 : time
+  }
+  const upcoming = events
+    .filter((event) => startTime(event.startDate) >= now)
+    .sort((left, right) => startTime(left.startDate) - startTime(right.startDate))
+  const past = events
+    .filter((event) => startTime(event.startDate) < now)
+    .sort((left, right) => startTime(right.startDate) - startTime(left.startDate))
+  return { upcoming, past }
+}
+
+export async function getEventBySlug(slug: string): Promise<Event | null> {
+  try {
+    const payload = await client()
+    const result = await payload.find({
+      collection: 'events',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 2,
+      overrideAccess: false,
+    })
+    return result.docs[0] ?? null
+  } catch {
+    console.error('[content] event unavailable')
+    return null
+  }
+}
+
+export type SearchGroup = {
+  label: string
+  items: Array<{ title: string; href: string; description?: string | null }>
+}
+
+/** Simple indexed `like` search across published content. No external service. */
+export async function searchContent(rawQuery: string): Promise<SearchGroup[]> {
+  const query = rawQuery.trim().slice(0, 100)
+  if (query.length < 2) return []
+
+  const payload = await client().catch(() => null)
+  if (!payload) return []
+  const db = payload
+
+  const groups: SearchGroup[] = []
+
+  async function run<T extends { title?: string | null; name?: string | null }>(
+    label: string,
+    collection: Parameters<typeof db.find>[0]['collection'],
+    where: Record<string, unknown>,
+    toItem: (doc: T) => { title: string; href: string; description?: string | null },
+  ) {
+    try {
+      const result = await db.find({
+        collection,
+        where: where as never,
+        limit: 8,
+        depth: 0,
+        overrideAccess: false,
+      })
+      const items = (result.docs as unknown as T[]).map(toItem)
+      if (items.length > 0) groups.push({ label, items })
+    } catch {
+      console.error(`[content] search failed for ${collection}`)
+    }
+  }
+
+  await Promise.all([
+    run<Announcement>(
+      'Announcements',
+      'announcements',
+      { or: [{ title: { like: query } }, { excerpt: { like: query } }] },
+      (doc) => ({ title: doc.title, href: `/announcements/${doc.slug}`, description: doc.excerpt }),
+    ),
+    run<Faculty>(
+      'Faculty',
+      'faculty',
+      {
+        or: [
+          { name: { like: query } },
+          { designation: { like: query } },
+          { specialization: { like: query } },
+        ],
+      },
+      (doc) => ({
+        title: doc.name,
+        href: `/faculty/${doc.slug}`,
+        description: doc.designation,
+      }),
+    ),
+    run<Resource>(
+      'Resources',
+      'resources',
+      { or: [{ title: { like: query } }, { description: { like: query } }] },
+      (doc) => ({
+        title: doc.title,
+        href: `/resources#resource-${doc.slug}`,
+        description: doc.description,
+      }),
+    ),
+    run<Event>(
+      'Events',
+      'events',
+      { or: [{ title: { like: query } }, { description: { like: query } }] },
+      (doc) => ({ title: doc.title, href: `/events/${doc.slug}`, description: doc.description }),
+    ),
+    run<GalleryAlbum>(
+      'Gallery',
+      'gallery-albums',
+      { or: [{ title: { like: query } }, { description: { like: query } }] },
+      (doc) => ({
+        title: doc.title,
+        href: `/gallery/${doc.slug}`,
+        description: doc.description,
+      }),
+    ),
+    run<Facility>(
+      'Facilities',
+      'facilities',
+      { or: [{ name: { like: query } }, { summary: { like: query } }] },
+      (doc) => ({
+        title: doc.name,
+        href: `/infrastructure/${doc.slug}`,
+        description: doc.summary,
+      }),
+    ),
+    run<Achievement>(
+      'Achievements',
+      'achievements',
+      { or: [{ title: { like: query } }, { description: { like: query } }] },
+      (doc) => ({
+        title: doc.title,
+        href: `/achievements#achievement-${doc.slug}`,
+        description: doc.description,
+      }),
+    ),
+    run<Page>(
+      'Pages',
+      'pages',
+      { or: [{ title: { like: query } }, { excerpt: { like: query } }] },
+      (doc) => ({
+        title: doc.title,
+        href: `/pages/${doc.slug}`,
+        description: doc.excerpt,
+      }),
+    ),
+  ])
+
+  return groups
+}
+
+export async function getPublishedPages(): Promise<Page[]> {
+  try {
+    const payload = await client()
+    const result = await payload.find({
+      collection: 'pages',
+      limit: 200,
+      depth: 0,
+      sort: 'title',
+      overrideAccess: false,
+    })
+    return result.docs
+  } catch {
+    console.error('[content] pages unavailable')
+    return []
+  }
+}
+
+export async function getPagesBySection(section: Page['section']): Promise<Page[]> {
+  try {
+    const payload = await client()
+    const result = await payload.find({
+      collection: 'pages',
+      where: { section: { equals: section } },
+      limit: 50,
+      depth: 1,
+      sort: 'title',
+      overrideAccess: false,
+    })
+    return result.docs
+  } catch {
+    console.error('[content] pages unavailable')
     return []
   }
 }

@@ -8,6 +8,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Announcements',
   description: 'Published announcements from the CSIT department.',
+  alternates: { canonical: '/announcements' },
 }
 
 function formatDate(value: string | null | undefined): string {

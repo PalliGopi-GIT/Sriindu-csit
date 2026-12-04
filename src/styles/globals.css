@@ -2,8 +2,10 @@
 
 /*
  * Design tokens ported from the legacy site's style.css `:root` block.
- * Colours are unchanged so the v2 site keeps the department's identity;
- * typography uses a system stack (no Google Fonts request) until the
+ * Brand colours are unchanged so the v2 site keeps the department's identity.
+ * The two muted ink tones are darkened from the legacy values so normal text
+ * meets WCAG 2.2 AA contrast on both white and the subtle surface.
+ * Typography uses a system stack (no Google Fonts request) until the
  * self-hosted font decision is approved.
  */
 @theme {
@@ -22,8 +24,8 @@
   --color-rose-accent: #f43f5e;
 
   --color-ink: #0f172a;
-  --color-ink-muted: #64748b;
-  --color-ink-subtle: #94a3b8;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #5b6b82;
   --color-surface: #ffffff;
   --color-surface-subtle: #f1f5f9;
   --color-body: #f8fafc;
@@ -61,5 +63,39 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .prose-csit {
+    @apply text-ink max-w-3xl text-base leading-relaxed;
+  }
+
+  .prose-csit p {
+    @apply mt-4;
+  }
+
+  .prose-csit h2 {
+    @apply mt-8 text-2xl font-bold;
+  }
+
+  .prose-csit h3 {
+    @apply mt-6 text-xl font-semibold;
+  }
+
+  .prose-csit ul {
+    @apply mt-4 list-disc space-y-2 pl-5;
+  }
+
+  .prose-csit ol {
+    @apply mt-4 list-decimal space-y-2 pl-5;
+  }
+
+  .prose-csit a {
+    @apply text-brand-700 font-medium underline;
+  }
+
+  .prose-csit blockquote {
+    @apply border-brand-200 text-ink-muted mt-4 border-l-4 pl-4 italic;
   }
 }

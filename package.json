@@ -34,6 +34,7 @@
     "migrate:legacy": "tsx scripts/migrate-legacy/index.ts",
     "migrate:legacy:check": "tsx scripts/migrate-legacy/index.ts --check",
     "lhci": "lhci autorun",
+    "lhci:wp4": "lhci autorun --config=lighthouserc.wp4.json",
     "link-check": "start-server-and-test start http://localhost:3000 \"node scripts/link-check.mjs\"",
     "verify:storage": "node scripts/verify-storage.mjs"
   },

@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: announcement.title,
     description: announcement.excerpt,
+    alternates: { canonical: `/announcements/${announcement.slug}` },
     robots: { index: false, follow: false },
   }
 }

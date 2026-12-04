@@ -1,9 +1,9 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 5 December 2026 (WP3)
+**Last updated:** 5 December 2026 (WP4)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
-> Read the tracked `AGENTS.md`, the WP2 gate report and the WP3 gate report at the end of this file, plus `docs/adr/0001-wp2-cms.md`. WP2 is owner-accepted. WP3 engineering is complete and awaiting the owner's gate decision; WP4 public routes are next.
+> Read the tracked `AGENTS.md`, the WP2, WP3 and WP4 gate reports at the end of this file, plus `docs/adr/0001-wp2-cms.md`. WP2 is owner-accepted. WP3 engineering is complete and awaiting the owner's gate decision. WP4 public routes are implemented and verified locally, also awaiting the owner's gate decision; WP5 admin workflows are next.
 
 ---
 
@@ -13,12 +13,13 @@
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Project                            | Sri Indu CSIT department website upgrade                                                                                |
 | Master instruction document        | Tracked repository AGENTS.md                                                                                            |
-| Active work package                | WP3 gate review (WP4 next)                                                                                              |
+| Active work package                | WP4 gate review (WP5 next)                                                                                              |
 | WP0 status                         | **COMPLETE and accepted**                                                                                               |
 | WP1 status                         | **SKIPPED by owner for this pass**                                                                                      |
 | WP2 status                         | **COMPLETE and owner-accepted**                                                                                         |
-| WP3 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
-| Application code                   | WP2/WP3 app in `src/`; original site and media preserved in `legacy/`                                                   |
+| WP3 status                         | **COMPLETE as engineering; gate review pending**                                                                        |
+| WP4 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
+| Application code                   | WP2/WP3/WP4 app in `src/`; original site and media preserved in `legacy/`                                               |
 | Production deployment by this work | **None**                                                                                                                |
 | Branch                             | `upgrade/v2`                                                                                                            |
 | Base HEAD                          | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`)                                                         |
@@ -43,7 +44,8 @@ The WP0 measurements describe the legacy deployment. WP2 browser and migration r
 | WP1 — Approved hotfixes       | **SKIPPED**               | Owner directed this pass to WP2; no legacy hotfix was applied.                                                                                        |
 | WP2 foundation and spike      | **COMPLETE, ACCEPTED**    | CMS, roles, workflow, media and public pages pass locally. Live provider storage, hosted CI and owner architecture approval remain open.              |
 | WP3 data, media and migration | **COMPLETE, GATE REVIEW** | Content model, media hardening, synthetic seed, fresh replay and dry-run legacy importer with manifest pass locally. Real import remains owner-gated. |
-| WP4+                          | NOT STARTED               | Public route parity and admin workflows follow the WP3 gate.                                                                                          |
+| WP4 public frontend           | **COMPLETE, GATE REVIEW** | All legacy views have a real route or an approved placeholder; 14 axe routes, 38 Playwright tests and warm Lighthouse runs pass locally.              |
+| WP5 admin workflows           | NOT STARTED               | Roles, publishing UI, revalidation, audit views and the five acceptance workflows follow the WP4 gate.                                                |
 
 Sections 3-17 preserve the original WP0 handoff. The dated WP2 entries supersede its approval and implementation status.
 
@@ -105,12 +107,18 @@ Sections 3-17 preserve the original WP0 handoff. The dated WP2 entries supersede
 
 ## 4. In progress
 
-- Finalizing and committing the WP0 audit docs and this status file on `upgrade/v2`.
-- No application, API, asset, or deployment work is in progress.
+- WP4 is implemented, verified and committed on `upgrade/v2`; the gate report is at the
+  end of this file.
+- No application, API, asset or deployment work is in progress while the WP4 gate is
+  reviewed.
 
 ---
 
 ## 5. Pending work
+
+> The WP0 table below is historical. Current pending work is owner review of the WP3 and
+> WP4 gates, a durable Neon project, an approved object-storage/consent policy, push
+> authorization for hosted CI, and the WP5 admin workflows.
 
 | Task                                                     | Status      | Gate                              |
 | -------------------------------------------------------- | ----------- | --------------------------------- |
@@ -359,6 +367,27 @@ Sections 3-17 preserve the original WP0 handoff. The dated WP2 entries supersede
 | GitHub LFS usage/bandwidth                   | **BLOCKED**            | No `gh`/token                                                                             |
 | TokenRouter rotation status                  | **BLOCKED**            | No Vercel/provider access                                                                 |
 
+### 11.1 WP4 verification (5 December 2026)
+
+| Check                              | Result      | Evidence / note                                                                                               |
+| ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| TypeScript                         | **PASSED**  | `npm run typecheck`                                                                                           |
+| ESLint                             | **PASSED**  | `npm run lint`                                                                                                |
+| Prettier                           | **PASSED**  | `npm run format:check`                                                                                        |
+| Vitest                             | **PASSED**  | 51/51 across 7 files                                                                                          |
+| Playwright                         | **PASSED**  | 38/38: 14 axe routes, 2 CMS workflows, 22 public-route tests                                                  |
+| Production build                   | **PASSED**  | All WP4 routes compile; `/icon.png` and `/apple-icon.png` are emitted                                         |
+| JS-disabled content                | **PASSED**  | Home notice and faculty directory remain visible with JavaScript off                                          |
+| Legacy hash map                    | **PASSED**  | All 15 legacy views mapped; faculty and notes redirects covered by E2E                                        |
+| Lighthouse warm (8 routes)         | **PASSED**  | Performance 0.90–1.00, accessibility 1.00, best practices 1.00; SEO 0.69 is the intentional preview noindex   |
+| Lighthouse cold (8 routes)         | **PARTIAL** | Home 0.85 and academics 0.84 from first-request cold-start TBT; all other routes 0.92–1.00. Warm rerun passes |
+| Favicon / console errors           | **PASSED**  | Approved legacy emblem served at `/icon.png`; warm Lighthouse run has no console errors                       |
+| Real content import                | **BLOCKED** | Expiring Claimable database and owner approval                                                                |
+| Legacy media upload                | **BLOCKED** | No provider/consent approval; videos exceed the 5 MB cap                                                      |
+| Hosted GitHub Actions              | **NOT RUN** | `upgrade/v2` is local and unpushed                                                                            |
+| Isolated serverless preview        | **NOT RUN** | No Vercel target identified; production untouched                                                             |
+| Manual keyboard/screen-reader pass | **NOT RUN** | Human required                                                                                                |
+
 ---
 
 ## 12. Commit record and next steps
@@ -413,26 +442,29 @@ Use this exact structure at every gate. Do not claim a plan or schema as impleme
 
 ## 13. Evidence index
 
-| Evidence                | Path                                             |
-| ----------------------- | ------------------------------------------------ |
-| WP0 report              | `docs/audit/baseline.md`                         |
-| Media inventory         | `docs/audit/media-inventory.csv`                 |
-| Content inventory       | `docs/audit/content-inventory.md`                |
-| Methods/limitations     | `docs/audit/evidence/README.md`                  |
-| Lighthouse summary      | `docs/audit/evidence/lighthouse-summary.json`    |
-| Full Lighthouse reports | `docs/audit/evidence/lighthouse/*.json.gz`       |
-| HAR + headers           | `docs/audit/evidence/har/`                       |
-| axe results             | `docs/audit/evidence/axe-results.json`           |
-| HTTP probes             | `docs/audit/evidence/http-checks.json`           |
-| Live media HEAD checks  | `docs/audit/evidence/live-assets-head.json`      |
-| Live/local identity     | `docs/audit/evidence/live-identity.json`         |
-| Local reference check   | `docs/audit/evidence/local-reference-check.json` |
-| Route checks            | `docs/audit/evidence/route-checks.json`          |
-| External link statuses  | `docs/audit/evidence/external-links.json`        |
-| Video prefetch bytes    | `docs/audit/evidence/video-prefetch.json`        |
-| Secret scan             | `docs/audit/evidence/secret-scan.json`           |
-| LFS fsck                | `docs/audit/evidence/git-lfs-fsck.txt`           |
-| Screenshots             | `docs/audit/evidence/screenshots/`               |
+| Evidence                | Path                                                                    |
+| ----------------------- | ----------------------------------------------------------------------- |
+| WP0 report              | `docs/audit/baseline.md`                                                |
+| Media inventory         | `docs/audit/media-inventory.csv`                                        |
+| Content inventory       | `docs/audit/content-inventory.md`                                       |
+| Methods/limitations     | `docs/audit/evidence/README.md`                                         |
+| Lighthouse summary      | `docs/audit/evidence/lighthouse-summary.json`                           |
+| Full Lighthouse reports | `docs/audit/evidence/lighthouse/*.json.gz`                              |
+| HAR + headers           | `docs/audit/evidence/har/`                                              |
+| axe results             | `docs/audit/evidence/axe-results.json`                                  |
+| HTTP probes             | `docs/audit/evidence/http-checks.json`                                  |
+| Live media HEAD checks  | `docs/audit/evidence/live-assets-head.json`                             |
+| Live/local identity     | `docs/audit/evidence/live-identity.json`                                |
+| Local reference check   | `docs/audit/evidence/local-reference-check.json`                        |
+| Route checks            | `docs/audit/evidence/route-checks.json`                                 |
+| External link statuses  | `docs/audit/evidence/external-links.json`                               |
+| Video prefetch bytes    | `docs/audit/evidence/video-prefetch.json`                               |
+| Secret scan             | `docs/audit/evidence/secret-scan.json`                                  |
+| LFS fsck                | `docs/audit/evidence/git-lfs-fsck.txt`                                  |
+| WP4 Lighthouse cold run | `docs/audit/evidence/lighthouse-wp4-cold/` (local only; ignored by Git) |
+| WP4 Lighthouse warm run | `docs/audit/evidence/lighthouse-wp4-warm/` (local only; ignored by Git) |
+| WP4 Lighthouse configs  | `lighthouserc.wp4.json`, `lighthouserc.wp4-warm.json`                   |
+| Screenshots             | `docs/audit/evidence/screenshots/`                                      |
 
 ---
 
@@ -811,3 +843,176 @@ Lighthouse CI 0.16.1 / Lighthouse 13.6.0, one local Chromium run per route, prod
 
 **Gate status:** WP3 engineering is complete and verified locally. Real data import and
 media upload remain deliberately blocked. WP4 has not started.
+
+---
+
+## WP4 gate report (5 December 2026)
+
+### Work package / branch / commit(s)
+
+- **Work package:** WP4 public frontend and route parity.
+- **Branch:** `upgrade/v2`. The WP4 implementation commit contains this report; run
+  `git rev-parse HEAD` for the exact hash. WP2 was accepted at `fcbeeac`; WP3 is at
+  `27fed5e` and remains in gate review.
+- **Environment:** Node 22.23.5, npm 10.9.8, Next.js 16.5.0, Payload 3.94.2,
+  PostgreSQL 17.12 (temporary Claimable Neon project), Windows local production build.
+- **Production changes:** none. No push, deployment, domain, billing or history
+  operation was performed.
+- **Secrets:** no credential value was printed, committed or included in evidence.
+
+### Implemented (with paths)
+
+- Public shell, grouped navigation, footer, skip link, preview banner and approved
+  emblem: `src/app/(public)/layout.tsx`, `public/logos/srindu-emblem.png`,
+  `src/app/icon.png`, `src/app/apple-icon.png`.
+- Home page with verified notices, upcoming events, the latest placement report and
+  featured facilities: `src/app/(public)/page.tsx`.
+- About index and generic published pages: `src/app/(public)/about/page.tsx`,
+  `src/app/(public)/pages/[slug]/page.tsx`.
+- Faculty directory and profile with Person JSON-LD:
+  `src/app/(public)/faculty/page.tsx`, `src/app/(public)/faculty/[slug]/page.tsx`.
+- Academics, infrastructure list/detail, placements, resources with filters:
+  `src/app/(public)/academics/page.tsx`, `src/app/(public)/infrastructure/page.tsx`,
+  `src/app/(public)/infrastructure/[slug]/page.tsx`,
+  `src/app/(public)/placements/page.tsx`, `src/app/(public)/resources/page.tsx`.
+- Events list/detail and gallery list/detail with ordered approved media:
+  `src/app/(public)/events/page.tsx`, `src/app/(public)/events/[slug]/page.tsx`,
+  `src/app/(public)/gallery/page.tsx`, `src/app/(public)/gallery/[slug]/page.tsx`.
+- Announcements list/detail, achievements, search, contact, privacy, accessibility and
+  the honest IGRIS placeholder:
+  `src/app/(public)/announcements/page.tsx`,
+  `src/app/(public)/announcements/[slug]/page.tsx`,
+  `src/app/(public)/achievements/page.tsx`, `src/app/(public)/search/page.tsx`,
+  `src/app/(public)/contact/page.tsx`, `src/app/(public)/privacy/page.tsx`,
+  `src/app/(public)/accessibility/page.tsx`, `src/app/(public)/igris/page.tsx`.
+- Shared presentation components: `src/components/public/` (`Breadcrumbs`,
+  `PageHeader`, `EmptyState`, `MediaImage`, `RichTextBlock`, `JsonLd`,
+  `LegacyHashRedirect`).
+- Media and formatting helpers: `src/lib/media.ts`, `src/lib/format.ts`.
+- Published-only projections, search and event helpers: `src/server/content.ts`.
+- Legacy hash allowlist covering every legacy view:
+  `src/components/public/LegacyHashRedirect.tsx`.
+- Published-only sitemap, still gated by `ALLOW_INDEXING`: `src/app/sitemap.ts`.
+- Per-route canonical URLs and accurate JSON-LD (Organization/WebSite, Person, Event,
+  BreadcrumbList) on the routes that have verified data.
+- Tests: `tests/e2e/public.spec.ts` (22 tests, including JS-disabled rendering and hash
+  redirects) and `tests/e2e/a11y.spec.ts` (14 routes).
+- Lighthouse configurations: `lighthouserc.wp4.json` (cold run) and
+  `lighthouserc.wp4-warm.json` (warm run against a server already listening on 3000).
+- Architecture update: `docs/architecture/overview.md`.
+
+### Route parity
+
+| Legacy view          | New route                      | Status                                                      |
+| -------------------- | ------------------------------ | ----------------------------------------------------------- |
+| Home                 | `/`                            | Implemented                                                 |
+| Objectives           | `/about`                       | Implemented                                                 |
+| Academic calendar    | `/academics#calendar`          | Implemented                                                 |
+| Laboratories         | `/infrastructure#laboratories` | Implemented                                                 |
+| Classrooms           | `/infrastructure#classrooms`   | Implemented                                                 |
+| Library              | `/infrastructure#library`      | Implemented                                                 |
+| Seminar hall         | `/infrastructure#seminar-hall` | Implemented                                                 |
+| Faculty              | `/faculty`                     | Implemented                                                 |
+| Technical staff      | `/faculty#technical-staff`     | Implemented                                                 |
+| Faculty publications | `/faculty#publications`        | Placeholder section; no verified publications are published |
+| Gallery              | `/gallery`                     | Implemented                                                 |
+| Placements           | `/placements`                  | Implemented                                                 |
+| Placement guide      | `/placements#guide`            | Implemented                                                 |
+| Notes                | `/resources`                   | Implemented                                                 |
+| IGRIS                | `/igris`                       | Honest placeholder until WP6 protection and corpus work     |
+| Contact              | `/contact`                     | Implemented                                                 |
+
+### Checks run
+
+| Check                              | Result  | Evidence                                                                                               |
+| ---------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| TypeScript                         | PASSED  | `npm run typecheck`                                                                                    |
+| ESLint                             | PASSED  | `npm run lint`, 0 errors/warnings                                                                      |
+| Prettier                           | PASSED  | `npm run format:check`                                                                                 |
+| Full Vitest suite                  | PASSED  | 51/51 across 7 files                                                                                   |
+| Full Playwright suite              | PASSED  | 38/38; 14 axe routes, 2 CMS workflows and 22 public-route tests                                        |
+| Production build                   | PASSED  | All public, admin and API routes compile; `/icon.png` and `/apple-icon.png` emitted                    |
+| JS-disabled content                | PASSED  | Home notice and faculty directory visible with JavaScript disabled                                     |
+| Legacy hash redirects              | PASSED  | `#/faculty` → `/faculty`; `#/notes` → `/resources`                                                     |
+| Lighthouse warm, 8 routes          | PASSED  | Performance 0.90–1.00, accessibility 1.00, best practices 1.00; SEO 0.69 from the intentional noindex  |
+| Lighthouse cold, 8 routes          | PARTIAL | Home 0.85, academics 0.84 from first-request cold-start TBT; other routes 0.92–1.00. Warm rerun passes |
+| Favicon / console errors           | PASSED  | Approved emblem at `/icon.png`; no console errors in the warm Lighthouse run                           |
+| Real legacy import                 | BLOCKED | Guard refuses the expiring Claimable project; owner approval and a durable Neon project required       |
+| Legacy media upload                | BLOCKED | No provider/consent approval; videos exceed the 5 MB cap                                               |
+| Hosted GitHub Actions              | NOT RUN | `upgrade/v2` remains local and unpushed                                                                |
+| Isolated serverless preview        | NOT RUN | No WP2/WP3/WP4 Vercel target identified; production untouched                                          |
+| Manual keyboard/screen-reader pass | NOT RUN | Human required                                                                                         |
+| CrUX field data / INP              | NOT RUN | No field data or API key                                                                               |
+
+### Measured numbers
+
+- Warm Lighthouse home: performance **1.00**, LCP **0.9 s**, TBT **40 ms**, CLS **0**,
+  total transfer **207 KiB** across 35 requests. The synthetic media fixture is much
+  smaller than the legacy archive, so this is **not** a like-for-like replacement for
+  the WP0 ~7 MB homepage measurement.
+- Warm Lighthouse route range: performance **0.90–1.00**, accessibility **1.00**,
+  best practices **1.00**; placements was exactly 0.90 with TBT 400 ms.
+- Cold Lighthouse home: performance **0.85**, LCP 1.1 s, TBT 360 ms. The first request
+  after `next start` also took about 4.3 s in a separate curl check before the server
+  was warm. This is a server/Neon warm-up cost, not a content-layout problem; WP7 owns
+  caching and cold-start tuning.
+- The warm run still shows one same-URL **307** on the first navigation per origin.
+  Payload's `withPayload` adds `Accept-CH`/`Critical-CH: Sec-CH-Prefers-Color-Scheme`
+  for the admin theme, so Chrome retries once with the hint. Measured warm cost was
+  about 0.5 s; repeat navigation does not redirect.
+- WP0 baseline for comparison: mobile performance **71**, accessibility **93/94**,
+  homepage ~7 MB, first photo ~16 s on simulated 4 Mbps. Those conditions and the
+  synthetic WP4 content differ, so compare directionally, not as a controlled A/B.
+
+### Decisions and assumptions
+
+- Public pages use `overrideAccess: false` and explicit published projections; a failed
+  query degrades to an empty section rather than a 500 page.
+- Events visibility includes future published events; upcoming/past split happens in
+  the presentation layer so a published future event is not hidden.
+- Search uses simple Payload `like` queries across published collections. No external
+  search service is introduced.
+- IGRIS remains disabled in the public preview; `/igris` is an honest placeholder until
+  WP6 implements rate limits, spend caps, approved corpus and citations.
+- Indexing stays disabled (`ALLOW_INDEXING !== 'true'`): sitemap is empty and robots
+  disallows all crawling. The Lighthouse SEO score is therefore intentionally low.
+- The approved legacy emblem is copied to `public/logos/` and used for the header and
+  app icons; no new logo was invented.
+- Next.js 16 uses `preload` rather than the deprecated `priority` prop for the first
+  above-the-fold image. Other images stay lazy with explicit dimensions.
+- No ISR, cache tags or `revalidatePath` yet; WP5 adds targeted revalidation after
+  publish/archive.
+
+### Unfinished, risks and known limits
+
+- Real content and media are still not imported. The importer remains dry-run only
+  until a durable Neon project, object storage, consent records and owner approval
+  exist.
+- The temporary Claimable Neon project expires `2026-12-06T16:16:36Z`. Losing it is
+  expected; migrations and seed data are reproducible from the repository.
+- No production object storage, CDN, signed-URL expiry test, malware scanning or
+  least-privilege database roles.
+- No MFA, staff recovery, transactional email or two named institutional admins.
+- No CSP/HSTS; security headers are the four configured in `next.config.ts`.
+- No manual keyboard or screen-reader pass; axe results are not proof of WCAG 2.2 AA.
+- No CrUX field data, INP measurement or authorized load/abuse testing.
+- Hosted CI and a non-indexable serverless preview remain unverified because the branch
+  is local and unpushed.
+- Cold-start and first-visit client-hint costs remain; WP7 owns caching, keep-warm and
+  edge tuning.
+
+### Needs owner approval before continuing
+
+1. **Accept the WP4 gate** and authorize WP5 admin workflows.
+2. **Review the WP3 gate** if it has not already been accepted; WP4 builds on it.
+3. **Create or claim a durable Neon project** before the temporary one expires.
+4. **Approve the object-storage provider and consent/retention policy** for legacy
+   media, and confirm video handling.
+5. **Provide official source documents** for placements, accreditation, student counts
+   and faculty email domains.
+6. **Authorize pushing `upgrade/v2`** for hosted CI and a non-indexable preview.
+7. **Confirm the final domain/origin** so canonical URLs and JSON-LD can move off the
+   configurable preview origin.
+
+**Gate status:** WP4 engineering is complete and verified locally. Real data import,
+media upload and production deployment remain deliberately blocked. WP5 has not started.

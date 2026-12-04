@@ -42,4 +42,4 @@ jobs:
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:3000
       - run: npm run link-check
-      - run: npm run lhci
+      - run: npm run lhci:wp4

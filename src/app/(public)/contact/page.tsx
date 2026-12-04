@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Contact the CSIT department.',
+  alternates: { canonical: '/contact' },
 }
 
 export default async function ContactPage() {

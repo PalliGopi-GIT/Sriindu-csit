@@ -1,65 +1,56 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
-import { getPublishedFaculty } from '@/server/content'
+import { Breadcrumbs } from '@/components/public/Breadcrumbs'
+import { EmptyState } from '@/components/public/EmptyState'
+import { MediaImage } from '@/components/public/MediaImage'
+import { PageHeader } from '@/components/public/PageHeader'
+import { getPublishedFaculty, getPublishedStaff } from '@/server/content'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Faculty',
-  description: 'Published faculty profiles in the CSIT department.',
+  description: 'Published teaching faculty and technical staff profiles in the CSIT department.',
+  alternates: { canonical: '/faculty' },
 }
 
 export default async function FacultyPage() {
-  const faculty = await getPublishedFaculty()
-
-  function mediaPath(url: string | null | undefined): string | null {
-    if (!url) return null
-    try {
-      const parsed = new URL(url)
-      return `${parsed.pathname}${parsed.search}`
-    } catch {
-      return url
-    }
-  }
+  const [faculty, staff] = await Promise.all([getPublishedFaculty(), getPublishedStaff()])
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <nav aria-label="Breadcrumb" className="text-ink-muted text-sm">
-        <Link href="/" className="hover:text-brand-700 hover:underline">
-          Home
-        </Link>{' '}
-        <span aria-hidden="true">/</span> Faculty
-      </nav>
-      <h1 className="mt-3 text-3xl font-bold">Faculty</h1>
-      <p className="text-ink-muted mt-2 max-w-2xl">
-        Only profiles approved by a publisher appear here. Qualifications are shown only where the
-        department has verified them.
-      </p>
+      <Breadcrumbs items={[{ href: '/', label: 'Home' }, { label: 'Faculty' }]} />
+      <div className="mt-4">
+        <PageHeader
+          eyebrow="People"
+          title="Faculty and technical staff"
+          intro="Only profiles approved by a publisher appear here. Qualifications and contact details are shown only where the department has verified them."
+        />
+      </div>
 
-      {faculty.length === 0 ? (
-        <p className="border-line bg-surface text-ink-muted mt-8 rounded-xl border border-dashed p-6 text-sm">
-          No published faculty profiles yet.
-        </p>
-      ) : (
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {faculty.map((member) => {
-            const photo = member.photo && typeof member.photo === 'object' ? member.photo : null
-            const photoSrc = mediaPath(photo?.url)
-            return (
+      <section aria-labelledby="teaching-faculty" className="mt-10">
+        <h2 id="teaching-faculty" className="text-ink text-2xl font-bold">
+          Teaching faculty
+        </h2>
+        {faculty.length === 0 ? (
+          <EmptyState title="No published faculty profiles yet.">
+            Profiles appear after a publisher verifies and approves them.
+          </EmptyState>
+        ) : (
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {faculty.map((member) => (
               <li
                 key={member.id}
                 className="border-line bg-surface rounded-xl border p-5 shadow-[var(--shadow-card)]"
               >
                 <div className="flex items-start gap-4">
-                  {photoSrc ? (
-                    <Image
-                      src={photoSrc}
-                      alt={photo?.alt ?? ''}
-                      width={photo?.width ?? 96}
-                      height={photo?.height ?? 96}
-                      className="size-16 rounded-full object-cover"
+                  {member.photo ? (
+                    <MediaImage
+                      media={member.photo}
+                      alt={member.name}
+                      className="size-16 shrink-0 rounded-full object-cover"
+                      sizes="64px"
                     />
                   ) : (
                     <span
@@ -74,18 +65,76 @@ export default async function FacultyPage() {
                     </span>
                   )}
                   <div>
-                    <h2 className="font-semibold">{member.name}</h2>
+                    <h3 className="font-semibold">
+                      <Link
+                        href={`/faculty/${member.slug}`}
+                        className="text-ink hover:text-brand-700 hover:underline"
+                      >
+                        {member.name}
+                      </Link>
+                    </h3>
                     <p className="text-ink-muted text-sm">{member.designation}</p>
                     {member.specialization ? (
                       <p className="text-ink-muted mt-2 text-sm">{member.specialization}</p>
                     ) : null}
+                    <Link
+                      href={`/faculty/${member.slug}`}
+                      className="text-brand-700 mt-3 inline-block text-sm font-semibold underline"
+                    >
+                      View profile
+                    </Link>
                   </div>
                 </div>
               </li>
-            )
-          })}
-        </ul>
-      )}
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section
+        aria-labelledby="technical-staff-heading"
+        id="technical-staff"
+        className="mt-14 scroll-mt-8"
+      >
+        <h2 id="technical-staff-heading" className="text-ink text-2xl font-bold">
+          Technical staff
+        </h2>
+        {staff.length === 0 ? (
+          <EmptyState title="No published technical staff profiles yet." />
+        ) : (
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {staff.map((member) => (
+              <li key={member.id} className="border-line bg-surface rounded-xl border p-5">
+                <h3 className="font-semibold">{member.name}</h3>
+                <p className="text-ink-muted text-sm">{member.designation}</p>
+                {member.role ? <p className="text-ink-muted mt-2 text-sm">{member.role}</p> : null}
+                {member.email ? (
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="text-brand-700 mt-2 inline-block text-sm underline"
+                  >
+                    {member.email}
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section
+        aria-labelledby="faculty-publications"
+        id="publications"
+        className="mt-14 scroll-mt-8"
+      >
+        <h2 id="faculty-publications" className="text-ink text-2xl font-bold">
+          Faculty publications
+        </h2>
+        <EmptyState title="Publication records are being verified.">
+          The department has not yet approved a public publication list. Records will appear here
+          only after the author, venue and year are confirmed from an official source.
+        </EmptyState>
+      </section>
     </div>
   )
 }
