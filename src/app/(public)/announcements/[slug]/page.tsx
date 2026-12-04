@@ -38,7 +38,7 @@ export default async function AnnouncementPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
+      <nav aria-label="Breadcrumb" className="text-ink-muted text-sm">
         <Link href="/" className="hover:text-brand-700 hover:underline">
           Home
         </Link>{' '}
@@ -48,15 +48,15 @@ export default async function AnnouncementPage({ params }: Props) {
         </Link>
       </nav>
 
-      <header className="mt-4 border-b border-line pb-6">
-        <p className="text-sm text-ink-muted">
+      <header className="border-line mt-4 border-b pb-6">
+        <p className="text-ink-muted text-sm">
           Published{' '}
           <time dateTime={announcement.publishedAt ?? undefined}>
             {formatDate(announcement.publishedAt)}
           </time>
         </p>
         <h1 className="mt-2 text-3xl font-bold">{announcement.title}</h1>
-        <p className="mt-3 text-lg text-ink-muted">{announcement.excerpt}</p>
+        <p className="text-ink-muted mt-3 text-lg">{announcement.excerpt}</p>
         {announcement.pinned ? (
           <p className="mt-3 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
             Pinned notice
@@ -64,14 +64,14 @@ export default async function AnnouncementPage({ params }: Props) {
         ) : null}
       </header>
 
-      <div className="mt-6 rounded-xl border border-dashed border-line bg-surface-subtle p-5 text-sm text-ink-muted">
-        Rich-text body rendering and attachments arrive with the public frontend work package
-        (WP4). This page already proves the publish workflow: the notice is only reachable once a
-        publisher approves it.
+      <div className="border-line bg-surface-subtle text-ink-muted mt-6 rounded-xl border border-dashed p-5 text-sm">
+        Rich-text body rendering and attachments arrive with the public frontend work package (WP4).
+        This page already proves the publish workflow: the notice is only reachable once a publisher
+        approves it.
       </div>
 
       <p className="mt-8">
-        <Link href="/announcements" className="text-sm font-semibold text-brand-700 underline">
+        <Link href="/announcements" className="text-brand-700 text-sm font-semibold underline">
           ← All announcements
         </Link>
       </p>

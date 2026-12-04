@@ -15,14 +15,14 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="mt-8 text-xl font-bold">What this preview collects</h2>
-      <p className="mt-2 text-sm text-ink-muted">
+      <p className="text-ink-muted mt-2 text-sm">
         This preview build does not include analytics, advertising pixels or third-party trackers.
         Staff accounts are invite-only. Server logs are limited to operational information needed to
         run and secure the site.
       </p>
 
       <h2 className="mt-8 text-xl font-bold">Media and personal data</h2>
-      <p className="mt-2 text-sm text-ink-muted">
+      <p className="text-ink-muted mt-2 text-sm">
         Photographs of identifiable people and staff contact details are published only with
         recorded consent. Draft media is not publicly accessible.
       </p>

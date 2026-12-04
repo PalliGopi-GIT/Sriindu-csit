@@ -44,7 +44,9 @@ describe.skipIf(!hasDatabase)('WP2 acceptance workflows (Neon)', () => {
 
   afterAll(async () => {
     for (const id of createdFaculty) {
-      await payload.delete({ collection: 'faculty', id, overrideAccess: true }).catch(() => undefined)
+      await payload
+        .delete({ collection: 'faculty', id, overrideAccess: true })
+        .catch(() => undefined)
     }
     for (const id of createdAnnouncements) {
       await payload
@@ -302,10 +304,15 @@ describe.skipIf(!hasDatabase)('WP2 acceptance workflows (Neon)', () => {
     })
     expect(afterAttempt.verificationStatus).toBe('unverified')
 
-    await expect(payload.update({
-      collection: 'faculty', id: doc.id, data: { workflowStatus: 'published' },
-      overrideAccess: false, user: publisher,
-    })).rejects.toThrow(/Verify the faculty record/)
+    await expect(
+      payload.update({
+        collection: 'faculty',
+        id: doc.id,
+        data: { workflowStatus: 'published' },
+        overrideAccess: false,
+        user: publisher,
+      }),
+    ).rejects.toThrow(/Verify the faculty record/)
 
     const anonymousBefore = await payload.find({
       collection: 'faculty',
@@ -378,20 +385,34 @@ describe.skipIf(!hasDatabase)('WP2 acceptance workflows (Neon)', () => {
   })
 
   it('keeps an editor upload private until a publisher approves it', async () => {
-    const bytes = await sharp({ create: { width: 8, height: 8, channels: 3, background: 'white' } }).png().toBuffer()
+    const bytes = await sharp({ create: { width: 8, height: 8, channels: 3, background: 'white' } })
+      .png()
+      .toBuffer()
     const asset = await payload.create({
-      collection: 'media', data: { alt: 'Synthetic private fixture', consentStatus: 'approved', visibility: 'public' },
+      collection: 'media',
+      data: { alt: 'Synthetic private fixture', consentStatus: 'approved', visibility: 'public' },
       file: { data: bytes, mimetype: 'image/png', name: 'private-fixture.png', size: bytes.length },
-      overrideAccess: false, user: editor,
+      overrideAccess: false,
+      user: editor,
     })
     createdMedia.push(asset.id)
     expect(asset.visibility).toBe('private')
     expect(asset.consentStatus).toBe('pending')
     expect(asset.originalFilename).toBe('private-fixture.png')
     expect(asset.filename).toMatch(/^[a-f0-9-]{36}\.png$/)
-    const publicView = await payload.find({ collection: 'media', where: { id: { equals: asset.id } }, overrideAccess: false })
+    const publicView = await payload.find({
+      collection: 'media',
+      where: { id: { equals: asset.id } },
+      overrideAccess: false,
+    })
     expect(publicView.totalDocs).toBe(0)
-    const approved = await payload.update({ collection: 'media', id: asset.id, data: { consentStatus: 'approved', visibility: 'public' }, overrideAccess: false, user: publisher })
+    const approved = await payload.update({
+      collection: 'media',
+      id: asset.id,
+      data: { consentStatus: 'approved', visibility: 'public' },
+      overrideAccess: false,
+      user: publisher,
+    })
     expect(approved.visibility).toBe('public')
   })
 
@@ -433,17 +454,36 @@ describe.skipIf(!hasDatabase)('WP2 acceptance workflows (Neon)', () => {
     })
 
     // A staff member may already have a session when the administrator deactivates them.
-    await payload.update({ collection: 'users', id: disabled.id, data: { status: 'active' }, user: admin, overrideAccess: false })
+    await payload.update({
+      collection: 'users',
+      id: disabled.id,
+      data: { status: 'active' },
+      user: admin,
+      overrideAccess: false,
+    })
     const login = await payload.login({ collection: 'users', data: { email, password } })
     if (!login.token) throw new Error('Expected a development session')
-    await payload.update({ collection: 'users', id: disabled.id, data: { status: 'disabled' }, user: admin, overrideAccess: false })
-    const session = await payload.auth({ headers: new Headers({ Authorization: 'JWT ' + login.token }) })
-    const privateReads = await payload.find({ collection: 'announcements', where: { slug: { equals: 'synthetic-draft-notice' } }, user: session.user, overrideAccess: false })
+    await payload.update({
+      collection: 'users',
+      id: disabled.id,
+      data: { status: 'disabled' },
+      user: admin,
+      overrideAccess: false,
+    })
+    const session = await payload.auth({
+      headers: new Headers({ Authorization: 'JWT ' + login.token }),
+    })
+    const privateReads = await payload.find({
+      collection: 'announcements',
+      where: { slug: { equals: 'synthetic-draft-notice' } },
+      user: session.user,
+      overrideAccess: false,
+    })
     expect(privateReads.totalDocs).toBe(0)
 
-    await expect(
-      payload.login({ collection: 'users', data: { email, password } }),
-    ).rejects.toThrow(/disabled/i)
+    await expect(payload.login({ collection: 'users', data: { email, password } })).rejects.toThrow(
+      /disabled/i,
+    )
 
     const drafts = await payload.find({
       collection: 'announcements',

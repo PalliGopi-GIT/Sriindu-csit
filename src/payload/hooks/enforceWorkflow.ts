@@ -42,7 +42,8 @@ export const enforceWorkflow: CollectionBeforeChangeHook = async ({
   }
 
   if (operation === 'create') {
-    const status: WorkflowStatus = requested ?? (data._status === 'published' ? 'published' : 'draft')
+    const status: WorkflowStatus =
+      requested ?? (data._status === 'published' ? 'published' : 'draft')
     data.workflowStatus = status
     data._status = status === 'published' ? 'published' : 'draft'
     if (status === 'published' && !data.publishedAt) {

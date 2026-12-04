@@ -7,6 +7,12 @@ playwright-report
 test-results
 legacy
 media
+
+# Authoritative master instruction document: keep the byte-for-byte copy.
+AGENTS.md
+
+# WP0 audit reports and recorded evidence: do not rewrite historical evidence.
+docs/audit/
 db/migrations
 src/payload-types.ts
 src/app/(payload)/admin/importMap.js

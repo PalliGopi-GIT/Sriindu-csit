@@ -150,7 +150,10 @@ export const Faculty: CollectionConfig = {
       setCreatedBy,
       enforceWorkflow,
       ({ data, originalDoc }) => {
-        if (data._status === 'published' && (data.verificationStatus ?? originalDoc?.verificationStatus) !== 'verified') {
+        if (
+          data._status === 'published' &&
+          (data.verificationStatus ?? originalDoc?.verificationStatus) !== 'verified'
+        ) {
           throw new APIError('Verify the faculty record before publishing.', 400)
         }
         return data

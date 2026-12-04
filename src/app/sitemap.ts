@@ -12,7 +12,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPublishedFaculty(),
   ])
 
-  const staticRoutes = ['', '/about', '/announcements', '/faculty', '/contact', '/privacy', '/accessibility']
+  const staticRoutes = [
+    '',
+    '/about',
+    '/announcements',
+    '/faculty',
+    '/contact',
+    '/privacy',
+    '/accessibility',
+  ]
 
   return [
     ...staticRoutes.map((route) => ({

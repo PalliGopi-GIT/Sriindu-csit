@@ -43,9 +43,9 @@ describe('enforceWorkflow', () => {
   })
 
   it('rejects a non-publisher setting _status=published directly', async () => {
-    await expect(
-      run({ data: { _status: 'published' }, user: editor }),
-    ).rejects.toThrow(/Only a publisher or admin/)
+    await expect(run({ data: { _status: 'published' }, user: editor })).rejects.toThrow(
+      /Only a publisher or admin/,
+    )
   })
 
   it('turns an editor edit of a live document into a draft revision', async () => {

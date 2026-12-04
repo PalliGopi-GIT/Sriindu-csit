@@ -13,10 +13,7 @@ const publicAnnouncementWhere = (): Where => {
       { _status: { equals: 'published' } },
       { workflowStatus: { equals: 'published' } },
       {
-        or: [
-          { publishedAt: { exists: false } },
-          { publishedAt: { less_than_equal: now } },
-        ],
+        or: [{ publishedAt: { exists: false } }, { publishedAt: { less_than_equal: now } }],
       },
       {
         or: [{ expiresAt: { exists: false } }, { expiresAt: { greater_than: now } }],

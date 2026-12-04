@@ -26,20 +26,20 @@ export default async function FacultyPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
+      <nav aria-label="Breadcrumb" className="text-ink-muted text-sm">
         <Link href="/" className="hover:text-brand-700 hover:underline">
           Home
         </Link>{' '}
         <span aria-hidden="true">/</span> Faculty
       </nav>
       <h1 className="mt-3 text-3xl font-bold">Faculty</h1>
-      <p className="mt-2 max-w-2xl text-ink-muted">
+      <p className="text-ink-muted mt-2 max-w-2xl">
         Only profiles approved by a publisher appear here. Qualifications are shown only where the
         department has verified them.
       </p>
 
       {faculty.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-dashed border-line bg-surface p-6 text-sm text-ink-muted">
+        <p className="border-line bg-surface text-ink-muted mt-8 rounded-xl border border-dashed p-6 text-sm">
           No published faculty profiles yet.
         </p>
       ) : (
@@ -50,7 +50,7 @@ export default async function FacultyPage() {
             return (
               <li
                 key={member.id}
-                className="rounded-xl border border-line bg-surface p-5 shadow-[var(--shadow-card)]"
+                className="border-line bg-surface rounded-xl border p-5 shadow-[var(--shadow-card)]"
               >
                 <div className="flex items-start gap-4">
                   {photoSrc ? (
@@ -64,7 +64,7 @@ export default async function FacultyPage() {
                   ) : (
                     <span
                       aria-hidden="true"
-                      className="grid size-16 shrink-0 place-items-center rounded-full bg-brand-100 font-semibold text-brand-700"
+                      className="bg-brand-100 text-brand-700 grid size-16 shrink-0 place-items-center rounded-full font-semibold"
                     >
                       {member.name
                         .split(' ')
@@ -75,9 +75,9 @@ export default async function FacultyPage() {
                   )}
                   <div>
                     <h2 className="font-semibold">{member.name}</h2>
-                    <p className="text-sm text-ink-muted">{member.designation}</p>
+                    <p className="text-ink-muted text-sm">{member.designation}</p>
                     {member.specialization ? (
-                      <p className="mt-2 text-sm text-ink-muted">{member.specialization}</p>
+                      <p className="text-ink-muted mt-2 text-sm">{member.specialization}</p>
                     ) : null}
                   </div>
                 </div>

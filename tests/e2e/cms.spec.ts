@@ -4,7 +4,9 @@ test('faculty portrait and both album images load for visitors', async ({ page, 
   await page.goto('/faculty')
   const portrait = page.locator('main img').first()
   await expect(portrait).toBeVisible()
-  await expect.poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await expect
+    .poll(() => portrait.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0)
   const album = await request.get('/api/events?where[slug][equals]=synthetic-event-album&depth=1')
   expect(album.status()).toBe(200)
   const { docs } = await album.json()
@@ -16,11 +18,19 @@ test('faculty portrait and both album images load for visitors', async ({ page, 
   }
 })
 
-test('staff can sign in and approve a notice visible on its public URL', async ({ browser, page, baseURL }) => {
-  if (!baseURL || !['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname)) throw new Error('Use the local synthetic fixture server')
+test('staff can sign in and approve a notice visible on its public URL', async ({
+  browser,
+  page,
+  baseURL,
+}) => {
+  if (!baseURL || !['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname))
+    throw new Error('Use the local synthetic fixture server')
   const password = process.env.SEED_PASSWORD
   if (!password) throw new Error('Configure the synthetic seed password')
-  const staff = await browser.newContext({ baseURL, extraHTTPHeaders: { Origin: new URL(baseURL).origin } })
+  const staff = await browser.newContext({
+    baseURL,
+    extraHTTPHeaders: { Origin: new URL(baseURL).origin },
+  })
   const session = staff.request
   const slug = 'browser-notice-' + Date.now()
   try {
@@ -31,16 +41,24 @@ test('staff can sign in and approve a notice visible on its public URL', async (
     await adminPage.getByRole('button', { name: /login|sign in/i }).click()
     await expect(adminPage).toHaveURL(/\/admin\/?$/)
     const created = await session.post('/api/announcements?draft=true', {
-      data: { title: 'Browser approval fixture', excerpt: 'Synthetic WP2 notice.', slug, workflowStatus: 'draft' },
+      data: {
+        title: 'Browser approval fixture',
+        excerpt: 'Synthetic WP2 notice.',
+        slug,
+        workflowStatus: 'draft',
+      },
     })
     expect(created.status()).toBe(201)
     const { doc } = await created.json()
     const path = '/announcements/' + slug
     expect((await page.goto(path))?.status()).toBe(404)
-    const update = (workflowStatus: string) => session.patch('/api/announcements/' + doc.id, { data: { workflowStatus } })
+    const update = (workflowStatus: string) =>
+      session.patch('/api/announcements/' + doc.id, { data: { workflowStatus } })
     expect((await update('published')).status()).toBe(200)
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1, name: 'Browser approval fixture' })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Browser approval fixture' }),
+    ).toBeVisible()
     expect((await update('archived')).status()).toBe(200)
     expect((await page.goto(path))?.status()).toBe(404)
   } finally {

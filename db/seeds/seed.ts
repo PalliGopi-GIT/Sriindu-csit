@@ -168,7 +168,8 @@ async function ensureFaculty(options: {
     designation: 'Test record — not a real appointment',
     specialization: 'Synthetic test data',
     bio: 'Created by the WP2 seed script to exercise the faculty workflow. This is not a real staff profile.',
-    verificationStatus: options.workflowStatus === 'published' ? 'verified' as const : 'unverified' as const,
+    verificationStatus:
+      options.workflowStatus === 'published' ? ('verified' as const) : ('unverified' as const),
     displayOrder: 1,
     workflowStatus: options.workflowStatus,
     ...(options.photo ? { photo: options.photo } : {}),

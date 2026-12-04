@@ -31,30 +31,30 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
-          className="sr-only rounded-md bg-brand-600 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+          className="bg-brand-600 sr-only rounded-md px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
         >
           Skip to main content
         </a>
 
-        <div className="bg-brand-900 px-4 py-2 text-center text-xs text-brand-100">
+        <div className="bg-brand-900 text-brand-100 px-4 py-2 text-center text-xs">
           Preview build — content migration is in progress. Figures and records shown here are
           synthetic test data until the department verifies them.
         </div>
 
-        <header className="border-b border-line bg-surface">
+        <header className="border-line bg-surface border-b">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
             <Link href="/" className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="grid size-11 place-items-center rounded-xl bg-brand-600 font-bold text-white"
+                className="bg-brand-600 grid size-11 place-items-center rounded-xl font-bold text-white"
               >
                 CS
               </span>
               <span className="leading-tight">
-                <span className="block text-sm font-semibold text-ink">
+                <span className="text-ink block text-sm font-semibold">
                   Department of Computer Science &amp; Information Technology
                 </span>
-                <span className="block text-xs text-ink-muted">
+                <span className="text-ink-muted block text-xs">
                   Sri Indu College of Engineering &amp; Technology
                 </span>
               </span>
@@ -66,7 +66,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="rounded-md px-3 py-2 text-ink-muted transition-colors hover:bg-brand-50 hover:text-brand-700"
+                      className="text-ink-muted hover:bg-brand-50 hover:text-brand-700 rounded-md px-3 py-2 transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -81,11 +81,11 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
 
-        <footer className="mt-16 border-t border-line bg-brand-900 text-brand-100">
+        <footer className="border-line bg-brand-900 text-brand-100 mt-16 border-t">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <p className="text-sm font-semibold text-white">CSIT Department</p>
-              <p className="mt-2 text-sm text-brand-200">
+              <p className="text-brand-200 mt-2 text-sm">
                 Sri Indu College of Engineering &amp; Technology, Hyderabad.
               </p>
             </div>
@@ -129,7 +129,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
               </ul>
             </div>
           </div>
-          <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-brand-300">
+          <div className="text-brand-300 border-t border-white/10 px-4 py-4 text-center text-xs">
             © {new Date().getFullYear()} Sri Indu College of Engineering &amp; Technology. Draft
             preview; not for public indexing.
           </div>

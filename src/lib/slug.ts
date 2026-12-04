@@ -47,7 +47,9 @@ export function isReservedSlug(value: string): boolean {
 
 export function assertValidSlug(value: string): void {
   if (!isValidSlug(value)) {
-    throw new Error('Slug must be 2–80 characters of lowercase letters, numbers and single hyphens.')
+    throw new Error(
+      'Slug must be 2–80 characters of lowercase letters, numbers and single hyphens.',
+    )
   }
   if (isReservedSlug(value)) {
     throw new Error(`Slug "${value}" is reserved by the application.`)

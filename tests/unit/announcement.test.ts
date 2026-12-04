@@ -48,10 +48,7 @@ describe('isAnnouncementPublic', () => {
 
   it('rejects unparseable dates instead of failing open', () => {
     expect(
-      isAnnouncementPublic(
-        { workflowStatus: 'published', publishedAt: 'not-a-date' },
-        now,
-      ),
+      isAnnouncementPublic({ workflowStatus: 'published', publishedAt: 'not-a-date' }, now),
     ).toBe(false)
   })
 })

@@ -37,9 +37,7 @@ test.describe('public site', () => {
   })
 
   test('the public REST API does not expose drafts', async ({ request }) => {
-    const draft = await request.get(
-      '/api/announcements?where[slug][equals]=synthetic-draft-notice',
-    )
+    const draft = await request.get('/api/announcements?where[slug][equals]=synthetic-draft-notice')
     expect(draft.ok()).toBeTruthy()
     const draftBody = await draft.json()
     expect(draftBody.docs).toHaveLength(0)

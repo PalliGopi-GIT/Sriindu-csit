@@ -32,9 +32,10 @@ jobs:
           echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
           echo "SEED_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run migrate && npm run migrate && npm run verify:migration
       - run: npm run seed
-      - run: npm run lint && npm run typecheck && npm test
+      - run: npm run lint && npm run format:check && npm run typecheck && npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx start-server-and-test start http://localhost:3000 'npm run test:e2e'

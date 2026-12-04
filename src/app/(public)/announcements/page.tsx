@@ -25,27 +25,27 @@ export default async function AnnouncementsPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
+      <nav aria-label="Breadcrumb" className="text-ink-muted text-sm">
         <Link href="/" className="hover:text-brand-700 hover:underline">
           Home
         </Link>{' '}
         <span aria-hidden="true">/</span> Announcements
       </nav>
       <h1 className="mt-3 text-3xl font-bold">Announcements</h1>
-      <p className="mt-2 text-ink-muted">
+      <p className="text-ink-muted mt-2">
         Approved notices only. Expired notices are removed automatically.
       </p>
 
       {announcements.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-dashed border-line bg-surface p-6 text-sm text-ink-muted">
+        <p className="border-line bg-surface text-ink-muted mt-8 rounded-xl border border-dashed p-6 text-sm">
           There are no published announcements at the moment.
         </p>
       ) : (
         <ul className="mt-8 space-y-4">
           {announcements.map((announcement) => (
             <li key={announcement.id}>
-              <article className="rounded-xl border border-line bg-surface p-6 shadow-[var(--shadow-card)]">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+              <article className="border-line bg-surface rounded-xl border p-6 shadow-[var(--shadow-card)]">
+                <div className="text-ink-muted flex flex-wrap items-center gap-2 text-xs">
                   <time dateTime={announcement.publishedAt ?? undefined}>
                     {formatDate(announcement.publishedAt)}
                   </time>
@@ -63,7 +63,7 @@ export default async function AnnouncementsPage() {
                     {announcement.title}
                   </Link>
                 </h2>
-                <p className="mt-2 text-sm text-ink-muted">{announcement.excerpt}</p>
+                <p className="text-ink-muted mt-2 text-sm">{announcement.excerpt}</p>
               </article>
             </li>
           ))}

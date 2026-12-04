@@ -15,7 +15,7 @@ export default function AccessibilityPage() {
       </p>
 
       <h2 className="mt-8 text-xl font-bold">Current measures</h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-muted">
+      <ul className="text-ink-muted mt-3 list-disc space-y-2 pl-5 text-sm">
         <li>One H1 per page and landmark regions for header, navigation, main and footer.</li>
         <li>A visible skip link and visible focus indicators.</li>
         <li>Colour combinations chosen for body-text contrast.</li>
@@ -24,7 +24,7 @@ export default function AccessibilityPage() {
       </ul>
 
       <h2 className="mt-8 text-xl font-bold">Known gaps</h2>
-      <p className="mt-2 text-sm text-ink-muted">
+      <p className="text-ink-muted mt-2 text-sm">
         The legacy carousels, counters and hero controls still need an accessible rebuild. The
         public frontend work package will address them and record manual test results.
       </p>

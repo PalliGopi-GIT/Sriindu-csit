@@ -26,11 +26,7 @@ export const auditWorkflowChange: CollectionAfterChangeHook = async ({
     collection: 'audit-logs',
     data: {
       action:
-        to === 'published'
-          ? 'published'
-          : to === 'archived'
-            ? 'archived'
-            : 'workflow_changed',
+        to === 'published' ? 'published' : to === 'archived' ? 'archived' : 'workflow_changed',
       collectionSlug: collection.slug,
       documentId: String(doc.id),
       ...actor,

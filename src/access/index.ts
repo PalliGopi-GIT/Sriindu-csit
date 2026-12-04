@@ -24,8 +24,7 @@ export const adminOnlyField: FieldAccess = ({ req }) =>
 
 export const staffOnlyField: FieldAccess = ({ req }) => isActive(req.user as AuthUser | null)
 
-export const publisherOnlyField: FieldAccess = ({ req }) =>
-  canPublish(req.user as AuthUser | null)
+export const publisherOnlyField: FieldAccess = ({ req }) => canPublish(req.user as AuthUser | null)
 
 export const publicReadPublished: Access = ({ req }) => {
   const user = req.user as AuthUser | null
@@ -49,6 +48,8 @@ export const updateMedia: Access = ({ req }) => {
   const user = req.user as AuthUser | null
   if (canPublish(user)) return true
   if (!isActive(user)) return false
-  const where: Where = { and: [{ uploadedBy: { equals: user.id } }, { visibility: { equals: 'private' } }] }
+  const where: Where = {
+    and: [{ uploadedBy: { equals: user.id } }, { visibility: { equals: 'private' } }],
+  }
   return where
 }
