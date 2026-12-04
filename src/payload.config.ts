@@ -9,11 +9,23 @@ import { s3Storage } from '@payloadcms/storage-s3'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
+import { AcademicYears } from './collections/AcademicYears'
+import { Achievements } from './collections/Achievements'
 import { Announcements } from './collections/Announcements'
 import { AuditLogs } from './collections/AuditLogs'
+import { Companies } from './collections/Companies'
 import { Events } from './collections/Events'
+import { Facilities } from './collections/Facilities'
 import { Faculty } from './collections/Faculty'
+import { GalleryAlbums } from './collections/GalleryAlbums'
 import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
+import { PlacementReports } from './collections/PlacementReports'
+import { Programs } from './collections/Programs'
+import { Regulations } from './collections/Regulations'
+import { Resources } from './collections/Resources'
+import { Staff } from './collections/Staff'
+import { Subjects } from './collections/Subjects'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { env } from './lib/env'
@@ -67,7 +79,26 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Faculty, Announcements, Events, AuditLogs],
+  collections: [
+    Users,
+    Media,
+    AcademicYears,
+    Programs,
+    Regulations,
+    Subjects,
+    Faculty,
+    Staff,
+    Announcements,
+    Events,
+    Resources,
+    GalleryAlbums,
+    Facilities,
+    Companies,
+    PlacementReports,
+    Achievements,
+    Pages,
+    AuditLogs,
+  ],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET,

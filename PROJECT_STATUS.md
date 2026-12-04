@@ -1,9 +1,9 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 5 December 2026 (WP2)
+**Last updated:** 5 December 2026 (WP3)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
-> Read the tracked `AGENTS.md`, the WP2 gate report at the end of this file, and `docs/adr/0001-wp2-cms.md`. WP2 engineering is complete and awaiting the owner's gate decision. WP3 remains closed.
+> Read the tracked `AGENTS.md`, the WP2 gate report and the WP3 gate report at the end of this file, plus `docs/adr/0001-wp2-cms.md`. WP2 is owner-accepted. WP3 engineering is complete and awaiting the owner's gate decision; WP4 public routes are next.
 
 ---
 
@@ -13,11 +13,12 @@
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Project                            | Sri Indu CSIT department website upgrade                                                                                |
 | Master instruction document        | Tracked repository AGENTS.md                                                                                            |
-| Active work package                | WP2 gate review (WP3 blocked)                                                                                           |
+| Active work package                | WP3 gate review (WP4 next)                                                                                              |
 | WP0 status                         | **COMPLETE and accepted**                                                                                               |
 | WP1 status                         | **SKIPPED by owner for this pass**                                                                                      |
-| WP2 status                         | **COMPLETE as an engineering spike; awaiting owner gate approval**                                                      |
-| Application code                   | WP2 app in `src/`; original site and media preserved in `legacy/`                                                       |
+| WP2 status                         | **COMPLETE and owner-accepted**                                                                                         |
+| WP3 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
+| Application code                   | WP2/WP3 app in `src/`; original site and media preserved in `legacy/`                                                   |
 | Production deployment by this work | **None**                                                                                                                |
 | Branch                             | `upgrade/v2`                                                                                                            |
 | Base HEAD                          | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`)                                                         |
@@ -36,12 +37,13 @@ The WP0 measurements describe the legacy deployment. WP2 browser and migration r
 
 ## 2. Work-package board
 
-| Package                       | State                     | Notes                                                                                                                                    |
-| ----------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| WP0 — Baseline & Safety Audit | **COMPLETE**              | Read-only audit, inventories, evidence and baseline report accepted by the owner.                                                        |
-| WP1 — Approved hotfixes       | **SKIPPED**               | Owner directed this pass to WP2; no legacy hotfix was applied.                                                                           |
-| WP2 foundation and spike      | **COMPLETE, GATE CLOSED** | CMS, roles, workflow, media and public pages pass locally. Live provider storage, hosted CI and owner architecture approval remain open. |
-| WP3+                          | NOT STARTED               | Await the WP2 gate decision and owner approval.                                                                                          |
+| Package                       | State                     | Notes                                                                                                                                                 |
+| ----------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WP0 — Baseline & Safety Audit | **COMPLETE**              | Read-only audit, inventories, evidence and baseline report accepted by the owner.                                                                     |
+| WP1 — Approved hotfixes       | **SKIPPED**               | Owner directed this pass to WP2; no legacy hotfix was applied.                                                                                        |
+| WP2 foundation and spike      | **COMPLETE, ACCEPTED**    | CMS, roles, workflow, media and public pages pass locally. Live provider storage, hosted CI and owner architecture approval remain open.              |
+| WP3 data, media and migration | **COMPLETE, GATE REVIEW** | Content model, media hardening, synthetic seed, fresh replay and dry-run legacy importer with manifest pass locally. Real import remains owner-gated. |
+| WP4+                          | NOT STARTED               | Public route parity and admin workflows follow the WP3 gate.                                                                                          |
 
 Sections 3-17 preserve the original WP0 handoff. The dated WP2 entries supersede its approval and implementation status.
 
@@ -687,3 +689,125 @@ Lighthouse CI 0.16.1 / Lighthouse 13.6.0, one local Chromium run per route, prod
 5. **Confirm the canonical domain and indexing** before `ALLOW_INDEXING=true` or any deployment.
 
 **Gate status:** The WP2 engineering scope is complete and verified locally. The WP2 gate remains **closed** pending owner approval, a hosted CI result and live provider storage checks. The full §9 staff workflows and public route parity remain WP4/WP5 work. **WP3 has not started.**
+
+---
+
+## WP3 gate report (5 December 2026)
+
+### Work package / branch / commit(s)
+
+- **Work package:** WP3 data model, media pipeline and migration.
+- **Branch:** `upgrade/v2`. The WP3 implementation commit contains this report; run
+  `git rev-parse HEAD` for the exact hash. WP2 was accepted at `fcbeeac`.
+- **Environment:** Node 22.23.5, npm 10.9.8, Next.js 16.5.0, Payload 3.94.2,
+  PostgreSQL 17.12 (temporary Claimable Neon project), Windows local production build.
+- **Production changes:** none. No push, deployment, domain, billing or history
+  operation was performed.
+- **Secrets:** no credential value was printed, committed or included in evidence.
+
+### Implemented (with paths)
+
+- Twelve new collections: academic years, programs, regulations, subjects, companies,
+  resources, gallery albums, facilities, placement reports, achievements, pages and
+  staff: `src/collections/`.
+- Shared workflow/access/media/verification helpers, slug validation and the
+  approved-media publication guard: `src/payload/collections/workflow.ts`,
+  `src/fields/slugField.ts`.
+- Legacy provenance field (`legacySourceId`) on importable collections and every media
+  relationship added to the referenced-media delete guard:
+  `src/payload/hooks/preventReferencedMediaDelete.ts`.
+- Hardened media contract: magic-byte MIME detection, sharp re-encode with EXIF/GPS
+  stripping and orientation, 50 MP / 12,000 px budget, 5 MB cap, UUID names,
+  checksum/dimensions, approval timestamps and private-by-default visibility:
+  `src/collections/Media.ts`.
+- Verification gates: resources require a verified source before publication;
+  placement reports derive the percentage from unique placed / eligible students and
+  require verification; achievements, staff and faculty require verification:
+  `src/collections/Resources.ts`, `src/collections/PlacementReports.ts`,
+  `src/collections/Achievements.ts`, `src/collections/Staff.ts`.
+- Public projections for the new content, still server-only and published-only:
+  `src/server/content.ts`.
+- Schema migrations: `db/migrations/20261204_190336_wp3_core_content.ts` and
+  `db/migrations/20261204_192312_wp3_faculty_resource_fields.ts` (four applied
+  migrations in total).
+- Synthetic WP3 seed covering the new collections: `db/seeds/seed.ts`.
+- From-empty replay harness: `scripts/replay-migration.ts` (`npm run verify:fresh`).
+- Dry-run legacy importer with parser, manifest, guard and CLI:
+  `scripts/migrate-legacy/`; generated `docs/migration/manifest.csv` and
+  `docs/migration/summary.md`; operating instructions in
+  `docs/migration/runbook.md`.
+- Tests: `tests/integration/content.test.ts` (6 tests) and
+  `tests/unit/migrate-legacy.test.ts` (parser, manifest and guard).
+- Architecture/data-model update: `docs/architecture/overview.md`.
+
+### Checks run
+
+| Check                         | Result             | Evidence                                                                                                                                            |
+| ----------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESLint                        | PASSED             | `npm run lint`, 0 errors/warnings                                                                                                                   |
+| Prettier                      | PASSED             | `npm run format:check`; generated manifest/summary excluded                                                                                         |
+| TypeScript                    | PASSED             | `npm run typecheck`                                                                                                                                 |
+| Unit tests                    | PASSED             | 34/34 across 5 files, including parser/manifest/guard                                                                                               |
+| Integration tests             | PASSED             | 17/17; WP3 content acceptance adds 6                                                                                                                |
+| Full Vitest suite             | PASSED             | 51/51 across 7 files                                                                                                                                |
+| Production build              | PASSED             | `npm run build`; all routes compiled                                                                                                                |
+| Fresh migration replay        | PASSED             | `npm run verify:fresh`: 4 migrations from empty, seed, schema verifier, 17/17 integration tests; throwaway DB dropped                               |
+| Existing dev database upgrade | PASSED             | Both WP3 migrations applied; `npm run verify:migration` passes all required tables and 6 media storage fields                                       |
+| Parser self-check             | PASSED             | 10 faculty, 1 staff, 4 albums (2 duplicates detected), 62 resources, 4 facilities, 12 companies, 4 stats, 6 pages                                   |
+| Manifest dry run              | PASSED             | 173 rows, 53,916,994 media bytes, statuses 99 pending-apply / 50 pending-approval / 21 skipped / 3 blocked                                          |
+| Browser suite                 | PASSED after rerun | First full run 11/12; the CMS workflow test timed out at 60 s in dev mode and passed on isolated rerun (52.7 s). Marked `test.slow()` for headroom. |
+| Real legacy import            | BLOCKED            | Guard refuses the expiring Claimable project; owner approval and a durable Neon project are required                                                |
+| Media upload of legacy assets | NOT RUN            | No provider/consent approval; importer records metadata only                                                                                        |
+| Hosted GitHub Actions         | NOT RUN            | `upgrade/v2` remains local and unpushed                                                                                                             |
+| Isolated serverless preview   | NOT RUN            | No WP2/WP3 Vercel target identified; production untouched                                                                                           |
+
+### Measured numbers
+
+- Legacy media inventory: **53,916,994 bytes** across 70 tracked files (unchanged from
+  WP0).
+- Manifest coverage: **173 rows** — every parsed content record and every tracked asset
+  has a row with SHA-256, byte count, media type, approval and migration status.
+- Test totals: **51/51** Vitest, **12/12** Playwright after the rerun.
+- No public performance measurement is claimed for WP3; WP4 owns route work.
+
+### Decisions and assumptions
+
+- Reference data (academic years, programs, regulations, subjects) uses direct
+  publisher/admin access; publishable content uses the draft/review/publish workflow.
+- Media stays private until a publisher approves it; publication requires approved
+  public media. Uploads are sanitised in `beforeOperation` because Payload captures the
+  original file buffer before `beforeValidate`.
+- Placement percentages are computed from verified counts, never typed. Legacy
+  aggregate claims are skipped until a cohort, denominator and official source exist.
+- Faculty emails are preserved but not approved; verification remains `unverified`.
+- Duplicate legacy album URLs are flagged, not merged.
+- The temporary Claimable Neon project is for synthetic development only and expires
+  `2026-12-06T16:16:36Z`. Its loss is expected and must not affect the repository.
+
+### Unfinished, risks and known limits
+
+- Real content and media have not been imported. The importer is dry-run only until a
+  durable Neon project, object storage, consent records and owner approval exist.
+- Public routes for events, gallery, resources, placements, achievements and pages are
+  WP4. The new collections currently have admin/API access but no public pages.
+- Videos exceed the 5 MB upload cap and need an approved video pipeline; SVG logos stay
+  app assets.
+- The temporary database expires the day after this report. All schema and seed evidence
+  is reproducible from committed migrations and seed code.
+- Hosted CI, serverless preview, live object storage, MFA/recovery, least-privilege DB
+  roles, CSP/HSTS, malware scanning and IGRIS integration remain open.
+
+### Needs owner approval before continuing
+
+1. **Accept the WP3 gate** and authorize WP4 public routes/admin workflows.
+2. **Create or claim a durable Neon project** before the temporary one expires, and
+   approve the real-content import when ready.
+3. **Approve the object-storage provider and consent/retention policy** for legacy media.
+4. **Confirm ownership/permission** for `stucsit.blogspot.com` resources and the
+   duplicate Google Photos albums.
+5. **Provide official source documents** for placements, accreditation, student counts
+   and faculty email domains.
+6. **Authorize pushing `upgrade/v2`** for hosted CI.
+
+**Gate status:** WP3 engineering is complete and verified locally. Real data import and
+media upload remain deliberately blocked. WP4 has not started.

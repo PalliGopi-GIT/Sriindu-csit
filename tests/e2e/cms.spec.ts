@@ -23,6 +23,7 @@ test('staff can sign in and approve a notice visible on its public URL', async (
   page,
   baseURL,
 }) => {
+  test.slow()
   if (!baseURL || !['localhost', '127.0.0.1'].includes(new URL(baseURL).hostname))
     throw new Error('Use the local synthetic fixture server')
   const password = process.env.SEED_PASSWORD

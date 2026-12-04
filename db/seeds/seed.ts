@@ -319,5 +319,383 @@ if (existingEvent.docs[0]) {
   })
 }
 
-payload.logger.info('WP2 seed complete: synthetic users, media, faculty, announcements and event.')
+const academicYear = await (async () => {
+  const existing = await payload.find({
+    collection: 'academic-years',
+    where: { label: { equals: '2026-27' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    label: '2026-27',
+    startDate: '2026-06-01T00:00:00.000Z',
+    endDate: '2027-05-31T00:00:00.000Z',
+    isCurrent: true,
+    notes: 'Synthetic academic year created by the WP3 seed script.',
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'academic-years',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'academic-years', data, overrideAccess: true, user: admin })
+})()
+
+const program = await (async () => {
+  const existing = await payload.find({
+    collection: 'programs',
+    where: { slug: { equals: 'synthetic-btech-csit' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    name: 'Synthetic B.Tech CSIT Programme',
+    slug: 'synthetic-btech-csit',
+    code: 'SYN-CSIT',
+    level: 'ug' as const,
+    durationYears: 4,
+    intake: 120,
+    description: 'Synthetic programme record used only to verify the WP3 schema.',
+    verificationStatus: 'verified' as const,
+    displayOrder: 1,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'programs',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'programs', data, overrideAccess: true, user: admin })
+})()
+
+const regulation = await (async () => {
+  const existing = await payload.find({
+    collection: 'regulations',
+    where: { code: { equals: 'SYN-R22' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    code: 'SYN-R22',
+    name: 'Synthetic regulation 2022',
+    program: program.id,
+    effectiveFrom: '2022-23',
+    description: 'Synthetic regulation record used only to verify the WP3 schema.',
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'regulations',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'regulations', data, overrideAccess: true, user: admin })
+})()
+
+const subject = await (async () => {
+  const existing = await payload.find({
+    collection: 'subjects',
+    where: { name: { equals: 'Synthetic Data Structures' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    name: 'Synthetic Data Structures',
+    code: 'SYN-DS',
+    program: program.id,
+    regulation: regulation.id,
+    year: 2,
+    semester: 3,
+    credits: 3,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'subjects',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'subjects', data, overrideAccess: true, user: admin })
+})()
+
+async function ensureResource() {
+  const existing = await payload.find({
+    collection: 'resources',
+    where: { slug: { equals: 'synthetic-ds-notes' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    title: 'Synthetic Data Structures notes (test data)',
+    slug: 'synthetic-ds-notes',
+    type: 'notes' as const,
+    program: program.id,
+    regulation: regulation.id,
+    subject: subject.id,
+    year: 2,
+    semester: 3,
+    academicYear: academicYear.label,
+    description: 'Synthetic resource used only to verify the WP3 resource workflow.',
+    verifiedSource: true,
+    workflowStatus: 'published' as const,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'resources',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'resources', data, overrideAccess: true, user: admin })
+}
+
+await ensureResource()
+
+async function ensureGalleryAlbum() {
+  const existing = await payload.find({
+    collection: 'gallery-albums',
+    where: { slug: { equals: 'synthetic-campus-album' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    title: 'Synthetic campus album (test data)',
+    slug: 'synthetic-campus-album',
+    academicYear: academicYear.label,
+    category: 'technical' as const,
+    description: 'Synthetic album used to verify ordered gallery media and approval rules.',
+    cover: eventPhotoOne.id as number,
+    items: [
+      { image: eventPhotoOne.id as number, caption: 'Synthetic album image one', order: 1 },
+      { image: eventPhotoTwo.id as number, caption: 'Synthetic album image two', order: 2 },
+    ],
+    workflowStatus: 'published' as const,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'gallery-albums',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'gallery-albums', data, overrideAccess: true, user: admin })
+}
+
+await ensureGalleryAlbum()
+
+async function ensureFacility() {
+  const existing = await payload.find({
+    collection: 'facilities',
+    where: { slug: { equals: 'synthetic-computing-lab' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    name: 'Synthetic Computing Lab (test data)',
+    slug: 'synthetic-computing-lab',
+    category: 'laboratory' as const,
+    summary: 'Synthetic facility record used only to verify the WP3 schema.',
+    features: [{ feature: 'Synthetic workstations' }, { feature: 'Synthetic network' }],
+    photos: [{ image: eventPhotoOne.id as number, caption: 'Synthetic lab photo', order: 1 }],
+    displayOrder: 1,
+    workflowStatus: 'published' as const,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'facilities',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'facilities', data, overrideAccess: true, user: admin })
+}
+
+await ensureFacility()
+
+async function ensureCompany() {
+  const existing = await payload.find({
+    collection: 'companies',
+    where: { slug: { equals: 'synthetic-recruiter' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    name: 'Synthetic Recruiter (test data)',
+    slug: 'synthetic-recruiter',
+    sector: 'Synthetic sector',
+    verified: true,
+    displayOrder: 1,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'companies',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'companies', data, overrideAccess: true, user: admin })
+}
+
+await ensureCompany()
+
+async function ensurePlacementReport() {
+  const existing = await payload.find({
+    collection: 'placement-reports',
+    where: { academicYear: { equals: '2026-27' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    academicYear: academicYear.label,
+    eligibleStudents: 100,
+    placedStudents: 80,
+    offersIssued: 90,
+    highestPackageLpa: 20,
+    averagePackageLpa: 6.5,
+    medianPackageLpa: 6,
+    sourceNote: 'Synthetic figures for testing only; not a real placement claim.',
+    verificationStatus: 'verified' as const,
+    workflowStatus: 'published' as const,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'placement-reports',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({
+    collection: 'placement-reports',
+    data,
+    overrideAccess: true,
+    user: admin,
+  })
+}
+
+await ensurePlacementReport()
+
+async function ensureAchievement() {
+  const existing = await payload.find({
+    collection: 'achievements',
+    where: { slug: { equals: 'synthetic-achievement' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    title: 'Synthetic achievement (test data)',
+    slug: 'synthetic-achievement',
+    category: 'department' as const,
+    date: '2026-11-15T00:00:00.000Z',
+    description: 'Synthetic achievement used only to verify the WP3 schema.',
+    verificationStatus: 'verified' as const,
+    workflowStatus: 'published' as const,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'achievements',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'achievements', data, overrideAccess: true, user: admin })
+}
+
+await ensureAchievement()
+
+async function ensurePage() {
+  const existing = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'synthetic-about' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    title: 'Synthetic about page (test data)',
+    slug: 'synthetic-about',
+    section: 'about' as const,
+    excerpt: 'Synthetic page used only to verify the WP3 page workflow.',
+    workflowStatus: 'published' as const,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'pages',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'pages', data, overrideAccess: true, user: admin })
+}
+
+await ensurePage()
+
+async function ensureStaff() {
+  const existing = await payload.find({
+    collection: 'staff',
+    where: { slug: { equals: 'synthetic-lab-assistant' } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  })
+  const data = {
+    name: 'Synthetic Lab Assistant (test data)',
+    slug: 'synthetic-lab-assistant',
+    designation: 'Synthetic technical staff',
+    role: 'Synthetic laboratory support',
+    verificationStatus: 'verified' as const,
+    workflowStatus: 'published' as const,
+    displayOrder: 1,
+  }
+  if (existing.docs[0]) {
+    return payload.update({
+      collection: 'staff',
+      id: existing.docs[0].id,
+      data,
+      overrideAccess: true,
+      user: admin,
+    })
+  }
+  return payload.create({ collection: 'staff', data, overrideAccess: true, user: admin })
+}
+
+await ensureStaff()
+
+payload.logger.info(
+  'WP3 seed complete: synthetic users, media, faculty, announcements, event, academic structure, resources, gallery, facilities, placements, achievements, pages and staff.',
+)
 process.exit(0)

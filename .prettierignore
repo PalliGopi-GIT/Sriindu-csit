@@ -13,6 +13,9 @@ AGENTS.md
 
 # WP0 audit reports and recorded evidence: do not rewrite historical evidence.
 docs/audit/
+# Generated migration artifacts; regenerate with `npm run migrate:legacy`.
+docs/migration/manifest.csv
+docs/migration/summary.md
 db/migrations
 src/payload-types.ts
 src/app/(payload)/admin/importMap.js

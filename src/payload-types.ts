@@ -69,9 +69,21 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    'academic-years': AcademicYear;
+    programs: Program;
+    regulations: Regulation;
+    subjects: Subject;
     faculty: Faculty;
+    staff: Staff;
     announcements: Announcement;
     events: Event;
+    resources: Resource;
+    'gallery-albums': GalleryAlbum;
+    facilities: Facility;
+    companies: Company;
+    'placement-reports': PlacementReport;
+    achievements: Achievement;
+    pages: Page;
     'audit-logs': AuditLog;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -82,9 +94,21 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'academic-years': AcademicYearsSelect<false> | AcademicYearsSelect<true>;
+    programs: ProgramsSelect<false> | ProgramsSelect<true>;
+    regulations: RegulationsSelect<false> | RegulationsSelect<true>;
+    subjects: SubjectsSelect<false> | SubjectsSelect<true>;
     faculty: FacultySelect<false> | FacultySelect<true>;
+    staff: StaffSelect<false> | StaffSelect<true>;
     announcements: AnnouncementsSelect<false> | AnnouncementsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    resources: ResourcesSelect<false> | ResourcesSelect<true>;
+    'gallery-albums': GalleryAlbumsSelect<false> | GalleryAlbumsSelect<true>;
+    facilities: FacilitiesSelect<false> | FacilitiesSelect<true>;
+    companies: CompaniesSelect<false> | CompaniesSelect<true>;
+    'placement-reports': PlacementReportsSelect<false> | PlacementReportsSelect<true>;
+    achievements: AchievementsSelect<false> | AchievementsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -179,18 +203,30 @@ export interface Media {
   alt: string;
   caption?: string | null;
   credit?: string | null;
+  copyright?: string | null;
   /**
    * Only approved media may be published.
    */
   consentStatus: 'approved' | 'pending' | 'denied';
-  visibility: 'public' | 'private';
   /**
-   * For example: 2026-27.
+   * Who consented, for what, and where is the record kept?
    */
+  consentNotes?: string | null;
+  visibility: 'public' | 'private';
+  processingStatus?: ('pending' | 'ready' | 'failed') | null;
   academicYear?: string | null;
   originalFilename?: string | null;
   checksum?: string | null;
+  storageProvider?: ('local' | 's3' | 'neon') | null;
+  bucket?: string | null;
+  objectKey?: string | null;
+  approvedAt?: string | null;
+  approvedBy?: (number | null) | User;
   uploadedBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -233,6 +269,103 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "academic-years".
+ */
+export interface AcademicYear {
+  id: number;
+  /**
+   * Institutional label, for example: 2026-27.
+   */
+  label: string;
+  startDate: string;
+  endDate: string;
+  isCurrent?: boolean | null;
+  notes?: string | null;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs".
+ */
+export interface Program {
+  id: number;
+  name: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  code: string;
+  level: 'ug' | 'pg';
+  durationYears?: number | null;
+  intake?: number | null;
+  description?: string | null;
+  /**
+   * Only verified programmes may be presented as official.
+   */
+  verificationStatus: 'verified' | 'pending' | 'unverified';
+  document?: (number | null) | Media;
+  displayOrder?: number | null;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regulations".
+ */
+export interface Regulation {
+  id: number;
+  code: string;
+  name: string;
+  program?: (number | null) | Program;
+  /**
+   * Academic year the regulation took effect, for example: 2022-23.
+   */
+  effectiveFrom?: string | null;
+  description?: string | null;
+  document?: (number | null) | Media;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subjects".
+ */
+export interface Subject {
+  id: number;
+  name: string;
+  code?: string | null;
+  program?: (number | null) | Program;
+  regulation?: (number | null) | Regulation;
+  year?: number | null;
+  /**
+   * Use the first semester for combined labels and record the label below.
+   */
+  semester?: number | null;
+  semesterLabel?: string | null;
+  credits?: number | null;
+  syllabus?: (number | null) | Media;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faculty".
  */
 export interface Faculty {
@@ -249,6 +382,10 @@ export interface Faculty {
   qualifications?: string | null;
   specialization?: string | null;
   bio?: string | null;
+  /**
+   * Day the staff member joined, when stated by an official source.
+   */
+  joinedOn?: string | null;
   /**
    * Publish only with the staff member’s consent.
    */
@@ -270,6 +407,43 @@ export interface Faculty {
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
   createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff".
+ */
+export interface Staff {
+  id: number;
+  name: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  designation: string;
+  role?: string | null;
+  staffId?: string | null;
+  /**
+   * Publish only with the staff member’s consent.
+   */
+  email?: string | null;
+  emailApproved?: boolean | null;
+  photo?: (number | null) | Media;
+  displayOrder?: number | null;
+  verificationStatus: 'verified' | 'pending' | 'unverified';
+  workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  publishedAt?: string | null;
+  createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -317,6 +491,10 @@ export interface Announcement {
   attachment?: (number | null) | Media;
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -354,6 +532,297 @@ export interface Event {
     | null;
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources".
+ */
+export interface Resource {
+  id: number;
+  title: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  type:
+    | 'notes'
+    | 'question_paper'
+    | 'previous_papers'
+    | 'lab_manual'
+    | 'syllabus'
+    | 'timetable'
+    | 'academic_calendar'
+    | 'other';
+  program?: (number | null) | Program;
+  regulation?: (number | null) | Regulation;
+  subject?: (number | null) | Subject;
+  year?: number | null;
+  semester?: number | null;
+  academicYear?: string | null;
+  description?: string | null;
+  /**
+   * Approved PDF or image. Leave blank when linking to an external resource.
+   */
+  file?: (number | null) | Media;
+  /**
+   * Only for sources whose ownership and permission have been verified.
+   */
+  externalUrl?: string | null;
+  sourceName?: string | null;
+  /**
+   * Required before publishing. Confirm ownership, permission and a live URL.
+   */
+  verifiedSource?: boolean | null;
+  /**
+   * Optional. Expired resources drop out of public lists and search.
+   */
+  expiresAt?: string | null;
+  workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  publishedAt?: string | null;
+  createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-albums".
+ */
+export interface GalleryAlbum {
+  id: number;
+  title: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  /**
+   * For example: 2026-27. Leave blank only when the source does not state it.
+   */
+  academicYear?: string | null;
+  category: 'academic' | 'cultural' | 'technical' | 'sports' | 'workshop' | 'other';
+  description?: string | null;
+  cover?: (number | null) | Media;
+  /**
+   * Ordered local album. Every image must be approved before publication.
+   */
+  items?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        credit?: string | null;
+        order?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Approved external album. Duplicate links must be merged or documented before publication.
+   */
+  externalAlbumUrl?: string | null;
+  event?: (number | null) | Event;
+  workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  publishedAt?: string | null;
+  createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities".
+ */
+export interface Facility {
+  id: number;
+  name: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  category: 'laboratory' | 'classroom' | 'library' | 'seminar_hall' | 'other';
+  summary?: string | null;
+  description?: string | null;
+  features?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  photos?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        order?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  displayOrder?: number | null;
+  workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  publishedAt?: string | null;
+  createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "companies".
+ */
+export interface Company {
+  id: number;
+  name: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  sector?: string | null;
+  website?: string | null;
+  description?: string | null;
+  /**
+   * Approved raster logo. Small SVG brand marks may stay as app assets.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Only verified recruiter relationships may be shown publicly.
+   */
+  verified?: boolean | null;
+  displayOrder?: number | null;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placement-reports".
+ */
+export interface PlacementReport {
+  id: number;
+  /**
+   * The cohort this report describes. Never infer it from the page year.
+   */
+  academicYear: string;
+  eligibleStudents: number;
+  /**
+   * Count unique students, not offers.
+   */
+  placedStudents: number;
+  offersIssued?: number | null;
+  /**
+   * Derived from the two counts above.
+   */
+  placementPercentage?: number | null;
+  highestPackageLpa?: number | null;
+  averagePackageLpa?: number | null;
+  medianPackageLpa?: number | null;
+  sourceDocument?: (number | null) | Media;
+  /**
+   * Which official document, office and date confirms these figures?
+   */
+  sourceNote?: string | null;
+  verificationStatus: 'verified' | 'pending' | 'unverified';
+  workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  publishedAt?: string | null;
+  createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "achievements".
+ */
+export interface Achievement {
+  id: number;
+  title: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  category: 'student' | 'faculty' | 'department';
+  date: string;
+  description?: string | null;
+  recipients?:
+    | {
+        name: string;
+        role?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  media?: (number | null) | Media;
+  verificationStatus: 'verified' | 'pending' | 'unverified';
+  workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  publishedAt?: string | null;
+  createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Stable, lowercase URL slug. Changing it changes the public URL.
+   */
+  slug: string;
+  section: 'about' | 'academics' | 'placements' | 'resources' | 'contact' | 'policy' | 'other';
+  excerpt?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  heroImage?: (number | null) | Media;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  publishedAt?: string | null;
+  createdBy?: (number | null) | User;
+  /**
+   * Stable source identifier for an idempotent legacy import.
+   */
+  legacySourceId?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -416,8 +885,28 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'academic-years';
+        value: number | AcademicYear;
+      } | null)
+    | ({
+        relationTo: 'programs';
+        value: number | Program;
+      } | null)
+    | ({
+        relationTo: 'regulations';
+        value: number | Regulation;
+      } | null)
+    | ({
+        relationTo: 'subjects';
+        value: number | Subject;
+      } | null)
+    | ({
         relationTo: 'faculty';
         value: number | Faculty;
+      } | null)
+    | ({
+        relationTo: 'staff';
+        value: number | Staff;
       } | null)
     | ({
         relationTo: 'announcements';
@@ -426,6 +915,34 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'events';
         value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'resources';
+        value: number | Resource;
+      } | null)
+    | ({
+        relationTo: 'gallery-albums';
+        value: number | GalleryAlbum;
+      } | null)
+    | ({
+        relationTo: 'facilities';
+        value: number | Facility;
+      } | null)
+    | ({
+        relationTo: 'companies';
+        value: number | Company;
+      } | null)
+    | ({
+        relationTo: 'placement-reports';
+        value: number | PlacementReport;
+      } | null)
+    | ({
+        relationTo: 'achievements';
+        value: number | Achievement;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'audit-logs';
@@ -507,12 +1024,21 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   credit?: T;
+  copyright?: T;
   consentStatus?: T;
+  consentNotes?: T;
   visibility?: T;
+  processingStatus?: T;
   academicYear?: T;
   originalFilename?: T;
   checksum?: T;
+  storageProvider?: T;
+  bucket?: T;
+  objectKey?: T;
+  approvedAt?: T;
+  approvedBy?: T;
   uploadedBy?: T;
+  legacySourceId?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -563,6 +1089,72 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "academic-years_select".
+ */
+export interface AcademicYearsSelect<T extends boolean = true> {
+  label?: T;
+  startDate?: T;
+  endDate?: T;
+  isCurrent?: T;
+  notes?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs_select".
+ */
+export interface ProgramsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  code?: T;
+  level?: T;
+  durationYears?: T;
+  intake?: T;
+  description?: T;
+  verificationStatus?: T;
+  document?: T;
+  displayOrder?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regulations_select".
+ */
+export interface RegulationsSelect<T extends boolean = true> {
+  code?: T;
+  name?: T;
+  program?: T;
+  effectiveFrom?: T;
+  description?: T;
+  document?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subjects_select".
+ */
+export interface SubjectsSelect<T extends boolean = true> {
+  name?: T;
+  code?: T;
+  program?: T;
+  regulation?: T;
+  year?: T;
+  semester?: T;
+  semesterLabel?: T;
+  credits?: T;
+  syllabus?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faculty_select".
  */
 export interface FacultySelect<T extends boolean = true> {
@@ -572,6 +1164,7 @@ export interface FacultySelect<T extends boolean = true> {
   qualifications?: T;
   specialization?: T;
   bio?: T;
+  joinedOn?: T;
   email?: T;
   emailApproved?: T;
   photo?: T;
@@ -581,6 +1174,30 @@ export interface FacultySelect<T extends boolean = true> {
   workflowStatus?: T;
   publishedAt?: T;
   createdBy?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff_select".
+ */
+export interface StaffSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  designation?: T;
+  role?: T;
+  staffId?: T;
+  email?: T;
+  emailApproved?: T;
+  photo?: T;
+  displayOrder?: T;
+  verificationStatus?: T;
+  workflowStatus?: T;
+  publishedAt?: T;
+  createdBy?: T;
+  legacySourceId?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -601,6 +1218,7 @@ export interface AnnouncementsSelect<T extends boolean = true> {
   attachment?: T;
   workflowStatus?: T;
   createdBy?: T;
+  legacySourceId?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -628,6 +1246,187 @@ export interface EventsSelect<T extends boolean = true> {
       };
   workflowStatus?: T;
   createdBy?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resources_select".
+ */
+export interface ResourcesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  type?: T;
+  program?: T;
+  regulation?: T;
+  subject?: T;
+  year?: T;
+  semester?: T;
+  academicYear?: T;
+  description?: T;
+  file?: T;
+  externalUrl?: T;
+  sourceName?: T;
+  verifiedSource?: T;
+  expiresAt?: T;
+  workflowStatus?: T;
+  publishedAt?: T;
+  createdBy?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-albums_select".
+ */
+export interface GalleryAlbumsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  academicYear?: T;
+  category?: T;
+  description?: T;
+  cover?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        credit?: T;
+        order?: T;
+        id?: T;
+      };
+  externalAlbumUrl?: T;
+  event?: T;
+  workflowStatus?: T;
+  publishedAt?: T;
+  createdBy?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities_select".
+ */
+export interface FacilitiesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  category?: T;
+  summary?: T;
+  description?: T;
+  features?:
+    | T
+    | {
+        feature?: T;
+        id?: T;
+      };
+  photos?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        order?: T;
+        id?: T;
+      };
+  displayOrder?: T;
+  workflowStatus?: T;
+  publishedAt?: T;
+  createdBy?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "companies_select".
+ */
+export interface CompaniesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  sector?: T;
+  website?: T;
+  description?: T;
+  logo?: T;
+  verified?: T;
+  displayOrder?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placement-reports_select".
+ */
+export interface PlacementReportsSelect<T extends boolean = true> {
+  academicYear?: T;
+  eligibleStudents?: T;
+  placedStudents?: T;
+  offersIssued?: T;
+  placementPercentage?: T;
+  highestPackageLpa?: T;
+  averagePackageLpa?: T;
+  medianPackageLpa?: T;
+  sourceDocument?: T;
+  sourceNote?: T;
+  verificationStatus?: T;
+  workflowStatus?: T;
+  publishedAt?: T;
+  createdBy?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "achievements_select".
+ */
+export interface AchievementsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  date?: T;
+  description?: T;
+  recipients?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        id?: T;
+      };
+  media?: T;
+  verificationStatus?: T;
+  workflowStatus?: T;
+  publishedAt?: T;
+  createdBy?: T;
+  legacySourceId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  section?: T;
+  excerpt?: T;
+  body?: T;
+  heroImage?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  workflowStatus?: T;
+  publishedAt?: T;
+  createdBy?: T;
+  legacySourceId?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

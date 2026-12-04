@@ -2,6 +2,7 @@ import type { Access, CollectionConfig, Where } from 'payload'
 
 import { adminOnlyField, isAdmin } from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
+import { legacySourceField, requireApprovedMedia } from '@/payload/collections/workflow'
 import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
 import { setCreatedBy } from '@/payload/hooks/setCreatedBy'
@@ -113,9 +114,10 @@ export const Announcements: CollectionConfig = {
       access: { update: adminOnlyField },
       admin: { readOnly: true, position: 'sidebar' },
     },
+    legacySourceField,
   ],
   hooks: {
-    beforeChange: [setCreatedBy, enforceWorkflow],
+    beforeChange: [setCreatedBy, enforceWorkflow, requireApprovedMedia(['attachment'])],
     afterChange: [auditWorkflowChange],
   },
   timestamps: true,

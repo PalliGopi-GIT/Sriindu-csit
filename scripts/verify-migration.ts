@@ -10,14 +10,33 @@ const requiredTables = [
   'users',
   'media',
   'faculty',
+  'staff',
   'announcements',
   'events',
+  'academic_years',
+  'programs',
+  'regulations',
+  'subjects',
+  'resources',
+  'gallery_albums',
+  'facilities',
+  'companies',
+  'placement_reports',
+  'achievements',
+  'pages',
   'audit_logs',
   'site_settings',
   'payload_migrations',
   '_announcements_v',
   '_faculty_v',
   '_events_v',
+  '_resources_v',
+  '_gallery_albums_v',
+  '_facilities_v',
+  '_placement_reports_v',
+  '_achievements_v',
+  '_pages_v',
+  '_staff_v',
 ]
 
 const client = new Client({ connectionString: url })
@@ -41,11 +60,11 @@ try {
   }
 
   const storageFields = await client.query(
-    "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'media' and column_name in ('prefix', '_objectkey')",
+    "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'media' and column_name in ('prefix', '_objectkey', 'processing_status', 'storage_provider', 'object_key', 'legacy_source_id')",
   )
-  if (storageFields.rowCount !== 2) {
+  if (storageFields.rowCount !== 6) {
     failures += 1
-    console.error('Media storage fields: MISSING')
+    console.error(`Media storage fields: MISSING (${storageFields.rowCount}/6)`)
   } else {
     console.log('Media storage fields: PASSED')
   }
@@ -65,13 +84,23 @@ try {
     events: string
     media: string
     users: string
+    resources: string
+    gallery_albums: string
+    facilities: string
+    placement_reports: string
+    pages: string
   }>(`
     select
       (select count(*)::text from announcements) as announcements,
       (select count(*)::text from faculty) as faculty,
       (select count(*)::text from events) as events,
       (select count(*)::text from media) as media,
-      (select count(*)::text from users) as users
+      (select count(*)::text from users) as users,
+      (select count(*)::text from resources) as resources,
+      (select count(*)::text from gallery_albums) as gallery_albums,
+      (select count(*)::text from facilities) as facilities,
+      (select count(*)::text from placement_reports) as placement_reports,
+      (select count(*)::text from pages) as pages
   `)
   console.log(`rows: ${JSON.stringify(counts.rows[0])}`)
 } catch (error) {
