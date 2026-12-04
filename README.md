@@ -14,3 +14,9 @@ The `upgrade/v2` branch contains the WP2 Next.js and Payload CMS spike. The orig
 Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Install Chromium with `npx playwright install chromium`. Start the built server with `npm start` and point `PLAYWRIGHT_BASE_URL` at its loopback origin before running `npm run test:e2e`. If the server uses a different port, set `SITE_ORIGIN` to that origin too. Integration and browser tests create synthetic records.
 
 The GitHub Actions workflow uses its own disposable PostgreSQL service. It runs migrations, seeds fixtures, builds, and checks roles, browser behavior, accessibility, links and Lighthouse thresholds. Free-tier Neon SQL and live object storage require separate provider checks.
+
+## Verify object storage
+
+Use a seeded development database and a dedicated private test bucket. Set the S3 endpoint, bucket, region and credentials in your local environment. Set `S3_FORCE_PATH_STYLE=true` for Neon. Run `npm run migrate` on the direct connection to install the media storage fields, then start the built app on a loopback address.
+
+Run `npm run verify:storage` with the same environment as the server. It signs in as the synthetic editor and publisher, uploads a generated image privately, checks anonymous denial and a signed download, compares SHA-256, and publishes the image. It leaves that fixture in the test bucket and database. The check does not log tokens, credentials or signed URLs. CDN behavior, expiry enforcement by the provider and the account's quotas require separate checks on the claimed project.

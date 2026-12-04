@@ -31,7 +31,8 @@
     "db:reset": "tsx scripts/reset-db.ts",
     "verify:migration": "tsx scripts/verify-migration.ts",
     "lhci": "lhci autorun",
-    "link-check": "start-server-and-test start http://localhost:3000 \"node scripts/link-check.mjs\""
+    "link-check": "start-server-and-test start http://localhost:3000 \"node scripts/link-check.mjs\"",
+    "verify:storage": "node scripts/verify-storage.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

@@ -1,9 +1,9 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 3 December 2026 (WP2 continuation)
+**Last updated:** 4 December 2026 (WP2)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
-> **Read me first.** Any replacement agent must read the master instruction document, this file, and `docs/audit/baseline.md`, then verify the Git state below before doing any work. Do not start WP1/WP2, deploy, rotate keys, rewrite history, force-push, or delete media without explicit owner approval.
+> Read the tracked `AGENTS.md`, the WP2 continuation at the end of this file, and `docs/adr/0001-wp2-cms.md`. The owner authorized WP2 engineering and local commits. The WP3 gate remains closed.
 
 ---
 
@@ -23,14 +23,14 @@
 | Base HEAD | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`) |
 | Local `main` | `759c167` |
 | `origin/main` | `d5898de` |
-| Working tree at last update | Clean after the latest docs commit; no application file modified; no deletions |
+| Working tree | Use `git status -sb` for the current checkout. |
 | WP0 audit commit | `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) |
 | Status/handover commits | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (commit record) |
 | Latest WP0 content commit | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1` (`docs: correct WP0 LFS counts and record master-doc location`) |
 | Current HEAD | The commit containing this status update; run `git rev-parse HEAD` |
 | Push status | **Not pushed** |
 
-**Bottom line:** the live legacy site is complete and media-intact, but it fails the v2 performance, accessibility, SEO, security-header, and backend-protection goals. The baseline is recorded with evidence; no fixes have been applied.
+The WP0 measurements describe the legacy deployment. WP2 browser and migration results are recorded below.
 
 ---
 
@@ -40,10 +40,10 @@
 |---|---|---|
 | WP0 — Baseline & Safety Audit | **COMPLETE** | Read-only audit, inventories, evidence, baseline report; docs commit pending |
 | WP1 — Approved hotfixes | **PENDING APPROVAL** | Scope must be confirmed by owner; no work started |
-| WP2 — Approved migration/upgrade work | **PENDING APPROVAL** | No work started |
-| WP3+ | **NOT STARTED** | Not defined/approved in this repository |
+| WP2 foundation and spike | IN PROGRESS | CMS and browser tests passed locally. Live storage, serverless preview and branch CI evidence remain open. |
+| WP3+ | NOT STARTED | Await WP2 verification and owner approval. |
 
-Only WP0 was authorized for this session. WP1/WP2 must not begin until the owner says so.
+Sections 3?17 preserve the original WP0 handoff. The dated WP2 entries supersede its approval and implementation status.
 
 ---
 
@@ -561,3 +561,19 @@ Lighthouse CI completed (one local Chromium run per route). / performance 0.89, 
 Runtime dependency audit reported eight findings (3 high, 5 moderate). The high findings share the happy-dom dependency through the rich-text editor. Testing a scoped override to patched 21.0.4 with the pinned Payload version.
 
 PASSED runtime dependency re-audit after the scoped happy-dom override: 0 critical, 0 high, 5 moderate. The remaining entries trace to the Postgres adapter migration tooling and npm reports no fix. A Lexical withDOM parse using the patched package passed. Final suite will use Node 22.23.5 from the npm cache.
+
+Committed the WP2 implementation and prior foundation as a6ad0f0 on upgrade/v2. Verified that 74 candidate files contained no exact local credential values. Git excludes local env files, generated media and browser artifacts. Supported-runtime final verification is in progress. No remote push or deployment.
+
+4 December continuation. Recovered the final Node 22.23.5 build marker and passed Playwright last-run report dated 22:58 IST on 3 December. Found S3 enabling extra Payload metadata fields absent from the initial schema. Made the schema independent of credentials. Next: generate and replay the additive migration and exercise S3 locally.
+
+Owner reaffirmed standing permission for routine WP2 commands. PASSED storage migration generation, type generation and import map. Reviewed UP SQL: adds media.prefix and media._objectkey only. Neon again denied bucket access until the project is claimed. Next: apply migration to verified WP2 fixtures and run loopback S3 integration.
+
+PASSED additive migration on both the existing synthetic dev database and its replay database. TypeScript passes. The live Neon bucket check on 4 December still returned 'storage requires a claimed project'.
+
+Read-only Vercel project search in the connected team found only the legacy sriindu-csit project matching sriindu. No isolated WP2 preview target was identified; the serverless runtime check remains NOT RUN. The branch is local, so a hosted Actions result is also NOT RUN.
+
+S3-enabled build PASSED. Emulator test uploaded bytes and denied anonymous access. Authenticated download returned HTTP 200 instead of a signed redirect. The installed adapter resolves signedDownloads at collection level for object-form collection config. Moved signing to media and configured private/no-store API headers. Retest pending.
+
+PASSED on Node 22.23.5: storage-enabled Next production build, schema verifier including both media columns, and scripts/verify-storage.mjs using the actual Payload adapter against a loopback S3rver bucket. Anonymous read denied; authorized download got a 60-second signed redirect with private/no-store; exported and published bytes matched the upload SHA-256. Live Neon bucket enforcement, CDN, actual expiry and provider quotas remain BLOCKED on project claim. The emulator check did not wait for expiry.
+
+Fresh-chain verification PASSED on Node 22.23.5 in wp2_replay_1796406306637: applied both migrations from empty, reran with no pending work, verified the schema, seeded synthetic data, ran all five Vitest files (32/32 passed). Existing database upgrade was verified separately. No reset or deletion of preexisting data.

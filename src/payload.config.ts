@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
-import type { Plugin } from 'payload'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
@@ -22,31 +21,37 @@ import { env } from './lib/env'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const plugins: Plugin[] = []
 const origin = process.env.SITE_ORIGIN || env.NEXT_PUBLIC_SITE_URL
 
-if (env.S3_BUCKET && env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY) {
-  plugins.push(
-    s3Storage({
-      collections: {
-        media: {
-          prefix: 'media',
-          disableLocalStorage: true,
-        },
-      },
-      bucket: env.S3_BUCKET,
-      config: {
-        region: env.S3_REGION || 'auto',
-        ...(env.S3_ENDPOINT ? { endpoint: env.S3_ENDPOINT } : {}),
-        forcePathStyle: env.S3_FORCE_PATH_STYLE === 'true',
-        credentials: {
-          accessKeyId: env.S3_ACCESS_KEY_ID,
-          secretAccessKey: env.S3_SECRET_ACCESS_KEY,
-        },
-      },
-    }),
-  )
+const credentials =
+  env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY
+    ? { accessKeyId: env.S3_ACCESS_KEY_ID, secretAccessKey: env.S3_SECRET_ACCESS_KEY }
+    : undefined
+
+if (
+  (env.S3_BUCKET || env.S3_ACCESS_KEY_ID || env.S3_SECRET_ACCESS_KEY) &&
+  !(env.S3_BUCKET && credentials)
+) {
+  throw new Error('Configure the storage bucket and both credentials together')
 }
+
+const storage = s3Storage({
+  enabled: Boolean(env.S3_BUCKET),
+  alwaysInsertFields: true,
+  collections: {
+    media: {
+      prefix: 'media',
+      signedDownloads: { expiresIn: 60, shouldUseSignedURL: ({ req }) => Boolean(req.user) },
+    },
+  },
+  bucket: env.S3_BUCKET ?? '',
+  config: {
+    credentials,
+    region: env.S3_REGION || 'auto',
+    endpoint: env.S3_ENDPOINT,
+    forcePathStyle: env.S3_FORCE_PATH_STYLE === 'true',
+  },
+})
 
 const migration = process.argv.some((arg) => /^migrate(?::|$)/.test(arg))
 const connectionString = migration ? env.DATABASE_URL_UNPOOLED : env.DATABASE_URL
@@ -80,6 +85,6 @@ export default buildConfig({
     push: false,
   }),
   sharp,
-  plugins,
+  plugins: [storage],
   defaultDepth: 1,
 })

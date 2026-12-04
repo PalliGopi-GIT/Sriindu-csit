@@ -40,6 +40,16 @@ try {
     }
   }
 
+  const storageFields = await client.query(
+    "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'media' and column_name in ('prefix', '_objectkey')",
+  )
+  if (storageFields.rowCount !== 2) {
+    failures += 1
+    console.error('Media storage fields: MISSING')
+  } else {
+    console.log('Media storage fields: PASSED')
+  }
+
   const migrations = await client.query<{ name: string; batch: number }>(
     `select name, batch from payload_migrations order by id`,
   )

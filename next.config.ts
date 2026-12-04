@@ -33,7 +33,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/api/:path*',
-        headers: [...securityHeaders, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [
+          ...securityHeaders,
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
       },
     ]
   },

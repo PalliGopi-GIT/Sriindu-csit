@@ -191,6 +191,8 @@ export interface Media {
   originalFilename?: string | null;
   checksum?: string | null;
   uploadedBy?: (number | null) | User;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -511,6 +513,8 @@ export interface MediaSelect<T extends boolean = true> {
   originalFilename?: T;
   checksum?: T;
   uploadedBy?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
