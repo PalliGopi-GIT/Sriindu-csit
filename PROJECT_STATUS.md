@@ -1,34 +1,34 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 4 December 2026 (WP2)
+**Last updated:** 5 December 2026 (WP2)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
-> Read the tracked `AGENTS.md`, the WP2 continuation at the end of this file, and `docs/adr/0001-wp2-cms.md`. The owner authorized WP2 engineering and local commits. The WP3 gate remains closed.
+> Read the tracked `AGENTS.md`, the WP2 gate report at the end of this file, and `docs/adr/0001-wp2-cms.md`. WP2 engineering is complete and awaiting the owner's gate decision. WP3 remains closed.
 
 ---
 
-## 1. Status (WP2 checkpoint at end; following WP0 evidence is historical)
+## 1. Status (WP2 gate report at end; following WP0 evidence is historical)
 
-| Item | Value |
-|---|---|
-| Project | Sri Indu CSIT department website upgrade |
-| Master instruction document | Tracked repository AGENTS.md |
-| Active work package | WP2 foundation and spike |
-| WP0 status | **COMPLETE (read-only audit + docs), awaiting owner gate approval** |
-| WP1 status | **NOT STARTED — approval required** |
-| WP2 status | **In progress. Current checkpoint at end of file.** |
-| Application code | Legacy site in legacy/. WP2 source in src/. |
-| Production deployment by this work | **None** |
-| Branch | `upgrade/v2` |
-| Base HEAD | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`) |
-| Local `main` | `759c167` |
-| `origin/main` | `d5898de` |
-| Working tree | Use `git status -sb` for the current checkout. |
-| WP0 audit commit | `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`) |
-| Status/handover commits | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (commit record) |
-| Latest WP0 content commit | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1` (`docs: correct WP0 LFS counts and record master-doc location`) |
-| Current HEAD | The commit containing this status update; run `git rev-parse HEAD` |
-| Push status | **Not pushed** |
+| Item                               | Value                                                                                                                   |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Project                            | Sri Indu CSIT department website upgrade                                                                                |
+| Master instruction document        | Tracked repository AGENTS.md                                                                                            |
+| Active work package                | WP2 gate review (WP3 blocked)                                                                                           |
+| WP0 status                         | **COMPLETE and accepted**                                                                                               |
+| WP1 status                         | **SKIPPED by owner for this pass**                                                                                      |
+| WP2 status                         | **COMPLETE as an engineering spike; awaiting owner gate approval**                                                      |
+| Application code                   | WP2 app in `src/`; original site and media preserved in `legacy/`                                                       |
+| Production deployment by this work | **None**                                                                                                                |
+| Branch                             | `upgrade/v2`                                                                                                            |
+| Base HEAD                          | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`)                                                         |
+| Local `main`                       | `759c167`                                                                                                               |
+| `origin/main`                      | `d5898de`                                                                                                               |
+| Working tree                       | Use `git status -sb` for the current checkout.                                                                          |
+| WP0 audit commit                   | `12be11b5f46f8bf5a7a0a0f6a1b5b3252dcb5e5e` (`docs(audit): record WP0 baseline, inventories and evidence`)               |
+| Status/handover commits            | `b8dc02e8e6397042b8f77c5a27989b27540a1251` (adds this file), `c88f033e0d239b39fb495ad791c40cbc5dc221ef` (commit record) |
+| Latest WP0 content commit          | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1` (`docs: correct WP0 LFS counts and record master-doc location`)              |
+| Current HEAD                       | The commit containing this status update; run `git rev-parse HEAD`                                                      |
+| Push status                        | **Not pushed**                                                                                                          |
 
 The WP0 measurements describe the legacy deployment. WP2 browser and migration results are recorded below.
 
@@ -36,14 +36,14 @@ The WP0 measurements describe the legacy deployment. WP2 browser and migration r
 
 ## 2. Work-package board
 
-| Package | State | Notes |
-|---|---|---|
-| WP0 — Baseline & Safety Audit | **COMPLETE** | Read-only audit, inventories, evidence, baseline report; docs commit pending |
-| WP1 — Approved hotfixes | **PENDING APPROVAL** | Scope must be confirmed by owner; no work started |
-| WP2 foundation and spike | IN PROGRESS | CMS and browser tests passed locally. Live storage, serverless preview and branch CI evidence remain open. |
-| WP3+ | NOT STARTED | Await WP2 verification and owner approval. |
+| Package                       | State                     | Notes                                                                                                                                    |
+| ----------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| WP0 — Baseline & Safety Audit | **COMPLETE**              | Read-only audit, inventories, evidence and baseline report accepted by the owner.                                                        |
+| WP1 — Approved hotfixes       | **SKIPPED**               | Owner directed this pass to WP2; no legacy hotfix was applied.                                                                           |
+| WP2 foundation and spike      | **COMPLETE, GATE CLOSED** | CMS, roles, workflow, media and public pages pass locally. Live provider storage, hosted CI and owner architecture approval remain open. |
+| WP3+                          | NOT STARTED               | Await the WP2 gate decision and owner approval.                                                                                          |
 
-Sections 3?17 preserve the original WP0 handoff. The dated WP2 entries supersede its approval and implementation status.
+Sections 3-17 preserve the original WP0 handoff. The dated WP2 entries supersede its approval and implementation status.
 
 ---
 
@@ -110,54 +110,54 @@ Sections 3?17 preserve the original WP0 handoff. The dated WP2 entries supersede
 
 ## 5. Pending work
 
-| Task | Status | Gate |
-|---|---|---|
-| Owner review of WP0 report | Pending | Owner |
-| WP1 scope approval | Pending | Owner |
-| WP2 scope approval | Pending | Owner |
-| WP1 implementation | Not started | After WP1 approval |
-| WP2 implementation | Not started | After WP2 approval |
-| Deploy of any fix | Not started | Separate explicit deploy approval |
-| Content corrections (email, stats, accreditation, links) | Not started | Owner source data |
-| Canonical/domain decision | Not started | Owner |
-| LFS/quota review | Not started | Owner account access |
-| Key-rotation decision | Not started | Owner |
+| Task                                                     | Status      | Gate                              |
+| -------------------------------------------------------- | ----------- | --------------------------------- |
+| Owner review of WP0 report                               | Pending     | Owner                             |
+| WP1 scope approval                                       | Pending     | Owner                             |
+| WP2 scope approval                                       | Pending     | Owner                             |
+| WP1 implementation                                       | Not started | After WP1 approval                |
+| WP2 implementation                                       | Not started | After WP2 approval                |
+| Deploy of any fix                                        | Not started | Separate explicit deploy approval |
+| Content corrections (email, stats, accreditation, links) | Not started | Owner source data                 |
+| Canonical/domain decision                                | Not started | Owner                             |
+| LFS/quota review                                         | Not started | Owner account access              |
+| Key-rotation decision                                    | Not started | Owner                             |
 
 ---
 
 ## 6. Blocked items
 
-| Item | Why blocked | What is needed |
-|---|---|---|
-| Vercel project settings (LFS toggle, env vars, plan, Git integration, domain) | No `vercel` CLI, `VERCEL_TOKEN`, or project link | Owner access or exported settings |
-| GitHub LFS storage/bandwidth usage | No `gh` CLI or authenticated GitHub API token | Owner access or billing export |
-| TokenRouter key rotation status | Cannot inspect Vercel env or prior sharing | Owner confirmation; rotate only with approval |
-| CrUX/field performance and INP | PageSpeed Insights API returned HTTP 429; no CrUX API key | API key/quota or owner-provided field data |
-| Manual keyboard pass | Requires a human | Scheduled manual test |
-| Screen-reader pass | Requires NVDA/JAWS/VoiceOver | Scheduled manual test |
-| Valid IGRIS completion call | Deliberately not run to avoid spend/abuse | Owner authorization and a spend cap |
-| Load/abuse testing | Not authorized | Owner authorization and safe environment |
-| Full secret scanner (gitleaks/trufflehog) | Not installed | Tool installation/approval |
-| Dependency vulnerability audit | No `package.json`/lockfile in this app | Dependency inventory/decision |
-| Content/source verification | No source documents in repo | Owner-supplied accreditation, placement, faculty, and contact sources |
+| Item                                                                          | Why blocked                                               | What is needed                                                        |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
+| Vercel project settings (LFS toggle, env vars, plan, Git integration, domain) | No `vercel` CLI, `VERCEL_TOKEN`, or project link          | Owner access or exported settings                                     |
+| GitHub LFS storage/bandwidth usage                                            | No `gh` CLI or authenticated GitHub API token             | Owner access or billing export                                        |
+| TokenRouter key rotation status                                               | Cannot inspect Vercel env or prior sharing                | Owner confirmation; rotate only with approval                         |
+| CrUX/field performance and INP                                                | PageSpeed Insights API returned HTTP 429; no CrUX API key | API key/quota or owner-provided field data                            |
+| Manual keyboard pass                                                          | Requires a human                                          | Scheduled manual test                                                 |
+| Screen-reader pass                                                            | Requires NVDA/JAWS/VoiceOver                              | Scheduled manual test                                                 |
+| Valid IGRIS completion call                                                   | Deliberately not run to avoid spend/abuse                 | Owner authorization and a spend cap                                   |
+| Load/abuse testing                                                            | Not authorized                                            | Owner authorization and safe environment                              |
+| Full secret scanner (gitleaks/trufflehog)                                     | Not installed                                             | Tool installation/approval                                            |
+| Dependency vulnerability audit                                                | No `package.json`/lockfile in this app                    | Dependency inventory/decision                                         |
+| Content/source verification                                                   | No source documents in repo                               | Owner-supplied accreditation, placement, faculty, and contact sources |
 
 ---
 
 ## 7. Git state
 
-| Item | Value |
-|---|---|
-| Branch | `upgrade/v2` |
-| Base commit | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` |
-| Base commit subject | `Update README.md` |
-| `main` (local) | `759c167` |
-| `origin/main` | `d5898de` |
-| Remote | `https://github.com/PalliGopi-GIT/Sriindu-csit.git` (public) |
-| Tracking/push | `upgrade/v2` is local and **not pushed** |
-| Latest WP0 content commit | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1` |
-| Worktree at last update | Clean before this status update; tracked application files unchanged |
-| App-file diff vs base | **None** |
-| Deletions | **None** |
+| Item                      | Value                                                                |
+| ------------------------- | -------------------------------------------------------------------- |
+| Branch                    | `upgrade/v2`                                                         |
+| Base commit               | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31`                           |
+| Base commit subject       | `Update README.md`                                                   |
+| `main` (local)            | `759c167`                                                            |
+| `origin/main`             | `d5898de`                                                            |
+| Remote                    | `https://github.com/PalliGopi-GIT/Sriindu-csit.git` (public)         |
+| Tracking/push             | `upgrade/v2` is local and **not pushed**                             |
+| Latest WP0 content commit | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1`                           |
+| Worktree at last update   | Clean before this status update; tracked application files unchanged |
+| App-file diff vs base     | **None**                                                             |
+| Deletions                 | **None**                                                             |
 
 **Important:** do not run `git reset --hard`, `git clean -fdx`, `git push --force`, LFS purge, or media deletion. Confirm `git status` and `git log` before any operation.
 
@@ -167,37 +167,37 @@ Sections 3?17 preserve the original WP0 handoff. The dated WP2 entries supersede
 
 ### 8.1 Created — audit report and inventories
 
-| Path | Reason |
-|---|---|
-| `docs/audit/baseline.md` | WP0 report: statuses, findings, before-score, gate |
-| `docs/audit/media-inventory.csv` | 70-file media inventory with bytes/SHA-256/LFS OID/MIME/dimensions |
-| `docs/audit/content-inventory.md` | All 15 views, content blocks, links, faculty, stats, media |
-| `PROJECT_STATUS.md` | Persistent cross-session status/handover record |
+| Path                              | Reason                                                             |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `docs/audit/baseline.md`          | WP0 report: statuses, findings, before-score, gate                 |
+| `docs/audit/media-inventory.csv`  | 70-file media inventory with bytes/SHA-256/LFS OID/MIME/dimensions |
+| `docs/audit/content-inventory.md` | All 15 views, content blocks, links, faculty, stats, media         |
+| `PROJECT_STATUS.md`               | Persistent cross-session status/handover record                    |
 
 ### 8.2 Created — evidence
 
-| Path | Reason |
-|---|---|
-| `docs/audit/evidence/README.md` | Methods, environment, reproduction, limitations |
-| `docs/audit/evidence/lighthouse-summary.json` | Six-run scores, metrics, LCP elements, failing audits |
-| `docs/audit/evidence/lighthouse/mobile-1.json.gz` … `mobile-3.json.gz` | Full mobile Lighthouse reports |
-| `docs/audit/evidence/lighthouse/desktop-1.json.gz` … `desktop-3.json.gz` | Full desktop Lighthouse reports |
-| `docs/audit/evidence/har/home-mobile-4mbps.har.gz` | Compact mobile HAR (no bodies) |
-| `docs/audit/evidence/har/home-mobile-4mbps-headers.json` | Per-request status/MIME/header/timing snapshot |
-| `docs/audit/evidence/har/home-desktop-unthrottled.har.gz` | Compact desktop HAR (no bodies) |
-| `docs/audit/evidence/har/home-desktop-unthrottled-headers.json` | Per-request status/MIME/header/timing snapshot |
-| `docs/audit/evidence/axe-results.json` | axe WCAG results for all views/routes |
-| `docs/audit/evidence/http-checks.json` | 19 live route/header/API probes |
-| `docs/audit/evidence/live-assets-head.json` | 70 HEAD checks with live byte lengths |
-| `docs/audit/evidence/live-identity.json` | Local/live hashes for HTML/CSS/JS |
-| `docs/audit/evidence/local-reference-check.json` | Local refs, orphans, missing files |
-| `docs/audit/evidence/route-checks.json` | 16 route renders, active page, titles, warnings |
-| `docs/audit/evidence/external-links.json` | 33 external URLs and statuses |
-| `docs/audit/evidence/video-prefetch.json` | CDP-measured pre-click video bytes |
-| `docs/audit/evidence/secret-scan.json` | History/worktree regex scan result (no values recorded) |
-| `docs/audit/evidence/git-lfs-fsck.txt` | LFS fsck and object-size output |
-| `docs/audit/evidence/screenshots/home-mobile-4mbps.jpg` | Mobile viewport evidence |
-| `docs/audit/evidence/screenshots/home-desktop-1440.jpg` | Desktop viewport evidence |
+| Path                                                                     | Reason                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `docs/audit/evidence/README.md`                                          | Methods, environment, reproduction, limitations         |
+| `docs/audit/evidence/lighthouse-summary.json`                            | Six-run scores, metrics, LCP elements, failing audits   |
+| `docs/audit/evidence/lighthouse/mobile-1.json.gz` … `mobile-3.json.gz`   | Full mobile Lighthouse reports                          |
+| `docs/audit/evidence/lighthouse/desktop-1.json.gz` … `desktop-3.json.gz` | Full desktop Lighthouse reports                         |
+| `docs/audit/evidence/har/home-mobile-4mbps.har.gz`                       | Compact mobile HAR (no bodies)                          |
+| `docs/audit/evidence/har/home-mobile-4mbps-headers.json`                 | Per-request status/MIME/header/timing snapshot          |
+| `docs/audit/evidence/har/home-desktop-unthrottled.har.gz`                | Compact desktop HAR (no bodies)                         |
+| `docs/audit/evidence/har/home-desktop-unthrottled-headers.json`          | Per-request status/MIME/header/timing snapshot          |
+| `docs/audit/evidence/axe-results.json`                                   | axe WCAG results for all views/routes                   |
+| `docs/audit/evidence/http-checks.json`                                   | 19 live route/header/API probes                         |
+| `docs/audit/evidence/live-assets-head.json`                              | 70 HEAD checks with live byte lengths                   |
+| `docs/audit/evidence/live-identity.json`                                 | Local/live hashes for HTML/CSS/JS                       |
+| `docs/audit/evidence/local-reference-check.json`                         | Local refs, orphans, missing files                      |
+| `docs/audit/evidence/route-checks.json`                                  | 16 route renders, active page, titles, warnings         |
+| `docs/audit/evidence/external-links.json`                                | 33 external URLs and statuses                           |
+| `docs/audit/evidence/video-prefetch.json`                                | CDP-measured pre-click video bytes                      |
+| `docs/audit/evidence/secret-scan.json`                                   | History/worktree regex scan result (no values recorded) |
+| `docs/audit/evidence/git-lfs-fsck.txt`                                   | LFS fsck and object-size output                         |
+| `docs/audit/evidence/screenshots/home-mobile-4mbps.jpg`                  | Mobile viewport evidence                                |
+| `docs/audit/evidence/screenshots/home-desktop-1440.jpg`                  | Desktop viewport evidence                               |
 
 ### 8.3 Modified
 
@@ -318,44 +318,44 @@ Sections 3?17 preserve the original WP0 handoff. The dated WP2 entries supersede
 
 ## 11. Test results
 
-| Check | Result | Evidence / note |
-|---|---|---|
-| Repository clean at start | **PASSED** | Clean on `main` at `759c167`; no user work overwritten |
-| Non-`main` branch used | **PASSED** | `upgrade/v2` at `d5898de` |
-| No application changes | **PASSED** | Only `docs/` + this file added |
-| No deploy/domain/billing/history/LFS changes | **PASSED** | No destructive or production action |
-| Live HTML/CSS/JS identity | **PASSED** | `live-identity.json`; normalized hashes equal |
-| LFS integrity | **PASSED** | `git-lfs-fsck.txt`; 70/70 application OIDs match; 72 LFS entries incl. 2 docs screenshots |
-| Live media delivery | **PASSED** | `live-assets-head.json`; 70/70 200 + exact length |
-| Route rendering | **PASSED** | `route-checks.json`; 15/15 expected, 1 documented fallback |
-| Media inventory | **PASSED** | `media-inventory.csv`; 70 rows |
-| Content inventory | **PASSED** | `content-inventory.md`; 15 views |
-| Local reference integrity | **PASSED** | 67 refs resolved; 5 orphans listed |
-| Lighthouse mobile performance | **FAILED** | 71 vs ≥90 target |
-| Lighthouse desktop performance | **FAILED (reference)** | 77; master sets a mobile ≥90 target only, desktop measured for comparison |
-| Lighthouse accessibility | **FAILED** | 93/94 vs ≥95 target |
-| Lighthouse SEO score (mobile target ≥90) | **PASSED** | Median 100; the audit is shallow and does not prove structural SEO |
-| Structural SEO requirements | **FAILED** | Canonical/routes/robots/sitemap/OG targets fail despite the score |
-| axe WCAG scan | **FAILED** | 20 nodes across real views |
-| Security headers | **FAILED** | HSTS only |
-| AI endpoint protection | **FAILED** | No rate/origin/cap/timeout |
-| Canonical/OG/JSON-LD/robots/sitemap | **FAILED** | Wrong origin, 404 image targets, missing files |
-| External link health | **FAILED** | 13/33 404 |
-| Video pre-click prefetch | **FAILED** | 3 × 206, 623,957 B before click |
-| Key exposure in repo | **PASSED (limited)** | 0 regex matches; not a full scanner |
-| Media EXIF/privacy | **FAILED** | 25 EXIF; 1 GPS |
-| GIF-as-JPG MIME mismatch | **FAILED** | `Assets/Faculty/Chairman.jpg` |
-| Content/source verification | **FAILED** | No source documents; claims unverified |
-| Manual keyboard pass | **NOT RUN** | Human required |
-| Screen-reader pass | **NOT RUN** | Human required |
-| CrUX/field data + INP | **NOT RUN** | PSI 429; no key |
-| Valid IGRIS completion | **NOT RUN** | Avoided spend/abuse |
-| Load/abuse testing | **NOT RUN** | Not authorized |
-| Full secret scanner | **NOT RUN** | gitleaks/trufflehog unavailable |
-| Dependency vulnerability audit | **NOT RUN** | No dependency tree |
-| Vercel project settings | **BLOCKED** | No CLI/token/project link |
-| GitHub LFS usage/bandwidth | **BLOCKED** | No `gh`/token |
-| TokenRouter rotation status | **BLOCKED** | No Vercel/provider access |
+| Check                                        | Result                 | Evidence / note                                                                           |
+| -------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------- |
+| Repository clean at start                    | **PASSED**             | Clean on `main` at `759c167`; no user work overwritten                                    |
+| Non-`main` branch used                       | **PASSED**             | `upgrade/v2` at `d5898de`                                                                 |
+| No application changes                       | **PASSED**             | Only `docs/` + this file added                                                            |
+| No deploy/domain/billing/history/LFS changes | **PASSED**             | No destructive or production action                                                       |
+| Live HTML/CSS/JS identity                    | **PASSED**             | `live-identity.json`; normalized hashes equal                                             |
+| LFS integrity                                | **PASSED**             | `git-lfs-fsck.txt`; 70/70 application OIDs match; 72 LFS entries incl. 2 docs screenshots |
+| Live media delivery                          | **PASSED**             | `live-assets-head.json`; 70/70 200 + exact length                                         |
+| Route rendering                              | **PASSED**             | `route-checks.json`; 15/15 expected, 1 documented fallback                                |
+| Media inventory                              | **PASSED**             | `media-inventory.csv`; 70 rows                                                            |
+| Content inventory                            | **PASSED**             | `content-inventory.md`; 15 views                                                          |
+| Local reference integrity                    | **PASSED**             | 67 refs resolved; 5 orphans listed                                                        |
+| Lighthouse mobile performance                | **FAILED**             | 71 vs ≥90 target                                                                          |
+| Lighthouse desktop performance               | **FAILED (reference)** | 77; master sets a mobile ≥90 target only, desktop measured for comparison                 |
+| Lighthouse accessibility                     | **FAILED**             | 93/94 vs ≥95 target                                                                       |
+| Lighthouse SEO score (mobile target ≥90)     | **PASSED**             | Median 100; the audit is shallow and does not prove structural SEO                        |
+| Structural SEO requirements                  | **FAILED**             | Canonical/routes/robots/sitemap/OG targets fail despite the score                         |
+| axe WCAG scan                                | **FAILED**             | 20 nodes across real views                                                                |
+| Security headers                             | **FAILED**             | HSTS only                                                                                 |
+| AI endpoint protection                       | **FAILED**             | No rate/origin/cap/timeout                                                                |
+| Canonical/OG/JSON-LD/robots/sitemap          | **FAILED**             | Wrong origin, 404 image targets, missing files                                            |
+| External link health                         | **FAILED**             | 13/33 404                                                                                 |
+| Video pre-click prefetch                     | **FAILED**             | 3 × 206, 623,957 B before click                                                           |
+| Key exposure in repo                         | **PASSED (limited)**   | 0 regex matches; not a full scanner                                                       |
+| Media EXIF/privacy                           | **FAILED**             | 25 EXIF; 1 GPS                                                                            |
+| GIF-as-JPG MIME mismatch                     | **FAILED**             | `Assets/Faculty/Chairman.jpg`                                                             |
+| Content/source verification                  | **FAILED**             | No source documents; claims unverified                                                    |
+| Manual keyboard pass                         | **NOT RUN**            | Human required                                                                            |
+| Screen-reader pass                           | **NOT RUN**            | Human required                                                                            |
+| CrUX/field data + INP                        | **NOT RUN**            | PSI 429; no key                                                                           |
+| Valid IGRIS completion                       | **NOT RUN**            | Avoided spend/abuse                                                                       |
+| Load/abuse testing                           | **NOT RUN**            | Not authorized                                                                            |
+| Full secret scanner                          | **NOT RUN**            | gitleaks/trufflehog unavailable                                                           |
+| Dependency vulnerability audit               | **NOT RUN**            | No dependency tree                                                                        |
+| Vercel project settings                      | **BLOCKED**            | No CLI/token/project link                                                                 |
+| GitHub LFS usage/bandwidth                   | **BLOCKED**            | No `gh`/token                                                                             |
+| TokenRouter rotation status                  | **BLOCKED**            | No Vercel/provider access                                                                 |
 
 ---
 
@@ -411,26 +411,26 @@ Use this exact structure at every gate. Do not claim a plan or schema as impleme
 
 ## 13. Evidence index
 
-| Evidence | Path |
-|---|---|
-| WP0 report | `docs/audit/baseline.md` |
-| Media inventory | `docs/audit/media-inventory.csv` |
-| Content inventory | `docs/audit/content-inventory.md` |
-| Methods/limitations | `docs/audit/evidence/README.md` |
-| Lighthouse summary | `docs/audit/evidence/lighthouse-summary.json` |
-| Full Lighthouse reports | `docs/audit/evidence/lighthouse/*.json.gz` |
-| HAR + headers | `docs/audit/evidence/har/` |
-| axe results | `docs/audit/evidence/axe-results.json` |
-| HTTP probes | `docs/audit/evidence/http-checks.json` |
-| Live media HEAD checks | `docs/audit/evidence/live-assets-head.json` |
-| Live/local identity | `docs/audit/evidence/live-identity.json` |
-| Local reference check | `docs/audit/evidence/local-reference-check.json` |
-| Route checks | `docs/audit/evidence/route-checks.json` |
-| External link statuses | `docs/audit/evidence/external-links.json` |
-| Video prefetch bytes | `docs/audit/evidence/video-prefetch.json` |
-| Secret scan | `docs/audit/evidence/secret-scan.json` |
-| LFS fsck | `docs/audit/evidence/git-lfs-fsck.txt` |
-| Screenshots | `docs/audit/evidence/screenshots/` |
+| Evidence                | Path                                             |
+| ----------------------- | ------------------------------------------------ |
+| WP0 report              | `docs/audit/baseline.md`                         |
+| Media inventory         | `docs/audit/media-inventory.csv`                 |
+| Content inventory       | `docs/audit/content-inventory.md`                |
+| Methods/limitations     | `docs/audit/evidence/README.md`                  |
+| Lighthouse summary      | `docs/audit/evidence/lighthouse-summary.json`    |
+| Full Lighthouse reports | `docs/audit/evidence/lighthouse/*.json.gz`       |
+| HAR + headers           | `docs/audit/evidence/har/`                       |
+| axe results             | `docs/audit/evidence/axe-results.json`           |
+| HTTP probes             | `docs/audit/evidence/http-checks.json`           |
+| Live media HEAD checks  | `docs/audit/evidence/live-assets-head.json`      |
+| Live/local identity     | `docs/audit/evidence/live-identity.json`         |
+| Local reference check   | `docs/audit/evidence/local-reference-check.json` |
+| Route checks            | `docs/audit/evidence/route-checks.json`          |
+| External link statuses  | `docs/audit/evidence/external-links.json`        |
+| Video prefetch bytes    | `docs/audit/evidence/video-prefetch.json`        |
+| Secret scan             | `docs/audit/evidence/secret-scan.json`           |
+| LFS fsck                | `docs/audit/evidence/git-lfs-fsck.txt`           |
+| Screenshots             | `docs/audit/evidence/screenshots/`               |
 
 ---
 
@@ -438,20 +438,20 @@ Use this exact structure at every gate. Do not claim a plan or schema as impleme
 
 The master instructions use qualitative grades, not an invented composite. Baseline dimension grades:
 
-| Dimension | Grade | Basis |
-|---|---|---|
-| Design | **Good** | Coherent tokens, spacing, typography, responsive cards |
-| Content coverage | **Good** | 15 views, 11 staff, 70 media files, 62 notes links |
-| Chat code quality | **Good** | Server-side key, escaping, friendly errors, length limit; duplicated handlers, no grounding |
-| Performance | **Poor** | Mobile 71; LCP 17.19 s; 7.58 MB initial; 2.70 MB hero |
-| Architecture | **Poor** | 108 KB single HTML; hash router; no build/routes/database/CMS |
-| Content management | **Poor** | Hardcoded content; deploy-only publishing; duplicated stats/links |
-| SEO | **Weak** | Canonical other origin; routes/robots/sitemap 404; broken OG/JSON-LD images |
-| Backend protection | **Weak** | No rate limit/origin/cap/timeout |
-| Maintainability | **Poor** | No package.json/lint/types/tests/CI; 66 inline onclick |
-| Accessibility | **Weak** | 93/94; 20 axe nodes; no main/skip; 2 H1s; no reduced motion; no captions |
-| Security headers | **Weak** | HSTS only; wildcard CORS on static HTML |
-| Media/repo hygiene | **Poor** | 51.42 MiB LFS; 27.28 MB video; 5 orphans; GPS EXIF; GIF-as-JPG |
+| Dimension          | Grade    | Basis                                                                                       |
+| ------------------ | -------- | ------------------------------------------------------------------------------------------- |
+| Design             | **Good** | Coherent tokens, spacing, typography, responsive cards                                      |
+| Content coverage   | **Good** | 15 views, 11 staff, 70 media files, 62 notes links                                          |
+| Chat code quality  | **Good** | Server-side key, escaping, friendly errors, length limit; duplicated handlers, no grounding |
+| Performance        | **Poor** | Mobile 71; LCP 17.19 s; 7.58 MB initial; 2.70 MB hero                                       |
+| Architecture       | **Poor** | 108 KB single HTML; hash router; no build/routes/database/CMS                               |
+| Content management | **Poor** | Hardcoded content; deploy-only publishing; duplicated stats/links                           |
+| SEO                | **Weak** | Canonical other origin; routes/robots/sitemap 404; broken OG/JSON-LD images                 |
+| Backend protection | **Weak** | No rate limit/origin/cap/timeout                                                            |
+| Maintainability    | **Poor** | No package.json/lint/types/tests/CI; 66 inline onclick                                      |
+| Accessibility      | **Weak** | 93/94; 20 axe nodes; no main/skip; 2 H1s; no reduced motion; no captions                    |
+| Security headers   | **Weak** | HSTS only; wildcard CORS on static HTML                                                     |
+| Media/repo hygiene | **Poor** | 51.42 MiB LFS; 27.28 MB video; 5 orphans; GPS EXIF; GIF-as-JPG                              |
 
 **One-line baseline:** a complete, visually credible legacy site with good content coverage and chat code, held back by multi-megabyte media, a monolithic hash-routed architecture, weak SEO/security headers, unprotected AI endpoints, and accessibility gaps.
 
@@ -502,19 +502,19 @@ The master instructions use qualitative grades, not an invented composite. Basel
 
 ## 16. Pending owner approvals
 
-| # | Approval needed | Why |
-|---:|---|---|
-| 1 | Accept WP0 and authorize WP1/WP2 | Gate before any implementation |
-| 2 | Canonical/public domain decision | Determines canonical, OG, robots, indexing |
-| 3 | Deploy authorization for any fix | WP0 did not deploy and must not imply deploy approval |
-| 4 | TokenRouter key rotation (or confirmation no rotation needed) | Exposure status cannot be verified |
-| 5 | Vercel LFS setting + GitHub LFS quota check | Delivery works, but quota/future builds unverified |
-| 6 | Source documents for accreditation/placements/faculty/contact | All numeric and status claims are unverified |
-| 7 | Media consent/privacy decision (incl. GPS EXIF) | Staff/student photos and event videos are public |
-| 8 | Research & Publications page: build or remove | Current nav lands on Home |
-| 9 | Blogspot/Drive/Photos ownership and permission | 12 Blogspot links dead; destinations duplicated |
-| 10 | AI usage/spend limits and abuse policy | No server-side spend cap |
-| 11 | Place the master `AGENTS.md` in the repo or confirm its canonical location | Current copy is external at `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md` |
+|   # | Approval needed                                                            | Why                                                                         |
+| --: | -------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+|   1 | Accept WP0 and authorize WP1/WP2                                           | Gate before any implementation                                              |
+|   2 | Canonical/public domain decision                                           | Determines canonical, OG, robots, indexing                                  |
+|   3 | Deploy authorization for any fix                                           | WP0 did not deploy and must not imply deploy approval                       |
+|   4 | TokenRouter key rotation (or confirmation no rotation needed)              | Exposure status cannot be verified                                          |
+|   5 | Vercel LFS setting + GitHub LFS quota check                                | Delivery works, but quota/future builds unverified                          |
+|   6 | Source documents for accreditation/placements/faculty/contact              | All numeric and status claims are unverified                                |
+|   7 | Media consent/privacy decision (incl. GPS EXIF)                            | Staff/student photos and event videos are public                            |
+|   8 | Research & Publications page: build or remove                              | Current nav lands on Home                                                   |
+|   9 | Blogspot/Drive/Photos ownership and permission                             | 12 Blogspot links dead; destinations duplicated                             |
+|  10 | AI usage/spend limits and abuse policy                                     | No server-side spend cap                                                    |
+|  11 | Place the master `AGENTS.md` in the repo or confirm its canonical location | Current copy is external at `C:\Users\palli\OneDrive\Desktop\AGENTS (1).md` |
 
 ---
 
@@ -577,3 +577,113 @@ S3-enabled build PASSED. Emulator test uploaded bytes and denied anonymous acces
 PASSED on Node 22.23.5: storage-enabled Next production build, schema verifier including both media columns, and scripts/verify-storage.mjs using the actual Payload adapter against a loopback S3rver bucket. Anonymous read denied; authorized download got a 60-second signed redirect with private/no-store; exported and published bytes matched the upload SHA-256. Live Neon bucket enforcement, CDN, actual expiry and provider quotas remain BLOCKED on project claim. The emulator check did not wait for expiry.
 
 Fresh-chain verification PASSED on Node 22.23.5 in wp2_replay_1796406306637: applied both migrations from empty, reran with no pending work, verified the schema, seeded synthetic data, ran all five Vitest files (32/32 passed). Existing database upgrade was verified separately. No reset or deletion of preexisting data.
+
+## WP2 gate report (5 December 2026)
+
+### Work package / branch / commit(s)
+
+- **Work package:** WP2 foundation, CMS/auth/storage spike.
+- **Branch:** `upgrade/v2`; WP2 implementation HEAD `b642d5b` (`Keep media storage schema consistent and verify signed S3 delivery`). Gate preparation is `deda354` (formatting, audit overrides and CI guards); this report follows it.
+- **Environment:** Node 22.23.5, npm 10.9.8, Next.js 16.5.0, Payload 3.94.2, PostgreSQL 17.12 (temporary Claimable Neon project), Windows local production build.
+- **Production changes:** none. No push, deployment, domain, billing or LFS/history operation was performed.
+- **Secrets:** no credential value was printed, committed or included in evidence. Local `.env`/`.env.local` remain ignored.
+
+### Implemented (with paths)
+
+- Next.js App Router, strict TypeScript, Tailwind CSS 4, ESLint, Prettier, Vitest, Playwright and Lighthouse CI: `package.json`, `tsconfig.json`, `next.config.ts`, `vitest.config.ts`, `playwright.config.ts`, `lighthouserc.json`.
+- Embedded Payload CMS with Neon PostgreSQL, versioned migrations and an S3-compatible adapter: `src/payload.config.ts`, `db/migrations/`, `src/collections/`.
+- Roles and server-side access: `admin`, `publisher`, `editor`, `faculty`; invite-only accounts; disabled-account denial; scoped editor/faculty access: `src/access/index.ts`, `src/lib/roles.ts`, `src/collections/Users.ts`.
+- Draft/review/publish/archive/rejected workflow, published-revision retention, faculty verification gate and append-only audit log: `src/payload/hooks/enforceWorkflow.ts`, `src/payload/hooks/auditWorkflowChange.ts`, `src/collections/Announcements.ts`, `src/collections/Faculty.ts`, `src/collections/Events.ts`, `src/collections/AuditLogs.ts`.
+- Media contract: 5 MB limit, MIME allowlist, UUID object names, SHA-256, alt text, consent/visibility approval, variants, signed staff downloads and referenced-media delete guard: `src/collections/Media.ts`, `src/payload/hooks/preventReferencedMediaDelete.ts`.
+- Public server-rendered pages with published-only projections: `src/app/(public)/`, `src/server/content.ts`.
+- Preview indexing control and security headers: `src/app/robots.ts`, `src/app/sitemap.ts`, `next.config.ts`, `.env.example`.
+- Synthetic seed and operational scripts: `db/seeds/seed.ts`, `scripts/`.
+- Verification suites and CI: `tests/`, `.github/workflows/wp2.yml`.
+- Decision and architecture records: `docs/adr/0001-wp2-cms.md`, `docs/architecture/overview.md`.
+
+### Checks run
+
+| Check                          | Result                         | Evidence                                                                                                                     |
+| ------------------------------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Supported runtime              | PASSED                         | Node 22.23.5 used for the final suite                                                                                        |
+| ESLint                         | PASSED                         | `npm run lint`                                                                                                               |
+| Prettier                       | PASSED                         | `npm run format:check`; `AGENTS.md` and `docs/audit/` excluded to preserve byte-for-byte master/evidence files               |
+| TypeScript                     | PASSED                         | `npm run typecheck`                                                                                                          |
+| Unit tests                     | PASSED                         | 21/21                                                                                                                        |
+| Integration tests              | PASSED                         | 11/11; roles, drafts, approval, archive/restore, private media, delete guard, audit, disabled accounts                       |
+| Production build               | PASSED                         | `npm run build`; 8 pages generated, content routes dynamic                                                                   |
+| Browser suite                  | PASSED                         | Playwright 12/12 in 27.7 s                                                                                                   |
+| Accessibility scans            | PASSED                         | axe: home, announcements, faculty, contact; no serious/critical violations                                                   |
+| Link check                     | PASSED                         | 28 links checked, 0 broken                                                                                                   |
+| Lighthouse CI                  | PASSED WITH WARNING            | Accessibility 1.00; home performance 0.89 warning, announcements 0.95                                                        |
+| Database connectivity          | PASSED                         | Pooled and direct Neon connections; PostgreSQL 17.12; 19 public tables                                                       |
+| Schema verification            | PASSED                         | Both migrations applied; media storage fields present; 11 required tables                                                    |
+| Fresh migration replay         | PASSED                         | Both migrations from empty, rerun with no pending work, seeded and 32/32 Vitest at `b642d5b`                                 |
+| S3 adapter (loopback emulator) | PASSED                         | Private upload, anonymous denial, 60-second signed redirect, SHA-256 match, public download after approval; run at `b642d5b` |
+| Live Neon object storage       | BLOCKED                        | `storage requires a claimed project`; owner claim required                                                                   |
+| Serverless preview runtime     | NOT RUN                        | No isolated WP2 Vercel target identified; production project untouched                                                       |
+| Hosted GitHub Actions          | NOT RUN                        | `upgrade/v2` is local and unpushed; every workflow step was reproduced locally                                               |
+| Dependency audit               | PASSED WITH ACCEPTED MODERATES | 0 critical/high; 5 moderate runtime, 7 moderate full; no compatible fix for the remaining chains                             |
+
+### Measured numbers (local synthetic build, not like-for-like with WP0)
+
+| Route            | Performance | Accessibility |     LCP | CLS |  Transfer | Requests |
+| ---------------- | ----------: | ------------: | ------: | --: | --------: | -------: |
+| `/`              |        0.89 |          1.00 | 0.799 s |   0 | 170,211 B |       19 |
+| `/announcements` |        0.95 |          1.00 | 2.213 s |   0 | 183,301 B |       27 |
+
+Lighthouse CI 0.16.1 / Lighthouse 13.6.0, one local Chromium run per route, production build, synthetic data, no extra network/CPU throttling. SEO is 0.63 on both routes because preview indexing is deliberately disabled. These numbers are **not** comparable to the WP0 live mobile baseline (Lighthouse 71, LCP 17.19 s, 7.58 MB, 40 requests); different content, routes, network and tooling conditions apply.
+
+### WP2 spike criteria
+
+| Criterion                                         | Status  | Evidence                                                       |
+| ------------------------------------------------- | ------- | -------------------------------------------------------------- |
+| Faculty record with photo                         | PASSED  | Seed fixture; E2E portrait loads                               |
+| Announcement draft and publisher approval         | PASSED  | Integration and E2E                                            |
+| Event album with multiple media items             | PASSED  | Seeded event; E2E verifies both images                         |
+| Editor cannot publish                             | PASSED  | Integration test                                               |
+| Publisher can approve and publish                 | PASSED  | Integration and E2E                                            |
+| Public page updates after publish without a build | PASSED  | E2E publish/archive flow                                       |
+| Draft inaccessible publicly                       | PASSED  | Page 404 and REST draft denial                                 |
+| Archive and restore                               | PASSED  | Integration test                                               |
+| Reproducible migration                            | PASSED  | Fresh-chain replay and final schema verification               |
+| Pooled Neon connection in serverless runtime      | PARTIAL | Pooled connectivity PASSED; actual serverless preview NOT RUN  |
+| Storage adapter works                             | PARTIAL | Emulator PASSED; live provider, CDN, expiry and quotas BLOCKED |
+| Architecture decision record                      | PASSED  | ADR written; owner approval pending                            |
+| Green CI on branch                                | NOT RUN | Workflow committed; hosted run requires branch push            |
+
+### §9 acceptance workflows
+
+1. **Faculty self-edit to publisher approval:** PASSED in integration tests; public output remains unchanged until approval.
+2. **Coordinator event album:** PARTIAL. Event, cover and ordered gallery fields exist and multiple images load; the full ten-photo upload/caption/preview workflow belongs to WP4/WP5 and is not yet an E2E test.
+3. **Timetable PDF with regulation/semester/year/expiry:** NOT IMPLEMENTED. The media contract accepts PDFs, but the academic-documents collection and public resources route are WP3/WP4.
+4. **Unauthorized publish/draft/media attempts:** PASSED. Editor publication is rejected, anonymous drafts are denied, and private media is not publicly readable.
+5. **Archive/restore and referenced-media delete:** PASSED for the data layer. Cache, search and sitemap invalidation do not apply yet because those features are not implemented.
+
+### Decisions and assumptions
+
+- Payload 3.94.2 embedded in Next.js 16.5.0, with Neon PostgreSQL and versioned migrations. See `docs/adr/0001-wp2-cms.md`.
+- Private S3-compatible storage contract; local disk for development. Neon Object Storage is the first production candidate, R2 the owner-billing fallback. No provider is approved yet.
+- Media objects use opaque UUID names; original filenames remain metadata.
+- Preview indexing is off by default and requires `ALLOW_INDEXING=true` to enable.
+- Narrow overrides pin `dompurify` 3.5.1 and `happy-dom` 21.0.4 to clear high-severity advisories; the remaining moderate findings are recorded above.
+- The temporary Claimable Neon project expires `2026-12-06T16:16:36Z`. Development data is disposable; production Neon remains owner-gated.
+
+### Unfinished, risks and known limits
+
+- Hosted CI, an isolated serverless preview and live object-storage/CDN/expiry/quota checks are not done.
+- Staff recovery, MFA, transactional email, two institutional admins and least-privilege database roles are not configured.
+- CSP/HSTS, upload rate limiting, malware scanning and verified EXIF/GPS stripping remain open.
+- No caching or `revalidatePath`; public pages are dynamic. The home performance score is a 0.89 warning.
+- Public route parity, real content/media migration, search, gallery/events pages, placements and IGRIS are later work packages.
+- The remaining dependency moderates trace to the Payload PostgreSQL migration tooling and the dev-only link checker; npm reports no compatible fix.
+
+### Needs owner approval before continuing
+
+1. **Approve the CMS/auth/storage direction** in `docs/adr/0001-wp2-cms.md`.
+2. **Claim the Neon project or provide account access** for live object storage, signed-URL expiry, CDN and quota checks; alternatively approve R2 and its billing requirements.
+3. **Authorize pushing `upgrade/v2`** so the committed GitHub Actions workflow can produce the required green hosted run.
+4. **Approve production account operations:** at least two institutional admins, recovery, MFA where supported, a monitored sender identity and least-privilege database roles.
+5. **Confirm the canonical domain and indexing** before `ALLOW_INDEXING=true` or any deployment.
+
+**Gate status:** The WP2 engineering scope is complete and verified locally. The WP2 gate remains **closed** pending owner approval, a hosted CI result and live provider storage checks. The full §9 staff workflows and public route parity remain WP4/WP5 work. **WP3 has not started.**

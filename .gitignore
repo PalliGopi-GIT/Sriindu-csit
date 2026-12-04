@@ -42,3 +42,4 @@ Thumbs.db
 # Local Lighthouse reports and temporary runner configuration
 .lighthouseci/
 .wp2-lhci.json
+docs/audit/evidence/lighthouse-wp2/
