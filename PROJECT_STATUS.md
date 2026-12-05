@@ -1,9 +1,9 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 5 December 2026 (WP5)
+**Last updated:** 5 December 2026 (WP6 Phase A gate)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
-> Read the tracked `AGENTS.md`, the WP2–WP5 gate reports at the end of this file, plus `docs/adr/0001-wp2-cms.md` and `docs/adr/0002-wp5-workflow-and-neon-storage.md`. WP2 is owner-accepted. WP3 and WP4 engineering are complete and awaiting the owner's gate decisions. WP5 admin workflows, the durable Neon project and private Neon Object Storage are implemented and verified locally, also awaiting the owner's gate decision. WP6 (IGRIS) is next.
+> The owner confirmed WP0 through WP5 complete. The latest WP6 verification and remaining owner gates are at the end of this file. Earlier gate reports are historical.
 
 ---
 
@@ -13,14 +13,14 @@
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Project                            | Sri Indu CSIT department website upgrade                                                                                |
 | Master instruction document        | Tracked repository AGENTS.md                                                                                            |
-| Active work package                | WP5 gate review (WP6 next)                                                                                              |
+| Active work package                | WP6 Phase A verified locally; owner gate                                                                                              |
 | WP0 status                         | **COMPLETE and accepted**                                                                                               |
 | WP1 status                         | **SKIPPED by owner for this pass**                                                                                      |
 | WP2 status                         | **COMPLETE and owner-accepted**                                                                                         |
 | WP3 status                         | **COMPLETE as engineering; gate review pending**                                                                        |
 | WP4 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
 | WP5 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
-| Database                           | Neon project `sriindu-csit-wp2` claimed and durable; 5 migrations applied; PostgreSQL 17.12                             |
+| Database                           | Neon project `sriindu-csit-wp2` claimed and durable; 6 migrations applied; PostgreSQL 17.12                             |
 | Object storage                     | Neon Object Storage, private bucket `csit-media`; Payload S3 adapter verified                                           |
 | Application code                   | WP2–WP5 app in `src/`; original site and media preserved in `legacy/`                                                   |
 | Production deployment by this work | **None**                                                                                                                |
@@ -49,7 +49,7 @@ The WP0 measurements describe the legacy deployment. WP2–WP5 browser, migratio
 | WP3 data, media and migration | **COMPLETE, GATE REVIEW** | Content model, media hardening, synthetic seed, fresh replay and dry-run legacy importer with manifest pass locally. Real import remains owner-gated.                                                                                 |
 | WP4 public frontend           | **COMPLETE, GATE REVIEW** | All legacy views have a real route or an approved placeholder; 14 axe routes, 38 Playwright tests and warm Lighthouse runs pass locally.                                                                                              |
 | WP5 admin workflows           | **COMPLETE, GATE REVIEW** | Workflow state machine, server guard, reviewer notes, audit scoping, staff preview, targeted revalidation and the acceptance workflows pass locally. Neon Object Storage is configured and verified; real import remains owner-gated. |
-| WP6 IGRIS                     | NOT STARTED               | Protect the legacy endpoints, then port IGRIS with rate limits, spend caps, approved corpus and citations after the WP5 gate.                                                                                                         |
+| WP6 IGRIS | PHASE A PASSED LOCALLY | Shared limits and both API routes implemented. Phase B requires approval. |
 
 Sections 3-17 preserve the original WP0 handoff. The dated WP2–WP5 entries supersede its approval and implementation status.
 
@@ -1202,3 +1202,23 @@ print PASSED for both URLs.
 **Gate status:** WP5 engineering is complete and verified locally. Real content import,
 media publication, hosted CI and production deployment remain deliberately blocked. WP6
 has not started.
+
+## WP6 continuation - 5 December 2026
+Owner authorized WP6 at 528be7c. Existing uncommitted API, UI, migration and tests recovered. Checking quota lifecycle and running synthetic-provider tests. No resource provisioning.
+
+Fixed non-atomic token admission and proxy-header trust. Day and month allowances now reserve together before upstream calls, including streams without usage. Origin matches configured SITE_ORIGIN. Unit, integration and build verification pending.
+
+PASSED additive WP6 migration on the configured development database. All 99 tests across 12 unit and IGRIS Postgres integration files passed, including concurrent token reservations. Next: lint, production build, disabled-site browser and endpoint checks.
+
+Added the IGRIS operations guide and staff notice training exercise under docs/runbooks. Added a baseline content security policy and browser assertions for both disabled API routes. The production build and browser suite are in progress.
+PASSED local optimized production build including TypeScript and both IGRIS routes. Final Vitest run passed 99/99 across 12 files, including the Neon store tests. Chromium is running 41 browser checks against the local production build. Added the technical handover guide.
+
+### WP6 Phase A gate report
+
+Branch `upgrade/v2` builds on WP5 commit `528be7c`. PASSED the local production build and TypeScript checks with Node 22.23.5. PASSED 99 Vitest cases across 12 unit and IGRIS development-database integration files. Coverage includes input size, request count, concurrent leases and atomic day/month token reservations.
+
+PASSED all 41 Chromium tests on the local production build in 2.5 minutes, including 14 axe route scans, staff publishing, draft isolation and both disabled IGRIS endpoints returning 503 while resources returned 200. PASSED a separate enabled mobile Chromium check at 375 x 812: keyboard submission displayed the streamed answer, the JSON endpoint returned its answer, and exactly two requests reached a loopback provider stub. No live AI service was used.
+
+**Gate decision needed.** Accept WP6 Phase A to proceed through WP7. The owner must approve Phase B and a verified corpus separately. No provider billing ceiling, live provider behavior or hosted preview was verified. The existing production site still runs its prior release.
+
+**WP7 handover.** Baseline CSP, staff publishing guide and one-page technical handover are in this commit. Remaining checks include a manual assistive-technology review, cold-load performance tuning, a timed staff exercise and a database plus media restore rehearsal. For recovery, obtain an approved restricted destination and retention policy before exporting data, then restore into an isolated target and compare records and media checksums. Content migration, push and production cutover require separate owner authorization.

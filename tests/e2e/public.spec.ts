@@ -193,7 +193,19 @@ test.describe('WP4 public routes', () => {
     await page.goto('/igris')
 
     await expect(page.getByRole('heading', { level: 1, name: 'IGRIS' })).toBeVisible()
-    await expect(page.getByText(/Not enabled in this preview/i)).toBeVisible()
+    await expect(page.getByText(/not enabled in this environment/i)).toBeVisible()
+  })
+
+  test('disabled IGRIS rejects both API modes and keeps study resources available', async ({
+    request,
+  }) => {
+    for (const path of ['/api/chat/stream', '/api/study/chat']) {
+      const response = await request.post(path, { data: { message: 'Explain a stack' } })
+      expect(response.status()).toBe(503)
+    }
+    const resources = await request.get('/resources')
+    expect(resources.status()).toBe(200)
+    expect(resources.headers()['content-security-policy']).toContain("object-src 'none'")
   })
 
   test('about lists published department pages', async ({ page }) => {

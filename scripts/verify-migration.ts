@@ -26,6 +26,8 @@ const requiredTables = [
   'pages',
   'audit_logs',
   'site_settings',
+  'igris_usage',
+  'igris_leases',
   'payload_migrations',
   '_announcements_v',
   '_faculty_v',

@@ -261,8 +261,10 @@ are ignored by Git and can be regenerated from the committed configs.
 ## 10. Known limits and next work
 
 - WP5 adds the staff workflow UI, server-enforced transitions, reviewer notes, audit
-  scoping, staff preview, targeted revalidation and the acceptance workflows. WP6 adds
-  IGRIS protection and an approved corpus.
+  scoping, staff preview, targeted revalidation and the acceptance workflows. The two
+  IGRIS endpoints share a validation and quota handler backed by the pooled Neon
+  connection. Each question is independent. Corpus retrieval requires Phase B approval.
+  See [IGRIS operations](../runbooks/igris.md) for limits and incident handling.
 - Content is synthetic. The importer parses the real legacy HTML and records every item
   in `docs/migration/manifest.csv`, but real content has not been written anywhere.
   Applying it requires explicit owner approval and consent records; media bytes stay
@@ -271,7 +273,8 @@ are ignored by Git and can be regenerated from the committed configs.
   delivery, provider quota/backup limits, actual signed-URL expiry and malware scanning
   remain open.
 - No MFA, staff recovery, email delivery or least-privilege database roles.
-- No CSP/HSTS or upload rate limiting. EXIF/GPS stripping is verified for uploaded images.
+- CSP restricts objects, base URLs and framing. HSTS and upload rate limiting remain
+  open. EXIF/GPS stripping is verified for uploaded images.
 - Public content routes remain dynamic; targeted `revalidatePath` hooks exist, but there
   is no ISR/cache-tag layer and no field-data performance claim.
 - Warm Lighthouse runs on synthetic data: performance 0.90–1.00, accessibility 1.00,
