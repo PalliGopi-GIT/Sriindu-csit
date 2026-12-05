@@ -35,20 +35,28 @@ const dirname = path.dirname(filename)
 
 const origin = process.env.SITE_ORIGIN || env.NEXT_PUBLIC_SITE_URL
 
+const storageBucket = env.S3_BUCKET
+const storageEndpoint = env.S3_ENDPOINT ?? env.AWS_ENDPOINT_URL_S3
+const storageRegion = env.S3_REGION ?? env.AWS_REGION ?? 'auto'
+const storageAccessKeyId = env.S3_ACCESS_KEY_ID ?? env.AWS_ACCESS_KEY_ID
+const storageSecretAccessKey = env.S3_SECRET_ACCESS_KEY ?? env.AWS_SECRET_ACCESS_KEY
+// Neon Object Storage requires path-style addressing. Custom endpoints usually
+// do too, so default to path style whenever an endpoint is configured.
+const storageForcePathStyle = env.S3_FORCE_PATH_STYLE
+  ? env.S3_FORCE_PATH_STYLE === 'true'
+  : Boolean(storageEndpoint)
+
 const credentials =
-  env.S3_ACCESS_KEY_ID && env.S3_SECRET_ACCESS_KEY
-    ? { accessKeyId: env.S3_ACCESS_KEY_ID, secretAccessKey: env.S3_SECRET_ACCESS_KEY }
+  storageAccessKeyId && storageSecretAccessKey
+    ? { accessKeyId: storageAccessKeyId, secretAccessKey: storageSecretAccessKey }
     : undefined
 
-if (
-  (env.S3_BUCKET || env.S3_ACCESS_KEY_ID || env.S3_SECRET_ACCESS_KEY) &&
-  !(env.S3_BUCKET && credentials)
-) {
-  throw new Error('Configure the storage bucket and both credentials together')
+if (storageBucket && !(credentials && storageEndpoint)) {
+  throw new Error('Configure the storage bucket, endpoint and both credentials together')
 }
 
 const storage = s3Storage({
-  enabled: Boolean(env.S3_BUCKET),
+  enabled: Boolean(storageBucket),
   alwaysInsertFields: true,
   collections: {
     media: {
@@ -56,12 +64,12 @@ const storage = s3Storage({
       signedDownloads: { expiresIn: 60, shouldUseSignedURL: ({ req }) => Boolean(req.user) },
     },
   },
-  bucket: env.S3_BUCKET ?? '',
+  bucket: storageBucket ?? '',
   config: {
     credentials,
-    region: env.S3_REGION || 'auto',
-    endpoint: env.S3_ENDPOINT,
-    forcePathStyle: env.S3_FORCE_PATH_STYLE === 'true',
+    region: storageRegion,
+    endpoint: storageEndpoint,
+    forcePathStyle: storageForcePathStyle,
   },
 })
 

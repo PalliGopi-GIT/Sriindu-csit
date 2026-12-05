@@ -16,6 +16,7 @@ import { isAdmin, isStaff, publicReadMedia, publisherOnlyField, updateMedia } fr
 import { env } from '@/lib/env'
 import { legacySourceField } from '@/payload/collections/workflow'
 import { preventReferencedMediaDelete } from '@/payload/hooks/preventReferencedMediaDelete'
+import { revalidateDeletedMedia, revalidateMedia } from '@/payload/hooks/revalidateContent'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -199,6 +200,8 @@ export const Media: CollectionConfig = {
       'updatedAt',
     ],
     group: 'Content',
+    description:
+      'Uploads start private and unapproved. A publisher must approve consent and visibility before the file can be published.',
   },
   upload: {
     staticDir: path.resolve(dirname, '../../media'),
@@ -310,7 +313,9 @@ export const Media: CollectionConfig = {
     beforeOperation: [prepareUpload],
     beforeValidate: [normaliseUpload],
     beforeChange: [annotateStorage],
+    afterChange: [revalidateMedia],
     beforeDelete: [preventReferencedMediaDelete],
+    afterDelete: [revalidateDeletedMedia],
   },
   timestamps: true,
 }

@@ -4,6 +4,7 @@ import { slugField } from '@/fields/slugField'
 import {
   requireApprovedMedia,
   workflowAccess,
+  workflowAdmin,
   workflowFields,
   workflowHooks,
 } from '@/payload/collections/workflow'
@@ -14,11 +15,13 @@ const publicPageWhere = (): Where => ({
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
-  admin: {
+  admin: workflowAdmin('pages', {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'section', 'workflowStatus', 'updatedAt'],
     group: 'Content',
-  },
+    description:
+      'Long-form department pages. Draft, submit for review and publish without a developer or deploy.',
+  }),
   access: workflowAccess(publicPageWhere),
   versions: { drafts: true, maxPerDoc: 30 },
   fields: [

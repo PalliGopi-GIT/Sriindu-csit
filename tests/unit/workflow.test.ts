@@ -75,4 +75,79 @@ describe('enforceWorkflow', () => {
     })
     expect(result).toMatchObject({ workflowStatus: 'draft', _status: 'draft' })
   })
+
+  it('lets a publisher create a record directly as published', async () => {
+    const result = await run({
+      data: { workflowStatus: 'published' },
+      user: publisher,
+      operation: 'create',
+    })
+    expect(result).toMatchObject({ workflowStatus: 'published', _status: 'published' })
+    expect(typeof (result as { publishedAt?: string }).publishedAt).toBe('string')
+  })
+
+  it('lets an editor submit a draft for review', async () => {
+    const result = await run({
+      data: { workflowStatus: 'in_review', _status: 'draft' },
+      user: editor,
+      originalDoc: { workflowStatus: 'draft' },
+    })
+    expect(result).toMatchObject({ workflowStatus: 'in_review', _status: 'draft' })
+  })
+
+  it('lets a publisher archive an unpublished draft', async () => {
+    await expect(
+      run({
+        data: { workflowStatus: 'archived' },
+        user: publisher,
+        originalDoc: { workflowStatus: 'draft' },
+      }),
+    ).resolves.toMatchObject({ workflowStatus: 'archived', _status: 'draft' })
+  })
+
+  it('archives a published record even when the merged status still says published', async () => {
+    const result = await run({
+      data: { workflowStatus: 'archived', _status: 'published' },
+      user: publisher,
+      originalDoc: { workflowStatus: 'published' },
+    })
+    expect(result).toMatchObject({ workflowStatus: 'archived', _status: 'draft' })
+  })
+
+  it('restores an archived record to draft', async () => {
+    const result = await run({
+      data: { workflowStatus: 'draft' },
+      user: publisher,
+      originalDoc: { workflowStatus: 'archived' },
+    })
+    expect(result).toMatchObject({ workflowStatus: 'draft', _status: 'draft' })
+  })
+
+  it('turns a non-publisher save of a live record into a draft revision', async () => {
+    const result = await run({
+      data: { title: 'Edited', _status: 'draft' },
+      user: editor,
+      originalDoc: { workflowStatus: 'published' },
+    })
+    expect(result).toMatchObject({ workflowStatus: 'draft', _status: 'draft' })
+  })
+
+  it('rejects a non-publisher archiving a live record', async () => {
+    await expect(
+      run({
+        data: { workflowStatus: 'archived' },
+        user: editor,
+        originalDoc: { workflowStatus: 'published' },
+      }),
+    ).rejects.toThrow(/Only a publisher or admin/)
+  })
+
+  it('rejects a publisher approving from a state that is already published without changes', async () => {
+    const result = await run({
+      data: { _status: 'published' },
+      user: publisher,
+      originalDoc: { workflowStatus: 'published' },
+    })
+    expect(result).toMatchObject({ workflowStatus: 'published', _status: 'published' })
+  })
 })

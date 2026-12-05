@@ -5,6 +5,7 @@ import {
   requireApprovedMedia,
   validateExternalUrl,
   workflowAccess,
+  workflowAdmin,
   workflowFields,
   workflowHooks,
 } from '@/payload/collections/workflow'
@@ -15,11 +16,13 @@ const publicAlbumWhere = (): Where => ({
 
 export const GalleryAlbums: CollectionConfig = {
   slug: 'gallery-albums',
-  admin: {
+  admin: workflowAdmin('gallery-albums', {
     useAsTitle: 'title',
     defaultColumns: ['title', 'academicYear', 'category', 'workflowStatus', 'updatedAt'],
     group: 'Memories',
-  },
+    description:
+      'Approved photos only. Set the cover, captions and order, then submit the album for review.',
+  }),
   access: workflowAccess(publicAlbumWhere),
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [

@@ -17,6 +17,12 @@ const envSchema = z.object({
   S3_ACCESS_KEY_ID: optionalString,
   S3_SECRET_ACCESS_KEY: optionalString,
   S3_FORCE_PATH_STYLE: z.enum(['true', 'false']).optional(),
+  // Neon Object Storage injects AWS-standard variables. The S3_* names remain
+  // supported for other providers and for explicit overrides.
+  AWS_ACCESS_KEY_ID: optionalString,
+  AWS_SECRET_ACCESS_KEY: optionalString,
+  AWS_ENDPOINT_URL_S3: optionalString,
+  AWS_REGION: optionalString,
 })
 
 const parsed = envSchema.safeParse(process.env)

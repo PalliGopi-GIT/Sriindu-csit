@@ -6,6 +6,7 @@ import {
   requireApprovedMedia,
   requireVerified,
   workflowAccess,
+  workflowAdmin,
   workflowFields,
   workflowHooks,
 } from '@/payload/collections/workflow'
@@ -20,7 +21,7 @@ const publicReportWhere = (): Where => ({
 
 export const PlacementReports: CollectionConfig = {
   slug: 'placement-reports',
-  admin: {
+  admin: workflowAdmin('placement-reports', {
     useAsTitle: 'academicYear',
     defaultColumns: [
       'academicYear',
@@ -31,7 +32,9 @@ export const PlacementReports: CollectionConfig = {
       'workflowStatus',
     ],
     group: 'Placements',
-  },
+    description:
+      'Official year-wise figures only. Percentages are derived from the counts; verify the source document before publishing.',
+  }),
   access: workflowAccess(publicReportWhere),
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [

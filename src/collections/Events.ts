@@ -2,9 +2,15 @@ import type { Access, CollectionConfig, Where } from 'payload'
 
 import { adminOnlyField, isAdmin } from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
-import { legacySourceField, requireApprovedMedia } from '@/payload/collections/workflow'
+import {
+  legacySourceField,
+  requireApprovedMedia,
+  reviewNoteField,
+  workflowAdmin,
+} from '@/payload/collections/workflow'
 import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
+import { revalidateContent, revalidateDeletedContent } from '@/payload/hooks/revalidateContent'
 import { setCreatedBy } from '@/payload/hooks/setCreatedBy'
 
 const publicEventWhere = (): Where => ({
@@ -32,11 +38,13 @@ const updateEvents: Access = ({ req }) => {
 
 export const Events: CollectionConfig = {
   slug: 'events',
-  admin: {
+  admin: workflowAdmin('events', {
     useAsTitle: 'title',
     defaultColumns: ['title', 'academicYear', 'startDate', 'workflowStatus', 'updatedAt'],
     group: 'Content',
-  },
+    description:
+      'Create the event, add approved photos with captions and order, then submit it for review. The publisher approves the album and homepage feature.',
+  }),
   access: {
     create: ({ req }) => canEditContent(req.user as AuthUser | null),
     read: readEvents,
@@ -110,8 +118,13 @@ export const Events: CollectionConfig = {
       defaultValue: 'draft',
       options: WORKFLOW_STATUSES.map((value) => ({ label: value.replace('_', ' '), value })),
       index: true,
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Changed with the workflow actions above, not by typing a status.',
+      },
     },
+    reviewNoteField,
     {
       name: 'createdBy',
       type: 'relationship',
@@ -123,7 +136,8 @@ export const Events: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [setCreatedBy, enforceWorkflow, requireApprovedMedia(['cover', 'gallery.image'])],
-    afterChange: [auditWorkflowChange],
+    afterChange: [auditWorkflowChange, revalidateContent],
+    afterDelete: [revalidateDeletedContent],
   },
   timestamps: true,
 }

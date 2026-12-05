@@ -4,6 +4,7 @@ import { slugField } from '@/fields/slugField'
 import {
   requireApprovedMedia,
   workflowAccess,
+  workflowAdmin,
   workflowFields,
   workflowHooks,
 } from '@/payload/collections/workflow'
@@ -14,11 +15,13 @@ const publicFacilityWhere = (): Where => ({
 
 export const Facilities: CollectionConfig = {
   slug: 'facilities',
-  admin: {
+  admin: workflowAdmin('facilities', {
     useAsTitle: 'name',
     defaultColumns: ['name', 'category', 'workflowStatus', 'displayOrder', 'updatedAt'],
     group: 'Campus',
-  },
+    description:
+      'Labs, classrooms, library and seminar halls. Add approved photos and captions, then submit for review.',
+  }),
   access: workflowAccess(publicFacilityWhere),
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [

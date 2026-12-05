@@ -192,6 +192,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Uploads start private and unapproved. A publisher must approve consent and visibility before the file can be published.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -365,6 +367,8 @@ export interface Subject {
   createdAt: string;
 }
 /**
+ * Faculty can edit their own profile and submit it for review. A publisher verifies qualifications and approves publication.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faculty".
  */
@@ -404,8 +408,15 @@ export interface Faculty {
    * Lower numbers appear first.
    */
   displayOrder?: number | null;
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -416,6 +427,8 @@ export interface Faculty {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Technical and support staff profiles. Verify the record and approve the photo before publishing.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "staff".
  */
@@ -437,8 +450,15 @@ export interface Staff {
   photo?: (number | null) | Media;
   displayOrder?: number | null;
   verificationStatus: 'verified' | 'pending' | 'unverified';
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -449,6 +469,8 @@ export interface Staff {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Draft, then submit for review. A publisher approves it and it appears without a deploy. Expired notices drop out automatically.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "announcements".
  */
@@ -489,7 +511,14 @@ export interface Announcement {
   pinned?: boolean | null;
   priority?: number | null;
   attachment?: (number | null) | Media;
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -500,6 +529,8 @@ export interface Announcement {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Create the event, add approved photos with captions and order, then submit it for review. The publisher approves the album and homepage feature.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
@@ -530,7 +561,14 @@ export interface Event {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -541,6 +579,8 @@ export interface Event {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Upload an approved PDF or link a verified external source. Publishers confirm the source before it appears publicly.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "resources".
  */
@@ -584,8 +624,15 @@ export interface Resource {
    * Optional. Expired resources drop out of public lists and search.
    */
   expiresAt?: string | null;
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -596,6 +643,8 @@ export interface Resource {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Approved photos only. Set the cover, captions and order, then submit the album for review.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-albums".
  */
@@ -630,8 +679,15 @@ export interface GalleryAlbum {
    */
   externalAlbumUrl?: string | null;
   event?: (number | null) | Event;
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -642,6 +698,8 @@ export interface GalleryAlbum {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Labs, classrooms, library and seminar halls. Add approved photos and captions, then submit for review.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "facilities".
  */
@@ -670,8 +728,15 @@ export interface Facility {
       }[]
     | null;
   displayOrder?: number | null;
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -712,6 +777,8 @@ export interface Company {
   createdAt: string;
 }
 /**
+ * Official year-wise figures only. Percentages are derived from the counts; verify the source document before publishing.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "placement-reports".
  */
@@ -740,8 +807,15 @@ export interface PlacementReport {
    */
   sourceNote?: string | null;
   verificationStatus: 'verified' | 'pending' | 'unverified';
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -752,6 +826,8 @@ export interface PlacementReport {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Awards and verified achievements only. Attach an approved image and a source before submitting.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "achievements".
  */
@@ -774,8 +850,15 @@ export interface Achievement {
     | null;
   media?: (number | null) | Media;
   verificationStatus: 'verified' | 'pending' | 'unverified';
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -786,6 +869,8 @@ export interface Achievement {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Long-form department pages. Draft, submit for review and publish without a developer or deploy.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -816,8 +901,15 @@ export interface Page {
   heroImage?: (number | null) | Media;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  /**
+   * Changed with the workflow actions above, not by typing a status.
+   */
   workflowStatus: 'draft' | 'in_review' | 'published' | 'archived' | 'rejected';
   publishedAt?: string | null;
+  /**
+   * Reviewer feedback or the reason an item was returned for changes. Visible to staff only.
+   */
+  reviewNote?: string | null;
   createdBy?: (number | null) | User;
   /**
    * Stable source identifier for an idempotent legacy import.
@@ -828,6 +920,8 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Append-only record of publish, archive, submit and reject decisions. Publishers see every entry; editors and faculty see their own actions.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-logs".
  */
@@ -1173,6 +1267,7 @@ export interface FacultySelect<T extends boolean = true> {
   displayOrder?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1196,6 +1291,7 @@ export interface StaffSelect<T extends boolean = true> {
   verificationStatus?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1217,6 +1313,7 @@ export interface AnnouncementsSelect<T extends boolean = true> {
   priority?: T;
   attachment?: T;
   workflowStatus?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1245,6 +1342,7 @@ export interface EventsSelect<T extends boolean = true> {
         id?: T;
       };
   workflowStatus?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1273,6 +1371,7 @@ export interface ResourcesSelect<T extends boolean = true> {
   expiresAt?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1303,6 +1402,7 @@ export interface GalleryAlbumsSelect<T extends boolean = true> {
   event?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1336,6 +1436,7 @@ export interface FacilitiesSelect<T extends boolean = true> {
   displayOrder?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1377,6 +1478,7 @@ export interface PlacementReportsSelect<T extends boolean = true> {
   verificationStatus?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1404,6 +1506,7 @@ export interface AchievementsSelect<T extends boolean = true> {
   verificationStatus?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;
@@ -1425,6 +1528,7 @@ export interface PagesSelect<T extends boolean = true> {
   seoDescription?: T;
   workflowStatus?: T;
   publishedAt?: T;
+  reviewNote?: T;
   createdBy?: T;
   legacySourceId?: T;
   updatedAt?: T;

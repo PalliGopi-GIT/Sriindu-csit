@@ -1,25 +1,28 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 5 December 2026 (WP4)
+**Last updated:** 5 December 2026 (WP5)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
-> Read the tracked `AGENTS.md`, the WP2, WP3 and WP4 gate reports at the end of this file, plus `docs/adr/0001-wp2-cms.md`. WP2 is owner-accepted. WP3 engineering is complete and awaiting the owner's gate decision. WP4 public routes are implemented and verified locally, also awaiting the owner's gate decision; WP5 admin workflows are next.
+> Read the tracked `AGENTS.md`, the WP2–WP5 gate reports at the end of this file, plus `docs/adr/0001-wp2-cms.md` and `docs/adr/0002-wp5-workflow-and-neon-storage.md`. WP2 is owner-accepted. WP3 and WP4 engineering are complete and awaiting the owner's gate decisions. WP5 admin workflows, the durable Neon project and private Neon Object Storage are implemented and verified locally, also awaiting the owner's gate decision. WP6 (IGRIS) is next.
 
 ---
 
-## 1. Status (WP2 gate report at end; following WP0 evidence is historical)
+## 1. Status (WP2–WP5 gate reports at end; following WP0 evidence is historical)
 
 | Item                               | Value                                                                                                                   |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Project                            | Sri Indu CSIT department website upgrade                                                                                |
 | Master instruction document        | Tracked repository AGENTS.md                                                                                            |
-| Active work package                | WP4 gate review (WP5 next)                                                                                              |
+| Active work package                | WP5 gate review (WP6 next)                                                                                              |
 | WP0 status                         | **COMPLETE and accepted**                                                                                               |
 | WP1 status                         | **SKIPPED by owner for this pass**                                                                                      |
 | WP2 status                         | **COMPLETE and owner-accepted**                                                                                         |
 | WP3 status                         | **COMPLETE as engineering; gate review pending**                                                                        |
 | WP4 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
-| Application code                   | WP2/WP3/WP4 app in `src/`; original site and media preserved in `legacy/`                                               |
+| WP5 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
+| Database                           | Neon project `sriindu-csit-wp2` claimed and durable; 5 migrations applied; PostgreSQL 17.12                             |
+| Object storage                     | Neon Object Storage, private bucket `csit-media`; Payload S3 adapter verified                                           |
+| Application code                   | WP2–WP5 app in `src/`; original site and media preserved in `legacy/`                                                   |
 | Production deployment by this work | **None**                                                                                                                |
 | Branch                             | `upgrade/v2`                                                                                                            |
 | Base HEAD                          | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31` (`Update README.md`)                                                         |
@@ -32,22 +35,23 @@
 | Current HEAD                       | The commit containing this status update; run `git rev-parse HEAD`                                                      |
 | Push status                        | **Not pushed**                                                                                                          |
 
-The WP0 measurements describe the legacy deployment. WP2 browser and migration results are recorded below.
+The WP0 measurements describe the legacy deployment. WP2–WP5 browser, migration and storage results are recorded below.
 
 ---
 
 ## 2. Work-package board
 
-| Package                       | State                     | Notes                                                                                                                                                 |
-| ----------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| WP0 — Baseline & Safety Audit | **COMPLETE**              | Read-only audit, inventories, evidence and baseline report accepted by the owner.                                                                     |
-| WP1 — Approved hotfixes       | **SKIPPED**               | Owner directed this pass to WP2; no legacy hotfix was applied.                                                                                        |
-| WP2 foundation and spike      | **COMPLETE, ACCEPTED**    | CMS, roles, workflow, media and public pages pass locally. Live provider storage, hosted CI and owner architecture approval remain open.              |
-| WP3 data, media and migration | **COMPLETE, GATE REVIEW** | Content model, media hardening, synthetic seed, fresh replay and dry-run legacy importer with manifest pass locally. Real import remains owner-gated. |
-| WP4 public frontend           | **COMPLETE, GATE REVIEW** | All legacy views have a real route or an approved placeholder; 14 axe routes, 38 Playwright tests and warm Lighthouse runs pass locally.              |
-| WP5 admin workflows           | NOT STARTED               | Roles, publishing UI, revalidation, audit views and the five acceptance workflows follow the WP4 gate.                                                |
+| Package                       | State                     | Notes                                                                                                                                                                                                                                 |
+| ----------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WP0 — Baseline & Safety Audit | **COMPLETE**              | Read-only audit, inventories, evidence and baseline report accepted by the owner.                                                                                                                                                     |
+| WP1 — Approved hotfixes       | **SKIPPED**               | Owner directed this pass to WP2; no legacy hotfix was applied.                                                                                                                                                                        |
+| WP2 foundation and spike      | **COMPLETE, ACCEPTED**    | CMS, roles, workflow, media and public pages pass locally. Neon Object Storage is now verified; hosted CI and owner architecture approval remain open.                                                                                |
+| WP3 data, media and migration | **COMPLETE, GATE REVIEW** | Content model, media hardening, synthetic seed, fresh replay and dry-run legacy importer with manifest pass locally. Real import remains owner-gated.                                                                                 |
+| WP4 public frontend           | **COMPLETE, GATE REVIEW** | All legacy views have a real route or an approved placeholder; 14 axe routes, 38 Playwright tests and warm Lighthouse runs pass locally.                                                                                              |
+| WP5 admin workflows           | **COMPLETE, GATE REVIEW** | Workflow state machine, server guard, reviewer notes, audit scoping, staff preview, targeted revalidation and the acceptance workflows pass locally. Neon Object Storage is configured and verified; real import remains owner-gated. |
+| WP6 IGRIS                     | NOT STARTED               | Protect the legacy endpoints, then port IGRIS with rate limits, spend caps, approved corpus and citations after the WP5 gate.                                                                                                         |
 
-Sections 3-17 preserve the original WP0 handoff. The dated WP2 entries supersede its approval and implementation status.
+Sections 3-17 preserve the original WP0 handoff. The dated WP2–WP5 entries supersede its approval and implementation status.
 
 ---
 
@@ -107,67 +111,71 @@ Sections 3-17 preserve the original WP0 handoff. The dated WP2 entries supersede
 
 ## 4. In progress
 
-- WP4 is implemented, verified and committed on `upgrade/v2`; the gate report is at the
+- WP5 is implemented, verified and committed on `upgrade/v2`; the gate report is at the
   end of this file.
-- No application, API, asset or deployment work is in progress while the WP4 gate is
+- The Neon project is claimed and durable, and `csit-media` is a private Neon Object
+  Storage bucket. The Payload S3 adapter has been exercised against it with a private
+  upload, anonymous denial, a 60-second signed redirect, checksum verification and public
+  delivery after approval.
+- No application, API, asset or deployment work is in progress while the WP5 gate is
   reviewed.
 
 ---
 
 ## 5. Pending work
 
-> The WP0 table below is historical. Current pending work is owner review of the WP3 and
-> WP4 gates, a durable Neon project, an approved object-storage/consent policy, push
-> authorization for hosted CI, and the WP5 admin workflows.
+> The WP0 table below is historical. Current pending work is owner review of the WP3–WP5
+> gates, real content/media import approval, production domain/plan decisions, and WP6
+> IGRIS.
 
-| Task                                                     | Status      | Gate                              |
-| -------------------------------------------------------- | ----------- | --------------------------------- |
-| Owner review of WP0 report                               | Pending     | Owner                             |
-| WP1 scope approval                                       | Pending     | Owner                             |
-| WP2 scope approval                                       | Pending     | Owner                             |
-| WP1 implementation                                       | Not started | After WP1 approval                |
-| WP2 implementation                                       | Not started | After WP2 approval                |
-| Deploy of any fix                                        | Not started | Separate explicit deploy approval |
-| Content corrections (email, stats, accreditation, links) | Not started | Owner source data                 |
-| Canonical/domain decision                                | Not started | Owner                             |
-| LFS/quota review                                         | Not started | Owner account access              |
-| Key-rotation decision                                    | Not started | Owner                             |
+| Task                                                     | Status      | Gate                                |
+| -------------------------------------------------------- | ----------- | ----------------------------------- |
+| Owner review of WP3, WP4 and WP5 gates                   | Pending     | Owner                               |
+| Real legacy content and media import                     | Pending     | Owner approval + consent + manifest |
+| Production domain, plan, billing and deployment          | Pending     | Owner                               |
+| WP6 IGRIS protection and approved corpus                 | Not started | After WP5 approval                  |
+| MFA, staff recovery and two institutional admins         | Pending     | Owner account decisions             |
+| Least-privilege database roles and tested backup restore | Pending     | Owner / WP7                         |
+| CSP/HSTS, upload rate limits and malware scanning        | Pending     | WP7                                 |
+| Push `upgrade/v2` and hosted CI                          | Pending     | Owner push authorization            |
 
 ---
 
 ## 6. Blocked items
 
-| Item                                                                          | Why blocked                                               | What is needed                                                        |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
-| Vercel project settings (LFS toggle, env vars, plan, Git integration, domain) | No `vercel` CLI, `VERCEL_TOKEN`, or project link          | Owner access or exported settings                                     |
-| GitHub LFS storage/bandwidth usage                                            | No `gh` CLI or authenticated GitHub API token             | Owner access or billing export                                        |
-| TokenRouter key rotation status                                               | Cannot inspect Vercel env or prior sharing                | Owner confirmation; rotate only with approval                         |
-| CrUX/field performance and INP                                                | PageSpeed Insights API returned HTTP 429; no CrUX API key | API key/quota or owner-provided field data                            |
-| Manual keyboard pass                                                          | Requires a human                                          | Scheduled manual test                                                 |
-| Screen-reader pass                                                            | Requires NVDA/JAWS/VoiceOver                              | Scheduled manual test                                                 |
-| Valid IGRIS completion call                                                   | Deliberately not run to avoid spend/abuse                 | Owner authorization and a spend cap                                   |
-| Load/abuse testing                                                            | Not authorized                                            | Owner authorization and safe environment                              |
-| Full secret scanner (gitleaks/trufflehog)                                     | Not installed                                             | Tool installation/approval                                            |
-| Dependency vulnerability audit                                                | No `package.json`/lockfile in this app                    | Dependency inventory/decision                                         |
-| Content/source verification                                                   | No source documents in repo                               | Owner-supplied accreditation, placement, faculty, and contact sources |
+| Item                                          | Why blocked                                             | What is needed                                                        |
+| --------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- |
+| Real legacy content/media import              | Owner approval, consent records and source verification | Written approval, migration user and approved source documents        |
+| Production deployment, domain and Vercel plan | Owner decision and billing approval                     | Written owner approval                                                |
+| Hosted GitHub Actions                         | `upgrade/v2` is local and unpushed                      | Push authorization                                                    |
+| CrUX/field performance and INP                | No field data or CrUX API key                           | API key/quota or owner-provided field data                            |
+| Manual keyboard pass                          | Requires a human                                        | Scheduled manual test                                                 |
+| Screen-reader pass                            | Requires NVDA/JAWS/VoiceOver                            | Scheduled manual test                                                 |
+| Valid IGRIS completion call                   | Deliberately not run to avoid spend/abuse               | Owner authorization and a spend cap                                   |
+| Load/abuse testing                            | Not authorized                                          | Owner authorization and safe environment                              |
+| MFA, staff recovery and transactional email   | Account/provider decisions                              | Owner approval and a monitored sender identity                        |
+| Malware scanning and upload rate limits       | Policy and tool choice                                  | WP7 hardening decision                                                |
+| Full secret scanner (gitleaks/trufflehog)     | Not installed                                           | Tool installation/approval                                            |
+| Content/source verification                   | No source documents in repo                             | Owner-supplied accreditation, placement, faculty, and contact sources |
 
 ---
 
 ## 7. Git state
 
-| Item                      | Value                                                                |
-| ------------------------- | -------------------------------------------------------------------- |
-| Branch                    | `upgrade/v2`                                                         |
-| Base commit               | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31`                           |
-| Base commit subject       | `Update README.md`                                                   |
-| `main` (local)            | `759c167`                                                            |
-| `origin/main`             | `d5898de`                                                            |
-| Remote                    | `https://github.com/PalliGopi-GIT/Sriindu-csit.git` (public)         |
-| Tracking/push             | `upgrade/v2` is local and **not pushed**                             |
-| Latest WP0 content commit | `4c3322129e3cb29e44ce75c34d4dd40dda1217c1`                           |
-| Worktree at last update   | Clean before this status update; tracked application files unchanged |
-| App-file diff vs base     | **None**                                                             |
-| Deletions                 | **None**                                                             |
+| Item                    | Value                                                                  |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Branch                  | `upgrade/v2`                                                           |
+| Base commit             | `d5898de0e219ed2b556a442c3e9ee8384cfb6c31`                             |
+| Base commit subject     | `Update README.md`                                                     |
+| `main` (local)          | `759c167`                                                              |
+| `origin/main`           | `d5898de`                                                              |
+| Remote                  | `https://github.com/PalliGopi-GIT/Sriindu-csit.git` (public)           |
+| Tracking/push           | `upgrade/v2` is local and **not pushed**                               |
+| WP4 commit              | `636a7fe` (`feat(wp4): public route parity, SEO and accessible shell`) |
+| WP5 commit              | The commit containing this status update; run `git rev-parse HEAD`     |
+| Worktree at last update | Clean after the WP5 commit                                             |
+| App-file diff vs base   | WP2–WP5 application under `src/`, `db/`, `tests/` and docs             |
+| Deletions               | No legacy media deleted; the original site is preserved in `legacy/`   |
 
 **Important:** do not run `git reset --hard`, `git clean -fdx`, `git push --force`, LFS purge, or media deletion. Confirm `git status` and `git log` before any operation.
 
@@ -442,29 +450,32 @@ Use this exact structure at every gate. Do not claim a plan or schema as impleme
 
 ## 13. Evidence index
 
-| Evidence                | Path                                                                    |
-| ----------------------- | ----------------------------------------------------------------------- |
-| WP0 report              | `docs/audit/baseline.md`                                                |
-| Media inventory         | `docs/audit/media-inventory.csv`                                        |
-| Content inventory       | `docs/audit/content-inventory.md`                                       |
-| Methods/limitations     | `docs/audit/evidence/README.md`                                         |
-| Lighthouse summary      | `docs/audit/evidence/lighthouse-summary.json`                           |
-| Full Lighthouse reports | `docs/audit/evidence/lighthouse/*.json.gz`                              |
-| HAR + headers           | `docs/audit/evidence/har/`                                              |
-| axe results             | `docs/audit/evidence/axe-results.json`                                  |
-| HTTP probes             | `docs/audit/evidence/http-checks.json`                                  |
-| Live media HEAD checks  | `docs/audit/evidence/live-assets-head.json`                             |
-| Live/local identity     | `docs/audit/evidence/live-identity.json`                                |
-| Local reference check   | `docs/audit/evidence/local-reference-check.json`                        |
-| Route checks            | `docs/audit/evidence/route-checks.json`                                 |
-| External link statuses  | `docs/audit/evidence/external-links.json`                               |
-| Video prefetch bytes    | `docs/audit/evidence/video-prefetch.json`                               |
-| Secret scan             | `docs/audit/evidence/secret-scan.json`                                  |
-| LFS fsck                | `docs/audit/evidence/git-lfs-fsck.txt`                                  |
-| WP4 Lighthouse cold run | `docs/audit/evidence/lighthouse-wp4-cold/` (local only; ignored by Git) |
-| WP4 Lighthouse warm run | `docs/audit/evidence/lighthouse-wp4-warm/` (local only; ignored by Git) |
-| WP4 Lighthouse configs  | `lighthouserc.wp4.json`, `lighthouserc.wp4-warm.json`                   |
-| Screenshots             | `docs/audit/evidence/screenshots/`                                      |
+| Evidence                 | Path                                                                    |
+| ------------------------ | ----------------------------------------------------------------------- |
+| WP0 report               | `docs/audit/baseline.md`                                                |
+| Media inventory          | `docs/audit/media-inventory.csv`                                        |
+| Content inventory        | `docs/audit/content-inventory.md`                                       |
+| Methods/limitations      | `docs/audit/evidence/README.md`                                         |
+| Lighthouse summary       | `docs/audit/evidence/lighthouse-summary.json`                           |
+| Full Lighthouse reports  | `docs/audit/evidence/lighthouse/*.json.gz`                              |
+| HAR + headers            | `docs/audit/evidence/har/`                                              |
+| axe results              | `docs/audit/evidence/axe-results.json`                                  |
+| HTTP probes              | `docs/audit/evidence/http-checks.json`                                  |
+| Live media HEAD checks   | `docs/audit/evidence/live-assets-head.json`                             |
+| Live/local identity      | `docs/audit/evidence/live-identity.json`                                |
+| Local reference check    | `docs/audit/evidence/local-reference-check.json`                        |
+| Route checks             | `docs/audit/evidence/route-checks.json`                                 |
+| External link statuses   | `docs/audit/evidence/external-links.json`                               |
+| Video prefetch bytes     | `docs/audit/evidence/video-prefetch.json`                               |
+| Secret scan              | `docs/audit/evidence/secret-scan.json`                                  |
+| LFS fsck                 | `docs/audit/evidence/git-lfs-fsck.txt`                                  |
+| WP4 Lighthouse cold run  | `docs/audit/evidence/lighthouse-wp4-cold/` (local only; ignored by Git) |
+| WP4 Lighthouse warm run  | `docs/audit/evidence/lighthouse-wp4-warm/` (local only; ignored by Git) |
+| WP4 Lighthouse configs   | `lighthouserc.wp4.json`, `lighthouserc.wp4-warm.json`                   |
+| WP2 CMS/storage ADR      | `docs/adr/0001-wp2-cms.md`                                              |
+| WP5 workflow/storage ADR | `docs/adr/0002-wp5-workflow-and-neon-storage.md`                        |
+| WP5 gate report          | The end of this file                                                    |
+| Screenshots              | `docs/audit/evidence/screenshots/`                                      |
 
 ---
 
@@ -1016,3 +1027,178 @@ media upload remain deliberately blocked. WP4 has not started.
 
 **Gate status:** WP4 engineering is complete and verified locally. Real data import,
 media upload and production deployment remain deliberately blocked. WP5 has not started.
+
+---
+
+## WP5 gate report (5 December 2026)
+
+### Work package / branch / commit(s)
+
+- **Work package:** WP5 admin workflows, durable Neon project and Neon Object Storage.
+- **Branch:** `upgrade/v2`. The WP5 implementation commit contains this report; run
+  `git rev-parse HEAD` for the exact hash. WP4 is at `636a7fe`.
+- **Environment:** Node 22.23.5 (cached supported runtime), npm 10.9.8, Next.js 16.5.0,
+  Payload 3.94.2, PostgreSQL 17.12 on Neon (`aws-ap-southeast-1`), Windows local build.
+- **Production changes:** none. No push, deployment, domain, billing or history operation
+  was performed.
+- **Secrets:** no credential value was printed, committed or included in evidence. `.env`
+  remains ignored; `.env.local` now holds only Neon branch metadata.
+
+### Infrastructure continuation
+
+- The Neon project `sriindu-csit-wp2` is claimed and durable. `npm run db:check` passed on
+  the pooled and direct URLs: PostgreSQL 17.12, database `neondb`, 46 public tables.
+- Five migrations are applied: the four WP2/WP3 migrations plus
+  `20261204_211909_wp5_review_note`. `npm run verify:migration` passes every required
+  table and the media storage fields.
+- `neon.ts` declares one private bucket, `csit-media`, and seven-day expiry for new
+  non-default branches. `neon config plan` reports **no changes** for `main` and lists
+  Postgres plus Object Storage; `neon bucket list` shows `csit-media` as **private**.
+- `.env` is the single source of truth for `DATABASE_URL`, `DATABASE_URL_UNPOOLED`,
+  `PAYLOAD_SECRET`, `SEED_PASSWORD`, `S3_BUCKET`, `S3_FORCE_PATH_STYLE` and the Neon
+  `AWS_*` values. `.env.local` was reduced to `NEON_BRANCH` and `NEON_BRANCH_ID`; stale
+  database/AWS copies were removed.
+- `neon env pull -s object-storage` populated `AWS_ACCESS_KEY_ID`,
+  `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3` and `AWS_REGION`. The Payload adapter
+  prefers `S3_*` when present, falls back to `AWS_*`, and uses path-style addressing when
+  a custom endpoint is configured.
+- `npm run verify:storage` passed against the real bucket: private upload, anonymous
+  denial, a 302 to a 60-second signed URL, no-store on the redirect, checksum equality
+  between the downloaded object and the stored record, and public delivery after
+  publisher approval. The check asserts `X-Amz-Expires=60`; it does not wait for expiry.
+- All seven Neon skills are up to date. The OpenCode config already lists the remote Neon
+  MCP server (`https://mcp.neon.tech/mcp`) as enabled; it was not exercised in this
+  session and no credential value was read.
+
+### Implemented (with paths)
+
+- Shared workflow state machine and labels: `src/lib/workflow.ts`.
+- Server-side transition and publication guard, including publisher/admin checks,
+  draft-revision behavior and the internal system context: `src/payload/hooks/enforceWorkflow.ts`.
+- Workflow fields, reviewer note, media-reference and verification gates, admin panel
+  wiring: `src/payload/collections/workflow.ts`, `src/collections/`.
+- Admin workflow buttons, confirmation prompts and reviewer-note form:
+  `src/components/admin/WorkflowActions.tsx`.
+- Session-gated staff preview of the latest draft:
+  `src/app/(preview)/preview/[collection]/[id]/page.tsx`.
+- Audit scoping (admin/publisher all, editor/faculty own):
+  `src/collections/AuditLogs.ts`.
+- Targeted revalidation after content, media and site-settings changes:
+  `src/lib/revalidate-paths.ts`, `src/payload/hooks/revalidateContent.ts`.
+- Reviewer-note migration: `db/migrations/20261204_211909_wp5_review_note.ts` and
+  `db/migrations/index.ts`.
+- Neon bucket/branch config: `neon.ts`; storage environment schema:
+  `src/lib/env.ts`; adapter fallback and path-style logic: `src/payload.config.ts`.
+- Storage verification: `scripts/verify-storage.mjs`; test isolation keeps Vitest on
+  local disk: `tests/setup.ts`.
+- Tests: `tests/integration/wp5.test.ts` (9), `tests/unit/workflow-policy.test.ts`,
+  `tests/e2e/wp5.spec.ts` (2) and updates to `tests/unit/workflow.test.ts`.
+
+### Checks run
+
+| Check                              | Result   | Evidence                                                                                                |
+| ---------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
+| TypeScript                         | PASSED   | `npm run typecheck`                                                                                     |
+| ESLint                             | PASSED   | `npm run lint`, 0 errors/warnings                                                                       |
+| Prettier                           | PASSED   | `npm run format:check`                                                                                  |
+| Unit tests                         | PASSED   | 52/52 across 6 files                                                                                    |
+| Integration tests                  | PASSED   | 26/26 across 3 files (167.09 s); WP5 adds 9                                                             |
+| Full Vitest                        | PASSED   | 78/78 combined (52 unit + 26 integration)                                                               |
+| Playwright                         | PASSED   | 40/40 (5.8 m): 14 axe routes, 2 CMS, 22 public-route and 2 WP5 workflow/preview tests                   |
+| Production build                   | PASSED   | `npm run build`; all routes compile                                                                     |
+| Database connectivity              | PASSED   | `npm run db:check`; pooled and direct, PostgreSQL 17.12, 46 tables                                      |
+| Schema verification                | PASSED   | `npm run verify:migration`; 5 migrations applied, media storage fields present                          |
+| Neon config                        | PASSED   | `neon config plan`: no changes; Postgres + Object Storage                                               |
+| Bucket privacy                     | PASSED   | `neon bucket list`: `csit-media` private                                                                |
+| Storage adapter (real Neon)        | PASSED   | `npm run verify:storage`: private upload, anonymous denial, signed 60 s redirect, checksum, public read |
+| Neon skills                        | PASSED   | 7/7 up to date                                                                                          |
+| Dependency audit (production)      | ACCEPTED | 0 critical/high, 5 moderate via `drizzle-kit`/`esbuild`; no compatible fix                              |
+| Dependency audit (full tree)       | ACCEPTED | 0 critical/high, 10 moderate; adds dev-only `@lhci/cli`/`glob`/`minimatch`; force fix would downgrade   |
+| Real legacy import                 | BLOCKED  | Owner approval, consent records and source verification required                                        |
+| Hosted GitHub Actions              | NOT RUN  | `upgrade/v2` is local and unpushed                                                                      |
+| Isolated serverless preview        | NOT RUN  | No Vercel target identified; production untouched                                                       |
+| Manual keyboard/screen-reader pass | NOT RUN  | Human required                                                                                          |
+| CrUX field data / INP              | NOT RUN  | No field data or API key                                                                                |
+
+`npm run test:integration`, `npm run verify:migration` and `npm run db:check` exit with
+code 1 under PowerShell because the `pg` SSL-mode warning is written to stderr even when
+the operation succeeds. Vitest reports 26/26 passed and the schema/connectivity checks
+print PASSED for both URLs.
+
+### WP5 acceptance workflows
+
+1. **Faculty edits own profile → publisher approves:** PASSED in integration tests; the
+   public record stays on the approved revision until approval.
+2. **Coordinator event album with ten photos:** PASSED at the data/API level (ten approved
+   images, cover, captions and order, publisher approval, public event read). Browser
+   upload of a ten-photo album is not automated; the WP5 browser test covers the notice
+   workflow and staff preview. Marked **PARTIAL** for full UI coverage.
+3. **Timetable PDF with regulation/semester/year/expiry:** PASSED in integration tests.
+   The file starts private, a publisher approves it, publication is refused until
+   `verifiedSource` is true, then the resource becomes public.
+4. **Unauthorized publish/draft/media attempts:** PASSED. Editor publication returns 403;
+   anonymous and other-staff draft previews are denied; private media is not publicly
+   readable.
+5. **Archive/restore and referenced-media delete:** PASSED. Archive removes the public
+   URL and sitemap entry; restore returns a draft; referenced media deletion is refused
+   until references are resolved.
+
+### Measured numbers
+
+- Playwright: **40/40** in **5.8 minutes**, one worker, local Chromium.
+- Vitest: **26/26** integration in **167.09 s**; **52/52** unit; **78/78** combined.
+- Database: **46** public tables, **5** applied migrations, PostgreSQL **17.12**.
+- Storage verification: private upload, anonymous denial, signed redirect, checksum
+  equality and approved public download all passed against the real Neon bucket.
+- No public performance measurement is claimed for WP5. WP4 Lighthouse numbers remain
+  the latest local lab evidence and are not field data.
+
+### Decisions and assumptions
+
+- Workflow transitions are shared by the admin UI and the server hook; the server hook is
+  authoritative and runs for Local API calls too. See
+  `docs/adr/0002-wp5-workflow-and-neon-storage.md`.
+- Neon Object Storage is the configured private provider. Public delivery goes through
+  Payload's media route, not a public bucket URL.
+- `S3_*` variables override Neon's `AWS_*` values; path-style addressing defaults to true
+  when a custom endpoint is set.
+- Vitest uses local disk so integration fixtures do not write into the shared bucket; the
+  browser and `verify:storage` checks use Neon.
+- `.env` is the source of truth; `.env.local` holds only branch metadata.
+- The remaining moderate advisories are documented rather than fixed with a forced
+  dependency downgrade.
+- Real legacy content/media import remains deliberately deferred until the owner approves
+  it and consent/source records exist.
+
+### Unfinished, risks and known limits
+
+- Real content and media are still not imported. The dev database contains synthetic
+  fixtures, including media records left by storage verification; they are not
+  institutional data.
+- Public media is served through the Next.js route, not a CDN. Provider quota/backup
+  limits, actual signed-URL expiry and malware scanning remain unverified.
+- No MFA, staff recovery, transactional email, two named institutional admins or
+  least-privilege database roles.
+- No CSP/HSTS, upload rate limiting, manual keyboard/screen-reader pass, CrUX/INP data,
+  hosted CI or isolated serverless preview.
+- The system Node is 22.23.2, below the project's `>=22.23.5` engine; all final checks used
+  the cached 22.23.5 runtime.
+- The browser suite prints `The destination stream errored while writing data` during
+  image-heavy routes; it does not fail the tests. This should be investigated during WP7
+  hardening.
+
+### Needs owner approval before continuing
+
+1. **Accept the WP5 gate** and authorize WP6 IGRIS protection.
+2. **Approve the real content/media import** with consent records, a migration user and
+   source verification; the durable database and private bucket are ready.
+3. **Decide the production domain, Vercel plan/billing and deployment window.**
+4. **Authorize pushing `upgrade/v2`** so the hosted GitHub Actions workflow can run.
+5. **Approve production account operations:** two institutional admins, recovery, MFA
+   where supported, a monitored sender identity and least-privilege database roles.
+6. **Approve backup/restore, CDN/edge caching and malware-scanning policy** before public
+   launch.
+
+**Gate status:** WP5 engineering is complete and verified locally. Real content import,
+media publication, hosted CI and production deployment remain deliberately blocked. WP6
+has not started.

@@ -6,6 +6,7 @@ import {
   requireApprovedMedia,
   requireVerified,
   workflowAccess,
+  workflowAdmin,
   workflowFields,
   workflowHooks,
 } from '@/payload/collections/workflow'
@@ -16,11 +17,13 @@ const publicStaffWhere = (): Where => ({
 
 export const Staff: CollectionConfig = {
   slug: 'staff',
-  admin: {
+  admin: workflowAdmin('staff', {
     useAsTitle: 'name',
     defaultColumns: ['name', 'designation', 'verificationStatus', 'workflowStatus', 'updatedAt'],
     group: 'People',
-  },
+    description:
+      'Technical and support staff profiles. Verify the record and approve the photo before publishing.',
+  }),
   access: workflowAccess(publicStaffWhere),
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [

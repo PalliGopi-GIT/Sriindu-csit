@@ -76,9 +76,10 @@ test.describe('WP4 public routes', () => {
     await expect(page.getByText('Synthetic Faculty Record B')).toHaveCount(0)
 
     await page.getByRole('link', { name: 'Synthetic Faculty Record A' }).first().click()
+    // The first client navigation compiles the profile route in development.
     await expect(
       page.getByRole('heading', { level: 1, name: 'Synthetic Faculty Record A' }),
-    ).toBeVisible()
+    ).toBeVisible({ timeout: 45_000 })
     await expect(page.getByText(/Test record/)).toBeVisible()
   })
 

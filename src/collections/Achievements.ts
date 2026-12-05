@@ -6,6 +6,7 @@ import {
   requireApprovedMedia,
   requireVerified,
   workflowAccess,
+  workflowAdmin,
   workflowFields,
   workflowHooks,
 } from '@/payload/collections/workflow'
@@ -20,11 +21,13 @@ const publicAchievementWhere = (): Where => ({
 
 export const Achievements: CollectionConfig = {
   slug: 'achievements',
-  admin: {
+  admin: workflowAdmin('achievements', {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'date', 'verificationStatus', 'workflowStatus'],
     group: 'Content',
-  },
+    description:
+      'Awards and verified achievements only. Attach an approved image and a source before submitting.',
+  }),
   access: workflowAccess(publicAchievementWhere),
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [

@@ -2,9 +2,15 @@ import type { Access, CollectionConfig, Where } from 'payload'
 
 import { adminOnlyField, isAdmin } from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
-import { legacySourceField, requireApprovedMedia } from '@/payload/collections/workflow'
+import {
+  legacySourceField,
+  requireApprovedMedia,
+  reviewNoteField,
+  workflowAdmin,
+} from '@/payload/collections/workflow'
 import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
+import { revalidateContent, revalidateDeletedContent } from '@/payload/hooks/revalidateContent'
 import { setCreatedBy } from '@/payload/hooks/setCreatedBy'
 
 const publicAnnouncementWhere = (): Where => {
@@ -44,11 +50,13 @@ const updateAnnouncements: Access = ({ req }) => {
 
 export const Announcements: CollectionConfig = {
   slug: 'announcements',
-  admin: {
+  admin: workflowAdmin('announcements', {
     useAsTitle: 'title',
     defaultColumns: ['title', 'workflowStatus', 'publishedAt', 'expiresAt', 'updatedAt'],
     group: 'Content',
-  },
+    description:
+      'Draft, then submit for review. A publisher approves it and it appears without a deploy. Expired notices drop out automatically.',
+  }),
   access: {
     create: ({ req }) => canEditContent(req.user as AuthUser | null),
     read: readAnnouncements,
@@ -105,8 +113,13 @@ export const Announcements: CollectionConfig = {
       defaultValue: 'draft',
       options: WORKFLOW_STATUSES.map((value) => ({ label: value.replace('_', ' '), value })),
       index: true,
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Changed with the workflow actions above, not by typing a status.',
+      },
     },
+    reviewNoteField,
     {
       name: 'createdBy',
       type: 'relationship',
@@ -118,7 +131,8 @@ export const Announcements: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [setCreatedBy, enforceWorkflow, requireApprovedMedia(['attachment'])],
-    afterChange: [auditWorkflowChange],
+    afterChange: [auditWorkflowChange, revalidateContent],
+    afterDelete: [revalidateDeletedContent],
   },
   timestamps: true,
 }

@@ -3,9 +3,15 @@ import type { Access, CollectionConfig, Where } from 'payload'
 
 import { adminOnlyField, isAdmin, publisherOnlyField } from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
-import { legacySourceField, requireApprovedMedia } from '@/payload/collections/workflow'
+import {
+  legacySourceField,
+  requireApprovedMedia,
+  reviewNoteField,
+  workflowAdmin,
+} from '@/payload/collections/workflow'
 import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
+import { revalidateContent, revalidateDeletedContent } from '@/payload/hooks/revalidateContent'
 import { setCreatedBy } from '@/payload/hooks/setCreatedBy'
 
 const readFaculty: Access = ({ req }) => {
@@ -45,11 +51,13 @@ const updateFaculty: Access = ({ req }) => {
 
 export const Faculty: CollectionConfig = {
   slug: 'faculty',
-  admin: {
+  admin: workflowAdmin('faculty', {
     useAsTitle: 'name',
     defaultColumns: ['name', 'designation', 'workflowStatus', 'verificationStatus', 'updatedAt'],
     group: 'People',
-  },
+    description:
+      'Faculty can edit their own profile and submit it for review. A publisher verifies qualifications and approves publication.',
+  }),
   access: {
     create: ({ req }) => canEditContent(req.user as AuthUser | null),
     read: readFaculty,
@@ -139,13 +147,18 @@ export const Faculty: CollectionConfig = {
       defaultValue: 'draft',
       options: WORKFLOW_STATUSES.map((value) => ({ label: value.replace('_', ' '), value })),
       index: true,
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Changed with the workflow actions above, not by typing a status.',
+      },
     },
     {
       name: 'publishedAt',
       type: 'date',
       admin: { readOnly: true, position: 'sidebar' },
     },
+    reviewNoteField,
     {
       name: 'createdBy',
       type: 'relationship',
@@ -170,7 +183,8 @@ export const Faculty: CollectionConfig = {
         return data
       },
     ],
-    afterChange: [auditWorkflowChange],
+    afterChange: [auditWorkflowChange, revalidateContent],
+    afterDelete: [revalidateDeletedContent],
   },
   timestamps: true,
 }

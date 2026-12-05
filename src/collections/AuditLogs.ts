@@ -1,16 +1,29 @@
-import type { CollectionConfig } from 'payload'
+import type { Access, CollectionConfig } from 'payload'
 
-import { isAdmin } from '@/access'
+import { canPublish, hasRole, isActive, type AuthUser } from '@/lib/roles'
+
+const readAuditLogs: Access = ({ req }) => {
+  const user = req.user as AuthUser | null
+  if (!isActive(user)) return false
+  if (hasRole(user, 'admin')) return true
+  if (canPublish(user)) return true
+  if (user.role === 'editor' || user.role === 'faculty') {
+    return { actor: { equals: user.id } }
+  }
+  return false
+}
 
 export const AuditLogs: CollectionConfig = {
   slug: 'audit-logs',
   admin: {
     useAsTitle: 'summary',
-    defaultColumns: ['action', 'collectionSlug', 'summary', 'createdAt'],
+    defaultColumns: ['action', 'collectionSlug', 'summary', 'actor', 'createdAt'],
     group: 'Administration',
+    description:
+      'Append-only record of publish, archive, submit and reject decisions. Publishers see every entry; editors and faculty see their own actions.',
   },
   access: {
-    read: isAdmin,
+    read: readAuditLogs,
     create: () => false,
     update: () => false,
     delete: () => false,

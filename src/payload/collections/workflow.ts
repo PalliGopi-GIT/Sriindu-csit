@@ -1,10 +1,18 @@
-import type { Access, CollectionBeforeChangeHook, CollectionConfig, Field, Where } from 'payload'
+import type {
+  Access,
+  CollectionBeforeChangeHook,
+  CollectionConfig,
+  Field,
+  GeneratePreviewURL,
+  Where,
+} from 'payload'
 import { APIError } from 'payload'
 
 import { adminOnlyField, isAdmin } from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
 import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
+import { revalidateContent, revalidateDeletedContent } from '@/payload/hooks/revalidateContent'
 import { setCreatedBy } from '@/payload/hooks/setCreatedBy'
 
 /**
@@ -48,6 +56,17 @@ export function workflowAccess(publicWhere: () => Where): CollectionConfig['acce
   }
 }
 
+/** Shared reviewer note. Required when a publisher returns an item for changes. */
+export const reviewNoteField: Field = {
+  name: 'reviewNote',
+  type: 'textarea',
+  admin: {
+    position: 'sidebar',
+    description:
+      'Reviewer feedback or the reason an item was returned for changes. Visible to staff only.',
+  },
+}
+
 /** Fields every publishable record carries, including migration provenance. */
 export function workflowFields(): Field[] {
   return [
@@ -58,13 +77,18 @@ export function workflowFields(): Field[] {
       defaultValue: 'draft',
       options: WORKFLOW_STATUSES.map((value) => ({ label: value.replace('_', ' '), value })),
       index: true,
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Changed with the workflow actions above, not by typing a status.',
+      },
     },
     {
       name: 'publishedAt',
       type: 'date',
       admin: { readOnly: true, position: 'sidebar' },
     },
+    reviewNoteField,
     {
       name: 'createdBy',
       type: 'relationship',
@@ -74,6 +98,32 @@ export function workflowFields(): Field[] {
     },
     legacySourceField,
   ]
+}
+
+/** Add the shared workflow panel and staff preview to a collection's admin config. */
+export function workflowAdmin(
+  collection: string,
+  admin: NonNullable<CollectionConfig['admin']> = {},
+): NonNullable<CollectionConfig['admin']> {
+  const preview: GeneratePreviewURL = (doc) => {
+    const id = doc?.id
+    return id ? `/preview/${collection}/${String(id)}` : null
+  }
+
+  return {
+    ...admin,
+    components: {
+      ...admin.components,
+      edit: {
+        ...admin.components?.edit,
+        beforeDocumentControls: [
+          ...(admin.components?.edit?.beforeDocumentControls ?? []),
+          '/components/admin/WorkflowActions#WorkflowActions',
+        ],
+      },
+    },
+    preview: admin.preview ?? preview,
+  }
 }
 
 export const legacySourceField: Field = {
@@ -94,7 +144,8 @@ export function workflowHooks(
 ): CollectionConfig['hooks'] {
   return {
     beforeChange: [setCreatedBy, enforceWorkflow, ...extraBeforeChange],
-    afterChange: [auditWorkflowChange],
+    afterChange: [auditWorkflowChange, revalidateContent],
+    afterDelete: [revalidateDeletedContent],
   }
 }
 

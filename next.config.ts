@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [],
+    // Payload's S3 adapter appends ?prefix=media to file URLs. Allow that
+    // query string only for media and the checked-in brand assets.
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/logos/**' }],
   },
   async headers() {
     return [
@@ -28,6 +31,14 @@ const nextConfig: NextConfig = {
         source: '/admin/:path*',
         headers: [
           ...securityHeaders,
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+        ],
+      },
+      {
+        source: '/preview/:path*',
+        headers: [
+          ...securityHeaders,
+          { key: 'Cache-Control', value: 'private, no-store' },
           { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
         ],
       },

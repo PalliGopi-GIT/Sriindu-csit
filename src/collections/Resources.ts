@@ -7,6 +7,7 @@ import {
   requireApprovedMedia,
   validateExternalUrl,
   workflowAccess,
+  workflowAdmin,
   workflowFields,
   workflowHooks,
 } from '@/payload/collections/workflow'
@@ -36,11 +37,13 @@ const requireVerifiedSource: CollectionBeforeChangeHook = ({ data, originalDoc }
 
 export const Resources: CollectionConfig = {
   slug: 'resources',
-  admin: {
+  admin: workflowAdmin('resources', {
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'year', 'semester', 'workflowStatus', 'updatedAt'],
     group: 'Academics',
-  },
+    description:
+      'Upload an approved PDF or link a verified external source. Publishers confirm the source before it appears publicly.',
+  }),
   access: workflowAccess(publicResourceWhere),
   versions: { drafts: true, maxPerDoc: 20 },
   fields: [
