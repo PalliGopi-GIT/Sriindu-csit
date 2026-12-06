@@ -38,6 +38,51 @@
 }
 
 @layer base {
+  /*
+   * The public legacy stylesheet is unlayered and wins wherever it sets a
+   * value, but it relied on two user-agent defaults that Tailwind Preflight
+   * resets: heading sizes/weights and the `normal` line-height of form
+   * controls. Restore those defaults here (inside `base`, after Preflight,
+   * before `utilities`) so the ported pages render exactly like the legacy
+   * document while Tailwind utilities still win where they are used.
+   */
+  h1 {
+    font-size: 2em;
+    font-weight: bold;
+  }
+
+  h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+
+  h3 {
+    font-size: 1.17em;
+    font-weight: bold;
+  }
+
+  h4 {
+    font-size: 1em;
+    font-weight: bold;
+  }
+
+  h5 {
+    font-size: 0.83em;
+    font-weight: bold;
+  }
+
+  h6 {
+    font-size: 0.67em;
+    font-weight: bold;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    line-height: normal;
+  }
+
   html {
     scroll-behavior: smooth;
   }

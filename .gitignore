@@ -20,6 +20,13 @@ node_modules/
 media/
 tests/fixtures/generated/
 
+# Generated legacy media copy for parity (the source stays in legacy/Assets)
+public/Assets/
+
+# Regenerable parity screenshots and contact sheets
+docs/audit/parity/
+docs/audit/parity-r1/
+
 # Neon CLI
 .neon
 

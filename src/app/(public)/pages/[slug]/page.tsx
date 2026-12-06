@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { RichText } from '@payloadcms/richtext-lexical/react'
 
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
 import { JsonLd } from '@/components/public/JsonLd'
+import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
-import { RichTextBlock } from '@/components/public/RichTextBlock'
 import { formatDate } from '@/lib/format'
 import { getPageBySlug, getSiteSettings } from '@/server/content'
 
@@ -45,37 +45,37 @@ export default async function ContentPage({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <LegacyPage title={page.title} intro={page.excerpt ?? undefined}>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ href: '/', label: 'Home' }, { label: page.title }]} />
+      <div className="legacy-stack">
+        <article className="objective-box">
+          <div className="objective-content">
+            <p className="legacy-meta">Last updated {formatDate(page.updatedAt, 'long')}</p>
 
-      <article className="mt-6">
-        <h1 className="text-3xl font-bold">{page.title}</h1>
-        {page.excerpt ? <p className="text-ink-muted mt-3 text-lg">{page.excerpt}</p> : null}
-        <p className="text-ink-muted mt-2 text-sm">
-          Last updated {formatDate(page.updatedAt, 'long')}
-        </p>
+            {page.heroImage ? (
+              <MediaImage
+                media={page.heroImage}
+                alt={page.title}
+                className="legacy-cover"
+                sizes="(min-width: 768px) 768px, 100vw"
+                preload
+              />
+            ) : null}
 
-        {page.heroImage ? (
-          <MediaImage
-            media={page.heroImage}
-            alt={page.title}
-            className="border-line mt-6 max-h-96 w-full rounded-2xl border object-cover"
-            sizes="(min-width: 768px) 768px, 100vw"
-            preload
-          />
-        ) : null}
+            {page.body ? (
+              <div className="legacy-prose">
+                <RichText data={page.body} />
+              </div>
+            ) : null}
 
-        <div className="mt-8">
-          <RichTextBlock data={page.body} />
-        </div>
-
-        <p className="mt-10">
-          <Link href="/about" className="text-brand-700 text-sm font-semibold underline">
-            ← About the department
-          </Link>
-        </p>
-      </article>
-    </div>
+            <p>
+              <Link href="/objectives" className="resource-deck-btn">
+                <i className="fa-solid fa-arrow-left" aria-hidden="true" /> Department overview
+              </Link>
+            </p>
+          </div>
+        </article>
+      </div>
+    </LegacyPage>
   )
 }

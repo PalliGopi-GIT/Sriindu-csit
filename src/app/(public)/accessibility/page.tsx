@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import { LegacyCard, LegacyPage } from '@/components/public/legacy/LegacyPage'
+
 export const metadata: Metadata = {
   title: 'Accessibility',
   description: 'Accessibility statement for the CSIT department site (draft).',
@@ -8,27 +10,33 @@ export const metadata: Metadata = {
 
 export default function AccessibilityPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-bold">Accessibility</h1>
-      <p className="mt-2 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        Draft — this statement is pending department approval. Automated checks are not proof of
-        WCAG 2.2 AA conformance; manual keyboard and screen-reader testing is still required.
-      </p>
+    <LegacyPage
+      title="Accessibility"
+      intro="The department aims to meet WCAG 2.2 AA. This statement is a draft pending department approval."
+    >
+      <div className="legacy-stack">
+        <LegacyCard icon="fa-solid fa-universal-access" title="Current measures">
+          <ul>
+            <li>One H1 per page and landmark regions for header, navigation, main and footer.</li>
+            <li>A visible skip link and visible focus indicators.</li>
+            <li>Colour combinations chosen for body-text contrast.</li>
+            <li>
+              Carousels and sliders have keyboard-operable previous/next controls; the homepage hero
+              also pauses while hovered.
+            </li>
+            <li>Reduced-motion preferences are honoured.</li>
+            <li>Images require alt text before they can be saved in the CMS.</li>
+          </ul>
+        </LegacyCard>
 
-      <h2 className="mt-8 text-xl font-bold">Current measures</h2>
-      <ul className="text-ink-muted mt-3 list-disc space-y-2 pl-5 text-sm">
-        <li>One H1 per page and landmark regions for header, navigation, main and footer.</li>
-        <li>A visible skip link and visible focus indicators.</li>
-        <li>Colour combinations chosen for body-text contrast.</li>
-        <li>Reduced-motion preferences are honoured.</li>
-        <li>Images require alt text before they can be saved in the CMS.</li>
-      </ul>
-
-      <h2 className="mt-8 text-xl font-bold">Known gaps</h2>
-      <p className="text-ink-muted mt-2 text-sm">
-        The legacy carousels, counters and hero controls still need an accessible rebuild. The
-        public frontend work package will address them and record manual test results.
-      </p>
-    </div>
+        <LegacyCard icon="fa-solid fa-clipboard-check" title="Known gaps">
+          <p>
+            Manual screen-reader verification and a full keyboard audit are still pending. Automated
+            checks are not proof of WCAG 2.2 AA conformance, so this page will be updated when those
+            manual passes are complete.
+          </p>
+        </LegacyCard>
+      </div>
+    </LegacyPage>
   )
 }

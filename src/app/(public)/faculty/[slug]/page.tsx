@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
 import { JsonLd } from '@/components/public/JsonLd'
+import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { formatDate } from '@/lib/format'
 import { getFacultyBySlug, getSiteSettings } from '@/server/content'
@@ -58,94 +58,58 @@ export default async function FacultyProfilePage({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
+    <LegacyPage title={member.name} intro={member.designation}>
       <JsonLd data={person} />
       <JsonLd data={breadcrumbs} />
-      <Breadcrumbs
-        items={[
-          { href: '/', label: 'Home' },
-          { href: '/faculty', label: 'Faculty' },
-          { label: member.name },
-        ]}
-      />
+      <div className="legacy-stack">
+        <article className="objective-box">
+          <div className="objective-title">
+            <i className="fa-solid fa-user-tie" aria-hidden="true" />
+            <h2>Profile</h2>
+          </div>
+          <div className="objective-content">
+            {member.photo ? (
+              <MediaImage
+                media={member.photo}
+                alt={member.name}
+                className="legacy-profile-photo"
+                sizes="160px"
+                preload
+              />
+            ) : null}
 
-      <article className="mt-6">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-          {member.photo ? (
-            <MediaImage
-              media={member.photo}
-              alt={member.name}
-              className="border-line size-32 rounded-2xl border object-cover"
-              sizes="128px"
-              preload
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="bg-brand-100 text-brand-700 grid size-32 shrink-0 place-items-center rounded-2xl text-3xl font-semibold"
-            >
-              {member.name
-                .split(' ')
-                .map((part) => part[0])
-                .slice(0, 2)
-                .join('')}
-            </span>
-          )}
-          <div>
-            <h1 className="text-3xl font-bold">{member.name}</h1>
-            <p className="text-ink-muted mt-1 text-lg">{member.designation}</p>
             {member.qualifications ? (
-              <p className="text-ink-muted mt-2 text-sm">
-                <span className="text-ink font-semibold">Qualifications:</span>{' '}
-                {member.qualifications}
+              <p>
+                <strong>Qualifications:</strong> {member.qualifications}
+              </p>
+            ) : null}
+            {member.specialization ? (
+              <p>
+                <strong>Specialisation:</strong> {member.specialization}
               </p>
             ) : null}
             {member.joinedOn ? (
-              <p className="text-ink-muted mt-1 text-sm">
-                <span className="text-ink font-semibold">Joined:</span>{' '}
-                {formatDate(member.joinedOn, 'long')}
+              <p>
+                <strong>Joined:</strong> {formatDate(member.joinedOn, 'long')}
               </p>
             ) : null}
-          </div>
-        </div>
+            {member.bio ? <p className="legacy-preline">{member.bio}</p> : null}
+            {member.email ? (
+              <p>
+                <a href={`mailto:${member.email}`} className="resource-deck-btn">
+                  <i className="fa-solid fa-envelope" aria-hidden="true" /> {member.email}
+                </a>
+              </p>
+            ) : null}
 
-        {member.specialization ? (
-          <section aria-labelledby="specialization" className="mt-10">
-            <h2 id="specialization" className="text-xl font-bold">
-              Specialisation
-            </h2>
-            <p className="text-ink-muted mt-2">{member.specialization}</p>
-          </section>
-        ) : null}
-
-        {member.bio ? (
-          <section aria-labelledby="biography" className="mt-8">
-            <h2 id="biography" className="text-xl font-bold">
-              Biography
-            </h2>
-            <p className="text-ink-muted mt-2 whitespace-pre-line">{member.bio}</p>
-          </section>
-        ) : null}
-
-        {member.email ? (
-          <section aria-labelledby="contact" className="mt-8">
-            <h2 id="contact" className="text-xl font-bold">
-              Contact
-            </h2>
-            <p className="mt-2 text-sm">
-              <a href={`mailto:${member.email}`} className="text-brand-700 underline">
-                {member.email}
-              </a>
+            <p>
+              <Link href="/faculty" className="resource-deck-btn">
+                <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All faculty
+              </Link>
             </p>
-          </section>
-        ) : null}
-
-        <p className="mt-10">
-          <Link href="/faculty" className="text-brand-700 text-sm font-semibold underline">
-            ← All faculty
-          </Link>
-        </p>
-      </article>
-    </div>
+          </div>
+        </article>
+      </div>
+    </LegacyPage>
   )
 }

@@ -1,50 +1,38 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 
-import { IgrisChat } from '@/components/igris/IgrisChat'
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
-import { PageHeader } from '@/components/public/PageHeader'
+import { LegacyIgrisChat } from '@/components/public/legacy/LegacyIgrisChat'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'IGRIS study assistant',
+  title: 'IGRIS AI Study Assistant',
   description:
-    'IGRIS is the CSIT department study assistant, protected by per-client and global usage limits, timeouts and shared token budgets.',
+    'AI-powered study assistant for B.Tech CSIT students. Get instant answers from lecture notes, lab manuals, and academic materials.',
   alternates: { canonical: '/igris' },
 }
 
-export default function IgrisPage() {
+type SearchParams = Promise<{
+  subject?: string | string[]
+  year?: string | string[]
+  semester?: string | string[]
+}>
+
+function first(value: string | string[] | undefined): string | undefined {
+  if (Array.isArray(value)) return value[0]
+  return value
+}
+
+export default async function IgrisPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams
   const configured =
     Boolean(process.env.TOKENROUTER_API_KEY) && process.env.IGRIS_ENABLED === 'true'
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
-      <Breadcrumbs items={[{ href: '/', label: 'Home' }, { label: 'IGRIS' }]} />
-      <div className="mt-4">
-        <PageHeader
-          eyebrow="Study assistant"
-          title="IGRIS"
-          intro="IGRIS helps CSIT students understand coursework, prepare for exams and practise questions. It is a study aid, not an official source of department policy."
-        />
-      </div>
-
-      <div className="mt-8">
-        <IgrisChat configured={configured} />
-      </div>
-
-      <p className="text-ink-muted mt-6 text-sm">
-        IGRIS currently answers from the model’s general knowledge; an approved, cited department
-        corpus is a later phase. For official information, use{' '}
-        <Link href="/resources" className="text-brand-700 font-semibold underline">
-          notes and question papers
-        </Link>{' '}
-        or{' '}
-        <Link href="/faculty" className="text-brand-700 font-semibold underline">
-          contact a faculty member
-        </Link>
-        .
-      </p>
-    </div>
+    <LegacyIgrisChat
+      configured={configured}
+      initialSubject={first(params.subject)}
+      initialYear={first(params.year)}
+      initialSemester={first(params.semester)}
+    />
   )
 }

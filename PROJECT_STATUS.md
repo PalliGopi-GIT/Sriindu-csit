@@ -1,9 +1,9 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 5 December 2026 (WP6 Phase A gate)
+**Last updated:** 5 December 2026 (WP7 in progress)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
-> The owner confirmed WP0 through WP5 complete. The latest WP6 verification and remaining owner gates are at the end of this file. Earlier gate reports are historical.
+> The owner confirmed WP0 through WP5 complete. The latest WP7 checkpoint and remaining owner gates are at the end of this file. Earlier gate reports are historical.
 
 ---
 
@@ -13,7 +13,7 @@
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Project                            | Sri Indu CSIT department website upgrade                                                                                |
 | Master instruction document        | Tracked repository AGENTS.md                                                                                            |
-| Active work package                | WP6 Phase A verified locally; owner gate                                                                                              |
+| Active work package                | WP7 production hardening in progress                                                                                              |
 | WP0 status                         | **COMPLETE and accepted**                                                                                               |
 | WP1 status                         | **SKIPPED by owner for this pass**                                                                                      |
 | WP2 status                         | **COMPLETE and owner-accepted**                                                                                         |
@@ -1222,3 +1222,18 @@ PASSED all 41 Chromium tests on the local production build in 2.5 minutes, inclu
 **Gate decision needed.** Accept WP6 Phase A to proceed through WP7. The owner must approve Phase B and a verified corpus separately. No provider billing ceiling, live provider behavior or hosted preview was verified. The existing production site still runs its prior release.
 
 **WP7 handover.** Baseline CSP, staff publishing guide and one-page technical handover are in this commit. Remaining checks include a manual assistive-technology review, cold-load performance tuning, a timed staff exercise and a database plus media restore rehearsal. For recovery, obtain an approved restricted destination and retention policy before exporting data, then restore into an isolated target and compare records and media checksums. Content migration, push and production cutover require separate owner authorization.
+
+## WP7 production hardening
+Owner accepted WP6 Phase A at 99093d2 and authorized WP7. Starting a synthetic-only recovery rehearsal and targeted security, accessibility and mobile performance checks. Real content and production changes remain gated.
+
+Reviewed the npm production lockfile. Five moderate advisories, zero high or critical. Added a staff upload limiter before image processing, canonical extensions from detected media type, same-origin form submission policy, private admin cache headers, a focusable skip target and smaller home queries. Migration and browser verification pending.
+
+PASSED additive upload-limit migration on the verified development database. The first build found incompatible pg pool type declarations; narrowed the helper interface to its single query operation. Isolated PostgreSQL 17.12 recovery rehearsal running.
+PASSED production build with the new migration, account concurrency check, 320px keyboard skip/search and admin/API/preview header assertions. Starting three fresh-browser Lighthouse runs per route. Windows pg_ctl inherited an output pipe during the first restore rehearsal; rerunning with an isolated process.
+
+## 6 December - restored public site and CMS integration
+Resumed the OpenCode working tree on upgrade/v2 at 99093d2. Existing parity evidence contains 45 route/viewport comparisons and 51 passing interaction assertions. The gallery detail route and CMS already support ordered photos and covers. Connecting publisher-selected albums to the existing index grid, preserving legacy markup when none are selected. The earlier PostgreSQL 17.12 rehearsal passed draft state, published relationship and media SHA-256 in 2.007 seconds.
+
+Applied the campus gallery migration and generated Payload types. The first production build passed. A synthetic upload succeeded through the native staff form. The subsequent multipart test lacked the same-origin header required for staff sessions and correctly received 403; corrected the test client. Added separate admin switches for approved notices, faculty, technical staff and semester resources using the restored layout. Existing switch defaults preserve the parity baseline.
+PASSED Chromium campus-gallery workflow (1.4 min) on the development database and private object store: editor native form upload, nine additional multipart uploads, private draft, refused premature publication, publisher approval, category filter, ten-photo detail view, archive and anonymous 404. Temporary records from the passing test were removed. The second additive migration also passed on development. Next: final build, section binding tests and fresh parity captures.
+PASSED the final local production build and TypeScript with CMS bindings. Both additive migrations are applied on development. Staff instructions are in docs/runbooks/campus-gallery.md. Fresh parity comparisons write to a separate temporary folder; the original OpenCode evidence is preserved.

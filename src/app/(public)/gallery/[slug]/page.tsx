@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
-import { EmptyState } from '@/components/public/EmptyState'
 import { JsonLd } from '@/components/public/JsonLd'
+import { LegacyEmpty, LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { humanize } from '@/lib/format'
 import { getGalleryAlbumBySlug } from '@/server/content'
@@ -42,79 +41,67 @@ export default async function GalleryAlbumPage({ params }: Props) {
     about: album.academicYear ? `Academic year ${album.academicYear}` : undefined,
   }
 
+  const intro = [humanize(album.category), album.academicYear].filter(Boolean).join(' · ')
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
+    <LegacyPage title={album.title} intro={intro}>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs
-        items={[
-          { href: '/', label: 'Home' },
-          { href: '/gallery', label: 'Gallery' },
-          { label: album.title },
-        ]}
-      />
-
-      <header className="mt-6">
-        <p className="text-brand-700 text-xs font-semibold tracking-wide uppercase">
-          {humanize(album.category)}
-          {album.academicYear ? ` · ${album.academicYear}` : ''}
-        </p>
-        <h1 className="mt-2 text-3xl font-bold">{album.title}</h1>
+      <div className="legacy-stack">
         {album.description ? (
-          <p className="text-ink-muted mt-3 max-w-3xl">{album.description}</p>
+          <div className="objective-box">
+            <div className="objective-content">
+              <p>{album.description}</p>
+            </div>
+          </div>
         ) : null}
-      </header>
 
-      {items.length === 0 && !album.externalAlbumUrl ? (
-        <EmptyState title="This album has no published photos yet.">
-          Photos appear after a publisher approves them and confirms consent.
-        </EmptyState>
-      ) : null}
+        {items.length === 0 && !album.externalAlbumUrl ? (
+          <LegacyEmpty>
+            This album has no published photos yet. Photos appear after a publisher approves them
+            and confirms consent.
+          </LegacyEmpty>
+        ) : null}
 
-      {items.length > 0 ? (
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <li key={item.id ?? String(item.image)}>
-              <figure className="border-line bg-surface overflow-hidden rounded-xl border">
+        {items.length > 0 ? (
+          <div className="legacy-grid">
+            {items.map((item) => (
+              <figure key={item.id ?? String(item.image)} className="legacy-figure">
                 <MediaImage
                   media={item.image}
                   alt={item.caption ?? album.title}
-                  className="h-64 w-full object-cover"
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 />
                 {item.caption || item.credit ? (
-                  <figcaption className="p-4 text-sm">
-                    {item.caption ? <p className="text-ink">{item.caption}</p> : null}
-                    {item.credit ? (
-                      <p className="text-ink-muted mt-1 text-xs">Credit: {item.credit}</p>
-                    ) : null}
+                  <figcaption>
+                    {item.caption ?? ''}
+                    {item.credit ? ` Credit: ${item.credit}` : ''}
                   </figcaption>
                 ) : null}
               </figure>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+            ))}
+          </div>
+        ) : null}
 
-      {album.externalAlbumUrl ? (
-        <p className="border-line bg-surface mt-8 rounded-xl border p-5 text-sm">
-          <span className="text-ink font-semibold">More photos: </span>
-          <a
-            href={album.externalAlbumUrl}
-            className="text-brand-700 underline"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            open the approved external album
-          </a>
-          .
+        {album.externalAlbumUrl ? (
+          <p>
+            <a
+              href={album.externalAlbumUrl}
+              className="calendar-btn"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /> Open the
+              approved external album
+            </a>
+          </p>
+        ) : null}
+
+        <p>
+          <Link href="/gallery" className="resource-deck-btn">
+            <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All albums
+          </Link>
         </p>
-      ) : null}
-
-      <p className="mt-10">
-        <Link href="/gallery" className="text-brand-700 text-sm font-semibold underline">
-          ← All albums
-        </Link>
-      </p>
-    </div>
+      </div>
+    </LegacyPage>
   )
 }

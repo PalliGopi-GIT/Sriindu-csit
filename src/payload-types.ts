@@ -656,6 +656,10 @@ export interface GalleryAlbum {
    */
   slug: string;
   /**
+   * Show this album in the campus gallery after publication.
+   */
+  listOnCampusGallery?: boolean | null;
+  /**
    * For example: 2026-27. Leave blank only when the source does not state it.
    */
   academicYear?: string | null;
@@ -1385,6 +1389,7 @@ export interface ResourcesSelect<T extends boolean = true> {
 export interface GalleryAlbumsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  listOnCampusGallery?: T;
   academicYear?: T;
   category?: T;
   description?: T;
@@ -1597,6 +1602,22 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number;
+  /**
+   * Enable after reviewing the published collection. An empty collection shows an empty section.
+   */
+  usePublishedNews?: boolean | null;
+  /**
+   * Enable after reviewing the published collection. An empty collection shows an empty section.
+   */
+  usePublishedFaculty?: boolean | null;
+  /**
+   * Enable after reviewing the published collection. An empty collection shows an empty section.
+   */
+  usePublishedStaff?: boolean | null;
+  /**
+   * Enable after reviewing the published collection. An empty collection shows an empty section.
+   */
+  usePublishedResources?: boolean | null;
   departmentName: string;
   collegeName: string;
   /**
@@ -1623,6 +1644,10 @@ export interface SiteSetting {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  usePublishedNews?: T;
+  usePublishedFaculty?: T;
+  usePublishedStaff?: T;
+  usePublishedResources?: T;
   departmentName?: T;
   collegeName?: T;
   canonicalBaseUrl?: T;

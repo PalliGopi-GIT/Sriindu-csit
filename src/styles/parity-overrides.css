@@ -1,0 +1,272 @@
+/*
+ * Small additions on top of the legacy stylesheet.
+ *
+ * Nothing here changes the legacy presentation: these rules only add the
+ * skip link required by WCAG 2.2, keep the document shell filling the
+ * viewport, and honour reduced-motion preferences for the legacy
+ * scroll-reveal / carousel animations.
+ */
+
+main {
+  display: block;
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: 0 0 10px 10px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0;
+  color: #ffffff;
+  outline: 3px solid #0f172a;
+  outline-offset: 2px;
+}
+
+/* The legacy site hid controls until JavaScript ran; keep that behaviour
+   when scripts are unavailable so nothing floats over the content. */
+html:not(.js) .scroll-top {
+  display: none;
+}
+
+/* Without JavaScript the legacy scroll-reveal helper would leave content
+   invisible. The legacy site had the same flaw; this restores the text. */
+@media (scripting: none) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* IGRIS: safe rendering for the protected backend's error states. */
+.igris-message.error .igris-message-content {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.igris-message-content a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Pages that did not exist on the legacy site (announcements, events,
+   search, policies, detail views) reuse the legacy hero/card classes. These
+   helpers keep their typography and spacing consistent with the original
+   cards instead of introducing a second design system.
+   -------------------------------------------------------------------------- */
+
+.legacy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.legacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.legacy-title-link {
+  color: inherit;
+}
+
+.legacy-title-link:hover {
+  color: var(--primary);
+}
+
+.legacy-preline {
+  white-space: pre-line;
+}
+
+.legacy-profile-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 4px solid #eff6ff;
+  box-shadow: var(--shadow-md);
+}
+
+.legacy-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.legacy-search-row .notes-search-box {
+  flex: 1 1 320px;
+  margin: 0;
+  max-width: none;
+}
+
+.legacy-results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legacy-results a {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.legacy-results li:last-child a {
+  border-bottom: none;
+}
+
+.legacy-result-title {
+  display: block;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.legacy-results a:hover .legacy-result-title {
+  color: var(--primary);
+}
+
+.legacy-result-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.legacy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.legacy-pill {
+  display: inline-block;
+  border-radius: var(--radius-full);
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.legacy-figure {
+  margin: 0;
+}
+
+.legacy-cover {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  margin-bottom: 18px;
+}
+
+.legacy-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+.legacy-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.legacy-prose {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.legacy-prose > * + * {
+  margin-top: 14px;
+}
+
+.legacy-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.legacy-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.legacy-prose ul {
+  list-style: disc;
+  padding-left: 22px;
+}
+
+.legacy-prose ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+
+.legacy-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.legacy-prose blockquote {
+  border-left: 4px solid var(--primary);
+  padding-left: 16px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.legacy-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-view,
+  .reveal-on-scroll,
+  .hero-slide,
+  .gal-slide,
+  .class-slide,
+  .lib-slide,
+  .sem-slide {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

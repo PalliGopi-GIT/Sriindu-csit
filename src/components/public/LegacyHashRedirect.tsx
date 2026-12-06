@@ -10,21 +10,21 @@ import { useEffect } from 'react'
  */
 const LEGACY_ROUTES: Record<string, string> = {
   '': '/',
-  objectives: '/about',
-  'academic-calendar': '/academics#calendar',
-  laboratories: '/infrastructure#laboratories',
-  classrooms: '/infrastructure#classrooms',
-  library: '/infrastructure#library',
-  'seminar-hall': '/infrastructure#seminar-hall',
+  objectives: '/objectives',
+  'academic-calendar': '/academics/calendar',
+  laboratories: '/infrastructure/laboratories',
+  classrooms: '/infrastructure/classrooms',
+  library: '/infrastructure/library',
+  'seminar-hall': '/infrastructure/seminar-hall',
   faculty: '/faculty',
-  'technical-staff': '/faculty#technical-staff',
+  'technical-staff': '/faculty/technical-staff',
   gallery: '/gallery',
   placements: '/placements',
   notes: '/resources',
   igris: '/igris',
-  'placement-guide': '/placements#guide',
+  'placement-guide': '/placement-guide',
   contact: '/contact',
-  'faculty-publications': '/faculty#publications',
+  'faculty-publications': '/faculty/publications',
 }
 
 export function LegacyHashRedirect() {

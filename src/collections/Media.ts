@@ -13,6 +13,7 @@ import sharp from 'sharp'
 import type { Sharp } from 'sharp'
 
 import { isAdmin, isStaff, publicReadMedia, publisherOnlyField, updateMedia } from '@/access'
+import { admitUpload, uploadCounterPool } from '@/lib/upload-limit'
 import { env } from '@/lib/env'
 import { legacySourceField } from '@/payload/collections/workflow'
 import { preventReferencedMediaDelete } from '@/payload/hooks/preventReferencedMediaDelete'
@@ -32,6 +33,15 @@ const ALLOWED_MIME_TYPES = new Set([
   'image/avif',
   'application/pdf',
 ])
+
+/** Stored extension comes from detected bytes, never from the client filename. */
+const EXTENSIONS: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/avif': 'avif',
+  'application/pdf': 'pdf',
+}
 
 /**
  * Detect the real file type from magic bytes. Client-supplied MIME types and
@@ -122,6 +132,10 @@ async function sanitiseImage(buffer: Buffer, mime: string): Promise<Buffer> {
 const prepareUpload: CollectionBeforeOperationHook = async ({ req, operation }) => {
   if (!req.file || !['create', 'update', 'updateByID'].includes(operation)) return
 
+  if (req.user && !(await admitUpload(uploadCounterPool(), Number(req.user.id)))) {
+    throw new APIError('Upload limit reached. Try again next minute.', 429)
+  }
+
   const input = Buffer.isBuffer(req.file.data) ? req.file.data : Buffer.from(req.file.data)
   if (input.length > MAX_UPLOAD_BYTES) {
     throw new APIError('File is larger than the 5 MB upload limit.', 400)
@@ -153,7 +167,7 @@ const prepareUpload: CollectionBeforeOperationHook = async ({ req, operation }) 
   req.file.data = stored
   req.file.size = stored.length
   req.file.mimetype = detected
-  req.file.name = randomUUID() + path.extname(req.file.name).toLowerCase()
+  req.file.name = randomUUID() + '.' + EXTENSIONS[detected]
 }
 
 const normaliseUpload: CollectionBeforeValidateHook = ({ data, req }) => {
@@ -204,6 +218,7 @@ export const Media: CollectionConfig = {
       'Uploads start private and unapproved. A publisher must approve consent and visibility before the file can be published.',
   },
   upload: {
+    bulkUpload: true,
     staticDir: path.resolve(dirname, '../../media'),
     mimeTypes: [...ALLOWED_MIME_TYPES],
     imageSizes: [

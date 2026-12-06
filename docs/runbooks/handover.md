@@ -11,6 +11,6 @@ Use the upgrade/v2 checkout. Read the latest dated entry in PROJECT_STATUS.md be
 | Review staff publishing | Follow [the notice exercise](staff-publishing.md) with separate editor and publisher sessions. |
 | Control AI usage | Follow [IGRIS operations](igris.md). Use aggregate counters and request outcomes when investigating errors. |
 | Check a content migration | Follow [the migration runbook](../migration/runbook.md) and review the manifest before an authorized import. |
-| Recover an incident | Record the environment, affected route and last working commit. Preserve staff edits. A database restore and a media recovery are separate operations. |
+| Recover an incident | Record the environment, affected route and last working commit. Preserve staff edits. A database restore and a media recovery are separate operations. Follow [backup and restore](backup-restore.md). |
 
 Before cutover, the owner must approve a restricted backup destination and media retention policy. Rehearse recovery into an isolated target, verify published records, media checksums and access controls, and record elapsed restore time. Obtain staff acceptance and written cutover authorization before changing the public deployment.

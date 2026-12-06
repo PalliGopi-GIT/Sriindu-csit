@@ -5,6 +5,15 @@ import nextTs from 'eslint-config-next/typescript'
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // The generated legacy views reproduce the original markup verbatim,
+    // including plain <img> tags and copy that contains apostrophes/quotes.
+    files: ['src/components/public/legacy/views/**/*.tsx'],
+    rules: {
+      '@next/next/no-img-element': 'off',
+      'react/no-unescaped-entities': 'off',
+    },
+  },
   globalIgnores([
     '.next/**',
     'out/**',

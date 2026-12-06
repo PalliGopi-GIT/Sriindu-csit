@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
-import { EmptyState } from '@/components/public/EmptyState'
-import { PageHeader } from '@/components/public/PageHeader'
+import { LegacyEmpty, LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { searchContent } from '@/server/content'
 
 export const dynamic = 'force-dynamic'
@@ -26,86 +24,76 @@ export default async function SearchPage({ searchParams }: Props) {
   const params = await searchParams
   const query = first(params.q).trim()
   const groups = query.length >= 2 ? await searchContent(query) : []
+  const total = groups.reduce((count, group) => count + group.items.length, 0)
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
-      <Breadcrumbs items={[{ href: '/', label: 'Home' }, { label: 'Search' }]} />
-      <div className="mt-4">
-        <PageHeader
-          eyebrow="Site search"
-          title="Search published content"
-          intro="Search covers approved announcements, faculty profiles, events, resources, albums and facilities. Drafts and archived records are never included."
-        />
-      </div>
-
-      <form method="get" role="search" className="mt-8 flex flex-wrap gap-3">
-        <label className="flex-1">
-          <span className="sr-only">Search term</span>
+    <LegacyPage
+      title="Search"
+      intro="Search approved announcements, faculty profiles, events, resources, albums and facilities. Drafts and archived records are never included."
+    >
+      <form method="get" role="search" className="legacy-search-row">
+        <div className="notes-search-box">
+          <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
           <input
             type="search"
             name="q"
             defaultValue={query}
             placeholder="Try a name, subject or event"
-            className="border-line w-full rounded-lg border px-4 py-3"
+            className="notes-search-input"
+            aria-label="Search term"
           />
-        </label>
-        <button
-          type="submit"
-          className="bg-brand-700 hover:bg-brand-800 rounded-lg px-5 py-3 text-sm font-semibold text-white"
-        >
-          Search
+        </div>
+        <button type="submit" className="calendar-btn">
+          <i className="fa-solid fa-magnifying-glass" aria-hidden="true" /> Search
         </button>
       </form>
 
       {query.length > 0 && query.length < 2 ? (
-        <p className="text-ink-muted mt-6 text-sm">Enter at least two characters.</p>
+        <p className="legacy-meta">Enter at least two characters.</p>
       ) : null}
 
       {query.length >= 2 && groups.length === 0 ? (
-        <EmptyState title={`No published results for “${query}”.`}>
-          Try a shorter term or a different spelling. Content that is still in review is not
-          searchable.
-        </EmptyState>
+        <LegacyEmpty>
+          No published results for &ldquo;{query}&rdquo;. Try a shorter term or a different
+          spelling. Content that is still in review is not searchable.
+        </LegacyEmpty>
       ) : null}
 
       {groups.length > 0 ? (
-        <div className="mt-10 space-y-10">
-          <p className="text-ink-muted text-sm" role="status">
-            {groups.reduce((total, group) => total + group.items.length, 0)} result
-            {groups.reduce((total, group) => total + group.items.length, 0) === 1 ? '' : 's'} for “
-            {query}”
+        <div className="legacy-stack">
+          <p className="legacy-meta" role="status">
+            {total} result{total === 1 ? '' : 's'} for &ldquo;{query}&rdquo;
           </p>
           {groups.map((group) => (
-            <section key={group.label} aria-labelledby={`group-${group.label}`}>
-              <h2 id={`group-${group.label}`} className="text-xl font-bold">
-                {group.label}
-              </h2>
-              <ul className="divide-line border-line bg-surface mt-4 divide-y overflow-hidden rounded-xl border">
-                {group.items.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="hover:bg-surface-subtle block p-4">
-                      <span className="text-ink font-semibold">{item.title}</span>
-                      {item.description ? (
-                        <span className="text-ink-muted mt-1 block text-sm">
-                          {item.description}
-                        </span>
-                      ) : null}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <section key={group.label} className="objective-box" aria-labelledby={`group-${group.label}`}>
+              <div className="objective-title">
+                <i className="fa-solid fa-folder-open" aria-hidden="true" />
+                <h2 id={`group-${group.label}`}>{group.label}</h2>
+              </div>
+              <div className="objective-content">
+                <ul className="legacy-results">
+                  {group.items.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href}>
+                        <span className="legacy-result-title">{item.title}</span>
+                        {item.description ? (
+                          <span className="legacy-result-desc">{item.description}</span>
+                        ) : null}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           ))}
         </div>
       ) : null}
 
-      <p className="text-ink-muted mt-10 text-sm">
-        Looking for a notice?{' '}
-        <Link href="/announcements" className="text-brand-700 font-semibold underline">
-          Browse all announcements
+      <p style={{ marginTop: '30px' }}>
+        <Link href="/announcements" className="resource-deck-btn">
+          <i className="fa-solid fa-bullhorn" aria-hidden="true" /> Browse all announcements
         </Link>
-        .
       </p>
-    </div>
+    </LegacyPage>
   )
 }

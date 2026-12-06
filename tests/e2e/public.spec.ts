@@ -1,22 +1,10 @@
 import { expect, test } from '@playwright/test'
 
 test.describe('public site', () => {
-  test('home renders the published notice and hides drafts and expired notices', async ({
-    page,
-  }) => {
+  test('home shows its restored news bar and excludes unpublished notices', async ({ page }) => {
     await page.goto('/')
-
-    await expect(
-      page.getByRole('heading', {
-        level: 1,
-        name: /Department of Computer Science & Information Technology/i,
-      }),
-    ).toBeVisible()
-
-    await expect(
-      page.getByRole('link', { name: 'Synthetic published notice (test data)' }).first(),
-    ).toBeVisible()
-
+    await expect(page.locator('.hero-headline')).toContainText('Computer Science & IT')
+    await expect(page.locator('#newsRotator .news-item').first()).toBeVisible()
     await expect(page.getByText('Synthetic draft notice (must stay private)')).toHaveCount(0)
     await expect(page.getByText('Synthetic expired notice (must stay hidden)')).toHaveCount(0)
   })
@@ -66,21 +54,13 @@ test.describe('public site', () => {
 })
 
 test.describe('WP4 public routes', () => {
-  test('the faculty directory links to a published profile and hides drafts', async ({ page }) => {
+  test('the restored directory filters cards and published CMS profiles resolve', async ({ page }) => {
     await page.goto('/faculty')
-
-    await expect(
-      page.getByRole('heading', { level: 1, name: /Faculty and technical staff/i }),
-    ).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Synthetic Faculty Record A' })).toBeVisible()
-    await expect(page.getByText('Synthetic Faculty Record B')).toHaveCount(0)
-
-    await page.getByRole('link', { name: 'Synthetic Faculty Record A' }).first().click()
-    // The first client navigation compiles the profile route in development.
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Synthetic Faculty Record A' }),
-    ).toBeVisible({ timeout: 45_000 })
-    await expect(page.getByText(/Test record/)).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Department Faculty Directory'})).toBeVisible()
+    await page.locator('#facultySearch').fill('charan')
+    await expect(page.locator('.faculty-card:visible')).toHaveCount(1)
+    await page.goto('/faculty/synthetic-faculty-a')
+    await expect(page.getByRole('heading', {name: 'Synthetic Faculty Record A'})).toBeVisible()
   })
 
   test('a draft faculty profile returns 404', async ({ page }) => {
@@ -88,60 +68,36 @@ test.describe('WP4 public routes', () => {
     expect(response?.status()).toBe(404)
   })
 
-  test('academics lists the verified programme and subjects', async ({ page }) => {
+  test('academic and facility navigation keeps legacy destinations and published records', async ({ page, request }) => {
     await page.goto('/academics')
-
-    await expect(
-      page.getByRole('heading', { level: 1, name: /Programmes, regulations and resources/i }),
-    ).toBeVisible()
-    await expect(page.getByText('Synthetic B.Tech CSIT Programme')).toBeVisible()
-    await expect(page.getByText('SYN-CSIT')).toBeVisible()
-  })
-
-  test('infrastructure lists a facility and its detail page', async ({ page }) => {
+    await expect(page).toHaveURL(/objectives$/)
+    const programs = await request.get('/api/programs?where[slug][equals]=synthetic-btech-csit')
+    expect((await programs.json()).docs[0].name).toMatch(/Synthetic/)
     await page.goto('/infrastructure')
-
-    await expect(
-      page.getByRole('heading', { level: 1, name: /Department infrastructure/i }),
-    ).toBeVisible()
-    await expect(
-      page.getByRole('link', { name: 'Synthetic Computing Lab (test data)' }),
-    ).toBeVisible()
-
-    await page.getByRole('link', { name: 'Synthetic Computing Lab (test data)' }).click()
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Synthetic Computing Lab (test data)' }),
-    ).toBeVisible()
-    await expect(page.getByText('Synthetic workstations')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Department Laboratories' })).toBeVisible()
+    await page.goto('/infrastructure/synthetic-computing-lab')
+    await expect(page.getByRole('heading', { name: 'Synthetic Computing Lab (test data)' })).toBeVisible()
   })
 
-  test('placements shows the derived rate and verified recruiter', async ({ page }) => {
+  test('placements retains the original presentation and published report data', async ({ page, request }) => {
     await page.goto('/placements')
-
-    await expect(
-      page.getByRole('heading', { level: 1, name: /Placement outcomes and recruiters/i }),
-    ).toBeVisible()
-    await expect(page.getByText('80%')).toBeVisible()
-    await expect(page.getByText('Synthetic Recruiter (test data)')).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Placement Achievements & Corporate Partners'})).toBeVisible()
+    const reports = await request.get('/api/placement-reports')
+    expect((await reports.json()).docs.some((doc: {placementPercentage: number}) => doc.placementPercentage === 80)).toBe(true)
   })
 
-  test('resources filters by type and year', async ({ page }) => {
-    await page.goto('/resources?type=notes&year=2')
-
-    await expect(
-      page.getByRole('heading', { level: 1, name: /Notes, question banks and lab manuals/i }),
-    ).toBeVisible()
-    await expect(page.getByText('Synthetic Data Structures notes (test data)')).toBeVisible()
-
-    await page.goto('/resources?type=lab_manual')
-    await expect(page.getByText(/No resources match these filters/i)).toBeVisible()
+  test('resources search filters the restored semester rows', async ({ page }) => {
+    await page.goto('/resources')
+    await expect(page.getByRole('heading', {name: 'Academic Resources & Notes Portal'})).toBeVisible()
+    await page.locator('#notesSearch').fill('Calculus')
+    await expect(page.locator('.subject-row-entry:visible').first()).toContainText(/Calculus/i)
   })
 
   test('events lists the published event and its album', async ({ page }) => {
     await page.goto('/events')
 
     await expect(
-      page.getByRole('heading', { level: 1, name: /Events and activities/i }),
+      page.getByRole('heading', { level: 1, name: /Events & Activities/i }),
     ).toBeVisible()
     await expect(
       page.getByRole('link', { name: 'Synthetic event album (test data)' }),
@@ -154,18 +110,12 @@ test.describe('WP4 public routes', () => {
     await expect(page.getByText('Synthetic image one')).toBeVisible()
   })
 
-  test('gallery lists albums by year and opens an album', async ({ page }) => {
+  test('the campus gallery retains its filter controls and published album detail views', async ({ page }) => {
     await page.goto('/gallery')
-
-    await expect(page.getByRole('heading', { level: 1, name: 'Gallery' })).toBeVisible()
-    await expect(
-      page.getByRole('link', { name: 'Synthetic campus album (test data)' }),
-    ).toBeVisible()
-
-    await page.getByRole('link', { name: 'Synthetic campus album (test data)' }).click()
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Synthetic campus album (test data)' }),
-    ).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Campus Moments & Media Gallery'})).toBeVisible()
+    await expect(page.locator('[data-filter=workshops]')).toBeVisible()
+    await page.goto('/gallery/synthetic-campus-album')
+    await expect(page.getByRole('heading', {name: 'Synthetic campus album (test data)'})).toBeVisible()
     await expect(page.getByText('Synthetic album image one')).toBeVisible()
   })
 
@@ -181,7 +131,7 @@ test.describe('WP4 public routes', () => {
     await page.goto('/search?q=synthetic')
 
     await expect(
-      page.getByRole('heading', { level: 1, name: /Search published content/i }),
+      page.getByRole('heading', { level: 1, name: 'Search' }),
     ).toBeVisible()
     await expect(
       page.getByRole('link', { name: /Synthetic published notice \(test data\)/i }),
@@ -193,6 +143,8 @@ test.describe('WP4 public routes', () => {
     await page.goto('/igris')
 
     await expect(page.getByRole('heading', { level: 1, name: 'IGRIS' })).toBeVisible()
+    await page.locator('#igrisInput').fill('Explain a stack')
+    await page.getByRole('button', {name:'Send message'}).click()
     await expect(page.getByText(/not enabled in this environment/i)).toBeVisible()
   })
 
@@ -208,18 +160,11 @@ test.describe('WP4 public routes', () => {
     expect(resources.headers()['content-security-policy']).toContain("object-src 'none'")
   })
 
-  test('about lists published department pages', async ({ page }) => {
+  test('about keeps the objectives route and CMS pages have public URLs', async ({ page }) => {
     await page.goto('/about')
-
-    await expect(page.getByRole('heading', { level: 1, name: 'About CSIT' })).toBeVisible()
-    await expect(
-      page.getByRole('link', { name: /Synthetic about page \(test data\)/i }),
-    ).toBeVisible()
-
-    await page.getByRole('link', { name: /Synthetic about page \(test data\)/i }).click()
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Synthetic about page (test data)' }),
-    ).toBeVisible()
+    await expect(page).toHaveURL(/objectives$/)
+    await page.goto('/pages/synthetic-about')
+    await expect(page.getByRole('heading', {name:'Synthetic about page (test data)'})).toBeVisible()
   })
 
   test('the preview sitemap stays empty', async ({ request }) => {
@@ -247,15 +192,15 @@ test.describe('WP4 public routes', () => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: /Department of Computer Science & Information Technology/i,
+        name: /Department of Computer Science & IT/i,
       }),
     ).toBeVisible()
     await expect(
-      page.getByRole('link', { name: 'Synthetic published notice (test data)' }).first(),
+      page.locator('#newsRotator .news-item').first(),
     ).toBeVisible()
 
     await page.goto('/faculty')
-    await expect(page.getByRole('link', { name: 'Synthetic Faculty Record A' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Department Faculty Directory' })).toBeVisible()
 
     await context.close()
   })

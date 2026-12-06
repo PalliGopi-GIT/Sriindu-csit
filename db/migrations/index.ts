@@ -1,3 +1,6 @@
+import * as publicSources from './20261206_093000_public_sources';
+import * as campusGallery from './20261206_090000_campus_gallery';
+import * as uploadLimits from './20261205_220000_wp7_upload_limits';
 import * as migration_20261203_163225_initial from './20261203_163225_initial';
 import * as migration_20261204_173136_storage_fields from './20261204_173136_storage_fields';
 import * as migration_20261204_190336_wp3_core_content from './20261204_190336_wp3_core_content';
@@ -36,4 +39,7 @@ export const migrations = [
     down: migration_20261205_203000_wp6_igris.down,
     name: '20261205_203000_wp6_igris'
   },
+  { up: uploadLimits.up, down: uploadLimits.down, name: '20261205_220000_wp7_upload_limits' },
+  { up: campusGallery.up, down: campusGallery.down, name: '20261206_090000_campus_gallery' },
+  { up: publicSources.up, down: publicSources.down, name: '20261206_093000_public_sources' },
 ];

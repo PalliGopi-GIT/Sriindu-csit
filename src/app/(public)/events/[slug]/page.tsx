@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
 import { JsonLd } from '@/components/public/JsonLd'
+import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { formatDateRange, humanize } from '@/lib/format'
 import { mediaUrl } from '@/lib/media'
@@ -69,73 +69,64 @@ export default async function EventPage({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
+    <LegacyPage
+      title={event.title}
+      intro={`${formatDateRange(event.startDate, event.endDate)} · ${humanize(event.category)} · ${event.academicYear}`}
+    >
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbs} />
-      <Breadcrumbs
-        items={[
-          { href: '/', label: 'Home' },
-          { href: '/events', label: 'Events' },
-          { label: event.title },
-        ]}
-      />
+      <div className="legacy-stack">
+        <article className="objective-box">
+          <div className="objective-title">
+            <i className="fa-solid fa-calendar-check" aria-hidden="true" />
+            <h2>Event details</h2>
+          </div>
+          <div className="objective-content">
+            {event.cover ? (
+              <MediaImage
+                media={event.cover}
+                alt={event.title}
+                className="legacy-cover"
+                sizes="(min-width: 896px) 896px, 100vw"
+                preload
+              />
+            ) : null}
 
-      <article className="mt-6">
-        <p className="text-brand-700 text-xs font-semibold tracking-wide uppercase">
-          {humanize(event.category)} · {event.academicYear}
-        </p>
-        <h1 className="mt-2 text-3xl font-bold">{event.title}</h1>
-        <p className="text-ink-muted mt-2">{formatDateRange(event.startDate, event.endDate)}</p>
+            {event.description ? <p className="legacy-preline">{event.description}</p> : null}
 
-        {event.cover ? (
-          <MediaImage
-            media={event.cover}
-            alt={event.title}
-            className="border-line mt-6 max-h-[28rem] w-full rounded-2xl border object-cover"
-            sizes="(min-width: 896px) 896px, 100vw"
-            preload
-          />
-        ) : null}
-
-        {event.description ? (
-          <p className="text-ink-muted mt-6 whitespace-pre-line">{event.description}</p>
-        ) : null}
+            <p>
+              <Link href="/events" className="resource-deck-btn">
+                <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All events
+              </Link>
+            </p>
+          </div>
+        </article>
 
         {event.gallery && event.gallery.length > 0 ? (
-          <section aria-labelledby="gallery" className="mt-10">
-            <h2 id="gallery" className="text-2xl font-bold">
-              Event gallery
-            </h2>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {[...event.gallery]
-                .sort((left, right) => (left.order ?? 0) - (right.order ?? 0))
-                .map((item) => (
-                  <li key={item.id ?? String(item.image)}>
-                    <figure>
+          <section className="objective-box" aria-labelledby="gallery">
+            <div className="objective-title">
+              <i className="fa-solid fa-images" aria-hidden="true" />
+              <h2 id="gallery">Event gallery</h2>
+            </div>
+            <div className="objective-content">
+              <div className="legacy-grid">
+                {[...event.gallery]
+                  .sort((left, right) => (left.order ?? 0) - (right.order ?? 0))
+                  .map((item) => (
+                    <figure key={item.id ?? String(item.image)} className="legacy-figure">
                       <MediaImage
                         media={item.image}
                         alt={item.caption ?? event.title}
-                        className="h-56 w-full rounded-xl object-cover"
                         sizes="(min-width: 640px) 50vw, 100vw"
                       />
-                      {item.caption ? (
-                        <figcaption className="text-ink-muted mt-2 text-sm">
-                          {item.caption}
-                        </figcaption>
-                      ) : null}
+                      {item.caption ? <figcaption>{item.caption}</figcaption> : null}
                     </figure>
-                  </li>
-                ))}
-            </ul>
+                  ))}
+              </div>
+            </div>
           </section>
         ) : null}
-
-        <p className="mt-10">
-          <Link href="/events" className="text-brand-700 text-sm font-semibold underline">
-            ← All events
-          </Link>
-        </p>
-      </article>
-    </div>
+      </div>
+    </LegacyPage>
   )
 }

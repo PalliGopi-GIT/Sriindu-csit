@@ -29,6 +29,13 @@ export const GalleryAlbums: CollectionConfig = {
     { name: 'title', type: 'text', required: true },
     slugField(),
     {
+      name: 'listOnCampusGallery',
+      label: 'List on Campus Gallery',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { description: 'Show this album in the campus gallery after publication.' },
+    },
+    {
       name: 'academicYear',
       type: 'text',
       index: true,

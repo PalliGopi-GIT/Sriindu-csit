@@ -28,6 +28,7 @@ const requiredTables = [
   'site_settings',
   'igris_usage',
   'igris_leases',
+  'upload_limits',
   'payload_migrations',
   '_announcements_v',
   '_faculty_v',

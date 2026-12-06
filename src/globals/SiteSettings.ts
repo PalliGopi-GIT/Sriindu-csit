@@ -16,6 +16,16 @@ export const SiteSettings: GlobalConfig = {
     afterChange: [revalidateSiteSettings],
   },
   fields: [
+    ...(['News', 'Faculty', 'Staff', 'Resources'] as const).map((section) => ({
+      name: 'usePublished' + section,
+      type: 'checkbox' as const,
+      defaultValue: false,
+      label: 'Use published ' + section.toLowerCase() + ' in the original layout',
+      admin: {
+        description:
+          'Enable after reviewing the published collection. An empty collection shows an empty section.',
+      },
+    })),
     {
       name: 'departmentName',
       type: 'text',

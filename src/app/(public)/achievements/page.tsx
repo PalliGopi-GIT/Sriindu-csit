@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
-import { EmptyState } from '@/components/public/EmptyState'
+import { LegacyEmpty, LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
-import { PageHeader } from '@/components/public/PageHeader'
 import { formatDate, humanize } from '@/lib/format'
 import { getPublishedAchievements } from '@/server/content'
 
@@ -20,44 +18,39 @@ export default async function AchievementsPage() {
   const achievements = await getPublishedAchievements(100)
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <Breadcrumbs items={[{ href: '/', label: 'Home' }, { label: 'Achievements' }]} />
-      <div className="mt-4">
-        <PageHeader
-          eyebrow="Recognition"
-          title="Achievements"
-          intro="Only achievements confirmed from an official source are listed. Unverified claims stay as private drafts until the department checks them."
-        />
-      </div>
-
+    <LegacyPage
+      title="Achievements"
+      intro="Recognition earned by our students, faculty and department. Only achievements confirmed from an official source are listed."
+    >
       {achievements.length === 0 ? (
-        <EmptyState title="No verified achievements have been published yet.">
-          Awards, ranks and competition results appear only after the department confirms the
-          recipient, event and date.
-        </EmptyState>
+        <LegacyEmpty>
+          No verified achievements have been published yet. Awards, ranks and competition results
+          appear only after the department confirms the recipient, event and date.
+        </LegacyEmpty>
       ) : (
-        <ul className="mt-10 space-y-5">
+        <div className="legacy-stack">
           {achievements.map((achievement) => (
-            <li key={achievement.id} id={`achievement-${achievement.slug}`} className="scroll-mt-8">
-              <article className="border-line bg-surface rounded-xl border p-6 shadow-[var(--shadow-card)]">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="bg-brand-50 text-brand-700 rounded-full px-2 py-0.5 font-semibold">
-                    {humanize(achievement.category)}
-                  </span>
-                  <time dateTime={achievement.date} className="text-ink-muted">
-                    {formatDate(achievement.date, 'long')}
-                  </time>
-                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">
-                    Verified
-                  </span>
+            <article
+              key={achievement.id}
+              id={`achievement-${achievement.slug}`}
+              className="objective-box"
+            >
+              <div className="objective-title">
+                <i className="fa-solid fa-trophy" aria-hidden="true" />
+                <h2>{achievement.title}</h2>
+              </div>
+              <div className="objective-content">
+                <div className="legacy-meta">
+                  <span className="legacy-pill">{humanize(achievement.category)}</span>
+                  <time dateTime={achievement.date}>{formatDate(achievement.date, 'long')}</time>
+                  <span className="legacy-pill">Verified</span>
                 </div>
-                <h2 className="mt-2 text-lg font-semibold">{achievement.title}</h2>
-                {achievement.description ? (
-                  <p className="text-ink-muted mt-2 text-sm">{achievement.description}</p>
-                ) : null}
+
+                {achievement.description ? <p>{achievement.description}</p> : null}
+
                 {achievement.recipients && achievement.recipients.length > 0 ? (
-                  <p className="text-ink-muted mt-3 text-sm">
-                    <span className="text-ink font-semibold">Recipients:</span>{' '}
+                  <p>
+                    <strong>Recipients:</strong>{' '}
                     {achievement.recipients
                       .map((recipient) =>
                         recipient.role ? `${recipient.name} (${recipient.role})` : recipient.name,
@@ -65,25 +58,26 @@ export default async function AchievementsPage() {
                       .join(', ')}
                   </p>
                 ) : null}
+
                 {achievement.media ? (
                   <MediaImage
                     media={achievement.media}
                     alt={achievement.title}
-                    className="border-line mt-4 max-h-96 w-full rounded-xl border object-cover"
+                    className="legacy-cover"
                     sizes="(min-width: 1024px) 896px, 100vw"
                   />
                 ) : null}
-              </article>
-            </li>
+              </div>
+            </article>
           ))}
-        </ul>
+        </div>
       )}
 
-      <p className="mt-10 text-sm">
-        <Link href="/events" className="text-brand-700 font-semibold underline">
-          Browse department events
+      <p style={{ marginTop: '30px' }}>
+        <Link href="/events" className="resource-deck-btn">
+          <i className="fa-solid fa-calendar-days" aria-hidden="true" /> Browse department events
         </Link>
       </p>
-    </div>
+    </LegacyPage>
   )
 }

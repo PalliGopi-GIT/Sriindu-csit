@@ -197,6 +197,17 @@ describe.skipIf(!hasDatabase)('WP5 admin workflows (Neon)', () => {
 
   it('lets faculty edit their own profile draft and a publisher approve it', async () => {
     const slug = `wp5-faculty-${suffix}`
+    // `faculty.user` is unique, so a leftover profile from an interrupted run
+    // would block every later run. Clear this fixture user's profile first.
+    const existing = await payload.find({
+      collection: 'faculty',
+      where: { user: { equals: faculty.id } },
+      limit: 10,
+      overrideAccess: true,
+    })
+    for (const doc of existing.docs) {
+      await payload.delete({ collection: 'faculty', id: doc.id, overrideAccess: true })
+    }
     const record = await payload.create({
       collection: 'faculty',
       data: {

@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs } from '@/components/public/Breadcrumbs'
 import { JsonLd } from '@/components/public/JsonLd'
+import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { formatDate } from '@/lib/format'
 import { getFacilityBySlug, getSiteSettings } from '@/server/content'
@@ -42,78 +42,69 @@ export default async function FacilityPage({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
+    <LegacyPage title={facility.name} intro={facility.summary ?? undefined}>
       <JsonLd data={place} />
-      <Breadcrumbs
-        items={[
-          { href: '/', label: 'Home' },
-          { href: '/infrastructure', label: 'Infrastructure' },
-          { label: facility.name },
-        ]}
-      />
+      <div className="legacy-stack">
+        <article className="objective-box">
+          <div className="objective-title">
+            <i className="fa-solid fa-building-columns" aria-hidden="true" />
+            <h2>Overview</h2>
+          </div>
+          <div className="objective-content">
+            {facility.description ? (
+              <p className="legacy-preline">{facility.description}</p>
+            ) : null}
+            <p className="legacy-meta">
+              Last reviewed {formatDate(facility.updatedAt, 'long')}
+            </p>
+          </div>
+        </article>
 
-      <header className="mt-6">
-        <h1 className="text-3xl font-bold">{facility.name}</h1>
-        {facility.summary ? (
-          <p className="text-ink-muted mt-3 max-w-3xl">{facility.summary}</p>
+        {facility.features && facility.features.length > 0 ? (
+          <article className="objective-box">
+            <div className="objective-title">
+              <i className="fa-solid fa-list-check" aria-hidden="true" />
+              <h2>Specifications</h2>
+            </div>
+            <div className="objective-content">
+              <ul>
+                {facility.features.map((feature) => (
+                  <li key={feature.id ?? feature.feature}>{feature.feature}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
         ) : null}
-        <p className="text-ink-muted mt-2 text-sm">
-          Last reviewed {formatDate(facility.updatedAt, 'long')}
+
+        {facility.photos && facility.photos.length > 0 ? (
+          <section className="objective-box" aria-labelledby="photos">
+            <div className="objective-title">
+              <i className="fa-solid fa-images" aria-hidden="true" />
+              <h2 id="photos">Photos</h2>
+            </div>
+            <div className="objective-content">
+              <div className="legacy-grid">
+                {facility.photos.map((photo) => (
+                  <figure key={photo.id ?? String(photo.image)} className="legacy-figure">
+                    <MediaImage
+                      media={photo.image}
+                      alt={photo.caption ?? facility.name}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                    />
+                    {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <p>
+          <Link href="/infrastructure/laboratories" className="resource-deck-btn">
+            <i className="fa-solid fa-arrow-left" aria-hidden="true" /> All infrastructure
+          </Link>
         </p>
-      </header>
-
-      {facility.description ? (
-        <section aria-labelledby="description" className="mt-8">
-          <h2 id="description" className="text-xl font-bold">
-            Overview
-          </h2>
-          <p className="text-ink-muted mt-2 whitespace-pre-line">{facility.description}</p>
-        </section>
-      ) : null}
-
-      {facility.features && facility.features.length > 0 ? (
-        <section aria-labelledby="features" className="mt-8">
-          <h2 id="features" className="text-xl font-bold">
-            Specifications
-          </h2>
-          <ul className="text-ink-muted mt-3 list-disc space-y-2 pl-5 text-sm">
-            {facility.features.map((feature) => (
-              <li key={feature.id ?? feature.feature}>{feature.feature}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {facility.photos && facility.photos.length > 0 ? (
-        <section aria-labelledby="photos" className="mt-10">
-          <h2 id="photos" className="text-xl font-bold">
-            Photos
-          </h2>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-            {facility.photos.map((photo) => (
-              <li key={photo.id ?? String(photo.image)}>
-                <figure>
-                  <MediaImage
-                    media={photo.image}
-                    alt={photo.caption ?? facility.name}
-                    className="h-56 w-full rounded-xl object-cover"
-                    sizes="(min-width: 640px) 50vw, 100vw"
-                  />
-                  {photo.caption ? (
-                    <figcaption className="text-ink-muted mt-2 text-sm">{photo.caption}</figcaption>
-                  ) : null}
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <p className="mt-10">
-        <Link href="/infrastructure" className="text-brand-700 text-sm font-semibold underline">
-          ← All infrastructure
-        </Link>
-      </p>
-    </div>
+      </div>
+    </LegacyPage>
   )
 }

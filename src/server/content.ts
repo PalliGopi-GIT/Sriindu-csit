@@ -229,11 +229,12 @@ export async function getResourceBySlug(slug: string): Promise<Resource | null> 
   }
 }
 
-export async function getPublishedGalleryAlbums(limit = 50): Promise<GalleryAlbum[]> {
+export async function getPublishedGalleryAlbums(limit = 50, campusOnly = false): Promise<GalleryAlbum[]> {
   try {
     const payload = await client()
     const result = await payload.find({
       collection: 'gallery-albums',
+      where: campusOnly ? { listOnCampusGallery: { equals: true } } : undefined,
       limit,
       depth: 1,
       sort: ['-academicYear', 'title'],
@@ -263,12 +264,12 @@ export async function getGalleryAlbumBySlug(slug: string): Promise<GalleryAlbum 
   }
 }
 
-export async function getPublishedFacilities(): Promise<Facility[]> {
+export async function getPublishedFacilities(limit = 100): Promise<Facility[]> {
   try {
     const payload = await client()
     const result = await payload.find({
       collection: 'facilities',
-      limit: 100,
+      limit,
       depth: 1,
       sort: 'displayOrder',
       overrideAccess: false,
@@ -314,12 +315,12 @@ export async function getVerifiedCompanies(): Promise<Company[]> {
   }
 }
 
-export async function getPublishedPlacementReports(): Promise<PlacementReport[]> {
+export async function getPublishedPlacementReports(limit = 20): Promise<PlacementReport[]> {
   try {
     const payload = await client()
     const result = await payload.find({
       collection: 'placement-reports',
-      limit: 20,
+      limit,
       depth: 1,
       sort: '-academicYear',
       overrideAccess: false,
