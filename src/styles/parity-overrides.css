@@ -68,6 +68,76 @@ html:not(.js) .scroll-top {
 }
 
 /* --------------------------------------------------------------------------
+   Contrast corrections (WCAG 2.2 AA).
+
+   The legacy palette had five rules just under the 4.5:1 body threshold and
+   one under the 3:1 large-text threshold. Each value below is the same hue
+   darkened only as far as the threshold needs, so the presentation is
+   unchanged but the text is legible. Nothing here touches size, spacing or
+   layout.
+   -------------------------------------------------------------------------- */
+
+/* 4.34 -> 4.58 on #f1f5f9 */
+.section-wrapper .section-subtitle {
+  color: #627188;
+}
+
+/* 2.53 -> 3.06 on #ffffff (24px bold counts as large text, so 3:1 applies) */
+.spec-card-box .spec-header h3 {
+  color: #0fa976;
+}
+
+/* Resource chips: 3.35, 3.57 and 4.21 -> all above 4.5 */
+.chip-link.notes {
+  color: #c64a0a;
+}
+
+.chip-link.manual {
+  color: #04835c;
+}
+
+.chip-link.qbank {
+  color: #d22572;
+}
+
+/* 3.00 -> 4.55 on #dcfce7 */
+.igris-mode-indicator.study {
+  color: #11813b;
+}
+
+/* Approved addition: a discreet staff entry point at the foot of Contact.
+   It reuses the legacy muted text colour and link weight so it sits inside the
+   existing panel rather than reading as a new component. */
+.contact-staff-login {
+  margin: 28px 0 0;
+  text-align: center;
+}
+
+.contact-staff-login a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.contact-staff-login a:hover,
+.contact-staff-login a:focus-visible {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.contact-staff-login i {
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
    Pages that did not exist on the legacy site (announcements, events,
    search, policies, detail views) reuse the legacy hero/card classes. These
    helpers keep their typography and spacing consistent with the original

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/public/JsonLd'
+import { AlbumVideo } from '@/components/public/AlbumVideo'
 import { LegacyEmpty, LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { humanize } from '@/lib/format'
@@ -31,6 +32,9 @@ export default async function GalleryAlbumPage({ params }: Props) {
   const items = [...(album.items ?? [])].sort(
     (left, right) => (left.order ?? 0) - (right.order ?? 0),
   )
+  const videos = [...(album.videos ?? [])].sort(
+    (left, right) => (left.order ?? 0) - (right.order ?? 0),
+  )
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -55,7 +59,7 @@ export default async function GalleryAlbumPage({ params }: Props) {
           </div>
         ) : null}
 
-        {items.length === 0 && !album.externalAlbumUrl ? (
+        {items.length === 0 && videos.length === 0 && !album.externalAlbumUrl ? (
           <LegacyEmpty>
             This album has no published photos yet. Photos appear after a publisher approves them
             and confirms consent.
@@ -80,6 +84,21 @@ export default async function GalleryAlbumPage({ params }: Props) {
               </figure>
             ))}
           </div>
+        ) : null}
+
+        {videos.length > 0 ? (
+          <section aria-label="Videos in this album">
+            <div className="legacy-grid">
+              {videos.map((entry) => (
+                <AlbumVideo
+                  key={entry.id ?? String(entry.video)}
+                  video={entry.video}
+                  title={entry.title}
+                  caption={entry.caption}
+                />
+              ))}
+            </div>
+          </section>
         ) : null}
 
         {album.externalAlbumUrl ? (

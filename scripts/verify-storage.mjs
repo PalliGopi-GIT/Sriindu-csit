@@ -36,6 +36,18 @@ async function login(role) {
   return { Authorization: 'JWT ' + token }
 }
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
+
+/** Smallest accepted ISO base media header (`ftyp` + a known brand) plus padding. */
+function buildMp4(size = 4096) {
+  const header = Buffer.alloc(32)
+  header.writeUInt32BE(24, 0)
+  header.write('ftyp', 4, 'ascii')
+  header.write('isom', 8, 'ascii')
+  header.writeUInt32BE(512, 12)
+  header.write('isom', 16, 'ascii')
+  header.write('mp41', 20, 'ascii')
+  return Buffer.concat([header, Buffer.alloc(size - 32, 7)])
+}
 let step = 'start'
 async function verify() {
   step = 'login editor'
@@ -103,8 +115,62 @@ async function verify() {
   assert.equal(publicFile.status, 200)
   step = 'published download checksum matches the stored record'
   assert.equal(sha(Buffer.from(await publicFile.arrayBuffer())), doc.checksum)
+
+  // Video must take the same store path, but is served unchanged rather than
+  // re-encoded, so the stored object must be byte-identical to the upload.
+  step = 'upload synthetic video'
+  const videoBytes = buildMp4()
+  const videoForm = new FormData()
+  videoForm.append('_payload', JSON.stringify({ alt: 'Synthetic video fixture' }))
+  videoForm.append('file', new Blob([videoBytes], { type: 'video/mp4' }), 'wp7-' + randomUUID() + '.mp4')
+  const videoUpload = await request('/api/media', {
+    method: 'POST',
+    headers: editor,
+    body: videoForm,
+  })
+  assert.equal(videoUpload.status, 201, 'Video upload failed')
+  const { doc: videoDoc } = await videoUpload.json()
+  step = 'video keeps the detected mime type'
+  assert.equal(videoDoc.mimeType, 'video/mp4')
+  step = 'video is stored unchanged'
+  assert.equal(videoDoc.checksum, sha(videoBytes), 'Video was re-encoded')
+  step = 'video object key uses the media prefix'
+  assert.match(videoDoc.objectKey || '', /^media\/.+\.mp4$/)
+
+  const videoPath = '/api/media/file/' + encodeURIComponent(videoDoc.filename)
+  step = 'anonymous private video denied'
+  const anonVideo = await request(videoPath)
+  assert([401, 403, 404].includes(anonVideo.status), 'Private video was downloadable')
+
+  step = 'video needs poster and captions before publication'
+  const videoPublish = await request('/api/media/' + videoDoc.id, {
+    method: 'PATCH',
+    headers: { ...publisher, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ consentStatus: 'approved', visibility: 'public' }),
+  })
+  assert.equal(videoPublish.status, 400, 'Video published without accessibility fields')
+
+  step = 'publisher approves video with poster and captions'
+  const videoApproved = await request('/api/media/' + videoDoc.id, {
+    method: 'PATCH',
+    headers: { ...publisher, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      consentStatus: 'approved',
+      visibility: 'public',
+      poster: doc.id,
+      captionsNote: 'Synthetic caption note for the storage fixture.',
+    }),
+  })
+  assert.equal(videoApproved.status, 200)
+
+  step = 'published video downloads anonymously'
+  const publicVideo = await request(videoPath)
+  assert.equal(publicVideo.status, 200)
+  step = 'published video checksum matches the upload'
+  assert.equal(sha(Buffer.from(await publicVideo.arrayBuffer())), sha(videoBytes))
+
   console.log(
-    'PASSED private upload, anonymous denial, signed download, export checksum and published download.',
+    'PASSED private upload, anonymous denial, signed download, export checksum, published download and unchanged video delivery.',
   )
 }
 verify().catch((err) => {

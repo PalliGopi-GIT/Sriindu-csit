@@ -74,6 +74,20 @@ export const GalleryAlbums: CollectionConfig = {
       ],
     },
     {
+      name: 'videos',
+      type: 'array',
+      admin: {
+        description:
+          'Approved videos in this album. Each needs a poster and a captions note; nothing loads until a visitor presses play.',
+      },
+      fields: [
+        { name: 'video', type: 'relationship', relationTo: 'media', required: true },
+        { name: 'title', type: 'text' },
+        { name: 'caption', type: 'text' },
+        { name: 'order', type: 'number', defaultValue: 0 },
+      ],
+    },
+    {
       name: 'externalAlbumUrl',
       type: 'text',
       validate: validateExternalUrl,
@@ -85,6 +99,6 @@ export const GalleryAlbums: CollectionConfig = {
     { name: 'event', type: 'relationship', relationTo: 'events' },
     ...workflowFields(),
   ],
-  hooks: workflowHooks([requireApprovedMedia(['cover', 'items.image'])]),
+  hooks: workflowHooks([requireApprovedMedia(['cover', 'items.image', 'videos.video'])]),
   timestamps: true,
 }

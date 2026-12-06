@@ -17,10 +17,7 @@ interface UploadCounterDatabase {
  * a rejected file must still consume an attempt, otherwise an abusive client
  * could send invalid uploads forever without ever reaching the limit.
  */
-export async function admitUpload(
-  db: UploadCounterDatabase,
-  staffId: number,
-): Promise<boolean> {
+export async function admitUpload(db: UploadCounterDatabase, staffId: number): Promise<boolean> {
   const result = await db.query(
     `INSERT INTO upload_limits AS current (staff_id, window_start, attempts)
      VALUES ($1, date_trunc('minute', now()), 1)

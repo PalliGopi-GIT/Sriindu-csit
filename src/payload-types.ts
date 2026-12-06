@@ -217,6 +217,18 @@ export interface Media {
   visibility: 'public' | 'private';
   processingStatus?: ('pending' | 'ready' | 'failed') | null;
   academicYear?: string | null;
+  /**
+   * Required for video. An approved still shown before anyone plays the video, so no video bytes load on page view.
+   */
+  poster?: (number | null) | Media;
+  /**
+   * Optional running time in seconds, shown next to the video.
+   */
+  durationSeconds?: number | null;
+  /**
+   * Where the transcript or captions can be obtained. Required by the accessibility policy before publishing video.
+   */
+  captionsNote?: string | null;
   originalFilename?: string | null;
   checksum?: string | null;
   storageProvider?: ('local' | 's3' | 'neon') | null;
@@ -679,6 +691,18 @@ export interface GalleryAlbum {
       }[]
     | null;
   /**
+   * Approved videos in this album. Each needs a poster and a captions note; nothing loads until a visitor presses play.
+   */
+  videos?:
+    | {
+        video: number | Media;
+        title?: string | null;
+        caption?: string | null;
+        order?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Approved external album. Duplicate links must be merged or documented before publication.
    */
   externalAlbumUrl?: string | null;
@@ -1128,6 +1152,9 @@ export interface MediaSelect<T extends boolean = true> {
   visibility?: T;
   processingStatus?: T;
   academicYear?: T;
+  poster?: T;
+  durationSeconds?: T;
+  captionsNote?: T;
   originalFilename?: T;
   checksum?: T;
   storageProvider?: T;
@@ -1400,6 +1427,15 @@ export interface GalleryAlbumsSelect<T extends boolean = true> {
         image?: T;
         caption?: T;
         credit?: T;
+        order?: T;
+        id?: T;
+      };
+  videos?:
+    | T
+    | {
+        video?: T;
+        title?: T;
+        caption?: T;
         order?: T;
         id?: T;
       };

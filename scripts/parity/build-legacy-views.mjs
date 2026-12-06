@@ -232,11 +232,52 @@ for (const [id, component] of views) {
     if (!markup.includes(grid)) throw new Error('Gallery card grid missing')
     markup = markup.replace(grid, grid + '{children}')
   }
+  // The Program Outcomes block scrolls inside a fixed height. It has no
+  // focusable children, so keyboard users could not scroll it. Make the region
+  // itself focusable and labelled; the markup, height and spacing are unchanged.
+  if (component === 'ObjectivesView') {
+    const outcomes = '<div className="objective-content scroll-big">'
+    if (!markup.includes(outcomes)) throw new Error('Objectives scroll region missing')
+    markup = markup.replace(
+      outcomes,
+      '<div className="objective-content scroll-big" tabIndex={0} role="region" aria-label="Program Outcomes summary, scrollable">',
+    )
+  }
+
+  // The legacy placement guide hot-linked this vendor logo. That host now
+  // blocks cross-origin embedding, so the image was broken on the old site too.
+  // Serve the self-hosted mark instead; the element, size and alt are unchanged.
+  if (component === 'PlacementGuideView') {
+    markup = markup.replace(
+      'https://www.aixploria.com/wp-content/uploads/2024/01/logo-light-aixploria-2024.webp',
+      '/logos/aixploria.svg',
+    )
+  }
+
+  // The only approved addition to the restored public design: a discreet staff
+  // entry point at the foot of the Contact view. It is not part of the global
+  // navigation and sits inside the existing panel, so the layout is unchanged.
+  if (component === 'ContactView') {
+    // The extracted markup mixes CRLF and LF, so match on the tags only.
+    const closing = /<\/section>\s*<\/div>\s*$/
+    if (!closing.test(markup)) throw new Error('Contact section closing tags missing')
+    markup = markup.replace(
+      closing,
+      `<p className="contact-staff-login">
+          <Link href="/admin">
+            <i className="fa-solid fa-lock" aria-hidden="true"></i> Staff Login
+          </Link>
+        </p>
+      </section>
+      </div>`,
+    )
+  }
+  const needsLink = component === 'ContactView'
   const file = `/* AUTO-GENERATED from legacy/index.html by scripts/parity/build-legacy-views.mjs.
    The markup, class names and copy mirror the legacy view exactly so the
    public site keeps its original presentation. Regenerate with
    \`npm run parity:views\`; do not hand-edit. */
-${gallery || managed ? "import type { ReactNode } from 'react'\n\n" : ''}export function ${component}(${gallery ? '{ children }: { children?: ReactNode }' : managed ? '{ slots }: { slots?: ReactNode[] }' : ''}) {
+${needsLink ? "import Link from 'next/link'\n" : ''}${gallery || managed ? "import type { ReactNode } from 'react'\n\n" : ''}export function ${component}(${gallery ? '{ children }: { children?: ReactNode }' : managed ? '{ slots }: { slots?: ReactNode[] }' : ''}) {
   return (
 ${markup
   .split('\n')

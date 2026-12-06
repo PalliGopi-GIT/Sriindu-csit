@@ -254,7 +254,10 @@ export async function getGalleryAlbumBySlug(slug: string): Promise<GalleryAlbum 
       collection: 'gallery-albums',
       where: { slug: { equals: slug } },
       limit: 1,
-      depth: 1,
+      // Video posters are a second-level relationship (video → poster), so the
+      // album needs depth 2 for the poster to arrive populated. Without it the
+      // public <video> would fall back to fetching video bytes for a frame.
+      depth: 2,
       overrideAccess: false,
     })
     return result.docs[0] ?? null

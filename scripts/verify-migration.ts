@@ -19,6 +19,8 @@ const requiredTables = [
   'subjects',
   'resources',
   'gallery_albums',
+  'gallery_albums_items',
+  'gallery_albums_videos',
   'facilities',
   'companies',
   'placement_reports',

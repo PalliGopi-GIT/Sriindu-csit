@@ -24,3 +24,34 @@ test('staff and API responses have cache and framing protections', async ({ requ
     expect(response.headers()['x-content-type-options']).toBe('nosniff')
   }
 })
+
+/**
+ * Regression: the workflow buttons are server-rendered, so before hydration a
+ * click did nothing at all — no request, no error. They must stay disabled
+ * until React has attached their handlers.
+ */
+test('workflow panel hydrates and its actions become interactive', async ({ page }) => {
+  const password = process.env.SEED_PASSWORD
+  test.skip(!password, 'Synthetic fixture password required')
+
+  await page.context().request.post('/api/users/login', {
+    data: { email: 'wp2.publisher@example.test', password },
+  })
+
+  // Reuse a seeded notice so the panel renders real transitions.
+  const found = await page.context().request.get(
+    '/api/announcements?where[workflowStatus][equals]=published&limit=1',
+  )
+  const id = (await found.json())?.docs?.[0]?.id
+  test.skip(!id, 'Seeded published notice required')
+
+  await page.goto(`/admin/collections/announcements/${id}`)
+
+  // The workflow section is the hydration boundary. Any action button inside
+  // it must end up enabled; if hydration never runs they stay disabled.
+  const panel = page.locator('.csit-workflow')
+  await expect(panel).toBeVisible({ timeout: 30_000 })
+  const actions = panel.locator('.csit-workflow__button')
+  await expect(actions.first()).toBeEnabled({ timeout: 30_000 })
+})
+

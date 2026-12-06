@@ -105,7 +105,7 @@ export function ObjectivesView() {
               <i className="fa-solid fa-list-check"></i>
               <h2>Program Outcomes (POs) Summary</h2>
             </div>
-            <div className="objective-content scroll-big">
+            <div className="objective-content scroll-big" tabIndex={0} role="region" aria-label="Program Outcomes summary, scrollable">
               <p><strong>PO1 — Engineering Knowledge:</strong> Apply mathematics, natural science, computing, and
                 engineering fundamentals to solve complex problems.</p>
               <p><strong>PO2 — Problem Analysis:</strong> Identify, formulate, review literature, and analyze engineering

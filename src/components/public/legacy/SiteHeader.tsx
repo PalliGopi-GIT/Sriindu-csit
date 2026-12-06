@@ -109,7 +109,7 @@ export function SiteHeader() {
   return (
     <div className="navbar-wrapper">
       <nav className="navbar" ref={navRef} role="navigation" aria-label="Main Navigation">
-        <Link href="/" className="nav-brand" aria-label="Department of CSIT — home">
+        <Link href="/" className="nav-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/Assets/Campus/Sri indu logo.png" className="logo" alt="Sri Indu College Emblem" />
           <div className="nav-brand-text">

@@ -2,6 +2,7 @@
    The markup, class names and copy mirror the legacy view exactly so the
    public site keeps its original presentation. Regenerate with
    `npm run parity:views`; do not hand-edit. */
+import Link from 'next/link'
 export function ContactView() {
   return (
     <div id="contact-page" className="page-view active-page">
@@ -94,7 +95,12 @@ export function ContactView() {
               </a>
             </div>
           </div>
-        </section>
-      </div>
+        <p className="contact-staff-login">
+              <Link href="/admin">
+                <i className="fa-solid fa-lock" aria-hidden="true"></i> Staff Login
+              </Link>
+            </p>
+          </section>
+          </div>
   )
 }

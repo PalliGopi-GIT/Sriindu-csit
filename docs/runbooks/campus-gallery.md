@@ -10,4 +10,12 @@ The restored pages use the original layout. Administrators can switch the news r
 4. The publisher selects **Approve and publish**. In a signed-out browser, open the Campus Gallery, use the category filter, and follow the card to the album. Workshop, technical and cultural albums use their corresponding original filters. Other categories appear under All Albums.
 5. **Archive** withdraws the album card and detail page. Previously public media has its own visibility setting. Review that separately if an image must be withdrawn from other pages.
 
+## Videos and memories
+
+1. Upload the video in Media as MP4 only. The limit is 25 MB; larger exports must be trimmed before upload. Other containers are rejected.
+2. Create the poster first: upload a still, get it approved, then select it in the video's **Poster** field. Without a poster the browser has to fetch video bytes just to paint a frame.
+3. Fill in **Captions Note** with where the transcript or captions are kept, and optionally **Duration**. Publication of a video is refused until both the poster and the captions note exist.
+4. Add the video to a Gallery Album under **Videos**, with a title, caption and order. Publish as usual. Visitors see only the poster with a play button, and no video bytes are requested until they press play.
+5. Set **Academic Year** on each album so the memories archive can be grouped by year.
+
 Existing albums start with listing disabled. The original four album cards remain available. No checklist step authorizes importing legacy records or publishing personal data.

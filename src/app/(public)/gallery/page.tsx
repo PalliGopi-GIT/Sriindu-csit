@@ -34,6 +34,7 @@ export default async function GalleryPage() {
             href={`/gallery/${album.slug}`}
             className="drive-album-card"
             data-category={category}
+            data-academic-year={album.academicYear ?? undefined}
           >
             <div className="album-image-box">
               <MediaImage media={album.cover ?? album.items?.[0]?.image} />

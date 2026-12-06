@@ -23,6 +23,10 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+// Video is already compressed, so it gets its own, much larger ceiling. It is
+// still a hard refusal: the department's free storage quota is finite and a
+// single raw export can be tens of megabytes.
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024
 const MAX_IMAGE_PIXELS = 50_000_000
 const MAX_IMAGE_EDGE = 12_000
 
@@ -32,6 +36,7 @@ const ALLOWED_MIME_TYPES = new Set([
   'image/webp',
   'image/avif',
   'application/pdf',
+  'video/mp4',
 ])
 
 /** Stored extension comes from detected bytes, never from the client filename. */
@@ -41,6 +46,16 @@ const EXTENSIONS: Record<string, string> = {
   'image/webp': 'webp',
   'image/avif': 'avif',
   'application/pdf': 'pdf',
+  'video/mp4': 'mp4',
+}
+
+/** Video is served as-is, so it must not be re-encoded through sharp. */
+function isVideo(mime: string | null | undefined): boolean {
+  return typeof mime === 'string' && mime.startsWith('video/')
+}
+
+function byteLimitFor(mime: string): number {
+  return isVideo(mime) ? MAX_VIDEO_BYTES : MAX_UPLOAD_BYTES
 }
 
 /**
@@ -74,6 +89,15 @@ function detectMime(buffer: Buffer): string | null {
   }
   if (buffer.length >= 5 && buffer.toString('ascii', 0, 5) === '%PDF-') {
     return 'application/pdf'
+  }
+  // MP4 and QuickTime both begin with an ISO base media `ftyp` box at offset 4.
+  // Only the well-known video brands are accepted, so a spoofed container is
+  // rejected rather than trusted on its declared MIME type.
+  if (buffer.length >= 12 && buffer.toString('ascii', 4, 8) === 'ftyp') {
+    const brand = buffer.toString('ascii', 8, 12)
+    if (['isom', 'iso2', 'mp41', 'mp42', 'avc1', 'dash', 'M4V ', 'qt  '].includes(brand)) {
+      return 'video/mp4'
+    }
   }
   return null
 }
@@ -137,14 +161,22 @@ const prepareUpload: CollectionBeforeOperationHook = async ({ req, operation }) 
   }
 
   const input = Buffer.isBuffer(req.file.data) ? req.file.data : Buffer.from(req.file.data)
-  if (input.length > MAX_UPLOAD_BYTES) {
-    throw new APIError('File is larger than the 5 MB upload limit.', 400)
+  if (input.length > MAX_VIDEO_BYTES) {
+    throw new APIError('File is larger than the 25 MB upload limit.', 400)
   }
 
   const detected = detectMime(input)
   if (!detected || !ALLOWED_MIME_TYPES.has(detected)) {
     throw new APIError(
-      'Unsupported file type. Upload JPEG, PNG, WebP, AVIF or PDF. SVG and HTML uploads are not accepted.',
+      'Unsupported file type. Upload JPEG, PNG, WebP, AVIF, PDF or MP4. SVG, HTML and other video containers are not accepted.',
+      400,
+    )
+  }
+  if (input.length > byteLimitFor(detected)) {
+    throw new APIError(
+      isVideo(detected)
+        ? 'Video is larger than the 25 MB upload limit.'
+        : 'File is larger than the 5 MB upload limit.',
       400,
     )
   }
@@ -197,6 +229,36 @@ const annotateStorage: CollectionBeforeChangeHook = ({ data, req, operation }) =
   if (data.consentStatus === 'approved' && data.visibility === 'public') {
     if (!data.approvedAt) data.approvedAt = new Date().toISOString()
     if (!data.approvedBy && req.user) data.approvedBy = (req.user as { id: number | string }).id
+  }
+  return data
+}
+
+/**
+ * Video may only become public with an approved poster and a captions note.
+ * Without a poster the browser must fetch video bytes to paint a frame, which
+ * breaks the "zero video requests before play" rule; without captions the media
+ * fails the accessibility policy.
+ */
+const requireVideoAccessibility: CollectionBeforeChangeHook = async ({
+  data,
+  originalDoc,
+  req,
+}) => {
+  if (!data) return data
+  const isVisible = data.visibility === 'public' && data.consentStatus === 'approved'
+  if (!isVisible) return data
+  if (originalDoc?.mimeType !== 'video/mp4' && !isVideo(req.file?.mimetype as string)) return data
+
+  const poster = data.poster ?? originalDoc?.poster
+  if (!poster) {
+    throw new APIError('Add an approved poster image before making this video public.', 400)
+  }
+  const captionsNote = data.captionsNote ?? originalDoc?.captionsNote
+  if (!captionsNote?.trim()) {
+    throw new APIError(
+      'Record where captions or a transcript are available before making this video public.',
+      400,
+    )
   }
   return data
 }
@@ -289,6 +351,31 @@ export const Media: CollectionConfig = {
       admin: { readOnly: true },
     },
     { name: 'academicYear', type: 'text', index: true },
+    {
+      name: 'poster',
+      type: 'relationship',
+      relationTo: 'media',
+      admin: {
+        description:
+          'Required for video. An approved still shown before anyone plays the video, so no video bytes load on page view.',
+      },
+    },
+    {
+      name: 'durationSeconds',
+      type: 'number',
+      min: 0,
+      admin: {
+        description: 'Optional running time in seconds, shown next to the video.',
+      },
+    },
+    {
+      name: 'captionsNote',
+      type: 'text',
+      admin: {
+        description:
+          'Where the transcript or captions can be obtained. Required by the accessibility policy before publishing video.',
+      },
+    },
     { name: 'originalFilename', type: 'text', admin: { readOnly: true } },
     { name: 'checksum', type: 'text', admin: { readOnly: true } },
     {
@@ -327,7 +414,7 @@ export const Media: CollectionConfig = {
   hooks: {
     beforeOperation: [prepareUpload],
     beforeValidate: [normaliseUpload],
-    beforeChange: [annotateStorage],
+    beforeChange: [annotateStorage, requireVideoAccessibility],
     afterChange: [revalidateMedia],
     beforeDelete: [preventReferencedMediaDelete],
     afterDelete: [revalidateDeletedMedia],

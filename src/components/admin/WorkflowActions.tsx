@@ -1,7 +1,7 @@
 'use client'
 
 import { useAuth, useDocumentInfo, useFormModified } from '@payloadcms/ui'
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 
 import type { Role } from '@/lib/roles'
 import {
@@ -30,6 +30,15 @@ export function WorkflowActions() {
   const [error, setError] = useState<string | null>(null)
   const [rejecting, setRejecting] = useState(false)
   const [note, setNote] = useState('')
+  // The server-rendered markup shows the same buttons before React attaches
+  // their handlers. Keep them disabled until hydration so a fast click cannot
+  // silently do nothing. `useSyncExternalStore` reports false on the server and
+  // during hydration, then true once the client has taken over.
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
 
   if (!collectionSlug || !isWorkflowCollection(collectionSlug)) return null
 
@@ -154,7 +163,7 @@ export function WorkflowActions() {
             key={next}
             type="button"
             className={`csit-workflow__button csit-workflow__button--${next}`}
-            disabled={pending !== null || modified}
+            disabled={!hydrated || pending !== null || modified}
             onClick={() => {
               if (next === 'rejected') {
                 setRejecting(true)
@@ -181,7 +190,7 @@ export function WorkflowActions() {
             <button
               type="button"
               className="csit-workflow__button csit-workflow__button--rejected"
-              disabled={pending !== null || !note.trim()}
+              disabled={!hydrated || pending !== null || !note.trim()}
               onClick={() => void apply('rejected')}
             >
               {pending === 'rejected' ? 'Working...' : 'Confirm return'}

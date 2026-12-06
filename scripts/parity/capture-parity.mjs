@@ -113,29 +113,44 @@ async function main() {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 })
       const page = await context.newPage()
       const problems = []
+      // Media elements abort their in-flight range request whenever the
+      // carousel advances or the page scrolls. The legacy site does the same,
+      // so it is not a defect; record it separately instead of as a failure.
+      const abortedMedia = []
       page.on('console', (message) => {
         if (message.type() === 'error') problems.push(`console: ${message.text()}`)
       })
       page.on('requestfailed', (request) => {
-        problems.push(`requestfailed: ${request.url()}`)
+        const error = request.failure()?.errorText ?? ''
+        const isMedia = request.resourceType() === 'media' || /\.(mp4|webm|m4v)(\?|$)/i.test(request.url())
+        if (isMedia && error === 'net::ERR_ABORTED') {
+          abortedMedia.push(request.url())
+          return
+        }
+        problems.push(`requestfailed: ${request.url()} (${error})`)
       })
       page.on('response', (response) => {
         if (response.status() >= 400) problems.push(`http ${response.status()}: ${response.url()}`)
       })
 
-      const legacyFile = path.join(OUT, `${viewportName}-${name}-legacy.png`)
+      const legacyFile = path.join(args.reference || OUT, `${viewportName}-${name}-legacy.png`)
       const upgradedFile = path.join(OUT, `${viewportName}-${name}-upgraded.png`)
 
-      await page.goto(`${LEGACY_FILE}${legacyHash.replace(/^\//, '')}`, { waitUntil: 'load' })
-      await settle(page)
-      await shoot(page, legacyFile)
+      page.setDefaultNavigationTimeout(90_000)
+      if (!args.reference) {
+        await page.goto(`${LEGACY_FILE}${legacyHash.replace(/^\//, '')}`, { waitUntil: 'load' })
+        await settle(page)
+        await shoot(page, legacyFile)
+      }
       const legacyProblems = problems.slice(0, 8)
       problems.length = 0
+      abortedMedia.length = 0
 
       await page.goto(`${UPGRADED}${upgradedPath}`, { waitUntil: 'load' })
       await settle(page)
       await shoot(page, upgradedFile)
       const upgradedProblems = problems.slice(0, 8)
+      const upgradedAbortedMedia = abortedMedia.slice()
 
       const metrics = await diff(legacyFile, upgradedFile)
       report.push({
@@ -144,6 +159,7 @@ async function main() {
         ...metrics,
         legacyProblems,
         upgradedProblems,
+        upgradedAbortedMedia,
       })
       console.log(
         `${viewportName.padEnd(7)} ${name.padEnd(18)} height ${String(metrics.legacy.height).padStart(5)} -> ${String(

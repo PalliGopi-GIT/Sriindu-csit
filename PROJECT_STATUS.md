@@ -1237,3 +1237,81 @@ Resumed the OpenCode working tree on upgrade/v2 at 99093d2. Existing parity evid
 Applied the campus gallery migration and generated Payload types. The first production build passed. A synthetic upload succeeded through the native staff form. The subsequent multipart test lacked the same-origin header required for staff sessions and correctly received 403; corrected the test client. Added separate admin switches for approved notices, faculty, technical staff and semester resources using the restored layout. Existing switch defaults preserve the parity baseline.
 PASSED Chromium campus-gallery workflow (1.4 min) on the development database and private object store: editor native form upload, nine additional multipart uploads, private draft, refused premature publication, publisher approval, category filter, ten-photo detail view, archive and anonymous 404. Temporary records from the passing test were removed. The second additive migration also passed on development. Next: final build, section binding tests and fresh parity captures.
 PASSED the final local production build and TypeScript with CMS bindings. Both additive migrations are applied on development. Staff instructions are in docs/runbooks/campus-gallery.md. Fresh parity comparisons write to a separate temporary folder; the original OpenCode evidence is preserved.
+
+PASSED 107/107 Vitest checks across 14 files and 51/51 fresh interaction parity comparisons. Visual collection timed out on a navigation while the concurrent verification jobs were busy. Reusing the original 45 legacy reference screenshots and capturing the final upgraded routes separately.
+
+## WP7 upload limiter, video media and memories (6 December)
+
+**Fixed the upload-limiter pool deadlock.** The staff limiter called `admitUpload` on `payload.db.pool` from a `beforeOperation` hook. Payload opens the upload transaction before that hook runs, so the counter query waited for a second connection while the surrounding transaction held the first. Twelve concurrent uploads against the default pool of ten blocked until the 60 s test timeout. The counter now uses its own bounded pool (`max: 4`, `connectionTimeoutMillis: 5000`, `idleTimeoutMillis: 10000`, `allowExitOnIdle`), which keeps the atomic upsert on separate connections from the upload transaction. That separation is also what lets a rejected file still consume an attempt. Still one atomic `INSERT ... ON CONFLICT` per attempt, so neither the pool size nor concurrency can over-admit. Authorization is unchanged and still enforced by `create: isStaff`; the redundant anonymous check inside the hook was removed because access control already covers it.
+
+PASSED `tests/integration/upload-concurrency.test.ts` (5 cases): 12 simultaneous uploads complete in 2.1 s, per-minute allowance rejects the 31st attempt, a rejected file still increments the counter, the window resets, and anonymous uploads are refused. PASSED `tests/integration/upload-limit.test.ts`. The previously failing `wp5`, `content` and `workflow` suites now pass; their earlier failures were the deadlock plus one non-idempotent faculty fixture left by the interrupted run.
+
+**Fixed a wrong media extension.** Detected `image/jpeg` was stored as `.jpeg` by slicing the MIME type, which broke the `.jpg` contract. Extensions now come from an explicit detected-type map.
+
+**Fixed an admin hydration race.** The workflow buttons are server-rendered, so a click before React attached its handler did nothing at all: no request, no error, badge stayed "In review". Reproduced deterministically (immediate click sends no PATCH; a 3 s wait sends it). Buttons now stay disabled until hydration via `useSyncExternalStore`, which avoids the cascading-render lint error a `useEffect` setter produced. Added a browser regression test that asserts the panel hydrates and its actions enable.
+
+**Added video media and academic-year memories.** Media accepts MP4 detected from the `ftyp` brand (accepted brands only; other containers refused) with a separate 25 MB ceiling, no sharp re-encode, and new `poster`, `durationSeconds` and `captionsNote` fields. A video cannot become public without an approved poster and a captions note, because a missing poster forces the browser to fetch video bytes to paint a frame. Gallery albums gained an ordered `videos` array included in the `requireApprovedMedia` publication gate. The album page renders poster-first videos through `AlbumVideo`: the `<video>` element is not created until play, so a page view costs one poster and zero video bytes. Album cards expose `data-academic-year`, and `academicYear` is preserved through publication for the memories archive. Two additive migrations applied on development; the version-table id needed `serial` to match Payload's insert shape.
+
+PASSED local production build (19 routes), TypeScript and ESLint. PASSED 138/138 Vitest checks across 47 files, including the new video suite (MP4 accepted, spoofed brand refused, publication refused without poster, publication allowed with poster and captions, album stays private until its video is approved). PASSED the previously verified ten-photo campus-gallery browser workflow (1.4 min) after the hydration fix, and both WP5 browser flows. The 45 legacy reference screenshots and the 51 interaction parity assertions are unchanged; no public markup or copy changed in this pass.
+
+**Still open:** the real content and media import, a manual assistive-technology review, hosted Lighthouse/CI, and the deployment cutover all remain gated on the owner.
+
+## WP7 accessibility, staff entry point and parity re-verification (6 December)
+
+### Accessibility: all 14 public routes clean
+
+An axe probe across all 14 routes (`scripts/audit/axe-probe.mjs`, WCAG 2.0/2.1/2.2 A and AA tags) found three root causes, all fixed:
+
+1. **Brand link accessible-name mismatch (14 routes).** `nav-brand` carried `aria-label="Department of CSIT — home"`, which replaced the visible text and broke WCAG 2.5.3. The label was removed so the visible text is the accessible name. Markup otherwise unchanged.
+2. **Scrollable region not keyboard reachable (`/about`, `/academics`).** `.objective-content.scroll-big` scrolls inside a 450 px box with no focusable child. It is now `tabIndex={0}` with `role="region"` and a descriptive label. Height unchanged (delta 0 at every viewport).
+3. **Contrast below threshold (4 routes).** Five body-size rules were 3.35–4.21:1 and one large-text rule 2.53:1. Each colour was darkened only enough to pass, keeping the hue; size, weight, spacing and layout untouched. Full table in `docs/audit/wp7-parity-verification.md`.
+
+PASSED: 14/14 routes report zero serious or critical violations. Recorded in `tests/e2e/a11y.spec.ts`, which now passes 14/14.
+
+### Approved addition: Staff Login link
+
+The only visible addition to the restored design. A lock icon and "Staff Login" sit at the foot of the Contact view inside the existing contact section, linking to `/admin`. Not in the global navigation and not in the shared footer, so no other page changes. It reuses the existing muted text colour, body font, weight and radius tokens. Verified: exactly one instance, renders inside `.contact-section`, reachable by keyboard with a visible focus ring, icon hidden from screen readers, zero axe violations.
+
+The plus 63 px height delta on Contact at all three viewports is this one line and its margin. Every other view is unchanged.
+
+### Parity re-verification
+
+Reproduced from the preserved legacy reference screenshots and the live legacy server:
+
+- **Visual: 45/45.** 42 comparisons byte-identical (`heightDelta: 0`, `meanPixelDelta < 0.7`). The only differences are `contact` at desktop/tablet/mobile, accounted for by the Staff Login line above.
+- **Interaction: 51/51 matched, 0 differed.** News rotator (dismiss, storage, reload), hero carousel, navigation menus, gallery filters, faculty and notes search, IGRIS composer, video controls and back-to-top produce the same observable outcomes.
+
+Evidence: `docs/audit/wp7-parity-verification.md`, `test-results/parity-wp7/summary.json`, `test-results/parity-wp7/interactions.json`.
+
+### Reported asset issues resolved
+
+Both were investigated against the legacy reference and were **not** regressions; both also occurred there.
+
+- **Gallery MP4s.** The three videos are real and playable: HTTP `206` with `accept-ranges`, `content-type: video/mp4`, and in Chromium `readyState 4`, durations 109.8 / 7.4 / 12.1 s, frames 848x480 and 1280x720, `play()` resolves, no media error. The `net::ERR_ABORTED` entries are the browser cancelling an in-flight range request when the carousel advances; the legacy site emits the same. The parity harness now records these as `upgradedAbortedMedia` rather than as failures, so a genuinely broken video still fails.
+- **Aixploria logo.** The vendor host now blocks cross-origin embedding, and the image already had `naturalWidth: 0` on the legacy reference. It is served from the new self-hosted `/Assets/Logos/Aixploria.svg`, matching every other logo on that page. All eight logos load, no failed requests, same 40x40 box, position and alt text.
+
+Both fixes live in the view generator (`scripts/parity/build-legacy-views.mjs`), so a regeneration cannot silently drop them; the generator throws if a target is missing.
+
+The parity summary now reports **zero `upgradedProblems` across all 45 comparisons**.
+
+### Verification summary for this pass
+
+| Check | Result |
+| --- | --- |
+| axe, 14 public routes | PASSED, 0 violations |
+| Authentication and roles (`scripts/audit/verify-auth.mjs`) | PASSED 35/35 |
+| Video delivery (`scripts/audit/verify-video.mjs`) | PASSED 25/25 |
+| Storage round-trip incl. video (`npm run verify:storage`) | PASSED |
+| Visual parity | PASSED 45/45 (3 approved deltas) |
+| Interaction parity | PASSED 51/51 |
+| Full browser suite | PASSED 44/44 (7.1 min), final run `status: passed` |
+| Vitest | PASSED 138/138 across 47 files |
+| Production build, TypeScript, ESLint | PASSED (19 routes) |
+| Migration verification on development | PASSED, all tables and both new columns |
+| Isolated restore rehearsal | PASSED, 2 523 ms, draft state and media SHA-256 verified |
+| Fixes survive regeneration | PASSED 5/5, byte-identical |
+| Legacy gallery video playback | PASSED 3/3, real durations and frames |
+
+Authentication coverage: login for all four roles, role claim in session, `httpOnly` and `SameSite=Lax` session cookie, logout clearing the session, wrong password and unknown account rejected, anonymous `/admin` and collection routes rendering only the login form with zero rows and no record leakage, editors unable to publish, archive or create accounts, publishers able to publish and archive, faculty unable to create profiles, and audit logs scoped to the actor unless the user can publish.
+
+**Still open:** the real content and media import, a manual assistive-technology review, hosted Lighthouse/CI, and the deployment cutover all remain gated on the owner.

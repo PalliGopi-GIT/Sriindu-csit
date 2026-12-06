@@ -59,7 +59,7 @@ export function PlacementGuideView() {
     
             <div className="resource-deck-card">
               <h4>
-              <img src="https://www.aixploria.com/wp-content/uploads/2024/01/logo-light-aixploria-2024.webp" alt="Aixploria" className="resource-logo" /> Aixploria </h4>
+              <img src="/logos/aixploria.svg" alt="Aixploria" className="resource-logo" /> Aixploria </h4>
               <p>Discover thousands of AI tools and resources for different tasks and use cases.</p>
               <a href="https://www.aixploria.com/en/"
                 target="_blank" className="resource-deck-btn" rel="noreferrer">Visit Aixploria →</a>

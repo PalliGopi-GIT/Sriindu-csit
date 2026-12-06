@@ -100,10 +100,10 @@ test.describe('WP4 public routes', () => {
       page.getByRole('heading', { level: 1, name: /Events & Activities/i }),
     ).toBeVisible()
     await expect(
-      page.getByRole('link', { name: 'Synthetic event album (test data)' }),
+      page.locator('article').filter({has: page.getByRole('heading', {name: 'Synthetic event album (test data)'})}).getByRole('link'),
     ).toBeVisible()
 
-    await page.getByRole('link', { name: 'Synthetic event album (test data)' }).first().click()
+    await page.getByRole('link', { name: 'Event details' }).first().click()
     await expect(
       page.getByRole('heading', { level: 1, name: 'Synthetic event album (test data)' }),
     ).toBeVisible()
