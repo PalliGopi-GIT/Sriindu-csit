@@ -1,6 +1,6 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 5 December 2026 (WP7 in progress)
+**Last updated:** 7 December 2026 (final audit complete; production **NO-GO**)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
 > The owner confirmed WP0 through WP5 complete. The latest WP7 checkpoint and remaining owner gates are at the end of this file. Earlier gate reports are historical.
@@ -13,14 +13,14 @@
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Project                            | Sri Indu CSIT department website upgrade                                                                                |
 | Master instruction document        | Tracked repository AGENTS.md                                                                                            |
-| Active work package                | WP7 production hardening in progress                                                                                              |
+| Active work package                | Final audit complete (7 December 2026); remediation not started                                                                   |
 | WP0 status                         | **COMPLETE and accepted**                                                                                               |
 | WP1 status                         | **SKIPPED by owner for this pass**                                                                                      |
 | WP2 status                         | **COMPLETE and owner-accepted**                                                                                         |
 | WP3 status                         | **COMPLETE as engineering; gate review pending**                                                                        |
 | WP4 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
 | WP5 status                         | **COMPLETE as engineering; awaiting owner gate approval**                                                               |
-| Database                           | Neon project `sriindu-csit-wp2` claimed and durable; 6 migrations applied; PostgreSQL 17.12                             |
+| Database                           | Neon project `sriindu-csit-wp2` claimed and durable; 10 migrations applied; PostgreSQL 17.12; 51 tables; 17.84 MiB     |
 | Object storage                     | Neon Object Storage, private bucket `csit-media`; Payload S3 adapter verified                                           |
 | Application code                   | WP2–WP5 app in `src/`; original site and media preserved in `legacy/`                                                   |
 | Production deployment by this work | **None**                                                                                                                |
@@ -1315,3 +1315,86 @@ The parity summary now reports **zero `upgradedProblems` across all 45 compariso
 Authentication coverage: login for all four roles, role claim in session, `httpOnly` and `SameSite=Lax` session cookie, logout clearing the session, wrong password and unknown account rejected, anonymous `/admin` and collection routes rendering only the login form with zero rows and no record leakage, editors unable to publish, archive or create accounts, publishers able to publish and archive, faculty unable to create profiles, and audit logs scoped to the actor unless the user can publish.
 
 **Still open:** the real content and media import, a manual assistive-technology review, hosted Lighthouse/CI, and the deployment cutover all remain gated on the owner.
+
+## Final comprehensive audit (7 December 2026)
+
+### Work package / branch / commit(s)
+
+- **Work package:** final product, admin, feature and production-readiness audit (documentation only; no application feature changes).
+- **Branch:** `upgrade/v2`.
+- **Audit commit:** the commit containing this section; previous HEAD `17d5dba`.
+- **Scope:** public site (all routes, all 15 legacy views), Payload admin, roles and workflow, database/schema, object storage, IGRIS, security, performance, accessibility, SEO, tests/CI, operations and readiness.
+- **Constraints observed:** no push, deploy, billing, domain change, history rewrite, real content import, or deletion of existing media. Synthetic records created for probes were removed.
+
+### Deliverables (all under `docs/audit/`)
+
+| Document | Purpose |
+| --- | --- |
+| `FINAL-COMPREHENSIVE-AUDIT.md` | Executive summary, scope/method, architecture, route/parity, CMS wiring, DB, storage, IGRIS, security, performance, a11y/SEO, 52-item findings register, owner acceptance checklist, remediation order |
+| `ADMIN-PORTAL-AUDIT.md` | Annotated admin walkthrough, four role dashboards, permission matrix, every collection/global, gallery and media deep dives, auth/recovery, mobile, UX/security findings |
+| `ADMIN-USER-GUIDE.md` | Staff-facing role-based guide: login, notices, approvals, gallery albums, media, faculty profiles, archive/restore, troubleshooting |
+| `FEATURE-INVENTORY.md` | VERIFIED / IMPLEMENTED / PARTIAL / MISSING / BLOCKED classification for every route, legacy view, collection, global, API and protection |
+| `PRODUCTION-READINESS.md` | Go/no-go gates, environment checklist, deployment/rollback plan, risk register, owner decisions, DoD mapping |
+| `final-evidence/` | New JSON evidence, 53 screenshots, rerun test outputs, parity copies and `README.md` index |
+
+### Checks run
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Vitest | **PASSED** 138/138 across 19 files, 229.60 s | `final-evidence/vitest-final.txt` |
+| TypeScript | **PASSED** `tsc --noEmit`, exit 0 | `final-evidence/typecheck-final.txt` |
+| ESLint | **PASSED** `eslint .`, exit 0 | `final-evidence/eslint-final.txt` |
+| Playwright | **PASSED** 44/44 (recovered final run) | `test-results/.last-run.json`, `playwright-report/` |
+| axe | **PASSED** 14 routes, 0 serious/critical | `tests/e2e/a11y.spec.ts`, `docs/audit/wp7-parity-verification.md` |
+| Visual parity | **PASSED** 45/45 (42 byte-identical, 3 approved contact deltas) | `final-evidence/parity-wp7/summary.json` |
+| Interaction parity | **PASSED** 51/51 | `docs/audit/parity-r1/interactions.json` |
+| Auth boundary | **PASSED** 35/35 + fresh negative probes | `scripts/audit/verify-auth.mjs`, `final-evidence/auth-boundary.json` |
+| Video | **PASSED** 25/25 | `scripts/audit/verify-video.mjs` |
+| Database | **PASSED** 51 tables, 10 migrations, 17.84 MiB, 691 columns, 163 constraints, 427 indexes | `final-evidence/database-inventory.json` |
+| Storage | **PASSED** `csit-media` reachable, 18 objects, 13,455 bytes | `final-evidence/storage-inventory.json` |
+| Restore rehearsal | **PASSED** 2,523 ms (recovered) | WP7 report above |
+| HTTP/SEO probe | **FAILED** findings: 2 H1s per page, no JSON-LD on home/lists, localhost canonicals, all public pages `noindex` + `no-store`, sitemap 0 URLs | `final-evidence/http-probe.json` |
+| Page weight | **FAILED** against targets: home 6,487 KiB images with 2,641 KiB eager hero; gallery 7,451 KiB images | `final-evidence/page-weight.json` |
+| IGRIS boundaries | **PASSED** 503/403/415/413/400/405 | `final-evidence/http-probe.json` |
+| `npm audit` | **FAILED (moderate only)** 10 moderate, 5 production, 0 high/critical | run 7 December 2026; HTML preserved locally |
+| Hosted CI / Lighthouse / link check | **NOT RUN** | branch not pushed |
+| Current production-build Lighthouse | **NOT RUN** | no deployment after 6 December restoration |
+| Manual screen-reader pass | **NOT RUN** | requires real users |
+| Real content/media import | **BLOCKED** | owner authorization required |
+
+### Measured numbers (current state)
+
+- Public pages: **2 H1 elements each**; **0 JSON-LD** on home and list routes; canonicals `http://localhost:3000`; every public page `Cache-Control: no-store`.
+- Home: 9 `<img>`, 6 lazy, 1 eager, **0 `width`/`height`/`srcset`**; 6,487 KiB images; hero `/Assets/Campus/Main Block.png` = 2,641 KiB.
+- Gallery: 16 `<img>`, 3 `<video>`; 7,451 KiB images; largest 2,023 KiB; legacy MP4s up to 21.7 MB, no poster/preload.
+- Database: synthetic only — 32 announcements (4 public), 1 event, 1 achievement, 1 faculty, 1 facility, 1 gallery album, 1 page, 1 placement report, 8 media, 547 audit entries.
+- Public API: 15 collections anonymous-readable; `users`/`audit-logs` 403.
+- Media delivery: public rows return `private, no-store` + `X-Robots-Tag: noindex, nofollow`.
+- Admin: four roles; editor publish/archive/delete 403; faculty album create 403; disabled token loses protected access; logout does not revoke the JWT.
+
+### Decisions and assumptions
+
+- The audit is documentation-only. Existing passing evidence was preserved and cited rather than regenerated wholesale; current HEAD was re-verified for tests, types, lint, HTTP/SEO, boundaries, DB/storage and page weight.
+- WP4 Lighthouse scores (home 0.85, others 0.98–1.00) are recorded as **historical** because the 6 December restoration replaced the React home/gallery with legacy markup and raw `/Assets` images. They are not current results.
+- Legacy visual parity is accepted as continuity evidence with the approved Staff Login line; it is not accepted as a performance or UX outcome.
+- Synthetic fixtures were used for all probes; temporary accounts and albums were deleted.
+- Performance is judged from current page weight because no current production-build Lighthouse run exists.
+
+### Unfinished / risks / known limits
+
+- **Production verdict: NO-GO.** Launch blockers are content truth (synthetic public records, unverified claims, no real import), media performance, public caching, SEO/origin/indexing, transactional email/MFA/revocation, backups/monitoring and deploy-time asset generation.
+- Public home news, faculty, technical staff, resources and placements are not CMS-driven; four Site Settings switches are off and `/placements` ignores `placement-reports`.
+- Public pages are `force-dynamic` with `no-store`; revalidation hooks have no cached entry to act on.
+- Password recovery is non-functional without an email adapter; `/admin/forgot` shows a generic confirmation.
+- Admin sidebar exposes every collection/global to every role; read-only album forms are unexplained.
+- Faculty self-service workflow is not verified end-to-end due to no linked synthetic profile.
+- No approved backup destination/schedule, monitoring/alerts/RUM, CDN, malware scanning, MFA, or named institutional admins.
+- Hosted CI/Lighthouse, manual AT review and real content migration remain blocked on push/owner authorization.
+
+### Needs owner approval before continuing
+
+1. Accept this audit and the **NO-GO** production verdict.
+2. Authorize a P0 remediation sprint covering content, media performance, caching, SEO/origin, identity/email, backups/monitoring and deploy integrity.
+3. Answer the 16 decisions in `docs/audit/PRODUCTION-READINESS.md` §6 (domain, plan/budget, approver, admins, email, backup, CDN, scanning, import, consent, MFA, IGRIS, indexing, cutover, design, training).
+4. Authorize a push to a private remote so hosted CI/Lighthouse/link check can run.
+5. Do not enable indexing or import real content until the gates in `docs/audit/PRODUCTION-READINESS.md` pass.

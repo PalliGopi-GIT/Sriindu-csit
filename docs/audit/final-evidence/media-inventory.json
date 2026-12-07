@@ -1,0 +1,276 @@
+{
+  "generatedAt": "2026-12-07T14:56:44.709Z",
+  "rows": [
+    {
+      "id": 515,
+      "filename": "60ea233b-1ab7-420f-a130-579fa79675b5.mp4",
+      "mimeType": "video/mp4",
+      "filesize": 4096,
+      "width": null,
+      "height": null,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/60ea233b-1ab7-420f-a130-579fa79675b5.mp4",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/60ea233b-1ab7-420f-a130-579fa79675b5.mp4?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": 514,
+      "captionsNote": "Synthetic caption note for the storage fixture.",
+      "durationSeconds": null
+    },
+    {
+      "id": 514,
+      "filename": "bc5adcb2-d62a-4e44-806a-bb38eee95420.png",
+      "mimeType": "image/png",
+      "filesize": 99,
+      "width": 16,
+      "height": 16,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/bc5adcb2-d62a-4e44-806a-bb38eee95420.png",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/bc5adcb2-d62a-4e44-806a-bb38eee95420.png?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": null,
+      "captionsNote": null,
+      "durationSeconds": null
+    },
+    {
+      "id": 68,
+      "filename": "1b978bdd-cfce-4e73-9270-5979055babb0.pdf",
+      "mimeType": "application/pdf",
+      "filesize": 414,
+      "width": null,
+      "height": null,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/1b978bdd-cfce-4e73-9270-5979055babb0.pdf",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/1b978bdd-cfce-4e73-9270-5979055babb0.pdf?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": null,
+      "captionsNote": null,
+      "durationSeconds": null
+    },
+    {
+      "id": 67,
+      "filename": "6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png",
+      "mimeType": "image/png",
+      "filesize": 109,
+      "width": 24,
+      "height": 24,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": null,
+      "captionsNote": null,
+      "durationSeconds": null
+    },
+    {
+      "id": 66,
+      "filename": "43560e18-c911-4df7-a8cb-ada0444ec9f0.png",
+      "mimeType": "image/png",
+      "filesize": 109,
+      "width": 24,
+      "height": 24,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/43560e18-c911-4df7-a8cb-ada0444ec9f0.png",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/43560e18-c911-4df7-a8cb-ada0444ec9f0.png?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": null,
+      "captionsNote": null,
+      "durationSeconds": null
+    },
+    {
+      "id": 3,
+      "filename": "9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png",
+      "mimeType": "image/png",
+      "filesize": 772,
+      "width": 320,
+      "height": 320,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": null,
+      "captionsNote": null,
+      "durationSeconds": null
+    },
+    {
+      "id": 2,
+      "filename": "309b515e-a9df-43e1-939a-d93df9c41936.png",
+      "mimeType": "image/png",
+      "filesize": 773,
+      "width": 320,
+      "height": 320,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/309b515e-a9df-43e1-939a-d93df9c41936.png",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/309b515e-a9df-43e1-939a-d93df9c41936.png?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": null,
+      "captionsNote": null,
+      "durationSeconds": null
+    },
+    {
+      "id": 1,
+      "filename": "0a0193e3-0470-44d7-8eee-e105d3c3cfad.png",
+      "mimeType": "image/png",
+      "filesize": 772,
+      "width": 320,
+      "height": 320,
+      "storageProvider": "s3",
+      "bucket": "csit-media",
+      "objectKey": "media/0a0193e3-0470-44d7-8eee-e105d3c3cfad.png",
+      "visibility": "public",
+      "consentStatus": "approved",
+      "url": "http://localhost:3001/api/media/file/0a0193e3-0470-44d7-8eee-e105d3c3cfad.png?prefix=media",
+      "sizes": [
+        "thumbnail",
+        "card",
+        "hero"
+      ],
+      "poster": null,
+      "captionsNote": null,
+      "durationSeconds": null
+    }
+  ],
+  "delivery": [
+    {
+      "id": 515,
+      "filename": "60ea233b-1ab7-420f-a130-579fa79675b5.mp4",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "video/mp4",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    },
+    {
+      "id": 514,
+      "filename": "bc5adcb2-d62a-4e44-806a-bb38eee95420.png",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    },
+    {
+      "id": 68,
+      "filename": "1b978bdd-cfce-4e73-9270-5979055babb0.pdf",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/pdf",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    },
+    {
+      "id": 67,
+      "filename": "6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    },
+    {
+      "id": 66,
+      "filename": "43560e18-c911-4df7-a8cb-ada0444ec9f0.png",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    },
+    {
+      "id": 3,
+      "filename": "9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    },
+    {
+      "id": 2,
+      "filename": "309b515e-a9df-43e1-939a-d93df9c41936.png",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    },
+    {
+      "id": 1,
+      "filename": "0a0193e3-0470-44d7-8eee-e105d3c3cfad.png",
+      "visibility": "public",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "image/png",
+        "x-robots-tag": "noindex, nofollow"
+      }
+    }
+  ],
+  "local": {
+    "exists": true,
+    "files": 16,
+    "bytes": 29135
+  }
+}

@@ -1,0 +1,779 @@
+[
+  {
+    "viewport": "desktop",
+    "view": "home",
+    "legacy": {
+      "width": 1440,
+      "height": 2764
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 2764
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.06,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "objectives",
+    "legacy": {
+      "width": 1440,
+      "height": 2544
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 2544
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.06,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "academic-calendar",
+    "legacy": {
+      "width": 1440,
+      "height": 1047
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1047
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.02,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "laboratories",
+    "legacy": {
+      "width": 1440,
+      "height": 1683
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1683
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.18,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "classrooms",
+    "legacy": {
+      "width": 1440,
+      "height": 1469
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1469
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.22,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "library",
+    "legacy": {
+      "width": 1440,
+      "height": 1469
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1469
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.19,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "seminar-hall",
+    "legacy": {
+      "width": 1440,
+      "height": 1469
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1469
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.21,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "faculty",
+    "legacy": {
+      "width": 1440,
+      "height": 2662
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 2662
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.09,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "technical-staff",
+    "legacy": {
+      "width": 1440,
+      "height": 1325
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1325
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.12,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "gallery",
+    "legacy": {
+      "width": 1440,
+      "height": 2396
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 2396
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.09,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": [
+      "http://localhost:3001/Assets/Gallery/Traditional%20day%20Video-2.mp4",
+      "http://localhost:3001/Assets/Gallery/Certificate%20Presentation.mp4",
+      "http://localhost:3001/Assets/Gallery/Traditional%20day%20Video-1.mp4"
+    ]
+  },
+  {
+    "viewport": "desktop",
+    "view": "placements",
+    "legacy": {
+      "width": 1440,
+      "height": 1872
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1872
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.08,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "notes",
+    "legacy": {
+      "width": 1440,
+      "height": 1831
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1831
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.11,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "igris",
+    "legacy": {
+      "width": 1440,
+      "height": 1375
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1375
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.22,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "placement-guide",
+    "legacy": {
+      "width": 1440,
+      "height": 3268
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 3268
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.15,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "desktop",
+    "view": "contact",
+    "legacy": {
+      "width": 1440,
+      "height": 1354
+    },
+    "upgraded": {
+      "width": 1440,
+      "height": 1417
+    },
+    "heightDelta": 63,
+    "meanPixelDelta": 25.01,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "home",
+    "legacy": {
+      "width": 834,
+      "height": 3857
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 3857
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.07,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "objectives",
+    "legacy": {
+      "width": 834,
+      "height": 3797
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 3797
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.07,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "academic-calendar",
+    "legacy": {
+      "width": 834,
+      "height": 1860
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 1860
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.06,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "laboratories",
+    "legacy": {
+      "width": 834,
+      "height": 2787
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2787
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.12,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "classrooms",
+    "legacy": {
+      "width": 834,
+      "height": 2210
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2210
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.25,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "library",
+    "legacy": {
+      "width": 834,
+      "height": 2210
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2210
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.22,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "seminar-hall",
+    "legacy": {
+      "width": 834,
+      "height": 2210
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2210
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.24,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "faculty",
+    "legacy": {
+      "width": 834,
+      "height": 3896
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 3896
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.08,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "technical-staff",
+    "legacy": {
+      "width": 834,
+      "height": 1800
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 1800
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.02,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "gallery",
+    "legacy": {
+      "width": 834,
+      "height": 3230
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 3230
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.07,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": [
+      "http://localhost:3001/Assets/Gallery/Certificate%20Presentation.mp4",
+      "http://localhost:3001/Assets/Gallery/Traditional%20day%20Video-2.mp4",
+      "http://localhost:3001/Assets/Gallery/Traditional%20day%20Video-1.mp4"
+    ]
+  },
+  {
+    "viewport": "tablet",
+    "view": "placements",
+    "legacy": {
+      "width": 834,
+      "height": 2785
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2785
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.1,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "notes",
+    "legacy": {
+      "width": 834,
+      "height": 2603
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2603
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.13,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "igris",
+    "legacy": {
+      "width": 834,
+      "height": 2048
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2048
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.31,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "placement-guide",
+    "legacy": {
+      "width": 834,
+      "height": 5067
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 5067
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.12,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "tablet",
+    "view": "contact",
+    "legacy": {
+      "width": 834,
+      "height": 2340
+    },
+    "upgraded": {
+      "width": 834,
+      "height": 2403
+    },
+    "heightDelta": 63,
+    "meanPixelDelta": 22.45,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "home",
+    "legacy": {
+      "width": 390,
+      "height": 6496
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 6496
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.1,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "objectives",
+    "legacy": {
+      "width": 390,
+      "height": 5289
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 5289
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.11,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "academic-calendar",
+    "legacy": {
+      "width": 390,
+      "height": 2760
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 2760
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.21,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "laboratories",
+    "legacy": {
+      "width": 390,
+      "height": 4528
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 4528
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.19,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "classrooms",
+    "legacy": {
+      "width": 390,
+      "height": 2903
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 2903
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.29,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "library",
+    "legacy": {
+      "width": 390,
+      "height": 2930
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 2930
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.23,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "seminar-hall",
+    "legacy": {
+      "width": 390,
+      "height": 2930
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 2930
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.23,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "faculty",
+    "legacy": {
+      "width": 606,
+      "height": 6021
+    },
+    "upgraded": {
+      "width": 606,
+      "height": 6021
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.07,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "technical-staff",
+    "legacy": {
+      "width": 390,
+      "height": 2385
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 2385
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.24,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "gallery",
+    "legacy": {
+      "width": 390,
+      "height": 4357
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 4357
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.14,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": [
+      "http://localhost:3001/Assets/Gallery/Certificate%20Presentation.mp4",
+      "http://localhost:3001/Assets/Gallery/Traditional%20day%20Video-1.mp4",
+      "http://localhost:3001/Assets/Gallery/Traditional%20day%20Video-2.mp4"
+    ]
+  },
+  {
+    "viewport": "mobile",
+    "view": "placements",
+    "legacy": {
+      "width": 390,
+      "height": 4836
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 4836
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.12,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "notes",
+    "legacy": {
+      "width": 390,
+      "height": 3330
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 3330
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.22,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "igris",
+    "legacy": {
+      "width": 390,
+      "height": 2747
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 2747
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.64,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "placement-guide",
+    "legacy": {
+      "width": 390,
+      "height": 8112
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 8112
+    },
+    "heightDelta": 0,
+    "meanPixelDelta": 0.16,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  },
+  {
+    "viewport": "mobile",
+    "view": "contact",
+    "legacy": {
+      "width": 390,
+      "height": 3126
+    },
+    "upgraded": {
+      "width": 390,
+      "height": 3189
+    },
+    "heightDelta": 63,
+    "meanPixelDelta": 22.82,
+    "legacyProblems": [],
+    "upgradedProblems": [],
+    "upgradedAbortedMedia": []
+  }
+]
