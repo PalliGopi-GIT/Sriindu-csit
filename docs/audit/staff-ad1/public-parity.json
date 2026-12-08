@@ -1,0 +1,276 @@
+{
+  "interactionMatches": 51,
+  "interactionDifferences": 0,
+  "visuals": [
+    {
+      "view": "home",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.06
+    },
+    {
+      "view": "objectives",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.06
+    },
+    {
+      "view": "academic-calendar",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.02
+    },
+    {
+      "view": "laboratories",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.09
+    },
+    {
+      "view": "classrooms",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.11
+    },
+    {
+      "view": "library",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.11
+    },
+    {
+      "view": "seminar-hall",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.11
+    },
+    {
+      "view": "faculty",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.06
+    },
+    {
+      "view": "technical-staff",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.12
+    },
+    {
+      "view": "gallery",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.07
+    },
+    {
+      "view": "placements",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.08
+    },
+    {
+      "view": "notes",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.09
+    },
+    {
+      "view": "igris",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.11
+    },
+    {
+      "view": "placement-guide",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.05
+    },
+    {
+      "view": "contact",
+      "viewport": "desktop",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.11
+    },
+    {
+      "view": "home",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.07
+    },
+    {
+      "view": "objectives",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.07
+    },
+    {
+      "view": "academic-calendar",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.06
+    },
+    {
+      "view": "laboratories",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.03
+    },
+    {
+      "view": "classrooms",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.12
+    },
+    {
+      "view": "library",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.12
+    },
+    {
+      "view": "seminar-hall",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.12
+    },
+    {
+      "view": "faculty",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.07
+    },
+    {
+      "view": "technical-staff",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.02
+    },
+    {
+      "view": "gallery",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.07
+    },
+    {
+      "view": "placements",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.1
+    },
+    {
+      "view": "notes",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.1
+    },
+    {
+      "view": "igris",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.13
+    },
+    {
+      "view": "placement-guide",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.05
+    },
+    {
+      "view": "contact",
+      "viewport": "tablet",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.11
+    },
+    {
+      "view": "home",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.09
+    },
+    {
+      "view": "objectives",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.11
+    },
+    {
+      "view": "academic-calendar",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.21
+    },
+    {
+      "view": "laboratories",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.07
+    },
+    {
+      "view": "classrooms",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.09
+    },
+    {
+      "view": "library",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.08
+    },
+    {
+      "view": "seminar-hall",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.05
+    },
+    {
+      "view": "faculty",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.06
+    },
+    {
+      "view": "technical-staff",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.24
+    },
+    {
+      "view": "gallery",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.13
+    },
+    {
+      "view": "placements",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.12
+    },
+    {
+      "view": "notes",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.17
+    },
+    {
+      "view": "igris",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.21
+    },
+    {
+      "view": "placement-guide",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.07
+    },
+    {
+      "view": "contact",
+      "viewport": "mobile",
+      "heightDelta": 0,
+      "meanPixelDelta": 0.18
+    }
+  ]
+}

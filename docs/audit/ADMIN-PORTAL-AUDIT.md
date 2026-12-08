@@ -964,3 +964,7 @@ node scripts/audit/audit-media-bulk.mjs
 ---
 
 **Admin verdict:** the portal is a credible foundation with real server-side controls and a working publishing workflow. It is not yet a polished, recoverable, role-aware staff product. The gap is concentrated in navigation clarity, recovery/MFA, notifications/queues and the read-only-state explanation.
+
+## Staff portal follow-up (8 December)
+
+The December 7 native-CMS findings remain the baseline. The separate staff branch introduces an invited sign-in page and a role-scoped activity dashboard under /staff. Its first gallery spike verified that changing a published album through a draft save preserves the existing public revision. See [the redesign verification record](ADMIN-REDESIGN-VERIFICATION.md) for coverage and open acceptance gates.

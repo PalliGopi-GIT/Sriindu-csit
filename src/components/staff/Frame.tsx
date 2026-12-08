@@ -1,0 +1,91 @@
+import Link from 'next/link'
+import type { ReactNode } from 'react'
+import Image from 'next/image'
+import type { User } from '@/payload-types'
+import { canEditContent, canManageUsers, canPublish, roleLabels } from '@/lib/roles'
+import { SignOut } from './SignOut'
+
+export function Frame({
+  user,
+  title,
+  children,
+}: {
+  user: User
+  title: string
+  children: ReactNode
+}) {
+  return (
+    <div className="frame">
+      <Link prefetch={false} className="skip" href="#workspace">
+        Skip to workspace
+      </Link>
+      <header className="mast">
+        <Link prefetch={false} className="wordmark" href="/staff">
+          <Image src="/staff/emblem.webp" width={38} height={38} alt="" unoptimized />
+          <span>
+            Sri Indu CSIT <small>Staff portal</small>
+          </span>
+        </Link>
+        <span className="identity">
+          {user.name} <small>{roleLabels[user.role]}</small>
+        </span>
+        <SignOut />
+      </header>
+      <details open className="side">
+        <summary>Workspace menu</summary>
+        <nav aria-label="Workspace">
+          <Link prefetch={false} href="/staff">
+            Dashboard
+          </Link>
+          <Link prefetch={false} href="/staff/account">
+            My account
+          </Link>
+          <h2>Department CMS</h2>
+          <Link prefetch={false} href="/admin/collections/media">
+            Media library
+          </Link>
+          {canEditContent(user) && (
+            <>
+              <Link prefetch={false} href="/admin/collections/gallery-albums">
+                Gallery albums
+              </Link>
+              <Link prefetch={false} href="/admin/collections/announcements">
+                Announcements
+              </Link>
+            </>
+          )}
+          {canPublish(user) && (
+            <Link prefetch={false} href="/admin/collections/events">
+              Events
+            </Link>
+          )}
+          {canManageUsers(user) && (
+            <>
+              <Link prefetch={false} href="/admin/collections/users">
+                Staff accounts
+              </Link>
+              <Link prefetch={false} href="/admin/globals/site-settings">
+                Site settings
+              </Link>
+              <Link prefetch={false} href="/admin/collections/audit-logs">
+                Audit log
+              </Link>
+            </>
+          )}
+          <Link prefetch={false} href="/admin">
+            Open native CMS ↗
+          </Link>
+        </nav>
+      </details>
+      <main id="workspace" className="desk" tabIndex={-1}>
+        <nav aria-label="Breadcrumb" className="crumb">
+          <Link prefetch={false} href="/staff">
+            Staff portal
+          </Link>{' '}
+          / {title}
+        </nav>
+        {children}
+      </main>
+    </div>
+  )
+}

@@ -454,3 +454,9 @@ The log is append-only through the normal API: staff cannot edit or delete entri
 ---
 
 **Document status:** staff-facing guide for the audited baseline. It must be updated when email, notifications, the home/faculty/resources/placements wiring, bulk media approval, MFA or the unlock procedure are delivered. Until then, the technical administrator is the fallback for password resets, account unlocks and any screen that behaves differently from this guide.
+
+## Staff portal review build (8 December)
+
+Open `/staff` in the isolated review build and sign in with your invited Payload account. The dashboard shows publishing activity your role can access. Use the activity filters to switch between work states. Select a record to open its editor in the native CMS. My account shows the signed-in identity and links to profile and password editing. If you cannot sign in, use Password help for administrator-assisted recovery. A disabled account is refused with an access-unavailable message. Five failed attempts lock an account for ten minutes; the sign-in screen explains the wait, and only a technical administrator can resolve a forgotten password.
+
+The department site's Staff Login link still opens the native CMS. The upload queue and five-step album editor are scheduled after the dashboard review.
