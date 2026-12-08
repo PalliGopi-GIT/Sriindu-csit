@@ -22,13 +22,6 @@ const CATEGORIES = [
   { value: 'other', label: 'Other' },
 ] as const
 
-function toDateInput(value: string | null | undefined): string {
-  if (!value) return ''
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return ''
-  return date.toISOString().slice(0, 10)
-}
-
 export function EventForm({
   mode,
   eventId,
@@ -306,4 +299,3 @@ export function EventForm({
   )
 }
 
-export { toDateInput }

@@ -40,6 +40,9 @@ export function Frame({
           <Link prefetch={false} href="/staff/account">
             My account
           </Link>
+          <Link prefetch={false} href="/staff/profile">
+            My profile
+          </Link>
           <h2>Content</h2>
           <Link prefetch={false} href="/staff/media">
             Media library

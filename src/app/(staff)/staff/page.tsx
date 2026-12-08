@@ -135,10 +135,7 @@ export default async function Dashboard({
         <h2>{faculty ? 'Profile and media' : 'Create in the CMS'}</h2>
         <div className="actions">
           {faculty ? (
-            <Link
-              prefetch={false}
-              href={'/admin/collections/faculty?where[user][equals]=' + user.id}
-            >
+            <Link prefetch={false} className="button-link" href="/staff/profile">
               Open my profile
             </Link>
           ) : (

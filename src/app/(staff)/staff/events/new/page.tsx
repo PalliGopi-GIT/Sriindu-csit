@@ -3,7 +3,8 @@ import Link from 'next/link'
 
 import { Frame } from '@/components/staff/Frame'
 import { loadPosterOptions } from '@/components/staff/albums/album-data'
-import { EventForm, toDateInput } from '@/components/staff/content/EventForm'
+import { EventForm } from '@/components/staff/content/EventForm'
+import { toDateInput } from '@/components/staff/content/date-input'
 import { requireSession } from '@/components/staff/session'
 import { canEditContent, canPublish } from '@/lib/roles'
 

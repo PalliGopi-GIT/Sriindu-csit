@@ -1407,3 +1407,29 @@ AD-0 PASSED the isolated private image upload, publisher consent/public visibili
 **AD-1 PASSED and approved (8 December).** The final isolated run passed 6/6 browser tests in 4.6 minutes, including disabled and locked accounts, editor and faculty scope, keyboard and breakpoint checks, and public leakage. Public parity remains 45/45 visuals (0 height deltas, maximum mean pixel delta 0.24) and 51/51 interaction assertions. TypeScript, ESLint and 138 unit/integration tests passed. Screenshots for login, wrong password, disabled and locked accounts at desktop and mobile were reviewed. Full evidence and limitations are in `docs/audit/ADMIN-REDESIGN-VERIFICATION.md`. The normal shared-database test run left 21 audit rows and 3 upload-limit counters; no content, media, S3 objects or local media were added. Nothing was deleted.
 
 **AD-2 PASSED verification (8 December).** The combined isolated run passed 11/11 browser tests (6 AD-1 + 5 AD-2) in 5.6 minutes with a fresh database and the dedicated bucket. It covered a lost upload response without a duplicate, a real rate-limit pause and resume, publisher bulk approval with an individually failed video, editor denial on the review screen and API, and admin deletion blocked by an album reference. TypeScript, ESLint, axe and the 390 px overflow checks passed; all 10 AD-2 screenshots were inspected. The first full `npm test` run reported 138/138 assertions but exited 1 because Neon terminated a pooled connection during `wp5` teardown; the immediate retry exited 0 with 138/138, and standalone `wp5` passed 9/9. The failure, retry and leftover rows are recorded in the verification document. No application data or media were deleted.
+
+## 8 December - staff portal AD-4 (announcements, events, faculty self-service)
+
+**Commits:** AD-3 is `470bce4`. AD-4 is uncommitted at handover; see NEXT_AGENT_HANDOFF.md.
+
+**Delivered and passing.** Five AD-4 browser tests pass on isolated resources (21 s, exit 0):
+notices list, create, submit, publish and public rich-text rendering; notice revision isolation
+and post-approval visibility; event create, submit, publish and public listing; faculty
+self-service edit, submit and publisher approval; and faculty refusal of the review queue,
+notices and publish. Screenshots and findings are in `docs/audit/staff-ad4/`.
+
+**A real server/client boundary defect was found and fixed.** `toLocalInput()` and
+`toDateInput()` were exported from `'use client'` modules but called by Server Components, so
+the pages crashed at runtime. Both now live in the plain module
+`src/components/staff/content/date-input.ts`, and every importer was repointed. A scan of all
+21 staff Server Components now reports zero boundary violations. No test was changed to hide
+the crash.
+
+**Other defects fixed in AD-4:** a published faculty profile could not have its draft revision
+submitted, because the submit action only appeared for draft/rejected; the profile form now
+offers it while a revision is pending. Two AD-1/AD-2-era test fixtures attempted publisher-only
+writes as an editor, and the event fixture owned by a publisher was invisible to the editor.
+
+**Known limit recorded, not hidden:** the raw Payload bulk update is last-write-wins; the portal
+guards with its own version token, and that asymmetry is asserted in the stale-save test.
+

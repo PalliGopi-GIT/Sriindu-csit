@@ -22,14 +22,6 @@ export type NoticeFormValues = {
   priority: number
 }
 
-function toLocalInput(value: string | null | undefined): string {
-  if (!value) return ''
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return ''
-  const offset = date.getTime() - date.getTimezoneOffset() * 60000
-  return new Date(offset).toISOString().slice(0, 16)
-}
-
 export function NoticeForm({
   mode,
   noticeId,
@@ -308,4 +300,3 @@ export function NoticeForm({
   )
 }
 
-export { toLocalInput }

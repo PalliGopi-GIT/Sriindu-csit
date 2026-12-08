@@ -273,6 +273,64 @@ async function main() {
     },
   })
   console.log('PASS gallery and review queue fixtures')
+
+  // AD-4 faculty self-service fixture. The profile belongs to the faculty
+  // account, which is what the edit rule checks.
+  const facultyProfile = await payload.create({
+    collection: 'faculty',
+    user: publisherUser,
+    overrideAccess: false,
+    data: {
+      name: 'Test faculty',
+      slug: 'test-faculty-profile',
+      designation: 'Assistant Professor',
+      qualifications: 'M.Tech (verified in fixture only)',
+      specialization: 'Synthetic data systems',
+      bio: 'Synthetic profile used by the staff portal browser test.',
+      verificationStatus: 'verified',
+      user: users[2].id,
+      workflowStatus: 'published',
+      _status: 'published',
+    },
+  })
+  if (!facultyProfile.id) throw new Error('Faculty profile fixture was not created')
+
+  // AD-4 event fixture: published, with a cover, so the events list and the
+  // publish transition have real data.
+  const eventBytes = await sharp({
+    create: { width: 800, height: 500, channels: 3, background: '#2f5d8a' },
+  })
+    .jpeg({ quality: 70 })
+    .toBuffer()
+  const eventCover = await payload.create({
+    collection: 'media',
+    user: publisherUser,
+    overrideAccess: false,
+    data: { alt: 'Auditorium during a department seminar', consentStatus: 'approved', visibility: 'public' },
+    file: {
+      name: randomUUID() + '.jpg',
+      mimetype: 'image/jpeg',
+      size: eventBytes.length,
+      data: eventBytes,
+    },
+  })
+  await payload.create({
+    collection: 'events',
+    user: publisherUser,
+    overrideAccess: false,
+    data: {
+      title: 'Synthetic industry seminar',
+      slug: 'synthetic-industry-seminar',
+      description: 'Synthetic event used by the staff portal browser test.',
+      academicYear: '2026-27',
+      category: 'technical',
+      startDate: new Date('2026-02-10T09:00:00.000Z').toISOString(),
+      cover: eventCover.id,
+      workflowStatus: 'published',
+      _status: 'published',
+    },
+  })
+  console.log('PASS faculty self-service and event fixtures')
   await payload.destroy()
 }
 main()

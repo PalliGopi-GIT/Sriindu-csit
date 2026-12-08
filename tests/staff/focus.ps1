@@ -1,5 +1,8 @@
-# Focused isolated run: same isolation as isolated.ps1 but only the AD-3 spec,
-# so iterating on the two failing tests does not rerun the whole suite.
+# Focused isolated run: same isolation as isolated.ps1 but only the current
+# package's spec, so iterating does not rerun the whole suite. Pass -SmokeOnly to
+# stop after the authenticated route smoke check, which fails fast on any server
+# error instead of letting a browser test wait for elements that cannot appear.
+param([switch]$SmokeOnly)
 $ErrorActionPreference = 'Stop'
 $bin = Join-Path $env:TEMP 'csit-wp7-pg17/pgsql/bin'
 $work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('csit-focus-' + [guid]::NewGuid()))
@@ -36,8 +39,11 @@ try {
   $buildLog = Join-Path $work.FullName 'build.log'
   & npm.cmd run build *> $buildLog
   if ($LASTEXITCODE) { Get-Content $buildLog -Tail 40; throw 'Build failed' }
+  & node node_modules/start-server-and-test/src/bin/start.js 'node node_modules/next/dist/bin/next start --hostname localhost -p 3494' http://localhost:3494/staff/login 'powershell -NoProfile -ExecutionPolicy Bypass -File tests/staff/smoke.ps1'
+  if ($LASTEXITCODE) { throw 'Route smoke check failed' }
+  if ($SmokeOnly) { Write-Output 'SMOKE-ONLY COMPLETE'; return }
   & node node_modules/start-server-and-test/src/bin/start.js 'node node_modules/next/dist/bin/next start --hostname localhost -p 3494' http://localhost:3494/staff/login 'node node_modules/@playwright/test/cli.js test --config=tests/staff/playwright.focus.config.ts'
-  if ($LASTEXITCODE) { throw 'Focused AD-3 verification failed' }
+  if ($LASTEXITCODE) { throw 'Focused verification failed' }
 }
 finally {
   if (Test-Path -LiteralPath $pw) { Remove-Item -LiteralPath $pw }

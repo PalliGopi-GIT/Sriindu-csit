@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { Frame } from '@/components/staff/Frame'
-import { NoticeForm, toLocalInput } from '@/components/staff/content/NoticeForm'
+import { NoticeForm } from '@/components/staff/content/NoticeForm'
+import { toLocalInput } from '@/components/staff/content/date-input'
 import { requireSession } from '@/components/staff/session'
 import { canEditContent, canPublish } from '@/lib/roles'
 
