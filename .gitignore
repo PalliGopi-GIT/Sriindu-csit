@@ -16,8 +16,8 @@ next-env.d.ts
 # Dependencies
 node_modules/
 
-# Payload / media
-media/
+# Payload local uploads (repository root only; source folders named media are tracked)
+/media/
 tests/fixtures/generated/
 
 # Generated legacy media copy for parity (the source stays in legacy/Assets)

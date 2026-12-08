@@ -40,10 +40,15 @@ export function Frame({
           <Link prefetch={false} href="/staff/account">
             My account
           </Link>
-          <h2>Department CMS</h2>
-          <Link prefetch={false} href="/admin/collections/media">
+          <h2>Content</h2>
+          <Link prefetch={false} href="/staff/media">
             Media library
           </Link>
+          {canPublish(user) && (
+            <Link prefetch={false} href="/staff/media/review">
+              Review media
+            </Link>
+          )}
           {canEditContent(user) && (
             <>
               <Link prefetch={false} href="/admin/collections/gallery-albums">

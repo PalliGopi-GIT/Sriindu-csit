@@ -127,6 +127,98 @@ async function main() {
     data: { workflowStatus: 'in_review' },
   })
   console.log('PASS isolated private upload and published album revision isolation')
+
+  // AD-2 media library fixtures. They stay separate from the workflow records
+  // above so the AD-1 dashboard assertions keep their existing top eight.
+  const pendingImages: Array<[string, string]> = [
+    ['Assembly audience in the main auditorium', 'Students seated at the department assembly.'],
+    ['Workshop participants at the robotics lab', 'Participants testing a small robot arm.'],
+    ['Seminar speaker beside the projector screen', 'Guest speaker answering questions after the seminar.'],
+  ]
+  for (const [alt, notes] of pendingImages) {
+    const bytes = await sharp({
+      create: { width: 640, height: 480, channels: 3, background: '#2f5d8a' },
+    })
+      .jpeg({ quality: 70 })
+      .toBuffer()
+    await payload.create({
+      collection: 'media',
+      user: editor,
+      overrideAccess: false,
+      data: { alt, consentNotes: notes, consentStatus: 'pending', visibility: 'private' },
+      file: {
+        name: randomUUID() + '.jpg',
+        mimetype: 'image/jpeg',
+        size: bytes.length,
+        data: bytes,
+      },
+    })
+  }
+  const facultyBytes = await sharp({
+    create: { width: 640, height: 480, channels: 3, background: '#6b4c2a' },
+  })
+    .jpeg({ quality: 70 })
+    .toBuffer()
+  await payload.create({
+    collection: 'media',
+    user: users[2],
+    overrideAccess: false,
+    data: {
+      alt: 'Library reading room during examinations',
+      consentNotes: 'Library staff confirmed the room may be photographed.',
+      consentStatus: 'pending',
+      visibility: 'private',
+    },
+    file: {
+      name: randomUUID() + '.jpg',
+      mimetype: 'image/jpeg',
+      size: facultyBytes.length,
+      data: facultyBytes,
+    },
+  })
+  // A structurally valid ISO base media container: an ftyp box followed by a
+  // free box. Payload rejects buffers that do not parse as boxes, and this
+  // fixture only needs to be recognised as video/mp4.
+  const video = Buffer.alloc(32)
+  video.writeUInt32BE(16, 0)
+  video.write('ftyp', 4, 'ascii')
+  video.write('isom', 8, 'ascii')
+  video.writeUInt32BE(512, 12)
+  video.writeUInt32BE(16, 16)
+  video.write('free', 20, 'ascii')
+  await payload.create({
+    collection: 'media',
+    user: editor,
+    overrideAccess: false,
+    data: {
+      alt: 'Orientation highlights video',
+      consentNotes: 'Consent note is incomplete until a poster is chosen.',
+      consentStatus: 'pending',
+      visibility: 'private',
+    },
+    file: {
+      name: randomUUID() + '.mp4',
+      mimetype: 'video/mp4',
+      size: video.length,
+      data: video,
+    },
+  })
+  const pdf = Buffer.from(
+    '%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\nxref\n0 2\n0000000000 65535 f \n0000000009 00000 n \ntrailer\n<< /Size 2 /Root 1 0 R >>\nstartxref\n45\n%%EOF\n',
+  )
+  await payload.create({
+    collection: 'media',
+    user: editor,
+    overrideAccess: false,
+    data: { alt: 'Synthetic laboratory manual', consentNotes: 'Synthetic fixture.', consentStatus: 'pending', visibility: 'private' },
+    file: {
+      name: randomUUID() + '.pdf',
+      mimetype: 'application/pdf',
+      size: pdf.length,
+      data: pdf,
+    },
+  })
+  console.log('PASS media library fixtures')
   await payload.destroy()
 }
 main()

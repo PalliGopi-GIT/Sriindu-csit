@@ -84,14 +84,7 @@ export default async function Dashboard({
           <span>{titles[view]}</span>
           <strong>{groups.reduce((sum, g) => sum + g.total, 0)}</strong>
         </div>
-        <Link
-          prefetch={false}
-          href={
-            publisher
-              ? '/admin/collections/media?where[consentStatus][equals]=pending'
-              : '/admin/collections/media?where[uploadedBy][equals]=' + user.id
-          }
-        >
+        <Link prefetch={false} href={publisher ? '/staff/media/review' : '/staff/media'}>
           <span>{publisher ? 'Media awaiting consent' : 'My uploads'}</span>
           <strong>{media.totalDocs}</strong>
         </Link>
@@ -151,7 +144,7 @@ export default async function Dashboard({
               </Link>
             </>
           )}
-          <Link prefetch={false} href="/admin/collections/media/create">
+          <Link prefetch={false} href="/staff/media">
             Upload media
           </Link>
         </div>

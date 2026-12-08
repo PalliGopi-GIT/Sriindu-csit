@@ -40,13 +40,15 @@ The detailed field and role inventory is in [the native admin audit](../audit/AD
 | --- | --- | --- |
 | AD-0 | **Done** | Isolated upload, publisher approval and published-revision spikes passed |
 | AD-1 | **Done, owner approved** | 6/6 browser tests, 45/45 visuals, 51/51 interactions, screenshots reviewed |
-| AD-2 | Not started | Media library, upload queue and bulk review |
+| AD-2 | **Done, verification passed** | 11/11 combined browser tests, 10 screenshots, axe and 390 px checks; full suite teardown error recorded |
 | AD-3 | Not started | Album editor and review queue |
 | AD-4 | Not started | Announcements, events, faculty profile, remaining dashboards |
 | AD-5 | Not started | Release 2 screens |
 | AD-6 | Not started | Security, accessibility, regression and documentation |
 
 **AD-1 delivered:** branded sign-in, password help, role-scoped dashboard, account screen, staff-only shell, sign-out, noindex layout, disabled and locked account handling. The final isolated run passed on 8 December. Any later changes must keep the 45 visual comparisons and 51 interaction assertions at their approved values.
+
+**AD-2 delivered:** browser-prepared photo uploads with alt text, bounded concurrency, per-file and overall progress, cancel, retry and safe de-duplication; a real 429 pause and resume; the media library with search, filters, grid/list, previews and used-in; metadata editing; publisher bulk approval that reports failures individually; admin-only permanent deletion blocked while a record references the file. The final isolated run passed 11/11 browser tests in 5.6 minutes. Full evidence, leftover rows and limitations are in the verification document.
 
 ## Gates
 
