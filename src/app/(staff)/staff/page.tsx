@@ -111,7 +111,14 @@ export default async function Dashboard({
               <li key={r.collection + r.id}>
                 <div>
                   <small>{labels[r.collection]}</small>
-                  <Link prefetch={false} href={'/admin/collections/' + r.collection + '/' + r.id}>
+                  <Link
+                    prefetch={false}
+                    href={
+                      r.collection === 'gallery-albums'
+                        ? '/staff/albums/' + r.id
+                        : '/admin/collections/' + r.collection + '/' + r.id
+                    }
+                  >
                     {r.title}
                   </Link>
                   {view === 'rejected' && r.note ? <p>{r.note}</p> : null}
@@ -136,9 +143,14 @@ export default async function Dashboard({
             </Link>
           ) : (
             <>
-              <Link prefetch={false} href="/admin/collections/gallery-albums/create">
+              <Link prefetch={false} href="/staff/albums/new">
                 Create album
               </Link>
+              {publisher ? (
+                <Link prefetch={false} href="/staff/review">
+                  Review queue
+                </Link>
+              ) : null}
               <Link prefetch={false} href="/admin/collections/announcements/create">
                 Write notice
               </Link>

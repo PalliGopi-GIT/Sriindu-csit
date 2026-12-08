@@ -39,7 +39,16 @@ function newKey(): string {
   return crypto.randomUUID().replaceAll('-', '')
 }
 
-export function Uploader() {
+export function Uploader({
+  onUploaded,
+  doneHref = '/staff/media',
+  doneLabel = 'Open media library',
+}: {
+  /** Called once per accepted file, including a reused duplicate. */
+  onUploaded?: (mediaId: number, duplicate: boolean) => void
+  doneHref?: string
+  doneLabel?: string
+} = {}) {
   const [items, setItems] = useState<QueueItem[]>([])
   const [shared, setShared] = useState('')
   const [note, setNote] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
@@ -151,6 +160,7 @@ export function Uploader() {
             duplicate: Boolean(body.duplicate),
             error: undefined,
           })
+          onUploaded?.(body.id, Boolean(body.duplicate))
           return
         }
         patch(item.key, {
@@ -178,7 +188,7 @@ export function Uploader() {
       body.set('uploadKey', item.key)
       request.send(body)
     },
-    [patch],
+    [onUploaded, patch],
   )
 
   useEffect(() => {
@@ -506,8 +516,8 @@ export function Uploader() {
               </button>
             ) : null}
             {done.length ? (
-              <Link prefetch={false} className="button-link" href="/staff/media">
-                Open media library
+              <Link prefetch={false} className="button-link" href={doneHref}>
+                {doneLabel}
               </Link>
             ) : null}
           </div>

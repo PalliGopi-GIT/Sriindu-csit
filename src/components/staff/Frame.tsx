@@ -45,13 +45,18 @@ export function Frame({
             Media library
           </Link>
           {canPublish(user) && (
-            <Link prefetch={false} href="/staff/media/review">
-              Review media
-            </Link>
+            <>
+              <Link prefetch={false} href="/staff/review">
+                Review queue
+              </Link>
+              <Link prefetch={false} href="/staff/media/review">
+                Review media
+              </Link>
+            </>
           )}
           {canEditContent(user) && (
             <>
-              <Link prefetch={false} href="/admin/collections/gallery-albums">
+              <Link prefetch={false} href="/staff/albums">
                 Gallery albums
               </Link>
               <Link prefetch={false} href="/admin/collections/announcements">
