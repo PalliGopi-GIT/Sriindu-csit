@@ -304,6 +304,7 @@ export default async function ReviewItem({ params }: Props) {
           updatedAt={String(doc.updatedAt ?? '')}
           verificationNeeded={verification}
           livePath={livePath}
+          titleForQueue={titleOf(collection, doc)}
         />
       </section>
     </Frame>

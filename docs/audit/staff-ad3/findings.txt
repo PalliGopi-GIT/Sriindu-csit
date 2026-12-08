@@ -1,0 +1,5 @@
+Published album 4 at /gallery/ad-3-e5facd0d-orientation with 4 photos and 1 video.
+Published-edit isolation and post-approval visibility both verified.
+Return-with-note round trip verified (album 6).
+Archive and restore-to-draft verified (album 7).
+Editor refusal on review UI, direct URL and publish/archive API verified.

@@ -14,6 +14,7 @@ export function ReviewActions({
   verificationNeeded,
   livePath,
   queueHref = '/staff/review',
+  titleForQueue = 'this item',
 }: {
   collection: WorkflowCollection
   id: number
@@ -21,12 +22,15 @@ export function ReviewActions({
   verificationNeeded: boolean
   livePath: string | null
   queueHref?: string
+  /** Shown in the queue confirmation after a return. */
+  titleForQueue?: string
 }) {
   const router = useRouter()
   const [currentUpdatedAt, setCurrentUpdatedAt] = useState(updatedAt)
   const [pending, setPending] = useState<'publish' | 'return' | null>(null)
   const [verified, setVerified] = useState(!verificationNeeded)
   const [returning, setReturning] = useState(false)
+  const [returned, setReturned] = useState(false)
   const [note, setNote] = useState('')
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
 
@@ -47,6 +51,7 @@ export function ReviewActions({
     }
     setPending('publish')
     setMessage(null)
+    setReturned(false)
     try {
       const result = await publishContent({
         collection,
@@ -75,6 +80,7 @@ export function ReviewActions({
     if (!window.confirm('Return this item to the submitter with this note?')) return
     setPending('return')
     setMessage(null)
+    setReturned(false)
     try {
       const result = await returnContent({
         collection,
@@ -87,11 +93,10 @@ export function ReviewActions({
         return
       }
       if (result.updatedAt) setCurrentUpdatedAt(result.updatedAt)
-      setMessage({ tone: 'ok', text: result.message ?? 'Returned for changes.' })
+      setReturned(true)
       setReturning(false)
       setNote('')
-      router.push(queueHref)
-      router.refresh()
+      router.push(queueHref + '?returned=' + encodeURIComponent(titleForQueue))
     } finally {
       setPending(null)
     }
@@ -105,7 +110,7 @@ export function ReviewActions({
           role={message.tone === 'error' ? 'alert' : 'status'}
         >
           {message.text}
-          {message.tone === 'ok' && livePath ? (
+          {message.tone === 'ok' && !returned && livePath ? (
             <>
               {' '}
               <Link prefetch={false} href={livePath} target="_blank" rel="noreferrer">

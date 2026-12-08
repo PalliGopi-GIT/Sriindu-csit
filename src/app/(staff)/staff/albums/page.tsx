@@ -228,9 +228,9 @@ export default async function AlbumList({
                   <Link prefetch={false} className="album-cover" href={'/staff/albums/' + album.id}>
                     {thumb ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumb} alt="" loading="lazy" width={200} height={150} />
+                      <img src={thumb} alt={album.title} loading="lazy" width={200} height={150} />
                     ) : (
-                      <span aria-hidden="true">No cover</span>
+                      <span className="no-cover">{album.title}</span>
                     )}
                   </Link>
                   <div className="album-body">

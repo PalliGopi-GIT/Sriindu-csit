@@ -16,7 +16,18 @@ $env:NEXT_PUBLIC_SITE_URL = $env:SITE_ORIGIN
 $env:PLAYWRIGHT_BASE_URL = $env:SITE_ORIGIN
 $env:IGRIS_ENABLED = 'false'
 $started = $false
+function Assert-PortFree([int]$port) {
+  $busy = Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue |
+    Where-Object { $_.LocalPort -eq $port }
+  if ($busy) {
+    $owners = ($busy | Select-Object -ExpandProperty OwningProcess -Unique) -join ', '
+    throw "Port $port is already in use by PID $owners. Stop that process (a stale isolated cluster) and rerun."
+  }
+}
 try {
+  Assert-PortFree 55446
+  Assert-PortFree 3494
+  Assert-PortFree 3495
   & "$bin/initdb.exe" -D $cluster -U portal -A scram-sha-256 "--pwfile=$pw" --locale=C -E UTF8 | Out-Null
   if ($LASTEXITCODE) { throw 'initdb failed' }
   Remove-Item -LiteralPath $pw

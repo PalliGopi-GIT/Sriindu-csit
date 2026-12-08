@@ -59,15 +59,13 @@ export function Frame({
               <Link prefetch={false} href="/staff/albums">
                 Gallery albums
               </Link>
-              <Link prefetch={false} href="/admin/collections/announcements">
-                Announcements
+              <Link prefetch={false} href="/staff/announcements">
+                Notices
+              </Link>
+              <Link prefetch={false} href="/staff/events">
+                Events
               </Link>
             </>
-          )}
-          {canPublish(user) && (
-            <Link prefetch={false} href="/admin/collections/events">
-              Events
-            </Link>
           )}
           {canManageUsers(user) && (
             <>

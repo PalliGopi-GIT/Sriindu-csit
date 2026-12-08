@@ -296,7 +296,7 @@ export function AlbumArrangement({
                     type="button"
                     className="secondary"
                     disabled={index === 0}
-                    aria-label={'Move ' + labelFor(photo, index) + ' earlier'}
+                    aria-label={'Move up ' + labelFor(photo, index)}
                     onClick={() => {
                       setPhotos((current) => move(current, index, -1))
                       setDirty(true)
@@ -308,7 +308,7 @@ export function AlbumArrangement({
                     type="button"
                     className="secondary"
                     disabled={index === photos.length - 1}
-                    aria-label={'Move ' + labelFor(photo, index) + ' later'}
+                    aria-label={'Move down ' + labelFor(photo, index)}
                     onClick={() => {
                       setPhotos((current) => move(current, index, 1))
                       setDirty(true)
@@ -319,7 +319,7 @@ export function AlbumArrangement({
                   <button
                     type="button"
                     className="secondary"
-                    aria-label={'Remove ' + labelFor(photo, index) + ' from this album'}
+                    aria-label={'Remove ' + labelFor(photo, index)}
                     onClick={() => removePhoto(index)}
                   >
                     Remove

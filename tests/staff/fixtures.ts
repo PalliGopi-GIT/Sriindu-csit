@@ -219,6 +219,60 @@ async function main() {
     },
   })
   console.log('PASS media library fixtures')
+
+  // AD-3 gallery album fixtures. The AD-3 browser spec creates its own albums
+  // through the portal, so these only seed the list and review-queue screens
+  // with one archived album and one submitted announcement already waiting.
+  const [publisherUser, editorUser] = users
+  const albumImage = await sharp({
+    create: { width: 800, height: 600, channels: 3, background: '#3f6c4f' },
+  })
+    .jpeg({ quality: 70 })
+    .toBuffer()
+  const albumPhoto = await payload.create({
+    collection: 'media',
+    user: publisherUser,
+    overrideAccess: false,
+    data: {
+      alt: 'Refurbished study hall with new shelving',
+      consentStatus: 'approved',
+      visibility: 'public',
+    },
+    file: {
+      name: randomUUID() + '.jpg',
+      mimetype: 'image/jpeg',
+      size: albumImage.length,
+      data: albumImage,
+    },
+  })
+  await payload.create({
+    collection: 'gallery-albums',
+    user: publisherUser,
+    overrideAccess: false,
+    data: {
+      title: 'Library renovation archive',
+      slug: 'library-renovation-archive',
+      category: 'academic',
+      academicYear: '2025-26',
+      cover: albumPhoto.id,
+      items: [{ image: albumPhoto.id, order: 0, caption: 'Reading room' }],
+      workflowStatus: 'archived',
+      _status: 'draft',
+    },
+  })
+  await payload.create({
+    collection: 'announcements',
+    user: editorUser,
+    overrideAccess: false,
+    draft: true,
+    data: {
+      title: 'Guest lecture on distributed systems',
+      slug: 'guest-lecture-distributed-systems',
+      excerpt: 'Synthetic AD-3 queue fixture awaiting a publisher decision.',
+      workflowStatus: 'in_review',
+    },
+  })
+  console.log('PASS gallery and review queue fixtures')
   await payload.destroy()
 }
 main()

@@ -150,7 +150,7 @@
       "view": "gallery",
       "viewport": "tablet",
       "heightDelta": 0,
-      "meanPixelDelta": 0.07
+      "meanPixelDelta": 0.06
     },
     {
       "view": "placements",

@@ -25,7 +25,13 @@ function formatSubmitted(value: string | null): string {
   }).format(date)
 }
 
-export default async function ReviewQueue() {
+export default async function ReviewQueue({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const params = await searchParams
+  const returned = typeof params.returned === 'string' ? params.returned : ''
   const { payload, user } = await requireSession()
   if (!canPublish(user)) {
     return (
@@ -67,6 +73,12 @@ export default async function ReviewQueue() {
           </Link>
         </div>
       </div>
+
+      {returned ? (
+        <p className="notice notice-ok" role="status">
+          Returned “{returned}” to the submitter with your note. It is no longer in this queue.
+        </p>
+      ) : null}
 
       {rows.length ? (
         <section className="panel" aria-labelledby="queue-heading">
