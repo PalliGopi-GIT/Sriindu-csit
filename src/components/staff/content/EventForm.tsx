@@ -28,6 +28,7 @@ export function EventForm({
   updatedAt,
   slug,
   status,
+  publisher = false,
   initial,
   covers,
 }: {
@@ -36,6 +37,7 @@ export function EventForm({
   updatedAt?: string
   slug?: string
   status?: WorkflowStatus
+  publisher?: boolean
   initial: {
     title: string
     description: string
@@ -95,6 +97,7 @@ export function EventForm({
         return
       }
       setCurrentUpdatedAt(result.updatedAt)
+      if (result.status) setCurrentStatus(result.status as WorkflowStatus)
       setSaved(values)
       setDirty(false)
       setMessage({ tone: 'ok', text: result.message ?? 'Draft saved.' })
@@ -263,7 +266,7 @@ export function EventForm({
                 Send for approval
               </button>
             ) : null}
-            {currentStatus === 'in_review' ? (
+            {publisher && currentStatus === 'in_review' ? (
               <button
                 type="button"
                 className="primary"
@@ -273,11 +276,11 @@ export function EventForm({
                 Approve and publish
               </button>
             ) : null}
-            {currentStatus === 'published' ? (
+            {publisher && currentStatus === 'published' ? (
               <button
                 type="button"
                 className="secondary"
-                disabled={pending}
+                disabled={pending || dirty}
                 onClick={() => void move('archived')}
               >
                 Archive event

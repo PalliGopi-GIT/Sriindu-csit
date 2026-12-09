@@ -18,6 +18,14 @@ const labels: Record<WorkflowCollection, string> = {
   pages: 'Page',
 }
 
+function activityLink(collection: WorkflowCollection, id: number, review: boolean, ownProfile: boolean) {
+  if (review) return '/staff/review/' + collection + '/' + id
+  if (collection === 'faculty' && ownProfile) return '/staff/profile'
+  if (collection === 'gallery-albums') return '/staff/albums/' + id
+  if (collection === 'announcements' || collection === 'events') return '/staff/' + collection + '/' + id
+  return '/admin/collections/' + collection + '/' + id
+}
+
 export default async function Dashboard({
   searchParams,
 }: {
@@ -113,11 +121,7 @@ export default async function Dashboard({
                   <small>{labels[r.collection]}</small>
                   <Link
                     prefetch={false}
-                    href={
-                      r.collection === 'gallery-albums'
-                        ? '/staff/albums/' + r.id
-                        : '/admin/collections/' + r.collection + '/' + r.id
-                    }
+                    href={activityLink(r.collection, r.id, publisher && view === 'in_review', faculty)}
                   >
                     {r.title}
                   </Link>
@@ -132,7 +136,7 @@ export default async function Dashboard({
         )}
       </section>
       <section className="panel">
-        <h2>{faculty ? 'Profile and media' : 'Create in the CMS'}</h2>
+        <h2>{faculty ? 'Profile and media' : 'Publishing tools'}</h2>
         <div className="actions">
           {faculty ? (
             <Link prefetch={false} className="button-link" href="/staff/profile">
@@ -148,7 +152,7 @@ export default async function Dashboard({
                   Review queue
                 </Link>
               ) : null}
-              <Link prefetch={false} href="/admin/collections/announcements/create">
+              <Link prefetch={false} href="/staff/announcements/new">
                 Write notice
               </Link>
             </>

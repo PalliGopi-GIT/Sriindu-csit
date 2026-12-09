@@ -1410,7 +1410,7 @@ AD-0 PASSED the isolated private image upload, publisher consent/public visibili
 
 ## 8 December - staff portal AD-4 (announcements, events, faculty self-service)
 
-**Commits:** AD-3 is `470bce4`. AD-4 is uncommitted at handover; see NEXT_AGENT_HANDOFF.md.
+**Commits:** AD-3 is `470bce4`. The subsequent AD-4 checkpoint is `28ccf82` on `staff/portal-redesign`.
 
 **Delivered and passing.** Five AD-4 browser tests pass on isolated resources (21 s, exit 0):
 notices list, create, submit, publish and public rich-text rendering; notice revision isolation
@@ -1432,4 +1432,22 @@ writes as an editor, and the event fixture owned by a publisher was invisible to
 
 **Known limit recorded, not hidden:** the raw Payload bulk update is last-write-wins; the portal
 guards with its own version token, and that asymmetry is asserted in the stale-save test.
+
+### 9 December — AD-4 verification in progress
+
+Verified the checkpoint before editing. Only the untracked `.commandcode/` directory was present.
+The checkpoint records 5/5 browser tests in 21 seconds, five findings and nine committed PNGs.
+The dashboard now opens the portal notice form and role-appropriate activity links. Notice saves
+preserve an existing attachment, unchanged rich text and unchanged timestamps. Notice and event
+editors use the returned workflow status and only offer publication controls to publishers/admins.
+TypeScript and ESLint passed on the working tree. The first isolated harness was interrupted before
+producing build evidence. The next gate is the production build and the new notice preservation
+browser regression using `tests/staff/verify-release.ps1 -Specs ad4-preservation.spec.ts`, then
+screenshot review, documentation and the AD-4 local commit. AD-5 and AD-6 remain pending.
+
+**AD-4 release verification passed.** The isolated production build completed on Node
+22.23.5 after ten migrations. The new Playwright regression passed 1/1 in 4.4 seconds,
+exit 0. All nine original AD-4 screenshots were personally inspected. The owner accepted
+the historical `.gitignore` and handoff-file scope exceptions. Next is AD-5, beginning with
+the schema-backed management screens, account administration and scoped audit reader.
 

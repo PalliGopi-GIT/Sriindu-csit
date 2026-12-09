@@ -42,7 +42,7 @@ The detailed field and role inventory is in [the native admin audit](../audit/AD
 | AD-1 | **Done, owner approved** | 6/6 browser tests, 45/45 visuals, 51/51 interactions, screenshots reviewed |
 | AD-2 | **Done, verification passed** | 11/11 combined browser tests, 10 screenshots, axe and 390 px checks; full suite teardown error recorded |
 | AD-3 | **Done, verification passed** | 6/6 AD-3 browser tests; full suite 17/17 in 5.9 min; 16 screenshots; axe clean; published-edit isolation proven |
-| AD-4 | In progress | Announcements and Events screens built; faculty profile next |
+| AD-4 | Done | Five saved browser workflows at `28ccf82`, plus a fresh production-build regression covering dashboard navigation, notice field preservation and editor controls |
 | AD-5 | Not started | Release 2 screens |
 | AD-6 | Not started | Security, accessibility, regression and documentation |
 

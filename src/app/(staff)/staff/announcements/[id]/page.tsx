@@ -106,6 +106,7 @@ export default async function EditNotice({ params }: Props) {
 
       <NoticeForm
         mode="edit"
+        publisher={canPublish(user)}
         noticeId={noticeId}
         updatedAt={notice.updatedAt}
         slug={notice.slug ?? undefined}

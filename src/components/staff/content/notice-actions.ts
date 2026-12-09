@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import type { CollectionSlug } from 'payload'
 
-import { canEditContent, canPublish } from '@/lib/roles'
+import { canEditContent, canManageUsers } from '@/lib/roles'
 import { canTransition, isWorkflowStatus, type WorkflowStatus } from '@/lib/workflow'
 import { slugify } from './slug'
 import { session } from '../session'
@@ -65,12 +65,12 @@ async function load(
 type NoticeValues = {
   title: string
   excerpt: string
-  body: string
-  publishedAt: string | null
-  expiresAt: string | null
+  body?: string
+  publishedAt?: string | null
+  expiresAt?: string | null
   pinned: boolean
   priority: number
-  attachment: number | null
+  attachment?: number | null
 }
 
 function noticeData(values: Partial<NoticeValues>) {
@@ -198,7 +198,7 @@ export async function saveAnnouncement(input: {
   const data = noticeData(input.values)
   if (!data.title) return { ok: false, error: 'Add a title for the notice.' }
   if (!data.excerpt) return { ok: false, error: 'Add a short summary for the public list.' }
-  const dateError = validateDates(data)
+  const dateError = validateDates({ ...current, ...data })
   if (dateError) return { ok: false, error: dateError }
 
   try {
@@ -304,8 +304,8 @@ export async function deleteAnnouncement(input: { id: number }): Promise<Content
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
-  if (!canPublish(user)) {
-    return { ok: false, error: 'Only a publisher or administrator can permanently delete a notice.' }
+  if (!canManageUsers(user)) {
+    return { ok: false, error: 'Only a technical administrator can permanently delete a notice.' }
   }
   try {
     await payload.delete({ collection: 'announcements', id: input.id, user, overrideAccess: false })

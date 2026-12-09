@@ -144,4 +144,26 @@ The retry's successful teardown removed its own synthetic media. The one media r
 
 ## Scope
 
+### AD-4 release checkpoint, 9 December
+
+The original five workflows passed in 21 seconds at `28ccf82`. Their findings and nine PNGs
+remain in `docs/audit/staff-ad4/`. Personal inspection of all nine showed the event empty state,
+notice list and edit form, publisher decision screen, and faculty form fitting the desktop and
+mobile captures. The protected public application has no file changes in this slice.
+
+Fresh checks, in order: `tsc --noEmit` and `eslint .` exited 0. The release harness replayed
+ten migrations on a new loopback database, seeded synthetic fixtures in the dedicated bucket
+and completed a production build on Node 22.23.5. `ad4-preservation.spec.ts` passed 1/1 in
+4.4 seconds, harness exit 0. The editor followed the dashboard link, changed a notice summary
+and submitted it. The stored PDF relationship, bold text node and precise expiry timestamp
+survived the edit. The editor saw no publisher approval button. The earlier interrupted smoke
+run produced no result. Final parity, all-screen accessibility and the 25-photo workflow are
+still AD-6 gates.
+
+On 9 December the owner accepted both historical exceptions found by comparing
+`ce503d8..28ccf82`: the root-only media ignore pattern in `.gitignore`
+(`e0bf8ff`) and the checkpoint in `NEXT_AGENT_HANDOFF.md` (`28ccf82`).
+This approval covers those two existing changes. The complete committed file list
+is available with `git diff --name-only ce503d8 28ccf82`.
+
 Changes since the starting commit are limited to the staff route group, staff components, two optimized files under `public/staff`, new `tests/staff` files, documentation and `PROJECT_STATUS.md`. The unrelated untracked `.commandcode/` directory predates this branch and is not committed. Obtain the exact inventory with `git status --porcelain=v1 -uall`.

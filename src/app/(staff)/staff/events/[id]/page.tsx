@@ -92,6 +92,7 @@ export default async function EditEvent({ params }: Props) {
 
       <EventForm
         mode="edit"
+        publisher={canPublish(user)}
         eventId={eventId}
         updatedAt={event.updatedAt}
         slug={event.slug ?? undefined}

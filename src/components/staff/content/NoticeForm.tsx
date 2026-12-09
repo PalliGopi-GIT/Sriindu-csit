@@ -28,6 +28,7 @@ export function NoticeForm({
   updatedAt,
   slug,
   status,
+  publisher = false,
   initial,
 }: {
   mode: 'create' | 'edit'
@@ -35,6 +36,7 @@ export function NoticeForm({
   updatedAt?: string
   slug?: string
   status?: WorkflowStatus
+  publisher?: boolean
   initial: NoticeFormValues
 }) {
   const router = useRouter()
@@ -62,12 +64,15 @@ export function NoticeForm({
       const payload = {
         title: values.title,
         excerpt: values.excerpt,
-        body: values.body,
-        publishedAt: values.publishedAt ? new Date(values.publishedAt).toISOString() : null,
-        expiresAt: values.expiresAt ? new Date(values.expiresAt).toISOString() : null,
+        ...(mode === 'create' || values.body !== saved.body ? { body: values.body } : {}),
+        ...(values.publishedAt !== saved.publishedAt
+          ? { publishedAt: values.publishedAt ? new Date(values.publishedAt).toISOString() : null }
+          : {}),
+        ...(values.expiresAt !== saved.expiresAt
+          ? { expiresAt: values.expiresAt ? new Date(values.expiresAt).toISOString() : null }
+          : {}),
         pinned: values.pinned,
         priority: values.priority,
-        attachment: null,
       }
       if (mode === 'create') {
         const result = await createAnnouncement({ values: payload })
@@ -93,6 +98,7 @@ export function NoticeForm({
         return
       }
       setCurrentUpdatedAt(result.updatedAt)
+      if (result.status) setCurrentStatus(result.status as WorkflowStatus)
       setSaved(values)
       setDirty(false)
       setMessage({ tone: 'ok', text: result.message ?? 'Draft saved.' })
@@ -258,7 +264,7 @@ export function NoticeForm({
                 {pending ? 'Working...' : 'Send for approval'}
               </button>
             ) : null}
-            {currentStatus === 'in_review' ? (
+            {publisher && currentStatus === 'in_review' ? (
               <button
                 type="button"
                 className="primary"
@@ -268,11 +274,11 @@ export function NoticeForm({
                 {pending ? 'Working...' : 'Approve and publish'}
               </button>
             ) : null}
-            {currentStatus === 'published' ? (
+            {publisher && currentStatus === 'published' ? (
               <button
                 type="button"
                 className="secondary"
-                disabled={pending}
+                disabled={pending || dirty}
                 onClick={() => void move('archived')}
               >
                 {pending ? 'Working...' : 'Archive notice'}
