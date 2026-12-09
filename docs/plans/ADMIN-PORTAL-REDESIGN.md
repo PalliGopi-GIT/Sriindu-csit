@@ -43,14 +43,16 @@ The detailed field and role inventory is in [the native admin audit](../audit/AD
 | AD-2 | **Done, verification passed** | 11/11 combined browser tests, 10 screenshots, axe and 390 px checks; full suite teardown error recorded |
 | AD-3 | **Done, verification passed** | 6/6 AD-3 browser tests; full suite 17/17 in 5.9 min; 16 screenshots; axe clean; published-edit isolation proven |
 | AD-4 | Done | Five saved browser workflows at `28ccf82`, plus a fresh production-build regression covering dashboard navigation, notice field preservation and editor controls |
-| AD-5 | Not started | Release 2 screens |
-| AD-6 | Not started | Security, accessibility, regression and documentation |
+| AD-5 | **Done, verification passed** | 8/8 AD-5 browser tests in 1.0 min; production build and smoke passed; 16 screenshots; axe clean; capability inventory written |
+| AD-6 | In progress after AD-5 | Security, accessibility, regression and documentation |
 
 **AD-1 delivered:** branded sign-in, password help, role-scoped dashboard, account screen, staff-only shell, sign-out, noindex layout, disabled and locked account handling. The final isolated run passed on 8 December. Any later changes must keep the 45 visual comparisons and 51 interaction assertions at their approved values.
 
 **AD-2 delivered:** browser-prepared photo uploads with alt text, bounded concurrency, per-file and overall progress, cancel, retry and safe de-duplication; a real 429 pause and resume; the media library with search, filters, grid/list, previews and used-in; metadata editing; publisher bulk approval that reports failures individually; admin-only permanent deletion blocked while a record references the file. The final isolated run passed 11/11 browser tests in 5.6 minutes. Full evidence, leftover rows and limitations are in the verification document.
 
 **AD-3 delivered:** the five-step gallery album editor (details, media, arrange, preview, submit) with server-saved drafts at every step; cover selection, caption, credit and ordering; video poster and captions; the cross-type review queue with submitter and submission time read from the audit log, a detail page that shows the currently live version beside the draft revision, approval, return-with-note and archive/restore. Editors may only edit their own albums, and the update rule is enforced by the existing access policy rather than by hiding buttons. Proven: editing a published album's title, captions, order and cover changes nothing publicly until a publisher approves, then every change appears. The stale-save guard refuses a stale version token; the raw backend update is last-write-wins, which is recorded as a known limit rather than hidden.
+
+**AD-5 delivered:** the schema-driven management route for all 14 catalogued collections, including per-collection filters, sorting, empty states, create/edit forms, relationship pickers scoped to the real session, in-place rich-text editing that preserves existing Lexical nodes, workflow submit/archive/restore, reference-checked administrator deletion, account administration, a read-only audit detail with action/collection/actor/date filters, and validated settings with stale-version and empty-collection protection. Publishing remains exclusive to the review queue. The isolated suite passed 8/8 browser tests in 1.0 minute after a production build and route smoke check; axe found no serious or critical violations, 16 screenshots were inspected at 1440 and 390 px, and the written capability inventory is `docs/audit/staff-ad5/capability-inventory.md`.
 
 ## Gates
 

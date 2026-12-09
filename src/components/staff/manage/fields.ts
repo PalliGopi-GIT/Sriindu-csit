@@ -1,7 +1,14 @@
 import 'server-only'
 import type { Field, Payload } from 'payload'
 import { canPublish, type AuthUser } from '@/lib/roles'
+import { WORKFLOW_STATUSES, workflowLabels } from '@/lib/workflow'
 import type { EditorField, ManagedCollection, Values } from './catalog'
+
+export type FilterDefinition = {
+  name: string
+  label: string
+  options: { label: string; value: string }[]
+}
 
 const hidden = new Set(['id', '_status', 'createdAt', 'updatedAt', 'createdBy', 'workflowStatus',
   'reviewNote', 'legacySourceId', 'slug', 'publishedAt', 'placementPercentage'])
@@ -12,7 +19,8 @@ const labels: Record<string, string> = { user: 'Linked faculty account', emailAp
   seoDescription: 'Search description', sourceDocument: 'Official source document', staffId: 'Staff number' }
 
 function describe(field: Field): EditorField[] {
-  if (!('name' in field) || hidden.has(field.name) || field.admin?.readOnly) return []
+  const readOnly = (field.admin as { readOnly?: boolean } | undefined)?.readOnly
+  if (!('name' in field) || hidden.has(field.name) || readOnly) return []
   const name = field.name
   const title = name.replace(/([a-z])([A-Z])/g, '$1 $2')
   const label = typeof field.label === 'string' ? field.label : labels[name] ?? title.charAt(0).toUpperCase() + title.slice(1).toLowerCase()
@@ -37,4 +45,49 @@ export function editorFields(payload: Payload, collection: ManagedCollection, us
 
 export function initialValues(fields: EditorField[], doc?: Values) {
   return Object.fromEntries(fields.map(f => [f.name, doc?.[f.name] ?? f.initial ?? (f.type === 'array' ? [] : null)]))
+}
+
+/**
+ * Filters come from the same collection definitions and the same field access
+ * rules as the form. A role that cannot see a publisher-only field is not
+ * offered a filter on it either.
+ */
+export function filterDefinitions(
+  payload: Payload,
+  collection: ManagedCollection,
+  user: AuthUser,
+): FilterDefinition[] {
+  const definitions: FilterDefinition[] = []
+  if (payload.collections[collection].config.versions) {
+    definitions.push({
+      name: 'workflowStatus',
+      label: 'Workflow status',
+      options: WORKFLOW_STATUSES.map((value) => ({ label: workflowLabels[value], value })),
+    })
+  }
+  for (const field of editorFields(payload, collection, user)) {
+    if (field.type !== 'select' || !field.options?.length || field.name === 'workflowStatus') continue
+    definitions.push({ name: field.name, label: field.label, options: field.options })
+  }
+  return definitions
+}
+
+export type SortOption = { value: string; label: string }
+
+/** Only fields that exist on the collection are offered as sort choices. */
+export function sortOptions(collection: ManagedCollection, titleField: string): SortOption[] {
+  const options: SortOption[] = [
+    { value: '-updatedAt', label: 'Newest update first' },
+    { value: 'updatedAt', label: 'Oldest update first' },
+    { value: `-${titleField}`, label: 'Title Z to A' },
+    { value: titleField, label: 'Title A to Z' },
+  ]
+  if (collection === 'audit-logs') {
+    options.unshift({ value: '-createdAt', label: 'Newest entry first' })
+    options.push({ value: 'createdAt', label: 'Oldest entry first' })
+  }
+  if (collection === 'faculty' || collection === 'staff') {
+    options.push({ value: 'displayOrder', label: 'Display order ascending' })
+  }
+  return options
 }

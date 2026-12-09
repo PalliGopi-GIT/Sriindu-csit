@@ -4,7 +4,8 @@ import { defineConfig } from '@playwright/test'
 // for the package under work so iterating never reruns the whole suite.
 export default defineConfig({
   testDir: '.',
-  testMatch: ['ad4.spec.ts'],
+  testMatch: ['ad5.spec.ts'],
+  grep: process.env.STAFF_GREP ? new RegExp(process.env.STAFF_GREP) : undefined,
   workers: 1,
   timeout: 300000,
   reporter: [['list'], ['json', { outputFile: '../docs/audit/.staff-focus.json' }]],

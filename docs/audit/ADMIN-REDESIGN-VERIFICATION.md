@@ -48,6 +48,34 @@ TypeScript and ESLint pass with exit 0; the production build compiles. axe repor
 
 `docs/audit/staff-ad3/`: albums-list desktop/mobile, arrange desktop/mobile, submit desktop/mobile, queue desktop/mobile, review-detail, revision-pending, revision-review, return, returned-note, published-actions, restored.
 
+## AD-5 result
+
+**PASSED** on the isolated run of 9 December 2026: 8/8 AD-5 browser tests in 1.0 minute, exit 0, against a fresh migrated loopback database and the dedicated `staff-portal-ad-dev` bucket. The production build and the authenticated route smoke check completed before the browser run. TypeScript and ESLint passed with exit 0 on the same source tree.
+
+The eight tests exercised:
+
+1. **Role and direct-access matrix.** Editor, faculty, publisher and administrator menus and direct URLs expose only permitted management screens. Direct API writes were denied for an editor creating a company, creating an account, updating a faculty profile and reading publisher-only accounts.
+2. **Faculty create, edit, submit and publish.** An editor created a synthetic profile, edited its designation, sent it for approval, and a publisher verified and published it; the public profile rendered the published values with no deploy.
+3. **Technical staff and relationship scope.** Technical staff management was publisher-only. An editor's media picker returned their own pending upload and not another account's private media.
+4. **Accounts and reference-checked deletion.** An administrator created a least-privilege faculty account that signed in. Permanent deletion was refused while a regulation referenced the record and succeeded after the reference was removed.
+5. **Collection filters and audit details.** Achievement search, category/status filters, title sorting and the no-match state passed; the audit list exposed a read-only detail link and scope.
+6. **Audit action/collection/actor/date filters.** A publisher filtered by each field, saw yesterday's empty state, and an editor could not read a publisher-only audit detail outside their scope.
+7. **Rich-text preservation.** Heading, paragraph formatting, linebreak, link URL, list item and an appended paragraph survived an in-place edit. Existing Lexical nodes were retained rather than replaced.
+8. **Settings states.** Server validation, stale-version conflict in a second tab, empty-collection warning with required confirmation, clearing an optional field to stored empty, and the deliberately absent canonical URL were verified.
+
+The screenshots in `docs/audit/staff-ad5/` were opened and inspected: faculty, accounts and achievements lists at 1440 and 390 px, audit list/detail, faculty and staff review decisions, the relationship picker, rich text at both widths and settings at both widths. The `Create record` link was initially blue text on a blue background because the generic anchor colour outranked the button class; the portal now sets foreground colours for link-styled buttons and the test reads the computed colours. The capability inventory is `docs/audit/staff-ad5/capability-inventory.md`.
+
+### Defects found and fixed during AD-5
+
+1. **Publication boundary.** The generic save action could request a direct publish outside the review queue. `saveRecord` now rejects `next: 'published'`; submit, archive and restore remain, and publishing stays in `/staff/review` with its verification gates.
+2. **Slug rewriting on update.** Partial edits to faculty and pages attempted to re-derive the slug and failed validation. Slug derivation now runs only on create.
+3. **Placement reports exposed to editors.** `canOpen` granted placement reports to content editors through the generic rule. It is now publisher/admin only, matching the public placements boundary.
+4. **Button contrast.** Link-styled buttons inherited the global blue anchor colour on a blue background. Explicit foreground rules were added and are asserted from computed styles.
+5. **Settings could not clear a value.** Payload treats an empty text value as "no change"; optional settings fields are now sent as `null` and the test polls stored state instead of a stale success message.
+6. **Test-only corrections** (no assertion weakened): waits were tied to stored values instead of reused success text, the audit form controls were targeted by name, the new account signed in with the fixture password, review tests ticked the verification gate, and the faculty test targeted a publisher-created profile because faculty self-editing is allowed by design.
+
+Known limits: personal screen-reader testing is outstanding, the lockout has no unlock UI, rich text cannot add new links or embeds, and the raw Payload update remains last-write-wins while the portal guards with a version token. These are recorded in the capability inventory.
+
 ## Test setup
 
 `tests/staff/isolated.ps1` starts a fresh loopback PostgreSQL 17 cluster at `127.0.0.1:55446`, applies the repository migrations and runs the protected production build with isolated session credentials. The fixtures assert that the database host is `127.0.0.1:55446` and the object-store bucket is the dedicated `staff-portal-ad-dev`. Every invocation uses new synthetic staff accounts. The database is stopped and its temporary cluster removed after the run. The media fixtures remain in the dedicated development bucket; retention is a separate operation.

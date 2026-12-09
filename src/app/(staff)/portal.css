@@ -445,6 +445,15 @@
   color: white;
   border: 1px solid #9f2626;
 }
+/* The generic anchor colour is more specific than the classes above; keep
+   link-styled buttons readable with their own foreground colours. */
+.staff-portal .button-link,
+.staff-portal .danger {
+  color: white;
+}
+.staff-portal .secondary {
+  color: var(--navy);
+}
 .staff-portal button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -454,6 +463,11 @@
 }
 .staff-portal textarea {
   min-height: 5rem;
+}
+/* Nested editor fieldsets default to min-content and can push a form wider
+   than a phone viewport. Let them shrink with their container. */
+.staff-portal fieldset {
+  min-width: 0;
 }
 .field {
   display: grid;
@@ -1401,3 +1415,22 @@
 .staff-portal .manage-nav a { display: block; }
 .staff-portal .manage-fields { display: grid; gap: 1rem; min-width: 0; }
 .staff-portal .manage-fields fieldset { min-width: 0; }
+.staff-portal .manage-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8rem;
+  align-items: end;
+}
+.staff-portal .manage-filters .actions { grid-column: 1 / -1; }
+.staff-portal .field-error { color: #9f2626; font-size: 0.85rem; }
+.staff-portal .audit-metadata {
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.8rem;
+  border: 1px solid #d2dbe8;
+  border-radius: 6px;
+  background: #f7f9fd;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -31,14 +31,24 @@ function Check-Route($session, [string]$path) {
 }
 
 $editor = New-Session 'editor@example.test'
-foreach ($p in @('/staff/announcements', '/staff/announcements/new', '/staff/events', '/staff/events/new')) {
+foreach ($p in @('/staff/announcements', '/staff/announcements/new', '/staff/events', '/staff/events/new',
+    '/staff/manage/faculty', '/staff/manage/faculty/new', '/staff/manage/achievements',
+    '/staff/manage/pages', '/staff/manage/resources', '/staff/manage/audit-logs')) {
   Check-Route $editor $p
 }
 
 $faculty = New-Session 'faculty@example.test'
-foreach ($p in @('/staff/profile', '/staff/profile')) { Check-Route $faculty $p }
+foreach ($p in @('/staff/profile', '/staff/profile', '/staff/manage/audit-logs')) { Check-Route $faculty $p }
 
 $publisher = New-Session 'publisher@example.test'
-foreach ($p in @('/staff/review', '/staff/albums')) { Check-Route $publisher $p }
+foreach ($p in @('/staff/review', '/staff/albums', '/staff/manage/staff', '/staff/manage/companies',
+    '/staff/manage/placement-reports', '/staff/manage/academic-years', '/staff/manage/programs')) {
+  Check-Route $publisher $p
+}
+
+$admin = New-Session 'admin@example.test'
+foreach ($p in @('/staff/manage/users', '/staff/manage/users/new', '/staff/settings')) {
+  Check-Route $admin $p
+}
 
 Write-Output 'SMOKE PASSED'

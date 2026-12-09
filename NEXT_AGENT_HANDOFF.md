@@ -8,10 +8,10 @@ repository and the working tree, not from memory.
 | Item | Value |
 | --- | --- |
 | Branch | `staff/portal-redesign` |
-| HEAD | The AD-5 WIP checkpoint commit that contains this file. Its parent is `898e9c4`. |
-| Last verified commit | `898e9c4` fix(staff): preserve notice content and complete AD-4 dashboard workflows |
-| Earlier packages | AD-4 checkpoint `28ccf82`; AD-3 `470bce4`; AD-2 `e0bf8ff`; AD-1 `848e3cc` |
-| Working tree after the checkpoint | Only the untracked `.commandcode/` tool directory. It must stay uncommitted. |
+| HEAD | The AD-5 verification commit that contains this file. Its parent is the WIP checkpoint `d327348`. |
+| Last verified commit | The AD-5 verification commit itself; the WIP parent `d327348` is not the verified state. |
+| Earlier packages | AD-4 `898e9c4`; AD-3 `470bce4`; AD-2 `e0bf8ff`; AD-1 `848e3cc` |
+| Working tree after the checkpoint | Only the untracked `.commandcode/` tool directory and temporary test output. They must stay uncommitted. |
 | Public site | Unchanged. `src/app/(public)`, `src/components/public`, `src/styles`, collections, access rules, hooks, migrations, `next.config.ts` and the Payload config were not modified in AD-3, AD-4 or AD-5. |
 
 ## 2. Completed packages
@@ -39,9 +39,11 @@ migrations. All nine AD-4 screenshots were inspected. Evidence: `docs/audit/staf
 
 ## 3. AD-5 implementation status
 
-**Status: implemented as a WIP checkpoint, NOT verified.** No AD-5 typecheck, lint, build,
-browser test, screenshot review or capability inventory has been run on this code. Do not
-describe AD-5 as complete.
+**Status: PASSED and committed.** Typecheck and lint exited 0. The isolated production build
+and authenticated route smoke check passed. The AD-5 browser suite passed 8/8 tests in 1.0
+minute, exit 0. All 16 screenshots were inspected at 1440 and 390 px. axe reported no serious
+or critical violations on the captured screens. The capability inventory is
+`docs/audit/staff-ad5/capability-inventory.md`.
 
 ### What exists
 
@@ -88,27 +90,16 @@ Implemented behaviour:
   open, plus a Site settings link for administrators. Dashboard activity links now point at the
   portal management screen instead of the native CMS.
 
-### Unfinished AD-5 requirements
+### AD-5 capabilities now verified
 
-1. **No verification at all on this WIP checkpoint:** typecheck, lint, production build, browser
-   tests and screenshot review are all NOT RUN.
-2. **No capability inventory.** The plan's AD-5 exit is a written map proving every Release 2
-   capability has a screen. It does not exist yet.
-3. **Audit log reader is list-only.** Search and pagination work, but there is no detail view and
-   no actor/action/date filters. Decide whether the plan requires them.
-4. **No per-collection filters or sort.** The generic list has text search and fixed
-   newest-first order, not the filters/sort named in the plan.
-5. **Relationship picker needs verification.** It calls the public `/api/{collection}` endpoint.
-   Confirm it can select private/draft media and the scoped users list in a real staff session.
-6. **Rich text coverage needs verification.** The editor handles paragraphs and bold/italic and
-   preserves links/lists as read-only nodes. Confirm every rich-text record in use can be edited
-   without losing content.
-7. **Settings warning is untested.** The empty-collection confirmation and the version conflict
-   path have not been exercised in a browser.
-8. **Per-screen state coverage is uneven.** Manage has loading and error boundaries; settings has
-   inline action errors only. Every screen still needs the AD-6 empty/loading/error review.
-9. **Faculty directory and technical staff are served by the generic management list.** Confirm
-   that satisfies the capability map, or add dedicated screens.
+- Per-collection search, filters, sorting, pagination and empty states.
+- Read-only audit detail plus action, collection, actor and date filters with role scope.
+- Editor, faculty, publisher and administrator direct-URL and direct-API matrix.
+- Relationship picker sees the current session's permitted private/draft media.
+- Rich text preserves headings, formatting, linebreaks, links and lists during in-place edits.
+- Least-privilege account creation and sign-in; reference-checked administrator deletion.
+- Settings validation, stale-version conflict, empty-collection confirmation and clearing a value.
+- Publishing remains exclusive to `/staff/review`; the generic form blocks direct publish.
 
 ## 4. Remaining work after AD-5
 
@@ -157,43 +148,33 @@ narrowing.
 ## 7. Exact next actions
 
 1. Read this file and `docs/plans/ADMIN-PORTAL-MASTER-PLAN.md` sections 8.7, 9 and 10-11.
-2. Run `npm run typecheck` and `npm run lint` on the checkpoint and fix every error.
-3. Run `powershell -File tests/staff/focus.ps1 -SmokeOnly` to confirm every portal route still
-   renders for every role.
-4. Write `tests/staff/ad5.spec.ts` and fixtures covering: list/create/edit/delete, editor refusal
-   of accounts and audit data, reference-checked deletion, workflow transitions, audit visibility,
-   settings save/conflict and the empty-collection warning. Add it to the staff `testMatch`.
-5. Run the isolated suite once; inspect every AD-5 screenshot at desktop and 390 px; record the
-   exact results.
-6. Write the capability inventory, close any missing capability, update
-   `docs/plans/ADMIN-PORTAL-REDESIGN.md`, `docs/audit/ADMIN-REDESIGN-VERIFICATION.md` and
-   `PROJECT_STATUS.md`, then commit AD-5 locally.
-7. Only then start AD-6 and the final section 10/11 acceptance run.
+2. Start AD-6 on this verified AD-5 commit. Do not reopen AD-5 capabilities unless a regression
+   is found and recorded.
+3. Extend the browser suite or add an AD-6 spec for the full role/URL/API matrix, including
+   disabled and locked accounts; run axe and a manual keyboard pass on every portal screen.
+4. Write `docs/architecture/ADMIN-FRONTEND.md`, update `ADMIN-USER-GUIDE.md` and
+   `ADMIN-PORTAL-AUDIT.md`, and produce the final scope inventory.
+5. Run the section 10 acceptance workflow once, including the linked faculty profile proving
+   edit, submit, approve and public update. Clean synthetic fixtures before the public parity
+   rerun.
+6. Run every section 11 gate once on the final code. Record PASSED / FAILED / NOT RUN / BLOCKED
+   with evidence, then stop for owner acceptance. No push or deploy.
 
 ## 8. Continuation prompt for the incoming agent
 
-> Continue the staff portal on branch `staff/portal-redesign`. AD-0 through AD-4 are complete
-> and verified; AD-4 is `898e9c4`. The current HEAD is an unverified AD-5 WIP checkpoint that
-> adds a generic management screen for 14 collections, user accounts, an audit-log list and site
-> settings. Read `NEXT_AGENT_HANDOFF.md`, the AD-5 section of `PROJECT_STATUS.md` and the master
-> plan before editing.
+> Continue the staff portal on branch `staff/portal-redesign`. AD-0 through AD-5 are complete
+> and verified; the verified AD-5 commit contains this file. Read `NEXT_AGENT_HANDOFF.md`,
+> `PROJECT_STATUS.md` and the master plan before editing.
 >
-> Finish AD-5 only in `src/app/(staff)/`, `src/components/staff/`, `public/staff/`, new staff
-> tests and `docs/`. Do not change the public site, collections, access rules, hooks, migrations,
+> Work only in `src/app/(staff)/`, `src/components/staff/`, `public/staff/`, new staff tests and
+> `docs/`. Do not change the public site, collections, access rules, hooks, migrations,
 > `next.config.ts`, dependencies, existing tests or the approved staff design. Never commit
 > `.env` or `.commandcode/`. No push, deploy, data deletion or paid service.
 >
-> First verify the checkpoint: `npm run typecheck`, `npm run lint`, the smoke check, then add
-> `tests/staff/ad5.spec.ts` for list/create/edit/delete, role denials, reference-checked deletion,
-> workflow actions, audit visibility, settings save/conflict and the empty-collection warning.
-> Run the isolated suite once on the dedicated database and bucket, inspect screenshots at 1440
-> and 390 px, and write the capability inventory required by the plan's AD-5 exit. Fix only real
-> defects; do not weaken tests or claim an unrun check. Update the plan, verification document
-> and `PROJECT_STATUS.md`, then commit AD-5 locally.
->
-> After AD-5 passes, run AD-6: the per-role direct-URL/direct-API matrix, disabled/locked accounts,
+> Run AD-6: the per-role direct-URL/direct-API matrix including disabled and locked accounts, a
 > manual keyboard pass and axe on every portal screen, `docs/architecture/ADMIN-FRONTEND.md`, the
-> updated user guide and audit, and the final scope inventory. Finally run the section 10 workflow
-> once (including the synthetic faculty profile linked to the faculty account proving edit,
-> submit, approve and public update) and every section 11 gate once on the final code. Report
-> PASSED / FAILED / NOT RUN / BLOCKED with evidence and stop for owner acceptance. No push.
+> updated user guide and audit, and the final scope inventory. State personal screen-reader
+> testing as outstanding. Then run the section 10 workflow once (including the synthetic faculty
+> profile linked to the faculty account proving edit, submit, approve and public update) and every
+> section 11 gate once on the final code. Report PASSED / FAILED / NOT RUN / BLOCKED with evidence
+> and stop for owner acceptance. No push.

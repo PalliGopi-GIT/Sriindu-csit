@@ -25,7 +25,8 @@ export function isManaged(value: string): value is ManagedCollection {
 export function canOpen(collection: ManagedCollection, user: AuthUser) {
   if (collection === 'users') return canManageUsers(user)
   if (collection === 'audit-logs') return isActive(user)
-  if (['academic-years', 'programs', 'regulations', 'subjects', 'companies'].includes(collection)) return canPublish(user)
+  if (collection === 'staff') return canPublish(user)
+  if (['academic-years', 'programs', 'regulations', 'subjects', 'companies', 'placement-reports'].includes(collection)) return canPublish(user)
   return canEditContent(user)
 }
 

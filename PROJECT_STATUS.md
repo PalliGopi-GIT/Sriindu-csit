@@ -1520,3 +1520,43 @@ complete and must not be reported as passing.
 **Verification status:** NOT RUN for AD-5. The last verified state is AD-4 `898e9c4`. No test
 suite was run for this checkpoint. `NEXT_AGENT_HANDOFF.md` records the exact continuation work.
 
+## 9 December - AD-5 verification passed
+
+**Status: PASSED.** The AD-5 checkpoint work is now verified on the isolated harness and ready
+for local commit. The public application, access rules, hooks, migrations and dependencies were
+not modified.
+
+**Checks, in order**
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | **PASSED**, exit 0 |
+| `npm run lint` | **PASSED**, exit 0 |
+| Production build in `tests/staff/focus.ps1` | **PASSED**, Next.js 16.5.0 |
+| Authenticated route smoke | **PASSED**, all staff routes including manage, users, audit and settings |
+| AD-5 browser suite | **PASSED**, 8/8 tests in 1.0 minute, exit 0 |
+| Screenshot review | **PASSED**, 16 images at 1440/390 px inspected |
+| axe (serious/critical) | **PASSED**, no blocking violations on captured screens |
+| Capability inventory | **Written**, `docs/audit/staff-ad5/capability-inventory.md` |
+
+**What the suite proves:** role-scoped menus and direct URLs plus direct API denial; faculty
+create/edit/submit/publisher approve/public render; technical-staff publisher-only access and
+private-media isolation in the relationship picker; least-privilege account creation and sign-in;
+reference-checked deletion; collection search/filter/sort/empty states; audit detail plus
+action/collection/actor/date filters and scope; rich-text preservation of heading, formatting,
+link, list and appended paragraph; settings validation, stale-version conflict, empty-collection
+confirmation and clearing an optional value.
+
+**Source fixes during verification:** direct publish is refused outside `/staff/review`; slug
+derivation runs only on create; placement reports are publisher/admin only; link-styled buttons
+have explicit readable foreground colours; optional settings clear with `null`; nested editor
+fieldsets can shrink on narrow screens. Test corrections were limited to real causes and did not
+weaken assertions.
+
+**Known limits:** personal screen-reader testing, the lockout unlock UI, adding new rich-text
+links/embeds and true concurrent-write atomicity remain outstanding or accepted; the canonical
+URL stays intentionally absent from settings.
+
+**Next:** AD-6 security, accessibility, regression, documentation and final scope inventory.
+`NEXT_AGENT_HANDOFF.md` records the exact continuation work.
+

@@ -5,7 +5,7 @@ import { canManageUsers } from '@/lib/roles'
 import { slugify } from '@/lib/slug'
 import { canTransition, isWorkflowStatus, type WorkflowStatus } from '@/lib/workflow'
 import { session } from '../session'
-import { canOpen, isManaged, type ManagedCollection, type Values } from './catalog'
+import { canOpen, catalog, isManaged, type ManagedCollection, type Values } from './catalog'
 import { editorFields } from './fields'
 
 function relationPaths(fields: Field[], target: ManagedCollection, prefix = ''): string[] {
@@ -45,13 +45,17 @@ export async function saveRecord(input: Request): Promise<{ error?: string; id?:
       return { removed: true }
     }
     if (input.next) {
+      // Publishing runs only through the review screen, where the verification
+      // and approved-media gates are enforced. This action only moves drafts
+      // through the non-public states.
       if (!current || !workflow || !('workflowStatus' in current) || !isWorkflowStatus(input.next)
-        || !canTransition(user.role, current.workflowStatus, input.next) || input.next === 'rejected') {
+        || !canTransition(user.role, current.workflowStatus, input.next)
+        || input.next === 'rejected' || input.next === 'published') {
         return { error: 'This workflow change is unavailable.' }
       }
-      const draft = input.next !== 'published' && input.next !== 'archived'
-      const result = await payload.update({ collection, ...access, id: current.id, draft,
-        data: { workflowStatus: input.next, _status: draft ? 'draft' : 'published' } })
+      const draft = input.next !== 'archived'
+      const data: Values = { workflowStatus: input.next, _status: draft ? 'draft' : 'published' }
+      const result = await payload.update({ collection, ...access, id: current.id, draft, data })
       return { id: result.id }
     }
     const fields = editorFields(payload, collection, user)
@@ -63,7 +67,17 @@ export async function saveRecord(input: Request): Promise<{ error?: string; id?:
       data[field.name] = value
     }
     if (collection === 'users' && !current && !data.password) return { error: 'Set an initial password for this account.' }
-    if (!current && collection === 'faculty') data.slug = slugify(String(data.name ?? ''))
+    // The slug is a stable URL segment that staff do not type. Every managed
+    // collection that owns one gets it from its title field before validation.
+    const hasSlug = payload.collections[collection].config.fields.some(
+      (field) => 'name' in field && field.name === 'slug',
+    )
+    if (!current && hasSlug && !data.slug) {
+      const source = String(data[catalog[collection][1]] ?? data.name ?? data.title ?? '')
+      const derived = slugify(source)
+      if (!derived) return { error: 'Add enough of a title to create the public address.' }
+      data.slug = derived
+    }
     if (current) {
       await payload.update({ collection, ...access, id: current.id, draft: workflow, data })
       return { id: current.id }
