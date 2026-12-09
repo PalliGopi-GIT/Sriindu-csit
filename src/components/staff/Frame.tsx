@@ -4,6 +4,7 @@ import Image from 'next/image'
 import type { User } from '@/payload-types'
 import { canEditContent, canManageUsers, canPublish, roleLabels } from '@/lib/roles'
 import { SignOut } from './SignOut'
+import { catalog, canOpen, type ManagedCollection } from './manage/catalog'
 
 export function Frame({
   user,
@@ -70,19 +71,11 @@ export function Frame({
               </Link>
             </>
           )}
-          {canManageUsers(user) && (
-            <>
-              <Link prefetch={false} href="/admin/collections/users">
-                Staff accounts
-              </Link>
-              <Link prefetch={false} href="/admin/globals/site-settings">
-                Site settings
-              </Link>
-              <Link prefetch={false} href="/admin/collections/audit-logs">
-                Audit log
-              </Link>
-            </>
-          )}
+          <details className="manage-nav"><summary>Manage records</summary>
+            {(Object.keys(catalog) as ManagedCollection[]).filter(key => canOpen(key, user)).map(key =>
+              <Link prefetch={false} key={key} href={'/staff/manage/' + key}>{catalog[key][0]}</Link>)}
+            {canManageUsers(user) && <Link prefetch={false} href="/staff/settings">Site settings</Link>}
+          </details>
           <Link prefetch={false} href="/admin">
             Open native CMS ↗
           </Link>

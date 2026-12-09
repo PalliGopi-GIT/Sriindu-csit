@@ -23,7 +23,7 @@ function activityLink(collection: WorkflowCollection, id: number, review: boolea
   if (collection === 'faculty' && ownProfile) return '/staff/profile'
   if (collection === 'gallery-albums') return '/staff/albums/' + id
   if (collection === 'announcements' || collection === 'events') return '/staff/' + collection + '/' + id
-  return '/admin/collections/' + collection + '/' + id
+  return '/staff/manage/' + collection + '/' + id
 }
 
 export default async function Dashboard({

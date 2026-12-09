@@ -1398,3 +1398,6 @@
     scroll-behavior: auto !important;
   }
 }
+.staff-portal .manage-nav a { display: block; }
+.staff-portal .manage-fields { display: grid; gap: 1rem; min-width: 0; }
+.staff-portal .manage-fields fieldset { min-width: 0; }

@@ -1451,3 +1451,72 @@ exit 0. All nine original AD-4 screenshots were personally inspected. The owner 
 the historical `.gitignore` and handoff-file scope exceptions. Next is AD-5, beginning with
 the schema-backed management screens, account administration and scoped audit reader.
 
+## 9 December - staff portal AD-5 (Release 2 management screens, WIP)
+
+**Commit:** this section is part of the AD-5 WIP checkpoint on `staff/portal-redesign`.
+Its parent is the verified AD-4 commit `898e9c4`.
+
+**Status: implemented, NOT verified.** No AD-5 typecheck, lint, production build, browser
+test, screenshot review or capability inventory has been run on this code. AD-5 is not
+complete and must not be reported as passing.
+
+**Implemented in this checkpoint**
+
+- `/staff/manage/[collection]/[[...record]]` provides list, text search, 25-row pagination,
+  create and edit for 14 collections: faculty, staff, achievements, pages, facilities,
+  resources, academic-years, programs, regulations, subjects, companies, placement-reports,
+  users and audit-logs. Non-publishers see only their own records where the collection is
+  versioned.
+- Fields are derived from the Payload collection definitions. System fields are hidden, and
+  publisher-only fields (`verificationStatus`, `verifiedSource`, `emailApproved`, the faculty
+  `user` link and `verified`) are never offered to editors.
+- Staff accounts are limited to name, email, role, status and password. The role defaults to
+  `faculty`, a one-line explanation of every role is shown, and only administrators can open
+  or change accounts.
+- Saves carry an `updatedAt` version token and refuse a stale overwrite. Workflow actions use
+  the existing role rules and offer submit, archive and restore only when permitted.
+- Permanent deletion is administrator-only, blocks self-deletion, and checks every collection
+  and draft version for an outstanding relationship before deleting.
+- Arrays add and remove rows. Relationships use a searchable remote picker. Rich text exposes
+  paragraphs and bold/italic and preserves other Lexical nodes.
+- `/staff/settings` edits the identity and contact fields plus the four published-content
+  switches. It uses a version token, warns with a required confirmation before enabling a
+  switch whose collection is empty, and does not offer the unused canonical URL field.
+- The shell has a "Manage records" disclosure built from the same catalog and access rules,
+  with a Site settings link for administrators. Dashboard activity links now open the portal
+  management screen instead of the native CMS.
+- The manage route has loading and error boundaries.
+
+**Changed files**
+
+- Modified: `src/app/(staff)/portal.css`, `src/app/(staff)/staff/page.tsx`,
+  `src/components/staff/Frame.tsx`.
+- New routes: `src/app/(staff)/staff/manage/[collection]/[[...record]]/page.tsx`,
+  `src/app/(staff)/staff/manage/loading.tsx`, `src/app/(staff)/staff/manage/error.tsx`,
+  `src/app/(staff)/staff/settings/page.tsx`.
+- New components: `src/components/staff/manage/{catalog.ts,fields.ts,actions.ts,RecordForm.tsx,
+  RelationField.tsx,RichTextField.tsx,settings.ts,SettingsForm.tsx}`.
+
+**Unfinished AD-5 requirements**
+
+1. No AD-5 verification has run: typecheck, lint, production build, browser tests, screenshot
+   review and 390 px checks are all NOT RUN.
+2. The written capability inventory required by the plan's AD-5 exit does not exist.
+3. The audit log is a read-only list with search and pagination only. There is no detail view
+   and there are no actor, action or date filters.
+4. The generic list has text search and fixed newest-first sorting, not the per-collection
+   filters and sort named in the plan.
+5. The relationship picker calls the public REST API. Private/draft media and the scoped users
+   list have not been confirmed in a real staff session.
+6. The rich-text editor must be verified against every rich-text record in use; links, lists and
+   other nodes are preserved as read-only placeholders.
+7. The settings save, stale-version conflict and empty-collection warning have not been exercised
+   in a browser.
+8. Settings has no route-level loading/error boundary; state coverage must be reviewed screen by
+   screen in AD-6.
+9. The faculty directory and technical-staff capability is served by the generic management list.
+   Confirm that it satisfies the capability map or add dedicated screens.
+
+**Verification status:** NOT RUN for AD-5. The last verified state is AD-4 `898e9c4`. No test
+suite was run for this checkpoint. `NEXT_AGENT_HANDOFF.md` records the exact continuation work.
+
