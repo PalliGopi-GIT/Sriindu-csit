@@ -1,0 +1,3953 @@
+[
+  {
+    "screen": "/staff",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Media awaiting consent9",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/review\"><span>Media awaiting consent</span><strong>9</strong></a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:Waiting for approval",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a aria-current=\"page\" href=\"/staff?view=in_review\">Waiting for approval</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:Recently published",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff?view=published\">Recently published</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:Notice with a document",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review/announcements/3\">Notice with a document</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:AD-3 scope 21b777",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review/gallery-albums/8\">AD-3 scope 21b777</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:Laboratory timetable",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review/announcements/1\">Laboratory timetable</a>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Revised orientation photographs",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review/gallery-albums/1\">Revised orientation photographs</a>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:Create album",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/new\">Create album</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Review queue",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review\">Review queue</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:Write notice",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements/new\">Write notice</a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:Upload media",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media\">Upload media</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/account",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Edit profile or change password in the C",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/admin/account\">Edit profile or change password in the CMS ↗</a>"
+      },
+      {
+        "index": 3,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" height=\""
+      }
+    ]
+  },
+  {
+    "screen": "/staff/profile",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Back to the dashboard",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Back to the dashboard</a>"
+      },
+      {
+        "index": 3,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" height=\""
+      }
+    ]
+  },
+  {
+    "screen": "/staff/media",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Review 9 pending files",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/media/review\">Review <!-- -->9<!-- --> pending file<!-- -->s</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input class=\"visually-hidden\" type=\"file\" multiple=\"\" accept=\"image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,application/pdf,video/mp4\">"
+      },
+      {
+        "index": 4,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"Alt text, caption, credit or filename\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:All typesImagesPDFsVideo",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"type\"><option value=\"\" selected=\"\">All types</option><option value=\"image\">Images</option><option value=\"pdf\">PDFs</option><option value=\"video\">Video</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Any consent statePendingApprovedDenied",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"status\"><option value=\"\" selected=\"\">Any consent state</option><option value=\"pending\">Pending</option><option value=\"approved\">Approved</option><option value=\"denied\">Denied</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "SELECT",
+        "key": "SELECT:Any visibilityPublicPrivate",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"visibility\"><option value=\"\" selected=\"\">Any visibility</option><option value=\"public\">Public</option><option value=\"private\">Private</option></select>"
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"submit\" class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:Clear",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media\">Clear</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Grid",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a aria-current=\"page\" href=\"/staff/media\">Grid</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:List",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media?view=list\">List</a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:04254991-d786-4cd0-af88-3e9136ae11b9.jpg",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"media-card\" href=\"/staff/media/25\"><span class=\"media-thumb\"><img src=\"/api/media/file/741cdf19-2c6f-4520-9daa-a04c330df5e7-400x400.jpg?prefix=media\" alt=\"\" loading=\"lazy\" width=\"400\" height=\"400\"></span><span class=\"media-title\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/media/8",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Media library",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media\">Media library</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:Open the original file",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/api/media/file/9dce1940-81a1-4c09-a39f-adbf4670c415.jpg?prefix=media\" target=\"_blank\" rel=\"noreferrer\">Open the original file</a>"
+      },
+      {
+        "index": 4,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:Refurbished study hall with new shelving",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea name=\"alt\" rows=\"2\" maxlength=\"300\" required=\"\" aria-describedby=\"alt-help\">Refurbished study hall with new shelving</textarea>"
+      },
+      {
+        "index": 5,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"300\" name=\"caption\" value=\"\">"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"200\" name=\"credit\" value=\"\">"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"200\" name=\"copyright\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"20\" placeholder=\"2026-27\" name=\"academicYear\" value=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea name=\"consentNotes\" rows=\"3\" maxlength=\"1000\" placeholder=\"Who consented, for what, and where is the record kept?\"></textarea>"
+      },
+      {
+        "index": 10,
+        "tag": "SELECT",
+        "key": "SELECT:PendingApprovedDenied",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"consentStatus\"><option value=\"pending\">Pending</option><option value=\"approved\" selected=\"\">Approved</option><option value=\"denied\">Denied</option></select>"
+      },
+      {
+        "index": 11,
+        "tag": "SELECT",
+        "key": "SELECT:PrivatePublic",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"visibility\"><option value=\"private\">Private</option><option value=\"public\" selected=\"\">Public</option></select>"
+      },
+      {
+        "index": 12,
+        "tag": "BUTTON",
+        "key": "BUTTON:Save file details",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"submit\" class=\"primary\">Save file details</button>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/media/review",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Media library",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media\">Media library</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:Select Seminar speaker beside the projector screen",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" aria-label=\"Select Seminar speaker beside the projector screen\">"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:Open full details and preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/4\">Open full details and preview</a>"
+      },
+      {
+        "index": 5,
+        "tag": "INPUT",
+        "key": "INPUT:Select Library reading room during examinations",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" aria-label=\"Select Library reading room during examinations\">"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Open full details and preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/5\">Open full details and preview</a>"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:Select Orientation highlights video",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" aria-label=\"Select Orientation highlights video\">"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Open full details and preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/6\">Open full details and preview</a>"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:Select Synthetic laboratory manual",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" aria-label=\"Select Synthetic laboratory manual\">"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Open full details and preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/7\">Open full details and preview</a>"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:Select Synthetic AD-2 workshop photograph",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" aria-label=\"Select Synthetic AD-2 workshop photograph\">"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:Open full details and preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/10\">Open full details and preview</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/review",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Bulk media review (1 in queue)",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/media/review\">Bulk media review (<!-- -->1<!-- --> in queue)</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:Gallery albums",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Gallery albums</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:Notice with a document",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review/announcements/3\">Notice with a document</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:Open review",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/review/announcements/3\">Open review</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/preview/announcements/3\">Preview</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:View live",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/announcements/preserve-f348e845-f22f-4db1-989e-4204c15eb986\">View live</a>"
+      },
+      {
+        "index": 8,
+        "tag": "SUMMARY",
+        "key": "SUMMARY:Decide without leaving the queue",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<summary>Decide without leaving the queue</summary>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:AD-3 scope 21b777",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review/gallery-albums/8\">AD-3 scope 21b777</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Open review",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/review/gallery-albums/8\">Open review</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:Preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/preview/gallery-albums/8\">Preview</a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:View live",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/gallery/ad-3-scope-21b777\">View live</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/review/announcements/3",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Review queue",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review\">Review queue</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:Back to the queue",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/review\">Back to the queue</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:Open bulk media review",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/review\">Open bulk media review</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:Open the staff preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/preview/announcements/3\">Open the staff preview</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Open file",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/media/7\">Open file</a>"
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Approve and publish",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"button\" class=\"primary\">Approve and publish</button>"
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "key": "BUTTON:Return for changes",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"button\" class=\"secondary\" aria-expanded=\"false\">Return for changes</button>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:Open the staff preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/preview/announcements/3\">Open the staff preview</a>"
+      },
+      {
+        "index": 10,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" height=\""
+      }
+    ]
+  },
+  {
+    "screen": "/staff/albums",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create album",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/albums/new\">Create album</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:Review queue (2)",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/review\">Review queue (<!-- -->2<!-- -->)</a>"
+      },
+      {
+        "index": 4,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"Title or description\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:Any statusDraftIn reviewPublishedArchive",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"status\"><option value=\"\" selected=\"\">Any status</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><opt"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Any categoryAcademicCulturalTechnicalSpo",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"category\"><option value=\"\" selected=\"\">Any category</option><option value=\"academic\">Academic</option><option value=\"cultural\">Cultural</option><option value=\"technical\">Technical</option><option value=\"sports\">Sports</option>"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"2026-27\" name=\"year\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "SELECT",
+        "key": "SELECT:Last updated (newest)Last updated (oldes",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Last updated (newest)</option><option value=\"updatedAt\">Last updated (oldest)</option><option value=\"title\">Title A–Z</option><option value=\"-academicYear\">Academic year (newest)</o"
+      },
+      {
+        "index": 9,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"submit\" class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Clear",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Clear</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"album-cover\" href=\"/staff/albums/8\"><img src=\"/api/media/file/741cdf19-2c6f-4520-9daa-a04c330df5e7.jpg?prefix=media\" alt=\"AD-3 scope 21b777\" loading=\"lazy\" width=\"200\" height=\"150\"></a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:AD-3 scope 21b777",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/8\">AD-3 scope 21b777</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/albums/new",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Gallery albums",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Gallery albums</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"140\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea maxlength=\"2000\" rows=\"4\"></textarea>"
+      },
+      {
+        "index": 5,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"20\" placeholder=\"2026-27\" value=\"\">"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:AcademicCulturalTechnicalSportsWorkshopO",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select><option value=\"academic\">Academic</option><option value=\"cultural\">Cultural</option><option value=\"technical\">Technical</option><option value=\"sports\">Sports</option><option value=\"workshop\">Workshop</option><option value=\"other\" se"
+      },
+      {
+        "index": 7,
+        "tag": "SELECT",
+        "key": "SELECT:No linked eventAD-4 event 1723f3 (4/3/20",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select><option value=\"\" selected=\"\">No linked event</option><option value=\"2\">AD-4 event 1723f3<!-- --> (<!-- -->4/3/2026<!-- -->)</option><option value=\"1\">Synthetic industry seminar<!-- --> (<!-- -->10/2/2026<!-- -->)</option></select>"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" checked=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "BUTTON",
+        "key": "BUTTON:Create draft and continue",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"submit\" class=\"primary\">Create draft and continue</button>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Back to the album list",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Back to the album list</a>"
+      },
+      {
+        "index": 11,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" height=\""
+      }
+    ]
+  },
+  {
+    "screen": "/staff/albums/2?step=1",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Gallery albums",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Gallery albums</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:1 Details",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a aria-current=\"step\" href=\"/staff/albums/2?step=1\"><span>1</span> <!-- -->Details</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:2 Media",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=2\"><span>2</span> <!-- -->Media</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:3 Arrange",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=3\"><span>3</span> <!-- -->Arrange</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:4 Preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=4\"><span>4</span> <!-- -->Preview</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:5 Submit",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=5\"><span>5</span> <!-- -->Submit</a>"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"140\" required=\"\" value=\"Library renovation archive\">"
+      },
+      {
+        "index": 9,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea maxlength=\"2000\" rows=\"4\"></textarea>"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"20\" placeholder=\"2026-27\" value=\"2025-26\">"
+      },
+      {
+        "index": 11,
+        "tag": "SELECT",
+        "key": "SELECT:AcademicCulturalTechnicalSportsWorkshopO",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select><option value=\"academic\" selected=\"\">Academic</option><option value=\"cultural\">Cultural</option><option value=\"technical\">Technical</option><option value=\"sports\">Sports</option><option value=\"workshop\">Workshop</option><option valu"
+      },
+      {
+        "index": 12,
+        "tag": "SELECT",
+        "key": "SELECT:No linked eventAD-4 event 1723f3 (4/3/20",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select><option value=\"\" selected=\"\">No linked event</option><option value=\"2\">AD-4 event 1723f3<!-- --> (<!-- -->4/3/2026<!-- -->)</option><option value=\"1\">Synthetic industry seminar<!-- --> (<!-- -->10/2/2026<!-- -->)</option></select>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/albums/2?step=2",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Gallery albums",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Gallery albums</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:1 Details",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=1\"><span>1</span> <!-- -->Details</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:2 Media",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a aria-current=\"step\" href=\"/staff/albums/2?step=2\"><span>2</span> <!-- -->Media</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:3 Arrange",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=3\"><span>3</span> <!-- -->Arrange</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:4 Preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=4\"><span>4</span> <!-- -->Preview</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:5 Submit",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=5\"><span>5</span> <!-- -->Submit</a>"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input class=\"visually-hidden\" type=\"file\" multiple=\"\" accept=\"image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,application/pdf,video/mp4\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"Alt text\" value=\"\">"
+      },
+      {
+        "index": 10,
+        "tag": "SELECT",
+        "key": "SELECT:Photos and videosPhotosVideos",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select><option value=\"all\" selected=\"\">Photos and videos</option><option value=\"image\">Photos</option><option value=\"video\">Videos</option></select>"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/albums/2?step=3",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Gallery albums",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Gallery albums</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:1 Details",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=1\"><span>1</span> <!-- -->Details</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:2 Media",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=2\"><span>2</span> <!-- -->Media</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:3 Arrange",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a aria-current=\"step\" href=\"/staff/albums/2?step=3\"><span>3</span> <!-- -->Arrange</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:4 Preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=4\"><span>4</span> <!-- -->Preview</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:5 Submit",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=5\"><span>5</span> <!-- -->Submit</a>"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"radio\" name=\"album-cover\" checked=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"300\" value=\"Reading room\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"200\" value=\"\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"300\" required=\"\" value=\"Refurbished study hall with new shelving\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"1000\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/albums/2?step=4",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Gallery albums",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Gallery albums</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:1 Details",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=1\"><span>1</span> <!-- -->Details</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:2 Media",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=2\"><span>2</span> <!-- -->Media</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:3 Arrange",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=3\"><span>3</span> <!-- -->Arrange</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:4 Preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a aria-current=\"step\" href=\"/staff/albums/2?step=4\"><span>4</span> <!-- -->Preview</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:5 Submit",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=5\"><span>5</span> <!-- -->Submit</a>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Open the staff preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" target=\"_blank\" rel=\"noreferrer\" href=\"/preview/gallery-albums/2\">Open the staff preview</a>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:Back to arrange",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=3\">Back to arrange</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Next: submit for review",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=5\">Next: submit for review</a>"
+      },
+      {
+        "index": 11,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" height=\""
+      }
+    ]
+  },
+  {
+    "screen": "/staff/albums/2?step=5",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Gallery albums",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums\">Gallery albums</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:1 Details",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=1\"><span>1</span> <!-- -->Details</a>"
+      },
+      {
+        "index": 4,
+        "tag": "A",
+        "key": "A:2 Media",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=2\"><span>2</span> <!-- -->Media</a>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:3 Arrange",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=3\"><span>3</span> <!-- -->Arrange</a>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:4 Preview",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/albums/2?step=4\"><span>4</span> <!-- -->Preview</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:5 Submit",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a aria-current=\"step\" href=\"/staff/albums/2?step=5\"><span>5</span> <!-- -->Submit</a>"
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "key": "BUTTON:Submit for review",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"button\" class=\"primary\">Submit for review</button>"
+      },
+      {
+        "index": 9,
+        "tag": "BUTTON",
+        "key": "BUTTON:Publish now",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"button\" class=\"primary\">Publish now</button>"
+      },
+      {
+        "index": 10,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" height=\""
+      }
+    ]
+  },
+  {
+    "screen": "/staff/announcements",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create notice",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/announcements/new\">Create notice</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"Title or summary\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Any statusDraftIn reviewPublishedArchive",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"status\"><option value=\"\" selected=\"\">Any status</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><opt"
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"submit\" class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Clear",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements\">Clear</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:AD-6 permission fixture 1796909815310",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements/6\">AD-6 permission fixture 1796909815310</a>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:AD-4 revision edde24",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements/5\">AD-4 revision edde24</a>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:AD-4 notice 5536ad",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements/4\">AD-4 notice 5536ad</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:Notice with a document",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements/3\">Notice with a document</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:Guest lecture on distributed systems",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements/2\">Guest lecture on distributed systems</a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:Laboratory timetable",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements/1\">Laboratory timetable</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/announcements/new",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Notices",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements\">Notices</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"180\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea maxlength=\"600\" rows=\"3\" required=\"\"></textarea>"
+      },
+      {
+        "index": 5,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea rows=\"10\"></textarea>"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": false,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/announcements/3",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Notices",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/announcements\">Notices</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"180\" required=\"\" value=\"Notice with a document\">"
+      },
+      {
+        "index": 4,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:Revised summary",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea maxlength=\"600\" rows=\"3\" required=\"\">Revised summary</textarea>"
+      },
+      {
+        "index": 5,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:Formatted notice",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea rows=\"10\">Formatted notice</textarea>"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": false,
+        "html": "<input type=\"datetime-local\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/events",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create event",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/events/new\">Create event</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"Title or description\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Any statusDraftIn reviewPublishedArchive",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"status\"><option value=\"\" selected=\"\">Any status</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><opt"
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"submit\" class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Clear",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/events\">Clear</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:AD-4 event 1723f3",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/events/2\">AD-4 event 1723f3</a>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Synthetic industry seminar",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/events/1\">Synthetic industry seminar</a>"
+      },
+      {
+        "index": 9,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" height=\""
+      }
+    ]
+  },
+  {
+    "screen": "/staff/events/new",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Events",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/events\">Events</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"180\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea rows=\"4\" maxlength=\"2000\"></textarea>"
+      },
+      {
+        "index": 5,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"2026-27\" maxlength=\"20\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:AcademicCulturalTechnicalSportsOther",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select><option value=\"academic\" selected=\"\">Academic</option><option value=\"cultural\">Cultural</option><option value=\"technical\">Technical</option><option value=\"sports\">Sports</option><option value=\"other\">Other</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": false,
+        "html": "<input type=\"date\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/events/1",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Events",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/events\">Events</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:/events/synthetic-industry-seminar",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/events/synthetic-industry-seminar\">/events/<!-- -->synthetic-industry-seminar</a>"
+      },
+      {
+        "index": 4,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input maxlength=\"180\" required=\"\" value=\"Synthetic industry seminar\">"
+      },
+      {
+        "index": 5,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:Synthetic event used by the staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea rows=\"4\" maxlength=\"2000\">Synthetic event used by the staff portal browser test.</textarea>"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input placeholder=\"2026-27\" maxlength=\"20\" required=\"\" value=\"2026-27\">"
+      },
+      {
+        "index": 7,
+        "tag": "SELECT",
+        "key": "SELECT:AcademicCulturalTechnicalSportsOther",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select><option value=\"academic\">Academic</option><option value=\"cultural\">Cultural</option><option value=\"technical\" selected=\"\">Technical</option><option value=\"sports\">Sports</option><option value=\"other\">Other</option></select>"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" required=\"\" value=\"2026-02-10\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" required=\"\" value=\"2026-02-10\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" required=\"\" value=\"2026-02-10\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": false,
+        "html": "<input type=\"date\" required=\"\" value=\"2026-02-10\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/settings",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input required=\"\" type=\"text\" name=\"collegeName\" value=\"Sri Indu College of Engineering &amp; Technology\">"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input required=\"\" type=\"text\" name=\"departmentName\" value=\"Department of Computer Science &amp; Information Technology\">"
+      },
+      {
+        "index": 4,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"email\" name=\"contactEmail\" value=\"\">"
+      },
+      {
+        "index": 5,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" name=\"contactPhone\" value=\"\">"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" name=\"address\" value=\"\">"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" name=\"usePublishedNews\">"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" name=\"usePublishedFaculty\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" name=\"usePublishedStaff\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"checkbox\" name=\"usePublishedResources\">"
+      },
+      {
+        "index": 11,
+        "tag": "BUTTON",
+        "key": "BUTTON:Save settings",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"submit\" class=\"primary\">Save settings</button>"
+      },
+      {
+        "index": 12,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/faculty",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/faculty/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search faculty directory\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllDraftIn reviewPublishedArchivedReturn",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"workflowStatus\"><option value=\"\" selected=\"\">All</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><op"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllVerified source on filePending verifi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"verificationStatus\"><option value=\"\" selected=\"\">All</option><option value=\"verified\">Verified source on file</option><option value=\"pending\">Pending verification</option><option value=\"unverified\">Unverified</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-name\">Title Z to A</option><option value=\"name\">Title A to Z</option><option value="
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/faculty\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:AD-6 unrelated profile 1796909815382",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/faculty/4\">AD-6 unrelated profile 1796909815382</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:AD-5 Faculty 2d5949",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/faculty/3\">AD-5 Faculty 2d5949</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:AD-5 Other Faculty 317dc1",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/faculty/2\">AD-5 Other Faculty 317dc1</a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:Test faculty",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/faculty/1\">Test faculty</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/faculty/new",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Back to faculty directory",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/faculty\">Back to <!-- -->faculty directory</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 5,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" value=\"\">"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" value=\"\">"
+      },
+      {
+        "index": 7,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea></textarea>"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": false,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"email\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/faculty/1",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Back to faculty directory",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/faculty\">Back to <!-- -->faculty directory</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" required=\"\" value=\"Test faculty\">"
+      },
+      {
+        "index": 4,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" required=\"\" value=\"Assistant Professor, revised f585\">"
+      },
+      {
+        "index": 5,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" value=\"M.Tech (verified in fixture only)\">"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" value=\"Synthetic data systems\">"
+      },
+      {
+        "index": 7,
+        "tag": "TEXTAREA",
+        "key": "TEXTAREA:Synthetic profile used by the staff port",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<textarea>Synthetic profile used by the staff portal browser test.</textarea>"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": false,
+        "html": "<input type=\"date\" value=\"\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"email\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/staff",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/staff/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search technical staff\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllDraftIn reviewPublishedArchivedReturn",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"workflowStatus\"><option value=\"\" selected=\"\">All</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><op"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllVerified source on filePending verifi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"verificationStatus\"><option value=\"\" selected=\"\">All</option><option value=\"verified\">Verified source on file</option><option value=\"pending\">Pending verification</option><option value=\"unverified\">Unverified</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-name\">Title Z to A</option><option value=\"name\">Title A to Z</option><option value="
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/staff\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:AD-5 Staff 7b8a17",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/staff/1\">AD-5 Staff 7b8a17</a>"
+      },
+      {
+        "index": 10,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/achievements",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/achievements/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search achievements\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllDraftIn reviewPublishedArchivedReturn",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"workflowStatus\"><option value=\"\" selected=\"\">All</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><op"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllStudentFacultyDepartment",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"category\"><option value=\"\" selected=\"\">All</option><option value=\"student\">Student</option><option value=\"faculty\">Faculty</option><option value=\"department\">Department</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:AllVerified source on filePending verifi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"verificationStatus\"><option value=\"\" selected=\"\">All</option><option value=\"verified\">Verified source on file</option><option value=\"pending\">Pending verification</option><option value=\"unverified\">Unverified</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-title\">Title Z to A</option><option value=\"title\">Title A to Z</option></select>"
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/achievements\">Clear all</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:AD-5 Audit 44825d",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/achievements/5\">AD-5 Audit 44825d</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:AD-5 Filter e708e6 Beta",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/achievements/4\">AD-5 Filter e708e6 Beta</a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:AD-5 Filter e708e6 Alpha",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/achievements/3\">AD-5 Filter e708e6 Alpha</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/pages",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/pages/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search department pages\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllDraftIn reviewPublishedArchivedReturn",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"workflowStatus\"><option value=\"\" selected=\"\">All</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><op"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllAbout / objectivesAcademicsPlacements",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"section\"><option value=\"\" selected=\"\">All</option><option value=\"about\">About / objectives</option><option value=\"academics\">Academics</option><option value=\"placements\">Placements</option><option value=\"resources\">Resources</"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-title\">Title Z to A</option><option value=\"title\">Title A to Z</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/pages\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:AD-5 Rich text e32308",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/pages/1\">AD-5 Rich text e32308</a>"
+      },
+      {
+        "index": 10,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/facilities",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/facilities/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search facilities\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllDraftIn reviewPublishedArchivedReturn",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"workflowStatus\"><option value=\"\" selected=\"\">All</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><op"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllLaboratoryClassroomLibrarySeminar hal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"category\"><option value=\"\" selected=\"\">All</option><option value=\"laboratory\">Laboratory</option><option value=\"classroom\">Classroom</option><option value=\"library\">Library</option><option value=\"seminar_hall\">Seminar hall / a"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-name\">Title Z to A</option><option value=\"name\">Title A to Z</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/facilities\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/resources",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/resources/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search academic resources\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllDraftIn reviewPublishedArchivedReturn",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"workflowStatus\"><option value=\"\" selected=\"\">All</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><op"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllNotesQuestion bankPrevious question p",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"type\"><option value=\"\" selected=\"\">All</option><option value=\"notes\">Notes</option><option value=\"question_paper\">Question bank</option><option value=\"previous_papers\">Previous question papers</option><option value=\"lab_manual"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-title\">Title Z to A</option><option value=\"title\">Title A to Z</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/resources\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/academic-years",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/academic-years/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search academic years\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-label\">Title Z to A</option><option value=\"label\">Title A to Z</option></select>"
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/academic-years\">Clear all</a>"
+      },
+      {
+        "index": 7,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/programs",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/programs/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search programs\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllUndergraduatePostgraduate",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"level\"><option value=\"\" selected=\"\">All</option><option value=\"ug\">Undergraduate</option><option value=\"pg\">Postgraduate</option></select>"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllVerified source on filePending verifi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"verificationStatus\"><option value=\"\" selected=\"\">All</option><option value=\"verified\">Verified source on file</option><option value=\"pending\">Pending verification</option><option value=\"unverified\">Unverified</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-name\">Title Z to A</option><option value=\"name\">Title A to Z</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/programs\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/regulations",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/regulations/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search regulations\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-code\">Title Z to A</option><option value=\"code\">Title A to Z</option></select>"
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/regulations\">Clear all</a>"
+      },
+      {
+        "index": 7,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/subjects",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/subjects/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search subjects\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-name\">Title Z to A</option><option value=\"name\">Title A to Z</option></select>"
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/subjects\">Clear all</a>"
+      },
+      {
+        "index": 7,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/companies",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/companies/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search companies\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-name\">Title Z to A</option><option value=\"name\">Title A to Z</option></select>"
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 6,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/companies\">Clear all</a>"
+      },
+      {
+        "index": 7,
+        "tag": "A",
+        "key": "A:AD-5 access company b25b88",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/companies/1\">AD-5 access company b25b88</a>"
+      },
+      {
+        "index": 8,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/placement-reports",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/placement-reports/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search placement reports\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllDraftIn reviewPublishedArchivedReturn",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"workflowStatus\"><option value=\"\" selected=\"\">All</option><option value=\"draft\">Draft</option><option value=\"in_review\">In review</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><op"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllVerified source on filePending verifi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"verificationStatus\"><option value=\"\" selected=\"\">All</option><option value=\"verified\">Verified source on file</option><option value=\"pending\">Pending verification</option><option value=\"unverified\">Unverified</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-academicYear\">Title Z to A</option><option value=\"academicYear\">Title A to Z</optio"
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/placement-reports\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/users",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"button-link\" href=\"/staff/manage/users/new\">Create record</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search staff accounts\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllTechnical adminHOD / publisherEditor ",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"role\"><option value=\"\" selected=\"\">All</option><option value=\"admin\">Technical admin</option><option value=\"publisher\">HOD / publisher</option><option value=\"editor\">Editor / coordinator</option><option value=\"faculty\">Faculty"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllActiveDisabled",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"status\"><option value=\"\" selected=\"\">All</option><option value=\"active\">Active</option><option value=\"disabled\">Disabled</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "SELECT",
+        "key": "SELECT:Newest update firstOldest update firstTi",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"sort\"><option value=\"-updatedAt\" selected=\"\">Newest update first</option><option value=\"updatedAt\">Oldest update first</option><option value=\"-name\">Title Z to A</option><option value=\"name\">Title A to Z</option></select>"
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "key": "BUTTON:Apply filters",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\">Apply filters</button>"
+      },
+      {
+        "index": 8,
+        "tag": "A",
+        "key": "A:Clear all",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/users\">Clear all</a>"
+      },
+      {
+        "index": 9,
+        "tag": "A",
+        "key": "A:AD-6 disabled",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/users/8\">AD-6 disabled</a>"
+      },
+      {
+        "index": 10,
+        "tag": "A",
+        "key": "A:AD-5 Account 7789ce",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/users/7\">AD-5 Account 7789ce</a>"
+      },
+      {
+        "index": 11,
+        "tag": "A",
+        "key": "A:Test locked",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/users/6\">Test locked</a>"
+      },
+      {
+        "index": 12,
+        "tag": "A",
+        "key": "A:Test publisher",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/users/1\">Test publisher</a>"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/users/new",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Back to staff accounts",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/users\">Back to <!-- -->staff accounts</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Choose an optionTechnical adminHOD / pub",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select required=\"\"><option value=\"\">Choose an option</option><option value=\"admin\">Technical admin</option><option value=\"publisher\">HOD / publisher</option><option value=\"editor\">Editor / coordinator</option><option value=\"faculty\" select"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:Choose an optionActiveDisabled",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select required=\"\"><option value=\"\">Choose an option</option><option value=\"active\" selected=\"\">Active</option><option value=\"disabled\">Disabled</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"email\" required=\"\" value=\"\">"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"password\" required=\"\" autocomplete=\"new-password\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "key": "BUTTON:Create record",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\" type=\"submit\">Create record</button>"
+      },
+      {
+        "index": 9,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/users/3",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Back to staff accounts",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/users\">Back to <!-- -->staff accounts</a>"
+      },
+      {
+        "index": 3,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"text\" required=\"\" value=\"Test faculty\">"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:Choose an optionTechnical adminHOD / pub",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select required=\"\"><option value=\"\">Choose an option</option><option value=\"admin\">Technical admin</option><option value=\"publisher\">HOD / publisher</option><option value=\"editor\">Editor / coordinator</option><option value=\"faculty\" select"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:Choose an optionActiveDisabled",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select required=\"\"><option value=\"\">Choose an option</option><option value=\"active\" selected=\"\">Active</option><option value=\"disabled\">Disabled</option></select>"
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"email\" required=\"\" value=\"faculty@example.test\">"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"password\" autocomplete=\"new-password\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "key": "BUTTON:Save changes",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary\" type=\"submit\">Save changes</button>"
+      },
+      {
+        "index": 9,
+        "tag": "BUTTON",
+        "key": "BUTTON:Permanently delete",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"button\">Permanently delete</button>"
+      },
+      {
+        "index": 10,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/audit-logs",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"search\" placeholder=\"Search audit log\" name=\"q\" value=\"\">"
+      },
+      {
+        "index": 3,
+        "tag": "SELECT",
+        "key": "SELECT:AllPublishedArchivedWorkflow changedAcco",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"action\"><option value=\"\" selected=\"\">All</option><option value=\"published\">Published</option><option value=\"archived\">Archived</option><option value=\"workflow_changed\">Workflow changed</option><option value=\"account_changed\">A"
+      },
+      {
+        "index": 4,
+        "tag": "SELECT",
+        "key": "SELECT:AllAcademic resourcesAcademic yearsAchie",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"collectionSlug\"><option value=\"\" selected=\"\">All</option><option value=\"resources\">Academic resources</option><option value=\"academic-years\">Academic years</option><option value=\"achievements\">Achievements</option><option valu"
+      },
+      {
+        "index": 5,
+        "tag": "SELECT",
+        "key": "SELECT:AllAD-5 Account 7789ceAD-6 disabledTest ",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<select name=\"actor\"><option value=\"\" selected=\"\">All</option><option value=\"7\">AD-5 Account 7789ce</option><option value=\"8\">AD-6 disabled</option><option value=\"4\">Test admin</option><option value=\"5\">Test disabled</option><option value=\""
+      },
+      {
+        "index": 6,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" name=\"from\" value=\"\">"
+      },
+      {
+        "index": 7,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" name=\"from\" value=\"\">"
+      },
+      {
+        "index": 8,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" name=\"from\" value=\"\">"
+      },
+      {
+        "index": 9,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": false,
+        "html": "<input type=\"date\" name=\"from\" value=\"\">"
+      },
+      {
+        "index": 10,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" name=\"to\" value=\"\">"
+      },
+      {
+        "index": 11,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" name=\"to\" value=\"\">"
+      },
+      {
+        "index": 12,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input type=\"date\" name=\"to\" value=\"\">"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/manage/audit-logs/36",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Skip to workspace",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"skip\" href=\"#workspace\">Skip to workspace</a>"
+      },
+      {
+        "index": 1,
+        "tag": "A",
+        "key": "A:Staff portal",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff\">Staff portal</a>"
+      },
+      {
+        "index": 2,
+        "tag": "A",
+        "key": "A:Audit log",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/audit-logs\">Audit log</a>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:5",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/manage/achievements/5\">5</a>"
+      },
+      {
+        "index": 4,
+        "tag": "BODY",
+        "key": "BODY:Skip to workspaceSri Indu CSIT Staff por",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><!--$--><div class=\"frame\"><a class=\"skip\" href=\"#workspace\">Skip to workspace</a><header class=\"mast\"><a class=\"wordmark\" href=\"/staff\"><img alt=\"\" loading=\"lazy\" width=\"38\" "
+      }
+    ]
+  },
+  {
+    "screen": "/staff/login",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input autocomplete=\"username\" id=\"staff-email\" type=\"email\" required=\"\" name=\"email\">"
+      },
+      {
+        "index": 1,
+        "tag": "INPUT",
+        "key": "INPUT:",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<input autocomplete=\"current-password\" id=\"staff-password\" type=\"password\" required=\"\" name=\"password\">"
+      },
+      {
+        "index": 2,
+        "tag": "BUTTON",
+        "key": "BUTTON:Show",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button type=\"button\" aria-pressed=\"false\">Show</button>"
+      },
+      {
+        "index": 3,
+        "tag": "A",
+        "key": "A:Forgot password?",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"help-link\" href=\"/staff/login/help\">Forgot password?</a>"
+      },
+      {
+        "index": 4,
+        "tag": "BUTTON",
+        "key": "BUTTON:Sign in",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<button class=\"primary sign-in\">Sign in</button>"
+      },
+      {
+        "index": 5,
+        "tag": "A",
+        "key": "A:← Back to department website",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a class=\"back\" href=\"/\">← Back to department website</a>"
+      },
+      {
+        "index": 6,
+        "tag": "BODY",
+        "key": "BODY:Sri Indu College of Engineering & Techno",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><main class=\"login-page\"><aside class=\"campus-panel\"><img alt=\"Sri Indu main campus building\" width=\"1100\" height=\"620\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent"
+      }
+    ]
+  },
+  {
+    "screen": "/staff/login/help",
+    "stops": [
+      {
+        "index": 0,
+        "tag": "A",
+        "key": "A:Back to sign in",
+        "outline": "solid",
+        "focusVisible": true,
+        "html": "<a href=\"/staff/login\">Back to sign in</a>"
+      },
+      {
+        "index": 1,
+        "tag": "BODY",
+        "key": "BODY:Password helpContact the department’s te",
+        "outline": "none",
+        "focusVisible": false,
+        "html": "<body class=\"staff-portal\"><div hidden=\"\"><!--$--><!--/$--></div><main class=\"help-card\"><h1>Password help</h1><p>Contact the department’s technical administrator to reset your staff password. Email recovery is currently unavailable.</p><a "
+      }
+    ]
+  }
+]

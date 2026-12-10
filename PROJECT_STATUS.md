@@ -1,6 +1,6 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 7 December 2026 (final audit complete; production **NO-GO**)
+**Last updated:** 10 December 2026 (staff portal AD-6 verified; production **NO-GO**)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
 > The owner confirmed WP0 through WP5 complete. The latest WP7 checkpoint and remaining owner gates are at the end of this file. Earlier gate reports are historical.
@@ -1559,4 +1559,59 @@ URL stays intentionally absent from settings.
 
 **Next:** AD-6 security, accessibility, regression, documentation and final scope inventory.
 `NEXT_AGENT_HANDOFF.md` records the exact continuation work.
+
+## 10 December - staff portal AD-6 (security, accessibility, regression, documentation)
+
+**Status: PASSED — ready for owner acceptance.** The AD-6 commit is on
+`staff/portal-redesign`; its parent is the verified AD-5 commit `7d7733d`. Nothing was pushed,
+merged, deployed or deleted. The public application, collections, access rules, hooks,
+migrations, Payload config, `next.config.ts` and dependencies are unchanged. The protected
+`scripts/parity/*.mjs` files are byte-identical to the starting commit `ce503d8`, and
+`NEXT_AGENT_HANDOFF.md` (outside the authorized locations) was not modified.
+
+**Checks, in order**
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | **PASSED**, exit 0 |
+| `npm run lint` | **PASSED**, exit 0 |
+| Section 10 acceptance on the final source | **PASSED**, 1/1 in 2.9 minutes; 25 photos, return note, publication, edit isolation, archive/restore and faculty revision |
+| Staff regression, fresh database and production build | **PASSED**, 34/34 in 8.3 minutes |
+| Vitest on an isolated database and local media | **PASSED**, 19 files / 138 tests, exit 0 in 58.6 seconds |
+| Public baseline parity, original harness and thresholds | **PASSED**, 51/51 interactions, 45/45 visuals, every height delta 0, largest pixel delta 0.24 |
+| Role and API permission matrix | **PASSED**, anonymous, editor, faculty, publisher, administrator, disabled and locked accounts |
+| Public staff-code leakage | **PASSED**, no staff stylesheet, image or portal class on five public views |
+| axe and keyboard traversal | **PASSED**, 41 signed-in and 2 anonymous screens; focus trace recorded |
+| Acceptance screenshots | **PASSED**, five images inspected at desktop and mobile |
+| Scope inventory | **PASSED**, every changed path inside the authorized locations; `.gitignore` is the approved `e0bf8ff` exception |
+| Manual screen-reader testing | **NOT RUN / BLOCKED**, no assigned performer |
+
+**What the suite proves:** editors, faculty, publishers and administrators can use every
+capability their role allows; direct URLs and direct API calls outside that role are denied;
+editors cannot publish from any screen; disabled accounts lose access and locked accounts are
+refused; anonymous staff and native CMS routes require sign-in. The complete 25-photo album
+workflow and the linked faculty profile passed end to end on isolated resources. Public pages
+render identically to the approved WP7 baseline at desktop, tablet and mobile, and load no
+staff code.
+
+**Corrections during AD-6:** the skip link is a native anchor so focus reaches the workspace;
+date/time controls keep a visible focus ring with `:focus-within`; the bulk-review thumbnail
+wait allows 30 seconds for up to 60 full-size previews with the same all-loaded assertion; the
+keyboard traversal separates signed-in and anonymous stop floors without weakening the outline
+assertion. A temporary edit to the protected parity harness was reverted unshipped; the
+committed harness passed the clean-baseline gate.
+
+**Known limits (accepted, unchanged):** no email recovery, MFA or session revocation; no lockout
+unlock UI; per-file rather than per-album media approval and no media audit entry; no album-level
+event date; no new rich-text links/embeds; uploads bounded by the hosting request limit; editor
+submissions cannot set consent or visibility; non-administrators see only themselves in the
+users API.
+
+**Evidence:** `docs/audit/ADMIN-REDESIGN-VERIFICATION.md` (AD-6 result and Section 11 table),
+`docs/audit/staff-ad6/` (acceptance report, five screenshots, keyboard trace, findings, scope),
+`docs/audit/staff-ad1/public-parity.json` (45 visuals and 51 interactions),
+`docs/audit/staff-ad5/capability-inventory.md` (capability map).
+
+**Next:** owner acceptance of AD-6. Production cutover, deployment, domain, billing and real
+content migration remain separate owner decisions.
 

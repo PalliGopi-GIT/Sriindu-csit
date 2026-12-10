@@ -9,6 +9,23 @@
 
 ---
 
+## Portal front end status (AD-6, 10 December 2026)
+
+This document audits the native Payload CMS at `/admin` and the permission model underneath it. It remains accurate for that layer. Daily publishing has since moved to a purpose-built staff portal on branch `staff/portal-redesign`:
+
+- **Navigation is role-scoped.** Only the collections and actions a role can use are shown; direct URLs and API calls are denied and tested per role.
+- **Publishing happens in one Review queue**, with approve, return-with-note, archive and restore. Editors cannot publish from any screen.
+- **Media has a bulk review screen.** A publisher can select reviewed files and approve consent/public release in one confirmed action; failures stay pending and are listed.
+- **Faculty self-service is verified end to end**: a synthetic profile linked to the faculty account was edited, submitted, approved and seen on the public page without a deploy.
+- **A full album workflow** (25 browser-uploaded photos, one lost response retried, return with note, correction, publication, published-edit isolation, archive and restore) passed on an isolated database.
+- **Accessibility**: axe reports no serious or critical violations on every portal screen, and an automated keyboard pass covers the skip link and focus visibility on each screen. Personal screen-reader testing remains outstanding.
+
+Evidence: [`ADMIN-REDESIGN-VERIFICATION.md`](ADMIN-REDESIGN-VERIFICATION.md). Staff instructions: [`ADMIN-USER-GUIDE.md`](ADMIN-USER-GUIDE.md). Architecture: [`../architecture/ADMIN-FRONTEND.md`](../architecture/ADMIN-FRONTEND.md).
+
+The findings below that describe native-CMS navigation, the missing queue and per-file approval remain the reason the portal was built; they are not descriptions of `/staff`.
+
+---
+
 ## 1. Executive summary
 
 The admin portal is a **working CMS with a real permission model**, not a mock-up. A technical admin, publisher, editor and faculty member can sign in; each receives a different effective capability set; the server rejects editor publish/archive/delete, faculty album creation, anonymous signup and disabled-account access; and the gallery album workflow was exercised from draft through review, publication, archive and public verification.

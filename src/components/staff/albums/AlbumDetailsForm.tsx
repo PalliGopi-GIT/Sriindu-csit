@@ -181,7 +181,7 @@ export function AlbumDetailsForm({
             onChange={(event) => set('listOnCampusGallery', event.target.checked)}
           />
           <span>
-            Show on the Campus Gallery page
+            Show on the Campus Gallery page{' '}
             <small>
               On by default. The album still has its own page when this is off, but it will not
               appear in the campus gallery grid.

@@ -17,9 +17,11 @@ export function Frame({
 }) {
   return (
     <div className="frame">
-      <Link prefetch={false} className="skip" href="#workspace">
+      {/* A same-page skip link must be a native anchor: Next's Link handles the
+          click itself and the browser never moves focus to the target. */}
+      <a className="skip" href="#workspace">
         Skip to workspace
-      </Link>
+      </a>
       <header className="mast">
         <Link prefetch={false} className="wordmark" href="/staff">
           <Image src="/staff/emblem.webp" width={38} height={38} alt="" unoptimized />

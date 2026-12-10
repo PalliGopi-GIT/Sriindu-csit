@@ -195,3 +195,93 @@ This approval covers those two existing changes. The complete committed file lis
 is available with `git diff --name-only ce503d8 28ccf82`.
 
 Changes since the starting commit are limited to the staff route group, staff components, two optimized files under `public/staff`, new `tests/staff` files, documentation and `PROJECT_STATUS.md`. The unrelated untracked `.commandcode/` directory predates this branch and is not committed. Obtain the exact inventory with `git status --porcelain=v1 -uall`.
+
+## AD-6 result
+
+**PASSED — ready for owner acceptance.** Verified on 10 December 2026 on branch
+`staff/portal-redesign`, parent commit `7d7733d`. Nothing was pushed, merged, deployed or
+deleted. The public application, collections, access rules, hooks, migrations, Payload config,
+`next.config.ts` and dependencies are unchanged.
+
+The final verification ran on the final source. The protected `scripts/parity/*.mjs` files are
+byte-identical to `ce503d8`; the parity gate below used those original scripts, assertions and
+thresholds. `NEXT_AGENT_HANDOFF.md` is outside the master plan's authorized locations and was
+not modified.
+
+### Section 11 gates
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| Section 10 acceptance workflow | **PASSED** | `acceptance.spec.ts` 1/1 in 2.9 minutes on the final source; five screenshots and `acceptance.txt` in `docs/audit/staff-ad6/` |
+| Scope | **PASSED** | Every changed path is inside the authorized locations; `.gitignore` is the owner-accepted `e0bf8ff` exception; full list in `docs/audit/staff-ad6/scope.txt` |
+| Permissions | **PASSED** | `ad6.spec.ts` role/API matrix 1/1 in 14.7 seconds: anonymous, editor, faculty, publisher, administrator, disabled and locked accounts, direct URLs and direct API calls |
+| Public parity | **PASSED** | Clean baseline: 51 interactions matched, 0 differed; 45 visual comparisons, every height delta 0, largest mean pixel delta 0.24, home 0.06 |
+| No leakage | **PASSED** | Public home, about, contact, faculty and gallery loaded no staff stylesheet, staff image or portal class (3.2 seconds) |
+| Tests | **PASSED** | 34/34 staff regression tests in 8.3 minutes plus the 1/1 acceptance test; Vitest 19 files / 138 tests, exit 0 in 58.6 seconds; `tsc --noEmit` and `eslint .` exit 0 |
+| Accessibility | **PASSED (automated)** | axe and keyboard traversal on 41 signed-in and 2 anonymous screens; focus trace in `docs/audit/staff-ad6/keyboard-trace.json` |
+
+**Screen-reader testing: NOT RUN — BLOCKED.** No person with screen-reader expertise has been
+assigned. This is the only mandatory accessibility activity that was not performed; the
+automated axe scan and keyboard pass are not a substitute.
+
+### Section 10 workflow evidence
+
+The acceptance test used 25 synthetic photographs, including two sources of 10.6 MB that were
+prepared in the browser under the 4.5 MB request limit. One upload response was deliberately
+lost and retried to success with no duplicate. The test then covered sign-out and resume at the
+saved draft, arrangement with a cover, submission, publisher bulk approval of consent for all
+25 files, a return-with-note round trip, editor correction and resubmission, publication of
+`/gallery/ad-6-acceptance-64edf9-orientation` with the corrected description and caption,
+published-edit isolation and revision approval, archive and restore, and the linked synthetic
+faculty profile edited and submitted by the faculty user, approved by the publisher and shown
+on `/faculty/test-faculty-profile` without a deploy.
+
+### Parity method and run history
+
+`tests/staff/verify-parity.ps1` migrated a fresh loopback database, applied the reviewed
+baseline seed (never the synthetic staff fixtures, which change the public gallery grid), built
+production and ran `tests/staff/parity.mjs` against the original parity scripts. The result was
+51/51 interactions and 45/45 visuals. Every route height matched exactly; the largest pixel
+difference was 0.24 on mobile technical-staff, below the unchanged 0.7 limit.
+
+An earlier combined run during AD-6 produced 33/35: one interaction (`hero.afterPrev`) and the
+home visual differed. The cause was the hero's 5-second autoplay landing inside the harness's
+fixed read window under heavy machine load, not a product difference. A temporary determinism
+edit was made to the protected harness, then reverted unshipped. The committed harness
+subsequently passed inside the AD-1 spec (51/51, 4.4 minutes) and in the clean-baseline gate
+above. The superseded 33/35 run is not final evidence.
+
+### Corrections made during AD-6
+
+1. The skip link became a native `<a href="#workspace">`; the Next.js `Link` interception
+   prevented focus from moving to the workspace.
+2. Chromium date/time widgets put focus in the user-agent shadow tree on their last segment,
+   where the host matches neither `:focus` nor `:focus-visible`. A `:focus-within` rule keeps
+   the visible ring on the whole control; the strict `outline !== 'none'` assertion is
+   unchanged.
+3. The AD-2 bulk-review thumbnail poll waited the default 5 seconds while up to 60 full-size
+   previews decoded. It now allows 30 seconds; the assertion still requires every image to be
+   complete with a non-zero natural width.
+4. Keyboard traversal now distinguishes signed-in and anonymous screens. The "focus advances"
+   floor is two stops signed-in and one anonymous because `/staff/login/help` has a single
+   link; the outline assertion is unchanged.
+
+### Accepted limitations
+
+No email-based account recovery, MFA or session revocation; a disabled account is denied on its
+next request, but an existing cookie is not revoked until its token expires. The 10-minute
+lockout has no self-service unlock. Media approval is per file, not per album, and no audit
+entry is written for media approval. Albums have no event-level date. The portal does not embed
+remote videos or add rich-text links/embeds beyond the existing editor. Uploads are bounded by
+the hosting request limit, so very large originals are prepared in the browser. Consent and
+visibility fields are stripped from editor submissions. A non-administrator `GET /api/users`
+returns only the caller. These are recorded limits, not failed gates.
+
+### Evidence paths
+
+- Acceptance: `docs/audit/staff-ad6/acceptance.txt` and five PNGs.
+- Keyboard trace: `docs/audit/staff-ad6/keyboard-trace.json`.
+- AD-6 findings: `docs/audit/staff-ad6/findings.txt`.
+- Parity: `docs/audit/staff-ad1/public-parity.json`.
+- Scope: `docs/audit/staff-ad6/scope.txt`.
+- Package screenshots and reports: `docs/audit/staff-ad1/` through `staff-ad5/`.

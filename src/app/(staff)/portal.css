@@ -34,6 +34,14 @@
   outline: 3px solid #b54b00;
   outline-offset: 3px;
 }
+/* Chromium date/time fields move focus into the user-agent shadow tree while
+   tabbing between their segments. On the last segment the host matches neither
+   :focus nor :focus-visible, but it does match :focus-within, so the ring stays
+   visible for the whole widget instead of blinking off (WCAG 2.4.7). */
+.staff-portal :is(input, select, textarea):focus-within {
+  outline: 3px solid #b54b00;
+  outline-offset: 3px;
+}
 .staff-portal a {
   color: var(--blue);
   text-underline-offset: 3px;
@@ -432,6 +440,13 @@
   cursor: pointer;
 }
 .button-link {
+  background: var(--blue);
+  color: white;
+}
+/* `.actions a` styles inline text links with a pale background. A primary
+   button-link placed in an actions row must keep its blue background, or its
+   white label drops to about 1.1:1 contrast. */
+.actions .button-link {
   background: var(--blue);
   color: white;
 }

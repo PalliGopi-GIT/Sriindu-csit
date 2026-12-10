@@ -1,37 +1,34 @@
 # Staff guide — publishing on the CSIT department platform
 
-**Version:** audit baseline, 7 December 2026 (branch `upgrade/v2`, commit `17d5dba`)  
-**Audience:** HOD/publisher, editor/coordinator, faculty, technical administrator  
-**Portal:** `/admin` on the department site  
-**Companion documents:** [`ADMIN-PORTAL-AUDIT.md`](ADMIN-PORTAL-AUDIT.md) (what was tested), [`../runbooks/staff-publishing.md`](../runbooks/staff-publishing.md), [`../runbooks/campus-gallery.md`](../runbooks/campus-gallery.md)
+**Version:** AD-6, 10 December 2026 (branch `staff/portal-redesign`)
+**Audience:** HOD/publisher, editor/coordinator, faculty, technical administrator
+**Portal:** `/staff` on the department site
+**Companion documents:** [`ADMIN-REDESIGN-VERIFICATION.md`](ADMIN-REDESIGN-VERIFICATION.md) (what was tested), [`../architecture/ADMIN-FRONTEND.md`](../architecture/ADMIN-FRONTEND.md) (how it is built), [`../runbooks/staff-publishing.md`](../runbooks/staff-publishing.md)
 
-> **Read this first.** This guide describes the system as it exists at the audit commit. The public home page, faculty directory, technical-staff page, resources page and placements page still use the original static content; the four “Use published …” switches in Site Settings are off. Notices, events, achievements, gallery albums and their detail pages are database-driven. The guide marks where that matters.
+> **The short version.** Sign in at `/staff/login`. Saving is not publishing: a publisher approves every public change in the **Review queue**. Photos are approved separately in **Review media**. Nothing you do needs a developer or a deploy.
 
 ---
 
 ## 1. Your role and what it can do
 
-There are four staff roles. Ask the technical administrator to give you the smallest role that lets you do your job.
+There are four staff roles. Ask the technical administrator for the smallest role that lets you do your job.
 
 | You can… | Faculty | Editor / coordinator | Publisher / HOD | Technical admin |
 | --- | --- | --- | --- | --- |
 | Sign in | Yes | Yes | Yes | Yes |
-| Create a notice, event, album, achievement | No | Yes | Yes | Yes |
-| Edit your own drafts | — | Yes | Yes | Yes |
 | Edit your own faculty profile | Yes, if linked | — | Yes | Yes |
+| Create notices, events and albums | No | Yes | Yes | Yes |
 | Upload photos, PDFs and videos | Yes | Yes | Yes | Yes |
-| Approve photo consent and public visibility | No | No | Yes | Yes |
+| Approve photo consent and public release | No | No | Yes | Yes |
 | Submit for review | Own profile | Yes | Yes | Yes |
-| Publish, unpublish, archive | No | No | Yes | Yes |
-| Verify faculty/staff details and email consent | No | No | Yes | Yes |
-| Delete records or media | No | No | No | Yes |
-| Create/disable accounts, change Site Settings | No | No | No | Yes |
-| Read the audit log | Own actions | Own actions | All | All |
+| Publish, return, archive, restore | No | No | Yes | Yes |
+| Create/disable accounts, site settings | No | No | No | Yes |
+| Read the audit log | Own status | Limited | Relevant | All |
 
 **Two rules that prevent most mistakes**
 
-1. **Saving is not publishing.** A saved record stays a draft. The public site changes only after a publisher selects **Approve and publish**.
-2. **Photos and videos are approved separately from the record that uses them.** A publisher must approve the media’s consent and visibility before the album, notice or profile can be published.
+1. **Saving is not publishing.** A saved record stays a draft. The public site changes only after a publisher selects **Approve and publish** in the Review queue.
+2. **Files are approved separately from the record that uses them.** A publisher must approve a photo's consent and public release before an album can be published.
 
 ---
 
@@ -39,424 +36,260 @@ There are four staff roles. Ask the technical administrator to give you the smal
 
 ### 2.1 Sign in
 
-1. Open the department site and select **Staff Login** in the footer (or go to `/admin` directly).
-2. Enter the email address and password issued to you by the technical administrator.
-3. Select **Login**. You land on the admin dashboard.
+1. Go to `/staff/login`. (The public Contact page’s “Staff Login” link still opens the native CMS at `/admin`; that link is a public-site change and is listed as an open follow-up. Bookmark `/staff/login`.)
+2. Enter the email address and password issued by the technical administrator.
+3. Select **Sign in**. You land on your dashboard.
 
-Your session lasts **8 hours**. If the browser is closed, you will normally be asked to sign in again.
-
-![Login](final-evidence/screenshots/03-login-desktop.png)
+Your session lasts eight hours. On a shared computer, sign out when you finish.
 
 ### 2.2 Sign out
 
-Select your account menu and **Logout**. On a shared or departmental computer, also close the browser. The session cookie is cleared on logout; do not share your password or leave a signed-in browser unattended.
+Select **Sign out** in the header. Closing the browser also ends the session in normal use; do not leave a signed-in browser unattended.
 
 ### 2.3 If you cannot sign in
 
-| Symptom | Meaning | What to do |
+| Message | Meaning | What to do |
 | --- | --- | --- |
-| “The email or password provided is incorrect.” | Wrong password, or the account does not exist | Check the address; retype the password carefully. |
-| “This user is locked due to having too many failed login attempts.” | Five wrong attempts; locked for 10 minutes | Wait 10 minutes, then try once with the correct password. If it still fails, ask the technical administrator. |
+| “The email or password provided is incorrect.” | Wrong password, or no such account | Check the address; retype the password. |
+| “Sign-in is temporarily locked. Try again in ten minutes.” | Five failed attempts; locked for 10 minutes | Wait ten minutes, then try once with the correct password. |
 | “This account has been disabled. Contact a technical administrator.” | Your account was disabled | Contact the technical administrator. Do not create another account. |
-| “Forgot password?” shows “Email Sent” but no email arrives | **Known limitation:** email is not configured yet | Ask the technical administrator to reset the password manually. Do not keep retrying. |
+| You never receive a reset email | Email recovery is not configured yet | Ask the technical administrator to reset the password in the native CMS. |
 
-> **Known limitation at this baseline:** password recovery by email does not work because no mail service is connected. The “Email Sent” message is generic and does not mean a message was delivered. A technical administrator must reset passwords from the Users collection until email is configured.
-
-### 2.4 The sidebar
-
-All roles currently see the same collection list: Users, Audit Logs, Media, Announcements, Events, Achievements, Pages, Academic Years, Programs, Regulations, Subjects, Resources, Faculties, Staff, Gallery Albums, Facilities, Companies, Placement Reports and Site Settings.
-
-**Seeing an item does not mean you can change it.** The server enforces your role. If a screen opens with every field greyed out, or a **Create New** action returns “You are not allowed to perform this action”, you do not have permission for that record. Ask a publisher or the technical administrator; do not try to work around it.
+There is no self-service password reset and no unlock screen. The help page at `/staff/login/help` explains the administrator-assisted route.
 
 ---
 
-## 3. The publishing workflow
+## 3. Finding your way around
 
-Every publishable record moves through the same states:
+The left menu (on a phone, the **Workspace menu**) contains:
+
+- **Dashboard** — your recent work and the counts for the content you can see.
+- **My account** — your name, email and role, plus the native CMS link for password changes.
+- **My profile** — your linked faculty profile, if one exists.
+- **Media library** — uploads, file details, alt text and consent notes.
+- **Review queue** and **Review media** — publishers and administrators only.
+- **Gallery albums**, **Notices**, **Events** — editors, publishers and administrators.
+- **Manage records** — the remaining collections: faculty, technical staff, achievements, department pages, facilities, resources, academic reference data, companies, placement reports, staff accounts and the audit log. Only the entries your role can use are listed.
+- **Site settings** — administrators only.
+- **Open native CMS** — the fallback for password changes and raw collection access.
+
+The first Tab on any screen is **Skip to workspace**, which moves focus straight past the menu. Every screen has one main heading and a breadcrumb back to the dashboard.
+
+---
+
+## 4. The publishing workflow
 
 ```text
 DRAFT ──► IN REVIEW ──► PUBLISHED ──► ARCHIVED
   ▲           │             │             │
   │           ▼             │             │
-  └──── RETURNED FOR CHANGES ◄────────────┘
-              (rejected)
+  └──── RETURNED ◄──────────┘             │
+              │                           │
+              └── resubmit                └── restore as draft
 ```
 
 | State | What it means | Who acts next |
 | --- | --- | --- |
-| **Draft** | Private. Only you (and publishers/admins) can see it. | Editor finishes and submits. |
+| **Draft** | Private. Only you and the publishing team can see it. | Editor finishes and submits. |
 | **In review** | Waiting for a publisher. The public site still shows the last published version, if any. | Publisher approves or returns it. |
-| **Published** | Live on the public site (subject to dates, expiry and the page reading the collection). | Anyone may archive it; editing creates a draft revision. |
-| **Returned for changes** | The publisher sent it back with a reason. Read the reviewer note. | Editor fixes and resubmits. |
-| **Archived** | Removed from public lists and search. Not deleted. | A publisher can restore it to draft. |
+| **Published** | Live on the public site. | Editing creates a draft revision. |
+| **Returned** | The publisher sent it back with a required note. | Editor corrects it and resubmits. |
+| **Archived** | Removed from public lists, search and the sitemap. Not deleted. | A publisher can restore it to draft. |
 
-### 3.1 The workflow panel
+### 4.1 Only the Review queue publishes
 
-Open any publishable record and look for the **Publishing workflow** panel above the fields.
+Publishing, returning, archiving and restoring happen in the **Review queue**. Saving a record can never publish it directly. If you are an editor, the queue is not in your menu; you submit and wait.
 
-- The coloured badge shows the current state.
-- **Open staff preview** opens the saved draft in a private preview window with a “Staff preview — not public” banner.
-- The buttons change with your role and the state. An editor sees **Submit for review**; a publisher sees **Approve and publish**, **Return for changes**, **Archive** and **Unpublish to draft**.
-- If you have unsaved edits, the buttons are disabled and the panel says **“Save your changes first; workflow actions apply to the saved version.”** Save, then act.
-- A new unsaved record says: **“Save this item as a draft first. The review actions appear once it has an ID.”**
+### 4.2 A published edit stays private until approved
 
-![Editor workflow panel](final-evidence/screenshots/13-editor-workflow-panel.png)
+Editing a published record creates a draft revision. The live page keeps the published values until a publisher approves the revision. The record screen says this explicitly when a revision is pending.
 
-### 3.2 Publishing is a two-person decision
+### 4.3 Returned with a note
 
-The intended pattern is:
+A publisher selects **Return for changes**, types a reason (at least five characters) and confirms. The editor sees **Reviewer note:** at the top of the record on every step, corrects it and resubmits.
 
-1. An editor prepares the record and submits it.
-2. A publisher reads the content, checks the source, opens the staff preview and either approves it or returns it with a written reason.
+### 4.4 Archiving and restoring
 
-A publisher can also create and publish directly. For departmental notices, prefer the two-person path: it leaves an audit trail and a second pair of eyes.
-
-### 3.3 Returning a record
-
-A publisher selects **Return for changes**, types a reason and selects **Confirm return**. The reason is required and is shown to the editor as the **Reviewer note**. The record moves to **Returned for changes**; the editor edits and submits again.
-
-### 3.4 Archiving and restoring
-
-- **Archive** asks for confirmation: “Archive this item? It will disappear from the public site.”
-- **Unpublish to draft** asks: “Unpublish this item and keep it as a draft?”
-- **Restore to draft** brings an archived item back for editing. It does **not** republish it automatically.
-
-Archiving is the normal way to withdraw content. Nothing is deleted. Only a technical administrator can permanently delete a record, and a media file that is still referenced by a record cannot be deleted at all.
+- **Archive album** (or the equivalent action in the Review queue) asks for confirmation and removes the item from the public site.
+- **Restore as draft** brings an archived item back for editing. It does **not** republish it.
+- Nothing is permanently deleted from the portal. Deletion, when allowed at all, is a technical-administrator action and is refused while another record still references the item.
 
 ---
 
-## 4. Publishing a notice (announcements)
+## 5. Publishing a notice
 
-**Target:** a trained editor and publisher can publish a notice in under five minutes without a developer or a deployment.
+**Target:** a trained editor and publisher can publish a notice in under five minutes, without a developer.
 
-### 4.1 As the editor
+### 5.1 As the editor
 
-1. Open **Announcements → Create New**.
-2. Fill in:
-   - **Title** — the exact public title.
-   - **Slug** — lowercase words separated by hyphens, for example `semester-exam-timetable`. Do not change it after publishing unless you intend to change the public URL.
-   - **Excerpt** — one or two sentences for lists and search.
-   - **Body** — the full notice. Use headings and lists; do not paste unverified claims.
-   - **Published At** — leave blank to publish as soon as it is approved, or set a future date to hold it back.
-   - **Expires At** — optional. After this instant the notice disappears from public lists and search automatically.
-   - **Pinned** / **Priority** — optional; pinned and higher-priority notices sort first.
-   - **Attachment** — an approved PDF or image from Media, if the notice has one.
-3. Select **Save Draft**.
-4. Select **Open staff preview** and check the wording, dates, links and attachment.
-5. Select **Submit for review**.
+1. Open **Notices** and select **Create notice**.
+2. Fill in the title, summary, body, publish date, expiry date, priority and pin if needed. Attach an approved PDF or image only if the notice has one.
+3. Select **Save draft**.
+4. Open the preview and check the wording, dates, links and attachment.
+5. Select **Send for approval**.
 
-![Announcements list](final-evidence/screenshots/14-admin-announcements-list.png)
+### 5.2 As the publisher
 
-### 4.2 As the publisher
+1. Open **Review queue**. In-review notices are listed with the submitter and submission time.
+2. Open the notice, read it against its source, and check the preview.
+3. Choose **Approve and publish**, or **Return for changes** with a reason.
+4. Open `/announcements` and the notice's detail page in a signed-out browser and check what the public sees.
 
-1. Open **Announcements** and find the record marked **In review**. (There is no notification yet; you must check the collection.)
-2. Read the notice against its source. Open **Open staff preview**.
-3. Choose one:
-   - **Approve and publish** — the notice goes live.
-   - **Return for changes** — type the reason, then **Confirm return**.
-4. Open the public **/announcements** page in a signed-out browser and follow the notice to its detail page. Check title, dates, body and attachment.
-5. To withdraw it later, select **Archive** and confirm; re-check the public list and detail URL.
-
-### 4.3 What the public sees
+### 5.3 What the public sees
 
 - `/announcements` lists published, unexpired notices.
-- `/announcements/[slug]` shows the detail page.
-- Expired notices drop out automatically, including exactly at the expiry instant.
-- The **home page news rotator is not connected yet.** It still shows the original static notices. Publishing a notice updates the announcements page, not the home page, until an administrator enables **Use published news** in Site Settings and the home layout is wired to the collection.
+- `/announcements/[slug]` is the detail page.
+- An expired notice drops out automatically at its expiry time.
+- The home-page notice area remains static until an administrator enables the published-content switch in **Site settings**.
 
-### 4.4 Checklist before you submit
+### 5.4 Checklist before submitting
 
 - [ ] Title, dates and attachment match the signed source.
 - [ ] No student names, phone numbers or personal data that should not be public.
 - [ ] No unverified placement, accreditation or ranking claim.
-- [ ] Slug is stable and readable.
 - [ ] Expiry is set if the notice is time-limited.
-- [ ] Staff preview looks correct.
+- [ ] The preview looks right at desktop and phone width.
 
 ---
 
-## 5. Gallery albums and the memories archive
+## 6. Publishing an event
 
-This is the workflow behind “Preserve Our CSIT Journey”. It has two parts: **media** (the photos and videos) and **albums** (the ordered public collection).
+The flow is the same as a notice: **Events → Create event**, fill in the title, description, dates, venue and poster, **Save draft**, preview, **Send for approval**. A publisher approves it from the **Review queue**.
 
-### 5.1 Step 1 — upload the photos (Media)
-
-1. Open **Media → Create New** for one file, or **Bulk Upload** for a set.
-2. Accepted types: JPEG, PNG, WebP, AVIF, PDF and MP4.
-3. Limits: **5 MB** per image/PDF, **25 MB** per video, **50 megapixels** per image, **30 uploads per minute per staff member**.
-4. Fill in:
-   - **Alt** — required. Describe what the image shows for screen-reader users. “Group photo of the 2026 CSIT batch at the seminar hall”, not “IMG_2043”.
-   - **Caption**, **Credit**, **Copyright** — who took it and any usage note.
-   - **Consent Status** — `Approved`, `Pending` or `Denied`. Only approved media may be published.
-   - **Consent Notes** — who consented, for what, and where the record is kept.
-   - **Visibility** — `Private` or `Public`.
-   - **Academic Year** — for example `2026-27`.
-5. New uploads start **private** and **unapproved**. This is deliberate: an upload is not a publication decision.
-
-![Media list](final-evidence/screenshots/14-admin-media-list.png)
-
-**Bulk upload does not bulk-approve.** After a bulk upload, each photo still needs its alt text, consent status and visibility. For a ten-photo album this is ten edits; plan the time.
-
-### 5.2 Step 2 — approve the media (publisher)
-
-1. Open each media record.
-2. Set **Consent Status** to `Approved` and **Visibility** to `Public`.
-3. Save. The record now shows who approved it and when.
-
-If a photo is not approved, the album cannot be published. The error names the media ID, for example: “Media 123 must be approved and public before this record can be published.”
-
-### 5.3 Step 3 — create the album
-
-1. Open **Gallery Albums → Create New**.
-2. Fill in:
-   - **Title** — the public album name.
-   - **Slug** — stable, lowercase.
-   - **List on Campus Gallery** — tick this if the album should appear in the public gallery grid. If it is unticked, the album can still be published and opened by direct URL, but visitors will not find it in the grid.
-   - **Academic Year** — for example `2026-27`. Set it on every album; the memories archive is grouped by year.
-   - **Category** — Academic, Cultural, Technical, Sports, Workshop or Other.
-   - **Description** — a short introduction.
-   - **Cover** — the image used on the album card.
-   - **Items** — add each photo, with **Caption**, **Credit** and **Order**. Lower order numbers appear first.
-   - **Videos** — add each video with **Title**, **Caption** and **Order** (see §5.6).
-   - **External Album URL** — only for an approved external album; do not duplicate content.
-   - **Event** — optional link to an event record.
-3. **Save Draft**.
-4. **Open staff preview** and check the cover, order, captions and credits.
-5. **Submit for review**.
-
-![Admin album edit](final-evidence/screenshots/31-admin-album-edit-full.png)
-
-![Add photo picker](final-evidence/screenshots/33-admin-album-add-photo-picker.png)
-
-### 5.4 Step 4 — approve and publish (publisher)
-
-1. Open the album and check every photo and video is approved and public.
-2. Open **Open staff preview**.
-3. Select **Approve and publish**.
-4. In a signed-out browser, open **/gallery**, use the category filter, and follow the card to the album. If **List on Campus Gallery** was unticked, open `/gallery/<slug>` directly to verify the detail page.
-
-![Staff preview](final-evidence/screenshots/34-admin-staff-preview.png)
-
-### 5.5 Withdrawing an album
-
-**Archive** removes the album card and detail page from the public site. Previously public photos keep their own visibility setting; if an image must also be withdrawn from other pages, edit the media record separately. Archiving an album is not a media recall.
-
-### 5.6 Videos
-
-1. Upload an **MP4** only. The limit is 25 MB; trim larger exports before upload.
-2. Upload a **poster** still first, get it approved, then select it in the video’s **Poster** field.
-3. Fill in **Captions Note** with where the transcript or captions are kept, and optionally **Duration**.
-4. Add the video to the album under **Videos**.
-5. Publication is refused until the poster is approved and the captions note exists.
-
-Visitors see the poster and a play button; no video bytes are requested until they press play. The three original gallery videos are still raw legacy files and are not yet on this pipeline.
-
-### 5.7 Known album issues
-
-- **Unlisted album:** a published album with **List on Campus Gallery** unticked is invisible in the grid. If a publisher cannot find an album they just approved, check that box first.
-- **Editor or faculty opening an admin-created album** sees every field greyed out, no Save button and only **Open staff preview**. That is the server’s ownership rule, not a fault: an editor can update only records they created; faculty cannot update albums. Ask the album’s creator or a publisher to make the change.
-- **No bulk approval:** a large album takes one edit per photo.
-- **No side-by-side draft/published comparison:** the staff preview shows the draft; remember what is currently live.
+- The end date must not be earlier than the start date.
+- The poster must be an approved, public image before the event can publish.
+- Published events appear at `/events` and `/events/[slug]`.
+- Archive an event after it happens; it stays in the database for the memories archive.
 
 ---
 
-## 6. Faculty and staff profiles
+## 7. Gallery albums and the memories archive
 
-### 6.1 Who can do what
+An album has two halves: **media** (the files) and the **album** (the ordered, captioned public collection). The album wizard has five steps: **Details → Media → Arrange → Preview → Submit**.
 
-- **Publisher/admin** creates a profile, verifies qualifications and designations against a source document, and links the profile to the person’s login via the **User** field.
-- **Faculty** can edit their own linked profile (bio, specialization, photo), then submit it for review. They cannot verify themselves, publish themselves, or change their email consent.
-- **Staff** profiles are publisher-managed; technical staff do not need a login.
+### 7.1 Create the album
 
-### 6.2 Publishing rules
+1. Open **Gallery albums** and select **Create album**.
+2. On **Details**, enter the title, description (include the event date and place), academic year and category. Optionally link an event and list it on the campus gallery.
+3. Select **Create draft and continue**.
 
-A faculty or staff profile cannot be published unless:
+### 7.2 Upload the photos
 
-- **Verification Status** is `Verified source on file`, and
-- the photo (if any) is approved and public, and
-- the email is shown only when **Email Approved** is ticked.
+1. On **Media**, choose the files. Up to 30 files can wait in the queue at once.
+2. Give every file a real **alt description**. “Group photo of the 2026 CSIT batch at the seminar hall” is useful; “IMG_2043” is not. The **Shared event description** and **Apply to empty descriptions** button fill only empty entries.
+3. Select **Upload 25 files** (the number is the queue size).
+4. The browser prepares each file before sending it: it applies the photo's orientation, caps the longest edge at 2560 px, converts to WebP and drops metadata. This is why a 10 MB camera photo does not travel at full size.
+5. If a file fails, use **Retry failed (n)**. A retry is safe: the server recognises the same file from the same uploader and does not create a duplicate.
+6. If the upload limit is reached, the queue pauses and shows a countdown. Nothing is lost; resume when it clears.
 
-![Users list](final-evidence/screenshots/14-admin-users-list.png)
+Accepted through this screen: JPEG, PNG, WebP, AVIF, PDF and MP4. HEIC must be converted to JPEG first. Images and PDFs are limited to 5 MB at the server and 4.5 MB per hosted request; the browser preparation keeps ordinary photos well below that. Video is limited to 25 MB at the server, but the hosted request limit means only short clips go through this screen.
 
-### 6.3 Content standard
+### 7.3 Approve the photos (publisher)
 
-The CMS records a verification status; it cannot verify facts. Before ticking **Verified**:
+New files start **private** and **consent pending**. They are visible in the album draft but not on the public site.
 
-- match the name, designation and qualifications to an official document,
-- confirm the correct email domain with the person (the legacy site mixes `srindu.edu.in` and `sriindu.ac.in`),
-- obtain consent before publishing an email or phone number,
-- never invent a qualification, award or joining date.
+1. Open **Review media**.
+2. Read each file's description and consent note. Nothing is selected by default.
+3. Tick only the files you have reviewed, select **Approve consent and make public for N items**, then **Confirm approval for N**.
+4. Failures stay pending and are named in the result. Fix them and approve again.
 
-> **Known limitation:** the full “faculty edits own profile → submits → publisher approves → public updates” path has not been verified end-to-end in this audit, because no synthetic profile was linked to the faculty account. Treat the first real use as a supervised pilot.
+### 7.4 Arrange and submit
 
-### 6.4 Public directory switches
+1. On **Arrange**, set the **cover**, order the photos, and edit each caption and credit.
+2. On **Preview**, check the album as it will appear.
+3. On **Submit**, the readiness panel lists anything missing. When it is clear, select **Submit for review**.
 
-`/faculty`, `/faculty/technical-staff` and `/faculty/[slug]` behave differently:
+You can sign out and come back: open **Gallery albums**, find the draft by title, and continue where you left off.
 
-- `/faculty/[slug]` reads the published faculty collection today.
-- `/faculty` and `/faculty/technical-staff` still show the original static lists until an administrator enables **Use published faculty** / **Use published staff** in Site Settings.
+### 7.5 Review and publish (publisher)
 
-If a profile is published but does not appear in the main directory, that switch is why.
+1. **Review queue → the album**.
+2. Compare the draft with the live version. If the album was already published, the decision screen shows the current live title beside the revision.
+3. **Approve and publish**, or **Return for changes** with a note.
+4. Check `/gallery` and `/gallery/[slug]` signed out.
 
----
+### 7.6 Published edits, archive and restore
 
-## 7. Events, achievements and pages
-
-### 7.1 Events
-
-1. **Events → Create New**: title, slug, description, academic year, category, start and end dates, cover, and an ordered gallery of images with captions.
-2. Save, preview, submit; a publisher approves.
-3. The public `/events` list and `/events/[slug]` detail read the database. If the collection is empty, the list is empty — there is no static fallback.
-
-### 7.2 Achievements
-
-Fields: title, category, date, description, recipients (name/role), media and **Verification Status**. Publication requires `Verified`. Record only achievements with a source.
-
-### 7.3 Pages
-
-Fields: title, section, excerpt, body, hero image, SEO title and description. Published pages appear at `/pages/[slug]`. This is an extension point for content that does not fit a fixed route; it is not linked from the main navigation.
+- Editing a published album creates a draft revision. The public page keeps the old title, captions, order and cover until a publisher approves the revision.
+- **Archive album** removes the public page. **Restore as draft** brings it back for editing; it is still hidden until it is submitted and published again.
+- Removing a photo from an album never deletes the file; it stays in the media library.
 
 ---
 
-## 8. Resources, placements and academic reference data
+## 8. The media library
 
-These collections exist but are **not yet connected to the public pages**:
+Open **Media library** to see files, their consent status, visibility and where they are used.
 
-| Collection | Public page today | Status |
+- **Alt text** is required for every uploaded file. It is the description a screen-reader user hears.
+- **Consent note** records who consented, to what, and where the evidence is kept.
+- Editors and faculty can upload and describe files; only a publisher or administrator can change consent and visibility.
+- The file detail screen lists the albums and records that use the file. A file used by a published record cannot be deleted.
+- Videos and PDFs show a type badge instead of a thumbnail; only images get previews.
+
+---
+
+## 9. Your faculty profile
+
+Open **My profile**. If a publisher has linked a profile to your account, you can edit your name, designation, qualifications, specialisation, biography, research interests and approved contact details.
+
+1. Edit the fields and select **Save profile draft**.
+2. Select **Send for approval** when it is ready.
+3. A publisher approves it from the **Review queue**. The public page at `/faculty/[slug]` then shows the revision, with no deploy.
+4. If a field is missing or wrong, correct it and resubmit rather than asking a developer to edit the page.
+
+Publishing a profile still requires an approved photo and a verified record. Do not publish an email address or phone number without the person's consent.
+
+---
+
+## 10. The remaining collections
+
+**Manage records** opens a list and form for each collection your role can use. The form is generated from the collection's own fields, so the labels match the data.
+
+| Collection | What it feeds | Notes |
 | --- | --- | --- |
-| Resources | `/resources` still shows the original notes list | **Use published resources** switch is off; no resource detail route |
-| Placement Reports | `/placements` still shows the original static figures | The page does not read the collection |
-| Companies | Used by placement data | Built; not surfaced |
-| Academic Years, Programs, Regulations, Subjects | Reference data | Built; used by resources/subjects |
+| Faculty | `/faculty` and `/faculty/[slug]` | Publisher links a profile to a staff account; verification gate |
+| Technical staff | `/faculty/technical-staff` | Publisher/admin only |
+| Achievements | `/achievements` | Verified records only |
+| Department pages | `/pages/[slug]` | Shareable extension pages, not replacements for the fixed routes |
+| Facilities | Facility detail pages | The four original infrastructure pages are maintained separately |
+| Academic resources | `/resources` | Verification and publication dates apply; the published switch controls the original lists |
+| Academic years, programs, regulations, subjects, companies, placement reports | Reference data and public APIs | Publisher/admin only; the placements page is maintained separately |
+| Staff accounts | Sign-in accounts | Administrator only |
+| Audit log | Append-only history | Read-only in the portal; no one can edit or delete entries |
 
-Do not tell staff that publishing a placement report changes `/placements`. It does not, at this baseline.
+Use the search box, status filter and sort controls to find a record. **Create record** appears only when your role allows it. Saving keeps the record in the workflow; publishing still happens in the Review queue.
+
+### 10.1 Accounts (technical administrator)
+
+Create one named account per person, choose the smallest role, and disable the account when the person leaves. Do not share accounts and do not make every faculty member an administrator. At least two institution-controlled administrators should exist for recovery.
+
+### 10.2 Site settings
+
+Administrators can set the site name, contact details and the content switches. A switch that would publish an empty collection shows a warning and asks for confirmation. The canonical URL field is deliberately not offered while the final domain is undecided.
 
 ---
 
-## 9. Site Settings (technical administrator only)
+## 11. Common questions
 
-Open **Configuration → Site Settings**.
-
-| Field | Effect |
+| Question | Answer |
 | --- | --- |
-| Use published news | Switches the home news rotator to published announcements |
-| Use published faculty | Switches `/faculty` to the published faculty collection |
-| Use published staff | Switches `/faculty/technical-staff` to the published staff collection |
-| Use published resources | Switches `/resources` to the published resources collection |
-| Department name / College name | Display and metadata |
-| Canonical base URL | **Currently unused.** The real origin comes from the `NEXT_PUBLIC_SITE_URL` environment variable. |
-| Contact email / phone / address | Stored; not yet rendered by the public contact page |
-
-**Before enabling a switch:** publish at least one record in the matching collection and review it. An enabled switch with an empty collection renders an empty section. Disable the switch to return to the original presentation.
-
-![Site settings](final-evidence/screenshots/37-admin-site-settings.png)
+| I saved my work. Why is it not public? | Saving keeps a draft. Submit it and ask a publisher to approve it in the Review queue. |
+| The album says photos “need consent approval”. | A publisher must approve the files in **Review media** first. |
+| Can I undo an archive? | Yes. A publisher can **Restore as draft**; it is not republished automatically. |
+| I changed a published page but the public site still shows the old text. | That is the draft revision. The publisher must approve the revision. |
+| Can I delete a photo? | Only a technical administrator, and only when no published record uses it. Remove it from the album first. |
+| I forgot my password. | Ask the technical administrator. Email recovery is not configured. |
+| My account is locked. | Wait ten minutes. There is no unlock screen yet. |
+| Can I use the portal on my phone? | Yes. The portal is usable down to a 390 px screen; the menu becomes a collapsible **Workspace menu**. |
 
 ---
 
-## 10. Users and accounts (technical administrator only)
+## 12. Current limits
 
-### 10.1 Create an account
+- No email-based recovery, multi-factor authentication or session revocation. A disabled account is blocked on its next request, but an already-issued cookie is not revoked.
+- The ten-minute lockout has no self-service unlock.
+- Media approval is per file, not per album, and does not write a separate album-level audit entry.
+- Large video needs direct-to-storage upload, which is not implemented; the hosted request limit keeps this screen to short clips.
+- Personal screen-reader testing has not been performed. Automated checks and a keyboard pass are recorded in the verification document.
 
-1. **Administration → Users → Create New**.
-2. Enter email, password, confirm password, name, role and status.
-3. Choose the **smallest role** that fits: Faculty for a teacher, Editor for a coordinator, Publisher for the HOD/approver, Technical admin only for the system owner.
-4. Save and give the password to the person through a secure channel. There is no invitation email and no forced password change at first login; tell them to change it and to keep it private.
-
-![User create](final-evidence/screenshots/36-admin-user-create.png)
-
-### 10.2 Disable a leaver immediately
-
-Set **Status** to `Disabled` and save. The person can no longer sign in, and an existing session loses protected access on its next request. Their published content remains public. Do not delete the account unless you also intend to remove its audit history.
-
-### 10.3 Locked accounts
-
-Five wrong passwords lock an account for 10 minutes. There is no documented unlock button at this baseline. Wait for the lock to expire; if the person still cannot sign in, reset the password as an administrator.
-
-### 10.4 Recovery rules
-
-- Keep at least **two** institution-controlled administrators.
-- Record who holds the admin accounts and where the recovery contact is.
-- Do not share one admin account between people.
-- A technical administrator should never edit content “on behalf of” a publisher; use the proper role so the audit trail is accurate.
-
----
-
-## 11. The audit log
-
-Open **Administration → Audit Logs**.
-
-- **Admin and publisher** see all workflow transitions.
-- **Editor and faculty** see only their own actions.
-
-Each entry records the collection, document ID, actor, from/to status, summary and timestamp, for example:
-
-```text
-announcements 158: in_review -> published
-```
-
-The log is append-only through the normal API: staff cannot edit or delete entries.
-
-**Limits:** only workflow transitions are recorded. Sign-ins, failed sign-ins, account changes, media approval, Site Settings changes and deletions are **not** in the log at this baseline. Do not treat it as a full security audit trail.
-
-![Audit log](final-evidence/screenshots/38-admin-audit-logs.png)
-
----
-
-## 12. Troubleshooting
-
-| Problem | Likely cause | What to do |
-| --- | --- | --- |
-| “You are not allowed to perform this action.” | Your role lacks the capability | Check §1; ask a publisher or admin. Do not create a second account. |
-| Workflow buttons are greyed out | Unsaved edits, or the record has no ID yet | Save first; for a new record, save as a draft. |
-| “Save your changes before changing the workflow.” | The form is dirty | Save, then use the workflow panel. |
-| “Media 123 must be approved and public before this record can be published.” | A referenced photo/video is not approved | A publisher must approve that media record. |
-| Album is published but not in `/gallery` | **List on Campus Gallery** is unticked | Edit the album and tick it; or open `/gallery/<slug>` directly. |
-| Published notice does not appear on the home page | Home news is still static | This is expected; see §4.3. |
-| Published faculty does not appear in `/faculty` | Faculty switch is off | See §6.4. |
-| “Email Sent” but no reset email | No mail service configured | Ask an admin for a manual reset; see §2.3. |
-| Account locked | Five failed attempts | Wait 10 minutes; then one careful attempt. |
-| A published album opens with all fields disabled | You do not own the record | Ask its creator or a publisher. This is expected for editor/faculty. |
-| Image upload refused | Over 5 MB, over 50 MP, or wrong type | Resize/convert to JPEG, PNG, WebP or AVIF under the limit. |
-| Video upload refused | Not MP4, or over 25 MB | Convert to MP4 and trim below 25 MB. |
-| “Too many uploads” | 30 per minute limit | Wait a minute and continue. |
-
----
-
-## 13. What not to do
-
-- Do not publish a photo of a person without recorded consent.
-- Do not publish email addresses or phone numbers without consent.
-- Do not publish “92%”, “20 LPA”, “720+”, NAAC/NBA or autonomous-status claims without an official source document. The public legacy pages still contain these; do not add more.
-- Do not paste content from another institution or a news article without permission.
-- Do not rename a published slug casually; it breaks links and search results.
-- Do not delete a media file that a record uses; the system will refuse, and you should not try to force it.
-- Do not share your account. Every action is attributed to you in the audit log.
-- Do not use the staff preview URL as a public link. It is session-gated and noindexed for a reason.
-
----
-
-## 14. Quick reference
-
-| Task | Path | Who |
-| --- | --- | --- |
-| Sign in | `/admin` or footer **Staff Login** | All staff |
-| Publish a notice | Announcements → Create New → Save → Preview → Submit → publisher approves | Editor + publisher |
-| Create an album | Media uploads → approve media → Gallery Albums → Create New → items/videos → Submit | Editor + publisher |
-| Approve photos | Media → open each → Consent = Approved, Visibility = Public | Publisher |
-| Verify a faculty profile | Faculties → open → Verification = Verified source on file; email only with consent | Publisher |
-| Withdraw content | Open record → Archive → confirm | Publisher |
-| Restore content | Open archived record → Restore to draft | Publisher |
-| Add a staff account | Users → Create New → choose smallest role | Technical admin |
-| Disable a leaver | Users → open → Status = Disabled | Technical admin |
-| Change public switches | Site Settings → tick/untick → Save | Technical admin |
-| Check who published what | Audit Logs | Admin/publisher (all); editor/faculty (own) |
-
----
-
-**Document status:** staff-facing guide for the audited baseline. It must be updated when email, notifications, the home/faculty/resources/placements wiring, bulk media approval, MFA or the unlock procedure are delivered. Until then, the technical administrator is the fallback for password resets, account unlocks and any screen that behaves differently from this guide.
-
-## Staff portal review build (8 December)
-
-Open `/staff` in the isolated review build and sign in with your invited Payload account. The dashboard shows publishing activity your role can access. Use the activity filters to switch between work states. Select a record to open its editor in the native CMS. My account shows the signed-in identity and links to profile and password editing. If you cannot sign in, use Password help for administrator-assisted recovery. A disabled account is refused with an access-unavailable message. Five failed attempts lock an account for ten minutes; the sign-in screen explains the wait, and only a technical administrator can resolve a forgotten password.
-
-The department site's Staff Login link still opens the native CMS. The upload queue and five-step album editor are scheduled after the dashboard review.
+When in doubt, save a draft, write the question in the submitter's note, and ask the publisher before publishing.

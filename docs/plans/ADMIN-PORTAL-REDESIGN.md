@@ -44,7 +44,7 @@ The detailed field and role inventory is in [the native admin audit](../audit/AD
 | AD-3 | **Done, verification passed** | 6/6 AD-3 browser tests; full suite 17/17 in 5.9 min; 16 screenshots; axe clean; published-edit isolation proven |
 | AD-4 | Done | Five saved browser workflows at `28ccf82`, plus a fresh production-build regression covering dashboard navigation, notice field preservation and editor controls |
 | AD-5 | **Done, verification passed** | 8/8 AD-5 browser tests in 1.0 min; production build and smoke passed; 16 screenshots; axe clean; capability inventory written |
-| AD-6 | In progress after AD-5 | Security, accessibility, regression and documentation |
+| AD-6 | **Done, ready for owner acceptance** | 35/35 staff browser tests on the final source; 138/138 Vitest; 51/51 interactions and 45/45 visuals on the clean baseline; axe and keyboard on 43 screens; screen-reader testing outstanding |
 
 **AD-1 delivered:** branded sign-in, password help, role-scoped dashboard, account screen, staff-only shell, sign-out, noindex layout, disabled and locked account handling. The final isolated run passed on 8 December. Any later changes must keep the 45 visual comparisons and 51 interaction assertions at their approved values.
 
@@ -54,8 +54,10 @@ The detailed field and role inventory is in [the native admin audit](../audit/AD
 
 **AD-5 delivered:** the schema-driven management route for all 14 catalogued collections, including per-collection filters, sorting, empty states, create/edit forms, relationship pickers scoped to the real session, in-place rich-text editing that preserves existing Lexical nodes, workflow submit/archive/restore, reference-checked administrator deletion, account administration, a read-only audit detail with action/collection/actor/date filters, and validated settings with stale-version and empty-collection protection. Publishing remains exclusive to the review queue. The isolated suite passed 8/8 browser tests in 1.0 minute after a production build and route smoke check; axe found no serious or critical violations, 16 screenshots were inspected at 1440 and 390 px, and the written capability inventory is `docs/audit/staff-ad5/capability-inventory.md`.
 
+**AD-6 delivered:** the security, accessibility and regression pass on the final source: the full anonymous/editor/faculty/publisher/administrator direct-URL and direct-API matrix including disabled and locked accounts; axe and a keyboard traversal with a recorded focus trace on every signed-in and anonymous screen; the complete Section 10 acceptance workflow with 25 photos and the linked faculty profile; 34 regression tests plus the acceptance test, 138 Vitest tests and the clean-baseline public parity at 51 interactions and 45 visuals. Documentation, the capability inventory and the scope inventory are current. Manual screen-reader testing was not performed and is the only outstanding accessibility activity. Evidence: `docs/audit/ADMIN-REDESIGN-VERIFICATION.md` and `docs/audit/staff-ad6/`.
+
 ## Gates
 
-The owner approved AD-1 and waived the later review stops, including the Release 1 review. AD-2 through AD-6 continue in order. Release 2 and final security, accessibility, parity and staff acceptance evidence still follow the plan. Production cutover and real content migration remain separate owner decisions.
+The owner approved AD-1 and waived the later review stops, including the Release 1 review. AD-2 through AD-6 are complete and verified; AD-6 is awaiting owner acceptance. Production cutover and real content migration remain separate owner decisions.
 
 See [verification](../audit/ADMIN-REDESIGN-VERIFICATION.md) for results, screenshots and scope.

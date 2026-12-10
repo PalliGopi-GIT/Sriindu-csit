@@ -64,8 +64,12 @@ test('editor prepares large photos in the browser, retries a lost response witho
     { name: 'workshop-original.png', mimeType: 'image/jpeg', buffer: small },
   ])
   await expect(page.getByText(/2 ready/)).toBeVisible({ timeout: 120000 })
-  await page.getByLabel('Alt text for assembly-original.png').fill('Synthetic AD-2 assembly photograph')
-  await page.getByLabel('Alt text for workshop-original.png').fill('Synthetic AD-2 workshop photograph')
+  await page
+    .getByLabel('Alt text for assembly-original.png')
+    .fill('Synthetic AD-2 assembly photograph')
+  await page
+    .getByLabel('Alt text for workshop-original.png')
+    .fill('Synthetic AD-2 workshop photograph')
 
   let lost = false
   await page.route('**/staff/upload', async (route) => {
@@ -166,7 +170,9 @@ test('uploader pauses on the real rate-limit response, shows the wait, and resum
     buffer: small,
   })
   await expect(page.getByText(/1 ready/)).toBeVisible({ timeout: 30000 })
-  await page.getByLabel('Alt text for rate-limit-original.jpg').fill('Synthetic rate limit photograph')
+  await page
+    .getByLabel('Alt text for rate-limit-original.jpg')
+    .fill('Synthetic rate limit photograph')
   await page.getByRole('button', { name: 'Upload 1 file' }).click()
 
   await expect(page.getByText(/Resuming in \d+s/)).toBeVisible({ timeout: 30000 })
@@ -204,15 +210,18 @@ test('publisher bulk review starts empty, approves only selected files, and list
     window.scrollTo(0, 0)
   })
   await expect
-    .poll(() =>
-      page
-        .locator('.review-thumb img')
-        .evaluateAll((images) =>
+    .poll(
+      () =>
+        page.locator('.review-thumb img').evaluateAll((images) =>
           images.every((image) => {
             const thumbnail = image as HTMLImageElement
             return thumbnail.complete && thumbnail.naturalWidth > 0
           }),
         ),
+      // The review page lists up to 60 pending files and serves full-size
+      // previews; under a loaded machine the 5 s default can elapse while the
+      // largest image is still decoding.
+      { timeout: 30_000 },
     )
     .toBe(true)
 
@@ -234,9 +243,7 @@ test('publisher bulk review starts empty, approves only selected files, and list
   await page
     .getByRole('checkbox', { name: 'Select Workshop participants at the robotics lab' })
     .check()
-  await page
-    .getByRole('button', { name: 'Approve consent and make public for 2 items' })
-    .click()
+  await page.getByRole('button', { name: 'Approve consent and make public for 2 items' }).click()
   await page.getByRole('button', { name: 'Confirm approval for 2' }).click()
   await expect(page.getByText(/2 files approved and made public/)).toBeVisible({ timeout: 60000 })
   await expect(
@@ -254,12 +261,8 @@ test('publisher bulk review starts empty, approves only selected files, and list
   expect(approvedDoc.consentStatus).toBe('approved')
   expect(approvedDoc.visibility).toBe('public')
 
-  await page
-    .getByRole('checkbox', { name: 'Select Orientation highlights video' })
-    .check()
-  await page
-    .getByRole('button', { name: 'Approve consent and make public for 1 item' })
-    .click()
+  await page.getByRole('checkbox', { name: 'Select Orientation highlights video' }).check()
+  await page.getByRole('button', { name: 'Approve consent and make public for 1 item' }).click()
   await page.getByRole('button', { name: 'Confirm approval for 1' }).click()
   await expect(page.getByText(/could not be approved and remain pending/)).toBeVisible({
     timeout: 60000,
@@ -287,7 +290,11 @@ test('editor is refused the review screen and cannot approve or delete through t
     '/api/media?where[alt][equals]=Seminar%20speaker%20beside%20the%20projector%20screen&limit=1',
     { headers: { Origin: origin } },
   )
-  const doc = (await found.json()).docs[0] as { id: number; consentStatus: string; visibility: string }
+  const doc = (await found.json()).docs[0] as {
+    id: number
+    consentStatus: string
+    visibility: string
+  }
   expect(doc.consentStatus).toBe('pending')
 
   const patch = await page.request.patch('/api/media/' + doc.id, {

@@ -63,9 +63,15 @@ Evidence: `tests/staff/ad5.spec.ts`, `findings.txt` and the screenshots in this 
 | Mobile and desktop layout | 1440 px and 390 px screenshots for lists, audit, rich text and settings; horizontal-overflow guard passed. |
 | Automated accessibility | axe reported no serious or critical violations on the captured AD-5 screens. |
 
+## AD-6 re-verification
+
+Every capability above was re-verified on the final source by the AD-6 role/API matrix, the
+staff regression suite, the Section 10 workflow and the clean-baseline parity gate. The results
+are in `docs/audit/ADMIN-REDESIGN-VERIFICATION.md`.
+
 ## Known limits
 
-- Screen-reader testing by a person is outstanding and belongs to AD-6.
+- Screen-reader testing by a person was not performed in AD-6 and remains outstanding.
 - The 10-minute lockout has no unlock UI; administrator-assisted recovery is the
   documented path.
 - The relationship picker is a server-side lookup with a loading state; very
