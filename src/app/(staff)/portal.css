@@ -644,6 +644,22 @@
 .queue-title strong {
   overflow-wrap: anywhere;
 }
+.queue-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #52627a;
+}
+.queue-status-done {
+  color: #1f6f43;
+}
+.queue-status-failed {
+  color: #a12626;
+}
+.upload-hint {
+  margin: 0.45rem 0 0;
+}
 .queue-alt {
   display: grid;
   gap: 0.2rem;

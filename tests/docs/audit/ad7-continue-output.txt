@@ -1,0 +1,18 @@
+EDITOR_QUEUE 200 ACCESS_DENIED true
+EDITOR_REVIEW_DETAIL_STATUS 404
+EDITOR_MEDIA_REVIEW 200 ACCESS_DENIED true
+EDITOR_PUBLISH_STATUS 403
+EDITOR_PUBLISH_BODY {"errors":[{"message":"You are not allowed to perform this action."}]}
+EDITOR_CONSENT_STATUS 821 403
+EDITOR_CONSENT_BODY {"errors":[{"message":"You are not allowed to perform this action."}]}
+EDITOR_CONSENT_STATUS 822 403
+EDITOR_CONSENT_BODY {"errors":[{"message":"You are not allowed to perform this action."}]}
+ADMIN_LOGIN http://localhost:3000/staff
+PENDING_MEDIA 2
+TARGETS 1 1
+MEDIA_APPROVED 2 files approved and made public.
+ADMIN_REVIEW_PAGE Staff portal / Review: AD-7 verification album Review queue / Gallery album AD-7 verification album Gallery album · In review · Updated 10 Dec 2026 Back to the queue Submission Submitted 10 Dec 2026, 9:21 pm Submitter CSIT Faculty Uploader Media pending None Verification Not required Slug ad-7-verification-album Readiness Everything required for publication 
+PUBLISHED Published. The public page now shows the approved version.
+LIVE_HREF /gallery/ad-7-verification-album
+LIVE_STATUS 200 HAS_TITLE true IMG 4
+ADMIN_ERRORS []

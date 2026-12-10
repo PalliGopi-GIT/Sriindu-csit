@@ -1,0 +1,25 @@
+PUBLIC / 200 ERROR false SYNTHETIC false
+PUBLIC /gallery 200 ERROR false SYNTHETIC false
+PUBLIC /faculty 200 ERROR false SYNTHETIC false
+PUBLIC /announcements 200 ERROR false SYNTHETIC false
+PUBLIC /contact 200 ERROR false SYNTHETIC false
+STAFF_LOGIN_HREF /staff/login
+STAFF_LOGIN_PAGE http://localhost:3000/staff/login
+DISABLED_LOGIN_URL http://localhost:3000/staff/login
+DISABLED_LOGIN_TEXT Sri Indu College of Engineering & Technology Department of Computer Science & Information Technology Staff sign in Use your invited department account. Email address Password Show Forgot password? Access is unavailable. Contact your technical administrator. Si
+FACULTY_LOGIN http://localhost:3000/staff
+FACULTY_HAS_REVIEW_LINK false HAS_USERS_LINK false HAS_SETTINGS_LINK false
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForURL: Timeout 30000ms exceeded.
+=========================== logs ===========================
+waiting for navigation until "load"
+============================================================
+    at C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\tmp-ad7-verify.mjs:82:14 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.2

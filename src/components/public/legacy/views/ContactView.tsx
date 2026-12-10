@@ -96,7 +96,7 @@ export function ContactView() {
             </div>
           </div>
         <p className="contact-staff-login">
-              <Link href="/admin">
+              <Link href="/staff/login">
                 <i className="fa-solid fa-lock" aria-hidden="true"></i> Staff Login
               </Link>
             </p>

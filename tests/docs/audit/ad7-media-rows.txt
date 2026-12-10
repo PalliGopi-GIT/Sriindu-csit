@@ -1,0 +1,140 @@
+﻿
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+MEDIA COLUMNS
+id integer
+alt character varying
+caption character varying
+credit character varying
+consent_status USER-DEFINED
+visibility USER-DEFINED
+academic_year character varying
+original_filename character varying
+checksum character varying
+uploaded_by_id integer
+updated_at timestamp with time zone
+created_at timestamp with time zone
+url character varying
+thumbnail_u_r_l character varying
+filename character varying
+mime_type character varying
+filesize numeric
+width numeric
+height numeric
+focal_x numeric
+focal_y numeric
+sizes_thumbnail_url character varying
+sizes_thumbnail_width numeric
+sizes_thumbnail_height numeric
+sizes_thumbnail_mime_type character varying
+sizes_thumbnail_filesize numeric
+sizes_thumbnail_filename character varying
+sizes_card_url character varying
+sizes_card_width numeric
+sizes_card_height numeric
+sizes_card_mime_type character varying
+sizes_card_filesize numeric
+sizes_card_filename character varying
+sizes_hero_url character varying
+sizes_hero_width numeric
+sizes_hero_height numeric
+sizes_hero_mime_type character varying
+sizes_hero_filesize numeric
+sizes_hero_filename character varying
+prefix character varying
+_objectkey character varying
+copyright character varying
+consent_notes character varying
+processing_status USER-DEFINED
+storage_provider USER-DEFINED
+bucket character varying
+object_key character varying
+approved_at timestamp with time zone
+approved_by_id integer
+legacy_source_id character varying
+poster_id integer
+duration_seconds numeric
+captions_note character varying
+
+MEDIA FILES
+{"id":1,"filename":"0a0193e3-0470-44d7-8eee-e105d3c3cfad.png","original_filename":"82ba1391-497f-4e77-b605-b949c6473ac4
+.png","bucket":"csit-media","filesize":"772","mime_type":"image/png","width":"320","height":"320"}
+{"id":2,"filename":"309b515e-a9df-43e1-939a-d93df9c41936.png","original_filename":"9382ab89-b0dd-4957-b5ad-52e448338288
+.png","bucket":"csit-media","filesize":"773","mime_type":"image/png","width":"320","height":"320"}
+{"id":3,"filename":"9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png","original_filename":"54f7d424-b86f-4d25-86c2-2ee2ffd15fc1
+.png","bucket":"csit-media","filesize":"772","mime_type":"image/png","width":"320","height":"320"}
+{"id":66,"filename":"43560e18-c911-4df7-a8cb-ada0444ec9f0.png","original_filename":"6c3e11b3-ed7d-42a5-9e0c-47f9f196e31
+5.png","bucket":"csit-media","filesize":"109","mime_type":"image/png","width":"24","height":"24"}
+{"id":67,"filename":"6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png","original_filename":"2add031a-1869-4d92-ad4a-58cdd346a73
+c.png","bucket":"csit-media","filesize":"109","mime_type":"image/png","width":"24","height":"24"}
+{"id":68,"filename":"1b978bdd-cfce-4e73-9270-5979055babb0.pdf","original_filename":"422268de-26a5-4e2a-9206-ddf75491684
+1.pdf","bucket":"csit-media","filesize":"414","mime_type":"application/pdf","width":null,"height":null}
+{"id":514,"filename":"bc5adcb2-d62a-4e44-806a-bb38eee95420.png","original_filename":"wp2-49ea1b5c-23a9-4b2e-955c-8bcb3b
+0afa38.png","bucket":"csit-media","filesize":"99","mime_type":"image/png","width":"16","height":"16"}
+{"id":515,"filename":"60ea233b-1ab7-420f-a130-579fa79675b5.mp4","original_filename":"wp7-9645777d-f811-46e2-ac0e-4c8e12
+270619.mp4","bucket":"csit-media","filesize":"4096","mime_type":"video/mp4","width":null,"height":null}
+{"id":691,"filename":"a609cb29-bfb6-4f27-8aa4-6eaf85423811.png","original_filename":"wp5-event-mxenxyg2-3.png","bucket"
+:"local","filesize":"109","mime_type":"image/png","width":"24","height":"24"}
+{"id":808,"filename":"fff4079e-d74e-4d32-b968-9f375260b4fa.webp","original_filename":"integration-media-mx7s3cs1~1da6d0
+1adecc4035b35db71f0e3ebd62.png","bucket":"csit-media","filesize":"108","mime_type":"image/webp","width":"120","height":
+"120"}
+{"id":809,"filename":"dcb3ad3f-2edf-49de-985b-ad583fdeb6ec.webp","original_filename":"integration-media-mx7s44wd~f66961
+2b702842dd9407233024394863.png","bucket":"csit-media","filesize":"108","mime_type":"image/webp","width":"120","height":
+"120"}
+{"id":810,"filename":"2a7d3411-832c-4784-b9b8-6a7a1fe6dc07.webp","original_filename":"ad7-red~98d3136e8c9446e4bbabcddd4
+36f99bd.jpg","bucket":"csit-media","filesize":"2310","mime_type":"image/webp","width":"640","height":"480"}
+{"id":811,"filename":"e55d1403-b872-4cf6-9bcd-5c061fdc7453.webp","original_filename":"ad7-blue~7a43075f58be497ba5e1a367
+9db867af.jpg","bucket":"csit-media","filesize":"2852","mime_type":"image/webp","width":"800","height":"600"}
+{"id":812,"filename":"41c14f0d-b7ad-4bc3-b967-ba639eab2992.webp","original_filename":"ad7-red~efd0085af31b4cc0b60ee6a31
+b9fdfac.jpg","bucket":"csit-media","filesize":"2310","mime_type":"image/webp","width":"640","height":"480"}
+{"id":813,"filename":"a859d652-9da4-4e48-9d0c-2d69415a8984.webp","original_filename":"ad7-red~15e91c232d95475f9cae9327b
+93c7229.jpg","bucket":"csit-media","filesize":"2310","mime_type":"image/webp","width":"640","height":"480"}
+{"id":814,"filename":"4e903c9d-f77a-4ee2-ac23-646391370054.webp","original_filename":"ad7-red~a12cfcd36bd54b9783e7829db
+8f6a373.jpg","bucket":"csit-media","filesize":"2310","mime_type":"image/webp","width":"640","height":"480"}
+{"id":815,"filename":"c798fd73-8fb3-435b-887a-82e6a345f9a8.webp","original_filename":"ad7-blue~9f33f5e970764fdfabbd1606
+6d3eb6c0.jpg","bucket":"csit-media","filesize":"2852","mime_type":"image/webp","width":"800","height":"600"}
+{"id":816,"filename":"4bd48e80-982d-4695-a546-0a165728e21c.webp","original_filename":"ad7-red~0e157b8ecc9144dd9f437d214
+ffe83a5.jpg","bucket":"csit-media","filesize":"2310","mime_type":"image/webp","width":"640","height":"480"}
+{"id":817,"filename":"82331d9f-4c2d-432a-aa20-4d49b901d6e1.webp","original_filename":"ad7-red~b70f809b629840ffaa8114a27
+c7f36b4.jpg","bucket":"csit-media","filesize":"2310","mime_type":"image/webp","width":"640","height":"480"}
+{"id":818,"filename":"96c19f70-2ff2-43e1-9fa9-a36cdce69fdd.webp","original_filename":"ad7-blue~b91b15e845c447788fccfddf
+6db289c4.jpg","bucket":"csit-media","filesize":"2852","mime_type":"image/webp","width":"800","height":"600"}
+{"id":819,"filename":"ca9dffd1-0616-40c9-a959-3751cde4db58.webp","original_filename":"ad7-green~1a56c798fa624622b44a0a2
+45ef8f2ab.jpg","bucket":"csit-media","filesize":"2766","mime_type":"image/webp","width":"720","height":"540"}
+{"id":820,"filename":"94c36024-eac9-4706-8ac4-e53e160cb295.webp","original_filename":"ad7-orange~9483c3d0ecf245e18ea349
+a39fb2aee7.jpg","bucket":"csit-media","filesize":"750","mime_type":"image/webp","width":"700","height":"520"}
+
+MEDIA SIZES COLUMNS
+
+
+MEDIA SIZES
+C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\node_modules\pg\lib\client.js:694
+          Error.captureStackTrace(err)
+                ^
+System.Management.Automation.RemoteException
+error: relation "media_sizes" does not exist
+    at C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\node_modules\pg\lib\client.js:694:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT/tmp-media-rows.mjs:16:15 {
+  length: 110,
+  severity: 'ERROR',
+  code: '42P01',
+  detail: undefined,
+  hint: undefined,
+  position: '15',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '1449',
+  routine: 'parserOpenTable'
+}
+System.Management.Automation.RemoteException
+Node.js v22.23.2
+
+

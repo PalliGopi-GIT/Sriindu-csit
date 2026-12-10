@@ -6,7 +6,7 @@ import { Frame } from '@/components/staff/Frame'
 import { requireSession } from '@/components/staff/session'
 import { displayFilename, formatBytes, formatDate, mediaTypeLabel } from '@/components/staff/media/format'
 import { MediaThumb } from '@/components/staff/media/MediaThumb'
-import { Uploader } from '@/components/staff/media/Uploader'
+import { MediaUploader } from '@/components/staff/media/MediaUploader'
 import { findMediaReferences } from '@/components/staff/media/used-in'
 import { canPublish } from '@/lib/roles'
 
@@ -112,7 +112,7 @@ export default async function MediaLibrary({
         ) : null}
       </div>
 
-      <Uploader />
+      <MediaUploader />
 
       <section className="panel" aria-labelledby="library-heading">
         <div className="panel-head">

@@ -1,0 +1,235 @@
+﻿
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+
+=== ALBUMS ===
+{"id":1,"title":"Synthetic campus album (test data)","slug":"synthetic-campus-album","_status":"published","academic_ye
+ar":"2026-27","category":"technical","created_at":"2026-12-04T19:04:48.735Z"}
+{"id":69,"title":"AD-7 upload flow check","slug":"ad-7-upload-flow-check","_status":"draft","academic_year":"2026-27","
+category":"technical","created_at":"2026-12-10T15:10:44.924Z"}
+{"id":70,"title":"AD-7 distinct upload check","slug":"ad-7-distinct-upload-check","_status":"draft","academic_year":"20
+26-27","category":"technical","created_at":"2026-12-10T15:13:59.124Z"}
+{"id":71,"title":"AD-7 full workflow check","slug":"ad-7-full-workflow-check","_status":"published","academic_year":"20
+26-27","category":"technical","created_at":"2026-12-10T15:16:26.632Z"}
+{"id":72,"title":"AD-7 after-fix album check","slug":"ad-7-after-fix-album-check","_status":"draft","academic_year":"20
+26-27","category":"technical","created_at":"2026-12-10T15:23:54.340Z"}
+
+=== ALBUM ITEMS ===
+{"id":"6b140e9ccd9f2d4b9079b953","_parent_id":1,"_order":1,"image_id":2,"caption":"Synthetic album image one"}
+{"id":"6b140e9ccd9f2d4b9079b954","_parent_id":1,"_order":2,"image_id":3,"caption":"Synthetic album image two"}
+{"id":"6b1ac24f3d38385f747a0056","_parent_id":71,"_order":1,"image_id":814,"caption":null}
+{"id":"6b1ac2503d38385f747a0057","_parent_id":71,"_order":2,"image_id":815,"caption":null}
+
+=== ALBUM VERSION ITEMS ===
+{"id":1,"_parent_id":1,"_order":1,"image_id":2,"caption":"Synthetic album image one"}
+{"id":2,"_parent_id":1,"_order":2,"image_id":3,"caption":"Synthetic album image two"}
+{"id":21,"_parent_id":20,"_order":1,"image_id":2,"caption":"Synthetic album image one"}
+{"id":22,"_parent_id":20,"_order":2,"image_id":3,"caption":"Synthetic album image two"}
+{"id":691,"_parent_id":159,"_order":1,"image_id":809,"caption":null}
+{"id":692,"_parent_id":160,"_order":1,"image_id":809,"caption":null}
+{"id":693,"_parent_id":160,"_order":2,"image_id":808,"caption":null}
+{"id":694,"_parent_id":162,"_order":1,"image_id":810,"caption":null}
+{"id":695,"_parent_id":163,"_order":1,"image_id":810,"caption":null}
+{"id":696,"_parent_id":163,"_order":2,"image_id":811,"caption":null}
+{"id":697,"_parent_id":164,"_order":1,"image_id":810,"caption":null}
+{"id":698,"_parent_id":164,"_order":2,"image_id":811,"caption":null}
+{"id":699,"_parent_id":164,"_order":3,"image_id":813,"caption":null}
+{"id":700,"_parent_id":166,"_order":1,"image_id":814,"caption":null}
+{"id":701,"_parent_id":167,"_order":1,"image_id":814,"caption":null}
+{"id":702,"_parent_id":167,"_order":2,"image_id":815,"caption":null}
+{"id":703,"_parent_id":168,"_order":1,"image_id":814,"caption":null}
+{"id":704,"_parent_id":168,"_order":2,"image_id":815,"caption":null}
+{"id":705,"_parent_id":169,"_order":1,"image_id":814,"caption":null}
+{"id":706,"_parent_id":169,"_order":2,"image_id":815,"caption":null}
+{"id":707,"_parent_id":170,"_order":1,"image_id":814,"caption":null}
+{"id":708,"_parent_id":170,"_order":2,"image_id":815,"caption":null}
+{"id":709,"_parent_id":172,"_order":1,"image_id":817,"caption":null}
+
+=== ANNOUNCEMENTS ===
+{"id":1,"title":"Synthetic published notice (test data)","slug":"synthetic-published-notice","_status":"published","pub
+lished_at":"2026-12-04T13:15:57.480Z","expires_at":null}
+{"id":2,"title":"Synthetic draft notice (must stay 
+private)","slug":"synthetic-draft-notice","_status":"draft","published_at":null,"expires_at":null}
+{"id":3,"title":"Synthetic expired notice (must stay hidden)","slug":"synthetic-expired-notice","_status":"published","
+published_at":"2025-01-10T00:00:00.000Z","expires_at":"2025-02-10T00:00:00.000Z"}
+{"id":8,"title":"Browser approval fixture","slug":"browser-notice-1796408362946","_status":"draft","published_at":"2026
+-12-04T18:19:29.767Z","expires_at":null}
+{"id":17,"title":"Browser approval 
+fixture","slug":"browser-notice-1796412877435","_status":"draft","published_at":null,"expires_at":null}
+{"id":18,"title":"Browser approval fixture","slug":"browser-notice-1796413035665","_status":"draft","published_at":"202
+6-12-04T19:38:05.238Z","expires_at":null}
+{"id":21,"title":"Browser approval fixture","slug":"browser-notice-1796415796489","_status":"draft","published_at":"202
+6-12-04T20:23:45.360Z","expires_at":null}
+{"id":24,"title":"Browser approval fixture","slug":"browser-notice-1796417355328","_status":"draft","published_at":"202
+6-12-04T20:49:52.609Z","expires_at":null}
+{"id":30,"title":"Probe 3 
+published","slug":"probe3-mxaewbb1","_status":"published","published_at":"2026-12-05T12:51:52.222Z","expires_at":null}
+{"id":31,"title":"Probe 3 
+published","slug":"probe3-mxaeww97","_status":"published","published_at":"2026-12-05T12:52:19.462Z","expires_at":null}
+{"id":32,"title":"Probe 3 initial 
+draft","slug":"probe3-mxaexp3h","_status":"published","published_at":"2026-12-05T12:52:59.385Z","expires_at":null}
+{"id":48,"title":"Workflow debug 
+fixture","slug":"workflow-debug-1796477111877","_status":"draft","published_at":null,"expires_at":null}
+{"id":49,"title":"Workflow debug 
+fixture","slug":"workflow-debug-1796477187628","_status":"draft","published_at":null,"expires_at":null}
+{"id":57,"title":"Browser approval fixture","slug":"browser-notice-1796479501603","_status":"draft","published_at":"202
+6-12-05T14:05:31.374Z","expires_at":null}
+{"id":60,"title":"Browser approval fixture","slug":"browser-notice-1796479896204","_status":"draft","published_at":"202
+6-12-05T14:12:06.168Z","expires_at":null}
+{"id":61,"title":"Browser approval fixture","slug":"browser-notice-1796480010614","_status":"draft","published_at":"202
+6-12-05T14:14:00.213Z","expires_at":null}
+{"id":64,"title":"Browser approval fixture","slug":"browser-notice-1796480387967","_status":"draft","published_at":"202
+6-12-05T14:20:24.012Z","expires_at":null}
+{"id":67,"title":"Browser approval fixture","slug":"browser-notice-1796480849654","_status":"draft","published_at":"202
+6-12-05T14:28:07.836Z","expires_at":null}
+{"id":82,"title":"Browser approval fixture","slug":"browser-notice-1796490659419","_status":"draft","published_at":"202
+6-12-05T17:11:09.831Z","expires_at":null}
+{"id":94,"title":"Browser approval fixture","slug":"browser-notice-1796497016093","_status":"draft","published_at":"202
+6-12-05T18:57:43.110Z","expires_at":null}
+{"id":97,"title":"Browser approval fixture","slug":"browser-notice-1796498143737","_status":"draft","published_at":"202
+6-12-05T19:15:57.733Z","expires_at":null}
+{"id":100,"title":"Browser approval fixture","slug":"browser-notice-1796498423909","_status":"draft","published_at":"20
+26-12-05T19:20:39.768Z","expires_at":null}
+{"id":103,"title":"Browser approval fixture","slug":"browser-notice-1796498792407","_status":"draft","published_at":"20
+26-12-05T19:27:10.833Z","expires_at":null}
+{"id":106,"title":"Browser approval fixture","slug":"browser-notice-1796499374864","_status":"draft","published_at":"20
+26-12-05T19:36:37.204Z","expires_at":null}
+{"id":109,"title":"Browser approval fixture","slug":"browser-notice-1796573129227","_status":"draft","published_at":"20
+26-12-06T16:05:46.303Z","expires_at":null}
+{"id":130,"title":"Browser approval fixture","slug":"browser-notice-1796578576863","_status":"draft","published_at":"20
+26-12-06T17:36:23.578Z","expires_at":null}
+{"id":136,"title":"Browser approval fixture","slug":"browser-notice-1796580964230","_status":"draft","published_at":"20
+26-12-06T18:16:11.982Z","expires_at":null}
+{"id":139,"title":"Browser approval fixture","slug":"browser-notice-1796581432653","_status":"draft","published_at":"20
+26-12-06T18:24:08.784Z","expires_at":null}
+{"id":142,"title":"Browser approval fixture","slug":"browser-notice-1796582037472","_status":"draft","published_at":"20
+26-12-06T18:34:12.708Z","expires_at":null}
+{"id":147,"title":"Browser approval fixture","slug":"browser-notice-1796583415415","_status":"draft","published_at":"20
+26-12-06T18:57:15.135Z","expires_at":null}
+{"id":154,"title":"Browser approval fixture","slug":"browser-notice-1796584815681","_status":"draft","published_at":"20
+26-12-06T19:20:28.559Z","expires_at":null}
+{"id":157,"title":"Browser approval fixture","slug":"browser-notice-1796585385121","_status":"draft","published_at":"20
+26-12-06T19:30:02.948Z","expires_at":null}
+
+=== EVENTS ===
+{"id":1,"title":"Synthetic event album (test 
+data)","slug":"synthetic-event-album","_status":"published","start_date":"2026-11-01T00:00:00.000Z"}
+
+=== EVENT GALLERY ===
+{"id":"6b140e93cd9f2d4b9079b951","_parent_id":1,"_order":1,"image_id":2}
+{"id":"6b140e93cd9f2d4b9079b952","_parent_id":1,"_order":2,"image_id":3}
+
+=== FACULTY ===
+{"id":1,"name":"Synthetic Faculty Record A","slug":"synthetic-faculty-a","_status":"published","designation":"Test 
+record ΓÇö not a real appointment"}
+{"id":2,"name":"Synthetic Faculty Record B","slug":"synthetic-faculty-b","_status":"draft","designation":"Test record 
+ΓÇö not a real appointment"}
+
+=== STAFF ===
+{"id":1,"name":"Synthetic Lab Assistant (test 
+data)","slug":"synthetic-lab-assistant","_status":"published","designation":"Synthetic technical staff"}
+
+=== PAGES ===
+{"id":1,"title":"Synthetic about page (test data)","slug":"synthetic-about","_status":"published"}
+
+=== FACILITIES ===
+{"id":1,"name":"Synthetic Computing Lab (test data)","slug":"synthetic-computing-lab","_status":"published"}
+
+=== ACHIEVEMENTS ===
+{"id":1,"title":"Synthetic achievement (test data)","slug":"synthetic-achievement","_status":"published"}
+
+=== COMPANIES ===
+{"id":1,"name":"Synthetic Recruiter (test data)","slug":"synthetic-recruiter"}
+
+=== PLACEMENT REPORTS ===
+{"id":1,"academic_year":"2026-27","_status":"published"}
+
+=== RESOURCES ===
+{"id":1,"title":"Synthetic Data Structures notes (test data)","slug":"synthetic-ds-notes","_status":"published"}
+
+=== ACADEMIC YEARS ===
+{"id":1,"label":"2026-27","is_current":true}
+
+=== PROGRAMS ===
+{"id":1,"name":"Synthetic B.Tech CSIT Programme","code":"SYN-CSIT"}
+
+=== REGULATIONS ===
+{"id":1,"name":"Synthetic regulation 2022","code":"SYN-R22"}
+
+=== SUBJECTS ===
+{"id":1,"name":"Synthetic Data Structures","code":"SYN-DS"}
+
+=== IGRIS USAGE ===
+{"scope":"client_day","key":"f88f65f50950f5eadef2e3299a48ebf1:2026-12-05","count":2,"updated_at":"2026-12-05T17:13:16.5
+12Z"}
+{"scope":"client_minute","key":"test-mxapnenl-atomic","count":9,"updated_at":"2026-12-05T17:52:52.693Z"}
+{"scope":"client_minute","key":"f88f65f50950f5eadef2e3299a48ebf1:2026-12-05T22:43","count":2,"updated_at":"2026-12-05T1
+7:13:16.564Z"}
+{"scope":"global_day","key":"2026-12-05","count":2,"updated_at":"2026-12-05T17:13:16.615Z"}
+{"scope":"global_month","key":"2026-12","count":2,"updated_at":"2026-12-05T17:13:16.667Z"}
+{"scope":"reserved_day","key":"2026-12-05","count":4286,"updated_at":"2026-12-05T17:13:17.082Z"}
+{"scope":"reserved_month","key":"2026-12","count":4286,"updated_at":"2026-12-05T17:13:17.082Z"}
+
+=== UPLOAD LIMITS ===
+{"staff_id":1,"window_start":"2026-12-10T15:27:00.000Z","attempts":1}
+{"staff_id":2,"window_start":"2026-12-08T17:25:00.000Z","attempts":3}
+{"staff_id":3,"window_start":"2026-12-08T17:27:00.000Z","attempts":1}
+
+=== USERS ===
+{"id":1,"email":"wp2.admin@example.test","name":"WP2 Test Admin","role":"admin","status":"active"}
+{"id":2,"email":"wp2.publisher@example.test","name":"WP2 Test Publisher","role":"publisher","status":"active"}
+{"id":3,"email":"wp2.editor@example.test","name":"WP2 Test Editor","role":"editor","status":"active"}
+{"id":4,"email":"wp2.faculty@example.test","name":"WP2 Test Faculty","role":"faculty","status":"active"}
+{"id":23,"email":"wp5.editor2.mxafb0sm@example.test","name":"WP5 Second Editor","role":"editor","status":"active"}
+{"id":39,"email":"wp5.editor2.mxapalte@example.test","name":"WP5 Second Editor","role":"editor","status":"active"}
+{"id":43,"email":"wp5.editor2.mxapso07@example.test","name":"WP5 Second Editor","role":"editor","status":"active"}
+
+=== SESSIONS ===
+{"id":"1bf67021-0a0d-4847-b36e-f2e93cf203d5","_parent_id":2,"created_at":"2026-12-07T14:41:05.974Z","expires_at":"2026-
+12-07T22:41:05.974Z"}
+{"id":"597535b9-6ff7-4473-9a6b-1ec714c62600","_parent_id":4,"created_at":"2026-12-07T14:41:27.373Z","expires_at":"2026-
+12-07T22:41:27.373Z"}
+{"id":"e01e6701-c6ec-4290-be05-7ce35aaf8cd4","_parent_id":2,"created_at":"2026-12-07T14:41:36.990Z","expires_at":"2026-
+12-07T22:41:36.990Z"}
+{"id":"cd241ff6-4184-4196-8745-f5c5d91bd1b7","_parent_id":4,"created_at":"2026-12-07T14:41:38.845Z","expires_at":"2026-
+12-07T22:41:38.845Z"}
+{"id":"72411c48-2e8f-4588-bc19-8f667cf5eb66","_parent_id":4,"created_at":"2026-12-07T14:52:13.088Z","expires_at":"2026-
+12-07T22:52:13.088Z"}
+{"id":"5f243eda-4986-4e77-8fe1-58c8a503944f","_parent_id":2,"created_at":"2026-12-07T14:52:19.106Z","expires_at":"2026-
+12-07T22:52:19.106Z"}
+{"id":"c7b18298-d6d2-44eb-bc69-587aade735fb","_parent_id":4,"created_at":"2026-12-07T15:00:52.811Z","expires_at":"2026-
+12-07T23:00:52.811Z"}
+{"id":"d77ccabe-fba6-4433-ba1f-9c3ddd302b70","_parent_id":3,"created_at":"2026-12-08T16:32:58.943Z","expires_at":"2026-
+12-09T00:32:58.943Z"}
+{"id":"ed86d28f-3537-4047-a337-27e505ee8467","_parent_id":1,"created_at":"2026-12-10T14:09:22.585Z","expires_at":"2026-
+12-10T22:09:22.585Z"}
+{"id":"8511abc5-5335-4a48-a62d-26d517c3ce5a","_parent_id":1,"created_at":"2026-12-10T15:08:41.186Z","expires_at":"2026-
+12-10T23:08:41.186Z"}
+{"id":"bd63dfca-c0e3-4502-9e0e-b7b640102b17","_parent_id":1,"created_at":"2026-12-10T15:09:48.657Z","expires_at":"2026-
+12-10T23:09:48.657Z"}
+{"id":"1d3e41c6-32c2-4c55-a4f2-179dadf49371","_parent_id":1,"created_at":"2026-12-10T15:10:41.532Z","expires_at":"2026-
+12-10T23:10:41.532Z"}
+{"id":"18588645-e0a0-4b75-82d2-357e93183459","_parent_id":1,"created_at":"2026-12-10T15:13:55.373Z","expires_at":"2026-
+12-10T23:13:55.373Z"}
+{"id":"172cf771-2d1a-47a7-a49b-5ca7d4763276","_parent_id":1,"created_at":"2026-12-10T15:15:12.341Z","expires_at":"2026-
+12-10T23:15:12.341Z"}
+{"id":"bda49170-f51b-43e4-91fb-1777d2725157","_parent_id":1,"created_at":"2026-12-10T15:16:23.300Z","expires_at":"2026-
+12-10T23:16:23.300Z"}
+{"id":"77991841-1e9e-4026-a699-03ea17c81720","_parent_id":1,"created_at":"2026-12-10T15:18:25.462Z","expires_at":"2026-
+12-10T23:18:25.462Z"}
+{"id":"e2d6cbc5-cc3f-4307-abf1-467feedcbbd1","_parent_id":1,"created_at":"2026-12-10T15:22:22.262Z","expires_at":"2026-
+12-10T23:22:22.262Z"}
+{"id":"6caca994-bb99-413e-8b6a-d8f2d7684768","_parent_id":1,"created_at":"2026-12-10T15:23:18.189Z","expires_at":"2026-
+12-10T23:23:18.189Z"}
+{"id":"3b04dfa6-49d1-4c29-bb6a-67075f105c10","_parent_id":1,"created_at":"2026-12-10T15:23:40.202Z","expires_at":"2026-
+12-10T23:23:40.202Z"}
+{"id":"1bdf1127-1a13-4df6-a14a-34c759e4c156","_parent_id":1,"created_at":"2026-12-10T15:24:58.133Z","expires_at":"2026-
+12-10T23:24:58.133Z"}
+{"id":"74b28cfe-c061-43ad-8fed-f152b53496b3","_parent_id":1,"created_at":"2026-12-10T15:25:41.188Z","expires_at":"2026-
+12-10T23:25:41.188Z"}
+{"id":"6ee1f4f7-7cf1-4b52-85e1-a0a76943cf18","_parent_id":1,"created_at":"2026-12-10T15:26:23.350Z","expires_at":"2026-
+12-10T23:26:23.350Z"}
+{"id":"c124058e-4cd9-4703-a0ac-6c3e7dd903ea","_parent_id":1,"created_at":"2026-12-10T15:27:08.023Z","expires_at":"2026-
+12-10T23:27:08.023Z"}
+
+

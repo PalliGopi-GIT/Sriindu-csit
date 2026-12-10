@@ -26,13 +26,16 @@ export function AlbumMediaStep({
   const router = useRouter()
   const queue = useRef<number[]>([])
   const running = useRef(false)
-  const [added, setAdded] = useState(0)
+  const [count, setCount] = useState(linkedIds.length)
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
+
+  // A server refresh may arrive with the new count. Show the higher value so a
+  // slow refresh can never make just-uploaded files appear to vanish again.
+  const shownCount = Math.max(count, linkedIds.length)
 
   const drainQueue = useCallback(async () => {
     if (running.current) return
     running.current = true
-    let accepted = 0
     try {
       while (queue.current.length) {
         const batch = queue.current.splice(0, 30)
@@ -41,23 +44,20 @@ export function AlbumMediaStep({
           setMessage({ tone: 'error', text: result.error })
           break
         }
-        accepted += result.added ?? 0
-        setAdded((current) => current + (result.added ?? 0))
-        if (result.added) {
-          setMessage({
-            tone: 'ok',
-            text:
-              result.added +
+        setCount((current) => current + (result.added ?? 0))
+        setMessage({
+          tone: 'ok',
+          text:
+            result.message ??
+            (result.added ?? 0) +
               ' uploaded file' +
-              (result.added === 1 ? '' : 's') +
+              ((result.added ?? 0) === 1 ? '' : 's') +
               ' added to this album.',
-          })
-        }
+        })
         router.refresh()
       }
     } finally {
       running.current = false
-      if (accepted) router.refresh()
     }
   }, [albumId, router])
 
@@ -71,17 +71,21 @@ export function AlbumMediaStep({
 
   return (
     <>
+      <p className="muted">
+        {shownCount} file{shownCount === 1 ? '' : 's'} in this album. New uploads are added
+        automatically. Files stay private and consent-pending until a publisher approves them.
+      </p>
       <Uploader
         onUploaded={(mediaId) => enqueue(mediaId)}
         doneHref={'/staff/albums/' + albumId + '?step=2'}
         doneLabel="Refresh the album"
       />
-      {added || message ? (
+      {message ? (
         <p
-          className={'notice notice-' + (message?.tone ?? 'ok')}
-          role={message?.tone === 'error' ? 'alert' : 'status'}
+          className={'notice notice-' + message.tone}
+          role={message.tone === 'error' ? 'alert' : 'status'}
         >
-          {message?.text ?? added + ' files added to this album.'}
+          {message.text}
         </p>
       ) : null}
       <AlbumPicker albumId={albumId} options={options} linkedIds={linkedIds} />

@@ -133,16 +133,14 @@ export async function prepareUpload(file: File): Promise<PreparedUpload> {
   }
   if (file.type === 'application/pdf' || /\.pdf$/i.test(name)) {
     if (file.size > REQUEST_TARGET) {
-      throw new Error(
-        'PDFs must be 4 MB or smaller through this screen. The server accepts up to 5 MB, but the hosted request limit is 4.5 MB.',
-      )
+      throw new Error('PDFs must be 4 MB or smaller on this screen.')
     }
     return { blob: file, name, size: file.size, type: 'application/pdf' }
   }
   if (file.type === 'video/mp4' || /\.mp4$/i.test(name)) {
     if (file.size > REQUEST_TARGET) {
       throw new Error(
-        'Video must be 4 MB or smaller through this screen. The server accepts up to 25 MB, but the hosted request limit is 4.5 MB; larger video needs the separate direct-to-storage work.',
+        'Videos must be 4 MB or smaller on this screen. Upload larger videos through the native CMS.',
       )
     }
     return { blob: file, name, size: file.size, type: 'video/mp4' }

@@ -1,0 +1,24 @@
+﻿
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+NONEMPTY TABLES
+audit_logs                                   668
+payload_migrations                           10
+site_settings                                1
+upload_limits                                1
+users                                        9
+
+USERS
+{"id":1,"email":"wp2.admin@example.test","role":"admin","status":"disabled"}
+{"id":2,"email":"wp2.publisher@example.test","role":"publisher","status":"disabled"}
+{"id":3,"email":"wp2.editor@example.test","role":"editor","status":"disabled"}
+{"id":4,"email":"wp2.faculty@example.test","role":"faculty","status":"disabled"}
+{"id":23,"email":"wp5.editor2.mxafb0sm@example.test","role":"editor","status":"disabled"}
+{"id":39,"email":"wp5.editor2.mxapalte@example.test","role":"editor","status":"disabled"}
+{"id":43,"email":"wp5.editor2.mxapso07@example.test","role":"editor","status":"disabled"}
+{"id":105,"email":"faculty@csit.web","role":"editor","status":"active"}
+{"id":106,"email":"palligopi1924@gmail.com","role":"admin","status":"active"}
+
+STORAGE OBJECTS 0 BYTES 0
+
+

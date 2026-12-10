@@ -221,11 +221,6 @@ export default async function AlbumWizard({ params, searchParams }: Props) {
 
       {step === 2 ? (
         <>
-          <p className="muted">
-            {linkedIds.length} file{linkedIds.length === 1 ? '' : 's'} in this album. New uploads are
-            added automatically. Files stay private and consent-pending until a publisher approves
-            them.
-          </p>
           <AlbumMediaStep albumId={albumId} options={mediaOptions} linkedIds={linkedIds} />
           <p className="step-next">
             <Link prefetch={false} href={'/staff/albums/' + albumId + '?step=3'}>

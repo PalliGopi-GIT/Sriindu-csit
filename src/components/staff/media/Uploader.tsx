@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { formatBytes, mediaTypeLabel } from './format'
-import { prepareUpload, uploadLimits } from './prepare-image'
+import { prepareUpload } from './prepare-image'
 
 type Status = 'preparing' | 'ready' | 'uploading' | 'done' | 'failed'
 
@@ -35,17 +35,28 @@ type UploadResponse = {
 const CONCURRENCY = 3
 const MAX_FILES = 30
 
+const statusLabels: Record<Status, string> = {
+  preparing: 'Preparing…',
+  ready: 'Ready',
+  uploading: 'Uploading…',
+  done: 'Uploaded',
+  failed: 'Failed',
+}
+
 function newKey(): string {
   return crypto.randomUUID().replaceAll('-', '')
 }
 
 export function Uploader({
   onUploaded,
+  onDone,
   doneHref = '/staff/media',
   doneLabel = 'Open media library',
 }: {
   /** Called once per accepted file, including a reused duplicate. */
   onUploaded?: (mediaId: number, duplicate: boolean) => void
+  /** When provided, the finished-queue action refreshes in place instead of linking away. */
+  onDone?: () => void
   doneHref?: string
   doneLabel?: string
 } = {}) {
@@ -199,6 +210,7 @@ export function Uploader({
       .filter(
         (item) =>
           item.status === 'ready' &&
+          item.selected &&
           item.prepared &&
           item.alt.trim() &&
           !active.current.has(item.key),
@@ -265,9 +277,9 @@ export function Uploader({
   }
 
   function startQueue() {
-    const ready = items.filter((item) => item.status === 'ready')
+    const ready = items.filter((item) => item.status === 'ready' && item.selected)
     if (!ready.length) {
-      setNote({ tone: 'error', text: 'There are no prepared files waiting to upload.' })
+      setNote({ tone: 'error', text: 'Select at least one prepared file to upload.' })
       return
     }
     if (ready.some((item) => !item.alt.trim())) {
@@ -311,9 +323,14 @@ export function Uploader({
     )
   }
 
-  const readyCount = items.filter((item) => item.status === 'ready').length
+  const readyCount = items.filter((item) => item.status === 'ready' && item.selected).length
+  const missingAlt = items.filter(
+    (item) => item.status === 'ready' && item.selected && !item.alt.trim(),
+  ).length
   const failed = items.filter((item) => item.status === 'failed')
   const done = items.filter((item) => item.status === 'done')
+  const pausedSeconds = pausedUntil ? Math.max(0, Math.ceil((pausedUntil - clock) / 1000)) : 0
+  const canStart = readyCount > 0 && missingAlt === 0 && pausedSeconds === 0
   const overall = items.length
     ? Math.round(
         items.reduce(
@@ -323,7 +340,6 @@ export function Uploader({
         ) / items.length,
       )
     : 0
-  const pausedSeconds = pausedUntil ? Math.max(0, Math.ceil((pausedUntil - clock) / 1000)) : 0
 
   return (
     <section className="uploader panel" aria-labelledby="upload-heading">
@@ -357,10 +373,9 @@ export function Uploader({
         />
         <strong>Choose files</strong> or drag them here
         <span>
-          Photos are rotated, resized to {uploadLimits.maxEdge} px and converted in your browser.
-          JPEG, PNG, WebP and AVIF. HEIC must be converted first. PDF and video up to 4 MB through
-          this screen because the hosted request limit is 4.5 MB; the server itself accepts 5 MB
-          for PDFs and 25 MB for video.
+          Photos are rotated, resized and converted in your browser. JPEG, PNG, WebP and AVIF.
+          PDF and video files up to 4 MB on this screen; larger videos need the native CMS. HEIC
+          must be converted first.
         </span>
       </label>
 
@@ -434,6 +449,9 @@ export function Uploader({
                 <div className="queue-main">
                   <div className="queue-title">
                     <strong>{item.name}</strong>
+                    <span className={'queue-status queue-status-' + item.status}>
+                      {statusLabels[item.status]}
+                    </span>
                     <span className="muted">
                       {formatBytes(item.prepared?.blob.size ?? item.sourceSize)}
                       {item.prepared?.width && item.prepared.height
@@ -442,12 +460,17 @@ export function Uploader({
                     </span>
                   </div>
                   <label className="queue-alt">
-                    <span>Alt text for {item.name}</span>
+                    <span>
+                      {item.prepared?.type.startsWith('image/') ? 'Alt text' : 'Description'} for{' '}
+                      {item.name}
+                    </span>
                     <input
                       value={item.alt}
                       onChange={(event) => patch(item.key, { alt: event.target.value })}
                       maxLength={300}
                       disabled={item.status === 'uploading' || item.status === 'done'}
+                      required
+                      aria-required="true"
                       placeholder="What is visible in this file?"
                     />
                   </label>
@@ -479,6 +502,7 @@ export function Uploader({
                     <input
                       type="checkbox"
                       checked={item.selected}
+                      disabled={item.status === 'uploading' || item.status === 'done'}
                       onChange={(event) => patch(item.key, { selected: event.target.checked })}
                     />{' '}
                     Include
@@ -506,7 +530,7 @@ export function Uploader({
               type="button"
               className="primary"
               onClick={startQueue}
-              disabled={!readyCount || pausedSeconds > 0}
+              disabled={!canStart}
             >
               Upload {readyCount || 0} file{readyCount === 1 ? '' : 's'}
             </button>
@@ -516,11 +540,25 @@ export function Uploader({
               </button>
             ) : null}
             {done.length ? (
-              <Link prefetch={false} className="button-link" href={doneHref}>
-                {doneLabel}
-              </Link>
+              onDone ? (
+                <button type="button" className="secondary" onClick={onDone}>
+                  {doneLabel}
+                </button>
+              ) : (
+                <Link prefetch={false} className="button-link" href={doneHref}>
+                  {doneLabel}
+                </Link>
+              )
             ) : null}
           </div>
+          {missingAlt ? (
+            <p className="muted upload-hint" role="status">
+              {missingAlt === 1
+                ? 'Add alt text to the selected file before uploading.'
+                : 'Add alt text to ' + missingAlt + ' selected files before uploading.'}{' '}
+              Describe what is visible, not the filename.
+            </p>
+          ) : null}
         </>
       ) : null}
     </section>

@@ -1,0 +1,156 @@
+﻿
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+TABLES 51
+_achievements_v                              2
+_announcements_v                             87
+_events_v                                    3
+_events_v_version_gallery                    6
+_facilities_v                                2
+_facilities_v_version_features               4
+_facilities_v_version_photos                 2
+_faculty_v                                   6
+_gallery_albums_v                            17
+_gallery_albums_v_version_items              23
+_pages_v                                     2
+_placement_reports_v                         2
+_resources_v                                 2
+_staff_v                                     2
+academic_years                               1
+achievements                                 1
+announcements                                32
+audit_logs                                   666
+companies                                    1
+events                                       1
+events_gallery                               2
+facilities                                   1
+facilities_features                          2
+facilities_photos                            1
+faculty                                      2
+gallery_albums                               5
+gallery_albums_items                         4
+igris_usage                                  7
+media                                        22
+pages                                        1
+payload_locked_documents                     1
+payload_locked_documents_rels                2
+payload_migrations                           10
+payload_preferences                          14
+payload_preferences_rels                     14
+placement_reports                            1
+programs                                     1
+regulations                                  1
+resources                                    1
+site_settings                                1
+staff                                        1
+subjects                                     1
+upload_limits                                3
+users                                        7
+users_sessions                               23
+
+USERS_SESSIONS COLUMNS
+_order integer
+_parent_id integer
+id character varying
+created_at timestamp with time zone
+expires_at timestamp with time zone
+
+AUDIT_LOG COLUMNS
+id integer
+action USER-DEFINED
+collection_slug character varying
+document_id character varying
+actor_id integer
+from_status character varying
+to_status character varying
+summary character varying
+metadata jsonb
+updated_at timestamp with time zone
+created_at timestamp with time zone
+
+AUDIT ACTIONS
+published 404
+workflow_changed 160
+archived 102
+
+SITE_SETTINGS
+{"id":1,"department_name":"Department of Computer Science & Information Technology","college_name":"Sri Indu College 
+of Engineering & Technology","canonical_base_url":"http://localhost:3000","contact_email":null,"contact_phone":null,"ad
+dress":null,"updated_at":"2026-12-05T13:15:54.102Z","created_at":"2026-12-03T16:40:49.975Z","use_published_news":false,
+"use_published_faculty":false,"use_published_staff":false,"use_published_resources":false}
+
+MEDIA 20 NEWEST
+{"id":820,"original_filename":"ad7-orange~9483c3d0ecf245e18ea349a39fb2aee7.jpg","alt":"Orange AD-7 refresh wait 
+check","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:27:20.300Z"}
+{"id":819,"original_filename":"ad7-green~1a56c798fa624622b44a0a245ef8f2ab.jpg","alt":"Green AD-7 refresh transition 
+check","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:25:50.814Z"}
+{"id":818,"original_filename":"ad7-blue~b91b15e845c447788fccfddf6db289c4.jpg","alt":"Blue AD-7 refresh timing 
+check","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:25:07.398Z"}
+{"id":817,"original_filename":"ad7-red~b70f809b629840ffaa8114a27c7f36b4.jpg","alt":"Red AD-7 retry photo in the 
+album","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:23:57.416Z"}
+{"id":816,"original_filename":"ad7-red~0e157b8ecc9144dd9f437d214ffe83a5.jpg","alt":"Red AD-7 after-fix 
+upload","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:23:48.733Z"}
+{"id":815,"original_filename":"ad7-blue~9f33f5e970764fdfabbd16066d3eb6c0.jpg","alt":"Projector showing the AD-7 
+workflow slide","visibility":"public","consent_status":"approved","created_at":"2026-12-10T15:16:29.775Z"}
+{"id":814,"original_filename":"ad7-red~a12cfcd36bd54b9783e7829db8f6a373.jpg","alt":"Students at the AD-7 full workflow 
+seminar","visibility":"public","consent_status":"approved","created_at":"2026-12-10T15:16:29.710Z"}
+{"id":813,"original_filename":"ad7-red~15e91c232d95475f9cae9327b93c7229.jpg","alt":"Red AD-7 diagnostic 
+photo","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:15:20.398Z"}
+{"id":812,"original_filename":"ad7-red~efd0085af31b4cc0b60ee6a31b9fdfac.jpg","alt":"Red AD-7 test photo uploaded from 
+the library","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:14:19.768Z"}
+{"id":811,"original_filename":"ad7-blue~7a43075f58be497ba5e1a3679db867af.jpg","alt":"Blue AD-7 test photo of a 
+projector screen","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:14:03.798Z"}
+{"id":810,"original_filename":"ad7-red~98d3136e8c9446e4bbabcddd436f99bd.jpg","alt":"Red AD-7 test photo of a seminar 
+hall","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:14:03.745Z"}
+{"id":809,"original_filename":"integration-media-mx7s44wd~f669612b702842dd9407233024394863.png","alt":"Projector 
+screen showing the AD-7 check 
+slide","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:11:02.481Z"}
+{"id":808,"original_filename":"integration-media-mx7s3cs1~1da6d01adecc4035b35db71f0e3ebd62.png","alt":"Students seated 
+in the seminar hall during the AD-7 
+check","visibility":"private","consent_status":"pending","created_at":"2026-12-10T15:11:02.311Z"}
+{"id":691,"original_filename":"wp5-event-mxenxyg2-3.png","alt":"wp5-event-mxenxyg2-3","visibility":"public","consent_st
+atus":"approved","created_at":"2026-12-08T12:16:44.502Z"}
+{"id":515,"original_filename":"wp7-9645777d-f811-46e2-ac0e-4c8e12270619.mp4","alt":"Synthetic video 
+fixture","visibility":"public","consent_status":"approved","created_at":"2026-12-06T18:14:44.656Z"}
+{"id":514,"original_filename":"wp2-49ea1b5c-23a9-4b2e-955c-8bcb3b0afa38.png","alt":"Synthetic WP2 storage 
+fixture","visibility":"public","consent_status":"approved","created_at":"2026-12-06T18:14:38.243Z"}
+{"id":68,"original_filename":"422268de-26a5-4e2a-9206-ddf754916841.pdf","alt":"WP5 timetable 
+PDF","visibility":"public","consent_status":"approved","created_at":"2026-12-05T13:03:45.850Z"}
+{"id":67,"original_filename":"2add031a-1869-4d92-ad4a-58cdd346a73c.png","alt":"wp5-event-mxafb0sm-9","visibility":"publ
+ic","consent_status":"approved","created_at":"2026-12-05T13:03:41.833Z"}
+{"id":66,"original_filename":"6c3e11b3-ed7d-42a5-9e0c-47f9f196e315.png","alt":"wp5-event-mxafb0sm-6","visibility":"publ
+ic","consent_status":"approved","created_at":"2026-12-05T13:03:41.770Z"}
+{"id":3,"original_filename":"54f7d424-b86f-4d25-86c2-2ee2ffd15fc1.png","alt":"Solid amber placeholder used for the 
+synthetic event album.","visibility":"public","consent_status":"approved","created_at":"2026-12-03T16:40:49.509Z"}
+
+ALBUMS
+C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\node_modules\pg\lib\client.js:694
+          Error.captureStackTrace(err)
+                ^
+System.Management.Automation.RemoteException
+error: column "status" does not exist
+    at C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\node_modules\pg\lib\client.js:694:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT/tmp-db-counts.mjs:41:16 {
+  length: 175,
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: 'Perhaps you meant to reference the column "gallery_albums._status".',
+  position: '25',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3723',
+  routine: 'errorMissingColumn'
+}
+System.Management.Automation.RemoteException
+Node.js v22.23.2
+
+

@@ -1,6 +1,6 @@
 # PROJECT STATUS — SRINDU-CSIT
 
-**Last updated:** 10 December 2026 (staff portal AD-6 verified; production **NO-GO**)
+**Last updated:** 10 December 2026 (AD-7 cleanup and upload usability verified; production **NO-GO**)
 **Document role:** living implementation/handover record. The master instruction document remains authoritative; this file records what has actually been done and verified.
 
 > The owner confirmed WP0 through WP5 complete. The latest WP7 checkpoint and remaining owner gates are at the end of this file. Earlier gate reports are historical.
@@ -1615,3 +1615,49 @@ users API.
 **Next:** owner acceptance of AD-6. Production cutover, deployment, domain, billing and real
 content migration remain separate owner decisions.
 
+
+## 10 December - AD-7 synthetic-data cleanup, accounts and upload usability
+
+**Status: PASSED locally — ready for owner acceptance.** Work is on `staff/portal-redesign`;
+the AD-6 parent is `bb75027`. Nothing was pushed, merged, deployed or billed. The public design,
+collections, access rules, hooks, migrations, Payload config and dependencies were not changed.
+
+**What changed**
+
+- Deleted 73 positively identified synthetic/test content rows through the Payload Local API in
+  dependency order; deleted the remaining 13 inspected test-only bucket objects. Storage is now
+  empty: 0 objects / 0 bytes.
+- Cleared test sessions, upload limits, IGRIS counters, preferences and stale locks. Preserved
+  668 audit rows, 10 migrations, site settings and all 9 user rows.
+- Reduced to exactly two active accounts: `palligopi1924@gmail.com` (admin) and
+  `faculty@csit.web` (editor). The seven `@example.test` accounts are disabled, not deleted.
+- Fixed the confirmed upload defects: media-library auto-refresh, working Include checkbox,
+  alt-text gate with inline guidance, per-file status labels, simplified copy, retry, album
+  count that updates immediately, and the public Staff Login link now opens `/staff/login`.
+- Disclosed the uploader's actual editor permissions: create/edit draft albums, announcements
+  and events; upload and edit own private media; submit for review; cannot publish, approve,
+  delete, manage users or change settings.
+
+**Checks**
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck` | **PASSED**, exit 0 |
+| `npm run lint` | **PASSED**, exit 0 |
+| Production build | **PASSED** |
+| Vitest unit | **PASSED**, 96/96 |
+| Vitest integration on restored scratch DB | **PASSED**, 42/42 |
+| Full upload → review → publish workflow | **PASSED**; public page 200 with 4 images |
+| Faculty publish/consent API attempts | **PASSED** denials, 403 |
+| Final focused upload check | **PASSED**, count and status correct, no console errors |
+| Clean-database public routes | **PASSED**, all key routes 200 without errors |
+| Final DB/storage | Only audit/migrations/settings/users; storage 0 objects |
+
+**Evidence:** `docs/audit/staff-ad7/AD7-REPORT.md`, `tests/docs/audit/ad7-*` (inventories,
+outputs and screenshots). Backups remain at `%TEMP%\csit-ad7-backup` and
+`%TEMP%\csit-ad7-backup-current`; both dumps were restore-verified.
+
+**Known limits:** the operational database is intentionally empty and needs owner-approved real
+content; the uploader uses the editor role and can also draft announcements/events; per-file
+media approval remains; no MFA, email recovery or session revocation; AD-7 passwords entered in
+the session transcript must be rotated before production.
