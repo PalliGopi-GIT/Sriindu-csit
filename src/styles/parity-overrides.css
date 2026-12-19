@@ -13,8 +13,20 @@ main {
   width: 100%;
 }
 
-main:focus {
+/* AD-14: `<picture>` is only a format-selection wrapper around the existing
+   `<img>`. `display: contents` removes its box so every legacy selector and
+   layout geometry keeps treating the image exactly as it did before. */
+picture {
+  display: contents;
+}
+
+main:focus:not(:focus-visible) {
   outline: none;
+}
+
+main:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -3px;
 }
 
 .skip-link {
@@ -65,6 +77,18 @@ html:not(.js) .scroll-top {
 .igris-message-content a {
   color: var(--primary);
   text-decoration: underline;
+}
+
+/* The brand line is a paragraph, not the page heading (each page owns its one
+   H1). These declarations are copied from `.nav-brand-text h1` so the header
+   renders identically to the legacy markup. */
+.nav-brand-text .nav-brand-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 /* --------------------------------------------------------------------------
@@ -324,6 +348,20 @@ html:not(.js) .scroll-top {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .page-view,
   .reveal-on-scroll,
   .hero-slide,

@@ -66,9 +66,9 @@ test('editor drafts a notice, a publisher publishes it, and the public page show
   const form = page.locator('form').first()
   await form.getByLabel('Title').fill(marker)
   await form.getByLabel('Short summary').fill('Synthetic notice created by the AD-4 browser test.')
-  await form.getByLabel('Full text').fill(
-    'First paragraph of the synthetic notice.\n\nSecond paragraph with more detail.',
-  )
+  await form
+    .getByLabel('Full text')
+    .fill('First paragraph of the synthetic notice.\n\nSecond paragraph with more detail.')
   await form.getByRole('button', { name: 'Create draft' }).click()
   await expect(page).toHaveURL(/\/staff\/announcements\/\d+$/, { timeout: 30000 })
   const noticeId = Number((await page.url()).match(/announcements\/(\d+)/)![1])
@@ -129,10 +129,15 @@ test('editor drafts a notice, a publisher publishes it, and the public page show
   expect(html).toContain(marker)
   expect(html).toContain('First paragraph of the synthetic notice.')
   expect(html).toContain('Second paragraph with more detail.')
-  findings.push('Notice create, submit, publish and public rich text verified (id ' + noticeId + ').')
+  findings.push(
+    'Notice create, submit, publish and public rich text verified (id ' + noticeId + ').',
+  )
 })
 
-test('a notice edit on a published notice stays private until approved', async ({ page, browser }) => {
+test('a notice edit on a published notice stays private until approved', async ({
+  page,
+  browser,
+}) => {
   test.setTimeout(300_000)
   const marker = 'AD-4 revision ' + randomUUID().slice(0, 6)
 
@@ -284,9 +289,12 @@ test('faculty edits and submits their own profile, and a publisher publishes the
       async () =>
         (
           await (
-            await page.request.get('/api/faculty?where[slug][equals]=test-faculty-profile&draft=true', {
-              headers: { Origin: origin },
-            })
+            await page.request.get(
+              '/api/faculty?where[slug][equals]=test-faculty-profile&draft=true',
+              {
+                headers: { Origin: origin },
+              },
+            )
           ).json()
         )?.docs?.[0]?.designation,
       { timeout: 60000 },
@@ -305,9 +313,12 @@ test('faculty edits and submits their own profile, and a publisher publishes the
       async () =>
         (
           await (
-            await page.request.get('/api/faculty?where[slug][equals]=test-faculty-profile&draft=true', {
-              headers: { Origin: origin },
-            })
+            await page.request.get(
+              '/api/faculty?where[slug][equals]=test-faculty-profile&draft=true',
+              {
+                headers: { Origin: origin },
+              },
+            )
           ).json()
         )?.docs?.[0]?.workflowStatus,
       { timeout: 60000 },
@@ -346,10 +357,10 @@ test('faculty cannot publish a profile or reach the review queue', async ({ page
 
   await page.goto('/staff/profile')
   await expect(page.getByRole('button', { name: 'Approve and publish' })).toHaveCount(0)
-  const bulk = await page.request.patch(
-    '/api/faculty?where[slug][equals]=test-faculty-profile',
-    { headers: { Origin: origin }, data: { workflowStatus: 'published' } },
-  )
+  const bulk = await page.request.patch('/api/faculty?where[slug][equals]=test-faculty-profile', {
+    headers: { Origin: origin },
+    data: { workflowStatus: 'published' },
+  })
   // A faculty update never publishes: the guard converts it to a draft
   // revision. Assert the live record is unchanged rather than asserting a
   // status code the backend does not use for bulk writes.

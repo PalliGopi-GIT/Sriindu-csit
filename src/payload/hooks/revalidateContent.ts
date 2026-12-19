@@ -5,18 +5,25 @@ import type {
   GlobalAfterChangeHook,
 } from 'payload'
 
-import { ALL_PUBLIC_PATHS, pathsForCollection } from '@/lib/revalidate-paths'
+import { ALL_DYNAMIC_PATHS, ALL_PUBLIC_PATHS, pathsForCollection } from '@/lib/revalidate-paths'
 
 /**
- * Targeted revalidation after a content change. Public routes are currently
- * dynamic, so this is cheap and mainly keeps the sitemap and any future ISR or
- * full-route cache honest. Failures outside a Next request (seed scripts, Local
- * API tests) are ignored rather than breaking the write.
+ * Targeted revalidation after a content change. Public routes are cached (ISR),
+ * so this hook is load-bearing: without it a publish only appears after the
+ * route's own `revalidate` window expires.
+ *
+ * Failures outside a Next request (seed scripts, CLI, Local API tests) are
+ * ignored rather than breaking the write.
  */
 function revalidate(paths: string[]) {
   for (const path of new Set(paths)) {
     try {
-      revalidatePath(path)
+      // A dynamic segment only matches with an explicit `type`; Next requires it.
+      if (path.includes('[')) {
+        revalidatePath(path, 'page')
+      } else {
+        revalidatePath(path)
+      }
     } catch {
       // Outside a Next request (seed, CLI or integration test); nothing to do.
     }
@@ -44,6 +51,8 @@ export const revalidateDeletedMedia: CollectionAfterDeleteHook = ({ doc }) => {
 }
 
 export const revalidateSiteSettings: GlobalAfterChangeHook = ({ doc }) => {
-  revalidate(ALL_PUBLIC_PATHS)
+  // A settings change can swap which view each public route renders, and the
+  // dynamic detail routes read the settings too.
+  revalidate([...ALL_PUBLIC_PATHS, ...ALL_DYNAMIC_PATHS, '/sitemap.xml'])
   return doc
 }

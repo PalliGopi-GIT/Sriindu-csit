@@ -129,8 +129,8 @@ export default async function ReviewItem({ params }: Props) {
           <h1>{titleOf(collection, doc)}</h1>
           <p className="muted">
             {REVIEW_COLLECTION_LABELS[collection]} ·{' '}
-            <span className={'badge status-' + status}>{workflowLabels[status]}</span>{' '}
-            · Updated {formatDate(String(doc.updatedAt ?? ''))}
+            <span className={'badge status-' + status}>{workflowLabels[status]}</span> · Updated{' '}
+            {formatDate(String(doc.updatedAt ?? ''))}
           </p>
         </div>
         <Link prefetch={false} href="/staff/review">
@@ -235,13 +235,21 @@ export default async function ReviewItem({ params }: Props) {
                 <li key={photo.mediaId}>
                   {photo.thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={photo.thumb} alt={photo.alt} loading="lazy" width={180} height={135} />
+                    <img
+                      src={photo.thumb}
+                      alt={photo.alt}
+                      loading="lazy"
+                      width={180}
+                      height={135}
+                    />
                   ) : (
                     <span aria-hidden="true">Photo {index + 1}</span>
                   )}
                   <p>{photo.caption || photo.alt || 'Photo ' + (index + 1)}</p>
                   <span className={'badge badge-' + photo.consentStatus}>
-                    {photo.consentStatus === 'approved' ? 'Consent approved' : 'Consent ' + photo.consentStatus}
+                    {photo.consentStatus === 'approved'
+                      ? 'Consent approved'
+                      : 'Consent ' + photo.consentStatus}
                   </span>
                 </li>
               ))}
@@ -261,7 +269,9 @@ export default async function ReviewItem({ params }: Props) {
                   )}
                   <p>{video.title || video.caption || 'Video'}</p>
                   <span className={'badge badge-' + video.consentStatus}>
-                    {video.consentStatus === 'approved' ? 'Consent approved' : 'Consent ' + video.consentStatus}
+                    {video.consentStatus === 'approved'
+                      ? 'Consent approved'
+                      : 'Consent ' + video.consentStatus}
                   </span>
                   {!video.posterApproved ? (
                     <span className="badge badge-pending">Poster needs approval</span>

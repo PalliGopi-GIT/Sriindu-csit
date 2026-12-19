@@ -5,41 +5,31 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Payload } from 'payload'
 import sharp from 'sharp'
 
+import { createTestUser, deleteTestUsers } from './test-users'
+
 const hasDatabase = Boolean(process.env.DATABASE_URL)
 const suffix = Date.now().toString(36)
 
 describe.skipIf(!hasDatabase)('WP2 acceptance workflows (Neon)', () => {
   let payload: Payload
-  let admin: Awaited<ReturnType<typeof findUser>>
-  let publisher: Awaited<ReturnType<typeof findUser>>
-  let editor: Awaited<ReturnType<typeof findUser>>
-  let facultyUser: Awaited<ReturnType<typeof findUser>>
+  let admin: Awaited<ReturnType<typeof createTestUser>>
+  let publisher: Awaited<ReturnType<typeof createTestUser>>
+  let editor: Awaited<ReturnType<typeof createTestUser>>
+  let facultyUser: Awaited<ReturnType<typeof createTestUser>>
 
   const createdAnnouncements: Array<number | string> = []
   const createdFaculty: Array<number | string> = []
   const createdMedia: Array<number | string> = []
-
-  async function findUser(email: string) {
-    const result = await payload.find({
-      collection: 'users',
-      where: { email: { equals: email } },
-      limit: 1,
-      overrideAccess: true,
-    })
-    const doc = result.docs[0]
-    if (!doc) throw new Error(`Seed user missing: ${email}. Run npm run seed first.`)
-    return doc
-  }
 
   beforeAll(async () => {
     const { default: config } = await import('../../src/payload.config')
     const { getPayload } = await import('payload')
     payload = await getPayload({ config })
 
-    admin = await findUser('wp2.admin@example.test')
-    publisher = await findUser('wp2.publisher@example.test')
-    editor = await findUser('wp2.editor@example.test')
-    facultyUser = await findUser('wp2.faculty@example.test')
+    admin = await createTestUser(payload, 'admin', suffix)
+    publisher = await createTestUser(payload, 'publisher', suffix)
+    editor = await createTestUser(payload, 'editor', suffix)
+    facultyUser = await createTestUser(payload, 'faculty', suffix)
   })
 
   afterAll(async () => {
@@ -56,6 +46,7 @@ describe.skipIf(!hasDatabase)('WP2 acceptance workflows (Neon)', () => {
     for (const id of createdMedia) {
       await payload.delete({ collection: 'media', id, overrideAccess: true }).catch(() => undefined)
     }
+    await deleteTestUsers(payload, [admin, publisher, editor, facultyUser])
   })
 
   it('lets an editor create a draft that anonymous visitors cannot read', async () => {

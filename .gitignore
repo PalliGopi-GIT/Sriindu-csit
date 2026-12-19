@@ -22,6 +22,8 @@ tests/fixtures/generated/
 
 # Generated legacy media copy for parity (the source stays in legacy/Assets)
 public/Assets/
+# Derived responsive image variants, rebuilt from legacy/Assets on every build
+public/media-optimized/
 
 # Regenerable parity screenshots and contact sheets
 docs/audit/parity/
@@ -52,3 +54,12 @@ Thumbs.db
 docs/audit/evidence/lighthouse-wp2/
 docs/audit/evidence/lighthouse-wp4-cold/
 docs/audit/evidence/lighthouse-wp4-warm/
+docs/audit/evidence/lighthouse-ad8-desktop/
+docs/audit/evidence/lighthouse-ad8-mobile/
+docs/audit/evidence/lighthouse-ad13-desktop/
+docs/audit/evidence/lighthouse-ad13-mobile/
+docs/audit/parity-ad8/
+
+# Local agent configuration and operational artifacts — never commit
+.commandcode/
+docs/audit/AD-9-ACCOUNT-CLEANUP.sql

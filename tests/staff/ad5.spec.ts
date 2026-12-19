@@ -59,10 +59,9 @@ async function createDoc(
 }
 
 async function draftDoc(page: Page, collection: string, id: number) {
-  const response = await page.request.get(
-    '/api/' + collection + '/' + id + '?draft=true&depth=0',
-    { headers },
-  )
+  const response = await page.request.get('/api/' + collection + '/' + id + '?draft=true&depth=0', {
+    headers,
+  })
   expect(response.status(), await response.text()).toBe(200)
   return (await response.json()) as Record<string, unknown>
 }
@@ -247,7 +246,9 @@ test('role matrix: menus and direct URLs expose only permitted management screen
   await facultyContext.close()
   await editorContext.close()
   await publisherContext.close()
-  findings.push('Direct-API role matrix rejected editor company writes, account creation, faculty profile updates and publisher account access.')
+  findings.push(
+    'Direct-API role matrix rejected editor company writes, account creation, faculty profile updates and publisher account access.',
+  )
 })
 
 test('editor creates a faculty profile, submits it and a publisher publishes it', async ({
@@ -282,7 +283,9 @@ test('editor creates a faculty profile, submits it and a publisher publishes it'
   await page.getByLabel('Designation').fill('Assistant Professor')
   await page.getByLabel('Qualifications').fill('M.Tech (synthetic AD-5 fixture)')
   await page.getByLabel('Specialization').fill('Portal verification')
-  await page.getByLabel('Bio').fill('Synthetic faculty profile created through the release 2 directory.')
+  await page
+    .getByLabel('Bio')
+    .fill('Synthetic faculty profile created through the release 2 directory.')
   await page.screenshot({ path: dir + '/faculty-form-desktop.png', fullPage: true })
   await accessibility(page)
   await page.getByRole('button', { name: 'Create record' }).click()
@@ -333,7 +336,11 @@ test('editor creates a faculty profile, submits it and a publisher publishes it'
   const html = await publicProfile.text()
   expect(html).toContain(marker)
   expect(html).toContain(revised)
-  findings.push('Faculty create, edit, submit, publisher approval and public profile verified (id ' + facultyId + ').')
+  findings.push(
+    'Faculty create, edit, submit, publisher approval and public profile verified (id ' +
+      facultyId +
+      ').',
+  )
 })
 
 test('technical staff management is publisher-only, and relationship pickers honour media access', async ({
@@ -365,7 +372,9 @@ test('technical staff management is publisher-only, and relationship pickers hon
   await editor.setViewportSize({ width: 1440, height: 1000 })
   await editor.screenshot({ path: dir + '/relationship-picker-editor.png', fullPage: true })
   await editorContext.close()
-  findings.push('Editor relationship picker saw own pending media and not another account\'s private media.')
+  findings.push(
+    "Editor relationship picker saw own pending media and not another account's private media.",
+  )
 
   const publisherContext = await browser.newContext()
   const page = await publisherContext.newPage()
@@ -375,9 +384,12 @@ test('technical staff management is publisher-only, and relationship pickers hon
   const publisherFirstOption = publisherMedia.locator('option').first()
   await expect(publisherFirstOption).toHaveText('Choose a record')
   await page.getByLabel('Find media').fill('Library reading room')
-  await expect(publisherMedia.locator('option', { hasText: 'Library reading room' })).toHaveCount(1, {
-    timeout: 15000,
-  })
+  await expect(publisherMedia.locator('option', { hasText: 'Library reading room' })).toHaveCount(
+    1,
+    {
+      timeout: 15000,
+    },
+  )
 
   await page.goto('/staff/manage/staff')
   await expect(page.getByRole('heading', { name: 'Technical staff', exact: true })).toBeVisible()
@@ -419,20 +431,30 @@ test('technical staff management is publisher-only, and relationship pickers hon
   const settings = await admin.request.get('/api/globals/site-settings?depth=0', { headers })
   const before = (await settings.json()) as Record<string, unknown>
   expect(before.usePublishedStaff).toBe(false)
-  expect((await admin.request.post('/api/globals/site-settings', {
-    headers,
-    data: { usePublishedStaff: true },
-  })).status()).toBe(200)
+  expect(
+    (
+      await admin.request.post('/api/globals/site-settings', {
+        headers,
+        data: { usePublishedStaff: true },
+      })
+    ).status(),
+  ).toBe(200)
   const publicStaff = await admin.request.get('/faculty/technical-staff')
   expect(publicStaff.status()).toBe(200)
   expect(await publicStaff.text()).toContain(marker)
-  expect((await admin.request.post('/api/globals/site-settings', {
-    headers,
-    data: { usePublishedStaff: false },
-  })).status()).toBe(200)
+  expect(
+    (
+      await admin.request.post('/api/globals/site-settings', {
+        headers,
+        data: { usePublishedStaff: false },
+      })
+    ).status(),
+  ).toBe(200)
   await adminContext.close()
   await publisherContext.close()
-  findings.push('Technical staff create, submit, publish and public switch verified (id ' + staffId + ').')
+  findings.push(
+    'Technical staff create, submit, publish and public switch verified (id ' + staffId + ').',
+  )
 })
 
 test('administrator creates a least-privilege account and deletion is reference-checked', async ({
@@ -479,9 +501,13 @@ test('administrator creates a least-privilege account and deletion is reference-
   await expect(newAccount.locator('.identity')).toContainText(accountName)
   await expect(newAccount.locator('.identity')).toContainText('Faculty')
   await newAccount.goto('/staff/manage/users')
-  await expect(newAccount.getByRole('heading', { name: 'Access denied', exact: true })).toBeVisible()
+  await expect(
+    newAccount.getByRole('heading', { name: 'Access denied', exact: true }),
+  ).toBeVisible()
   await newContext.close()
-  findings.push('Least-privilege account creation and faculty sign-in verified (id ' + accountId + ').')
+  findings.push(
+    'Least-privilege account creation and faculty sign-in verified (id ' + accountId + ').',
+  )
 
   // A referenced program cannot be deleted; remove the reference and retry.
   await page.goto('/staff/manage/programs/new')
@@ -505,7 +531,9 @@ test('administrator creates a least-privilege account and deletion is reference-
   await expect(page.getByRole('button', { name: 'Permanently delete' })).toBeVisible()
   page.once('dialog', (dialog) => dialog.accept())
   await page.getByRole('button', { name: 'Permanently delete' }).click()
-  await expect(page.getByRole('alert').filter({ hasText: /still refers to this item/ })).toBeVisible({
+  await expect(
+    page.getByRole('alert').filter({ hasText: /still refers to this item/ }),
+  ).toBeVisible({
     timeout: 30000,
   })
   expect((await page.request.get('/api/programs/' + programId, { headers })).status()).toBe(200)
@@ -521,7 +549,9 @@ test('administrator creates a least-privilege account and deletion is reference-
   await expect(page).toHaveURL(/\/staff\/manage\/programs$/, { timeout: 30000 })
   expect((await page.request.get('/api/programs/' + programId, { headers })).status()).toBe(404)
   await adminContext.close()
-  findings.push('Reference-checked permanent deletion blocked, then succeeded after the regulation was removed.')
+  findings.push(
+    'Reference-checked permanent deletion blocked, then succeeded after the regulation was removed.',
+  )
 })
 
 test('collection filters, sorting and empty states work, and audit entries show details and scope', async ({
@@ -574,7 +604,9 @@ test('collection filters, sorting and empty states work, and audit entries show 
   await page.screenshot({ path: dir + '/achievements-empty-mobile.png', fullPage: true })
   await noOverflow(page, 390)
   await publisherContext.close()
-  findings.push('Achievement search, title sorting, category/status filters and empty state verified.')
+  findings.push(
+    'Achievement search, title sorting, category/status filters and empty state verified.',
+  )
 })
 
 test('audit entries show details, action/collection/actor/date filters and role scope', async ({
@@ -625,18 +657,22 @@ test('audit entries show details, action/collection/actor/date filters and role 
   await entries.first().getByRole('link').click()
   await expect(page.getByRole('heading', { name: 'Audit entry', exact: true })).toBeVisible()
   await expect(
-    page.getByRole('heading', { name: new RegExp('achievements ' + doc.id + ': in_review -> archived') }),
+    page.getByRole('heading', {
+      name: new RegExp('achievements ' + doc.id + ': in_review -> archived'),
+    }),
   ).toBeVisible()
   await expect(page.locator('dd').filter({ hasText: 'Test publisher' })).toHaveCount(1)
-  await expect(
-    page.locator('dd a[href="/staff/manage/achievements/' + doc.id + '"]'),
-  ).toHaveCount(1)
+  await expect(page.locator('dd a[href="/staff/manage/achievements/' + doc.id + '"]')).toHaveCount(
+    1,
+  )
   await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: dir + '/audit-detail-mobile.png', fullPage: true })
   await noOverflow(page, 390)
   await page.setViewportSize({ width: 1440, height: 1000 })
 
-  await page.goto('/staff/manage/audit-logs?from=' + yesterdayInIndia() + '&to=' + yesterdayInIndia())
+  await page.goto(
+    '/staff/manage/audit-logs?from=' + yesterdayInIndia() + '&to=' + yesterdayInIndia(),
+  )
   await expect(page.getByText('No records match these filters.')).toBeVisible()
 
   await page.getByRole('button', { name: 'Sign out' }).click()
@@ -645,7 +681,9 @@ test('audit entries show details, action/collection/actor/date filters and role 
   await page.goto('/staff/manage/audit-logs')
   await expect(page.getByText('By Test publisher')).toHaveCount(0)
   await publisherContext.close()
-  findings.push('Audit detail, action/collection/actor/date filters, yesterday empty state and editor audit scope verified.')
+  findings.push(
+    'Audit detail, action/collection/actor/date filters, yesterday empty state and editor audit scope verified.',
+  )
 })
 
 test('rich-text editing keeps existing blocks, formatting and links', async ({ page }) => {
@@ -768,7 +806,11 @@ test('rich-text editing keeps existing blocks, formatting and links', async ({ p
   await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: dir + '/rich-text-mobile.png', fullPage: true })
   await noOverflow(page, 390)
-  findings.push('Rich-text heading, formatting, link and list structure survived an in-place text edit and paragraph append (page ' + pageDoc.id + ').')
+  findings.push(
+    'Rich-text heading, formatting, link and list structure survived an in-place text edit and paragraph append (page ' +
+      pageDoc.id +
+      ').',
+  )
 })
 
 test('settings validate input, warn on empty collections and detect conflicting saves', async ({
@@ -832,7 +874,9 @@ test('settings validate input, warn on empty collections and detect conflicting 
   // enabling its switch must warn and require confirmation.
   await form.getByLabel('Resources').check()
   await page.getByRole('button', { name: 'Save settings' }).click()
-  await expect(page.getByRole('alert').filter({ hasText: /No published records exist for Resources/ })).toBeVisible({
+  await expect(
+    page.getByRole('alert').filter({ hasText: /No published records exist for Resources/ }),
+  ).toBeVisible({
     timeout: 30000,
   })
   const settingsBefore = await page.request.get('/api/globals/site-settings?depth=0', { headers })
@@ -852,9 +896,8 @@ test('settings validate input, warn on empty collections and detect conflicting 
   await expect
     .poll(
       async () =>
-        (await (
-          await page.request.get('/api/globals/site-settings?depth=0', { headers })
-        ).json()).usePublishedResources,
+        (await (await page.request.get('/api/globals/site-settings?depth=0', { headers })).json())
+          .usePublishedResources,
       { timeout: 30000 },
     )
     .toBe(false)
@@ -865,12 +908,13 @@ test('settings validate input, warn on empty collections and detect conflicting 
   await expect
     .poll(
       async () =>
-        (await (
-          await page.request.get('/api/globals/site-settings?depth=0', { headers })
-        ).json()).contactPhone ?? '',
+        (await (await page.request.get('/api/globals/site-settings?depth=0', { headers })).json())
+          .contactPhone ?? '',
       { timeout: 30000 },
     )
     .toBe('')
   await adminContext.close()
-  findings.push('Settings server validation, stale-version conflict, empty-collection warning and confirmation passed; canonical URL is not offered.')
+  findings.push(
+    'Settings server validation, stale-version conflict, empty-collection warning and confirmation passed; canonical URL is not offered.',
+  )
 })

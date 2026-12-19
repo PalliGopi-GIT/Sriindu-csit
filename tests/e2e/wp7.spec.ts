@@ -39,9 +39,9 @@ test('workflow panel hydrates and its actions become interactive', async ({ page
   })
 
   // Reuse a seeded notice so the panel renders real transitions.
-  const found = await page.context().request.get(
-    '/api/announcements?where[workflowStatus][equals]=published&limit=1',
-  )
+  const found = await page
+    .context()
+    .request.get('/api/announcements?where[workflowStatus][equals]=published&limit=1')
   const id = (await found.json())?.docs?.[0]?.id
   test.skip(!id, 'Seeded published notice required')
 
@@ -54,4 +54,3 @@ test('workflow panel hydrates and its actions become interactive', async ({ page
   const actions = panel.locator('.csit-workflow__button')
   await expect(actions.first()).toBeEnabled({ timeout: 30_000 })
 })
-

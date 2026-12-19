@@ -8,8 +8,12 @@ import { LegacyEmpty, LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { humanize } from '@/lib/format'
 import { getGalleryAlbumBySlug } from '@/server/content'
+import { siteUrl } from '@/lib/site-url'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -35,13 +39,12 @@ export default async function GalleryAlbumPage({ params }: Props) {
   const videos = [...(album.videos ?? [])].sort(
     (left, right) => (left.order ?? 0) - (right.order ?? 0),
   )
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ImageGallery',
     name: album.title,
     description: album.description ?? undefined,
-    url: `${siteUrl}/gallery/${album.slug}`,
+    url: `${siteUrl()}/gallery/${album.slug}`,
     about: album.academicYear ? `Academic year ${album.academicYear}` : undefined,
   }
 

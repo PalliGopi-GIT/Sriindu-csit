@@ -229,7 +229,10 @@ export async function getResourceBySlug(slug: string): Promise<Resource | null> 
   }
 }
 
-export async function getPublishedGalleryAlbums(limit = 50, campusOnly = false): Promise<GalleryAlbum[]> {
+export async function getPublishedGalleryAlbums(
+  limit = 50,
+  campusOnly = false,
+): Promise<GalleryAlbum[]> {
   try {
     const payload = await client()
     const result = await payload.find({

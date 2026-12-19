@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { session } from '@/components/staff/session'
+import { publishesOnUpload } from '@/lib/roles'
 import type { Media } from '@/payload-types'
 
 export const runtime = 'nodejs'
@@ -40,7 +41,10 @@ export async function POST(request: Request) {
 
   const origin = request.headers.get('origin')
   if (origin && origin !== new URL(request.url).origin) {
-    return NextResponse.json({ ok: false, error: 'This request came from another site.' }, { status: 403 })
+    return NextResponse.json(
+      { ok: false, error: 'This request came from another site.' },
+      { status: 403 },
+    )
   }
 
   let form: FormData
@@ -68,7 +72,10 @@ export async function POST(request: Request) {
 
   const uploadKey = String(form.get('uploadKey') ?? '')
   if (!/^[a-z0-9]{8,32}$/.test(uploadKey)) {
-    return NextResponse.json({ ok: false, error: 'The upload could not be identified.' }, { status: 400 })
+    return NextResponse.json(
+      { ok: false, error: 'The upload could not be identified.' },
+      { status: 400 },
+    )
   }
 
   const isVideo = file.type === 'video/mp4' || /\.mp4$/i.test(file.name)
@@ -104,14 +111,18 @@ export async function POST(request: Request) {
   // creating a duplicate.
   const storedName = stem + '~' + uploadKey + extension
 
+  // An administrator's own photo goes live straight away, so the department can
+  // post a photo without a second approval round. Video is the exception and
+  // lands pending for everyone; see `publishesOnUpload`.
+  const approvalState = publishesOnUpload(user, isVideo)
+    ? { consentStatus: 'approved' as const, visibility: 'public' as const }
+    : { consentStatus: 'pending' as const, visibility: 'private' as const }
+
   try {
     const existing = await payload.find({
       collection: 'media',
       where: {
-        and: [
-          { originalFilename: { equals: storedName } },
-          { uploadedBy: { equals: user.id } },
-        ],
+        and: [{ originalFilename: { equals: storedName } }, { uploadedBy: { equals: user.id } }],
       },
       user,
       overrideAccess: false,
@@ -129,6 +140,7 @@ export async function POST(request: Request) {
         width: media.width,
         height: media.height,
         mimeType: media.mimeType,
+        published: media.visibility === 'public',
       })
     }
 
@@ -142,10 +154,7 @@ export async function POST(request: Request) {
         copyright: text(form, 'copyright', 200),
         consentNotes: text(form, 'consentNotes', 1000),
         academicYear: text(form, 'academicYear', 20),
-        // Every upload starts private and consent-pending, even when a
-        // publisher is the uploader.
-        consentStatus: 'pending',
-        visibility: 'private',
+        ...approvalState,
       },
       file: {
         name: storedName,
@@ -166,6 +175,7 @@ export async function POST(request: Request) {
       width: media.width,
       height: media.height,
       mimeType: media.mimeType,
+      published: media.visibility === 'public',
     })
   } catch (error) {
     const status = statusOf(error)
@@ -180,6 +190,9 @@ export async function POST(request: Request) {
         { status: 429 },
       )
     }
-    return NextResponse.json({ ok: false, error: message }, { status: status >= 400 ? status : 500 })
+    return NextResponse.json(
+      { ok: false, error: message },
+      { status: status >= 400 ? status : 500 },
+    )
   }
 }

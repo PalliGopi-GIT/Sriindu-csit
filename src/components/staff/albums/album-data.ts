@@ -89,7 +89,8 @@ export async function loadAlbumMedia(
         width: media?.width ?? null,
         height: media?.height ?? null,
         canEditMedia:
-          publisher || Boolean(media && media.visibility === 'private' && idOf(media.uploadedBy) === user.id),
+          publisher ||
+          Boolean(media && media.visibility === 'private' && idOf(media.uploadedBy) === user.id),
       } satisfies AlbumPhoto
     })
     .filter((entry): entry is AlbumPhoto => entry !== null)
@@ -121,7 +122,8 @@ export async function loadAlbumMedia(
         visibility: media?.visibility ?? 'private',
         mimeType: media?.mimeType ?? null,
         canEditMedia:
-          publisher || Boolean(media && media.visibility === 'private' && idOf(media.uploadedBy) === user.id),
+          publisher ||
+          Boolean(media && media.visibility === 'private' && idOf(media.uploadedBy) === user.id),
       } satisfies AlbumVideoEntry
     })
     .filter((entry): entry is AlbumVideoEntry => entry !== null)

@@ -21,10 +21,10 @@
       {
         "index": 2,
         "tag": "A",
-        "key": "A:Media awaiting consent9",
+        "key": "A:Media awaiting consent11",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/media/review\"><span>Media awaiting consent</span><strong>9</strong></a>"
+        "html": "<a href=\"/staff/media/review\"><span>Media awaiting consent</span><strong>11</strong></a>"
       },
       {
         "index": 3,
@@ -53,10 +53,10 @@
       {
         "index": 6,
         "tag": "A",
-        "key": "A:AD-3 scope 21b777",
+        "key": "A:AD-3 scope 126ba6",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/review/gallery-albums/8\">AD-3 scope 21b777</a>"
+        "html": "<a href=\"/staff/review/gallery-albums/9\">AD-3 scope 126ba6</a>"
       },
       {
         "index": 7,
@@ -204,10 +204,10 @@
       {
         "index": 2,
         "tag": "A",
-        "key": "A:Review 9 pending files",
+        "key": "A:Review 11 pending files",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a class=\"button-link\" href=\"/staff/media/review\">Review <!-- -->9<!-- --> pending file<!-- -->s</a>"
+        "html": "<a class=\"button-link\" href=\"/staff/media/review\">Review <!-- -->11<!-- --> pending file<!-- -->s</a>"
       },
       {
         "index": 3,
@@ -284,10 +284,10 @@
       {
         "index": 12,
         "tag": "A",
-        "key": "A:04254991-d786-4cd0-af88-3e9136ae11b9.jpg",
+        "key": "A:15a5a251-5217-484b-849c-2de7ae16cec2.jpg",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a class=\"media-card\" href=\"/staff/media/25\"><span class=\"media-thumb\"><img src=\"/api/media/file/741cdf19-2c6f-4520-9daa-a04c330df5e7-400x400.jpg?prefix=media\" alt=\"\" loading=\"lazy\" width=\"400\" height=\"400\"></span><span class=\"media-title\">"
+        "html": "<a class=\"media-card\" href=\"/staff/media/50\"><span class=\"media-thumb\"><img src=\"/api/media/file/568bac23-7af0-4be8-87ab-bf8c625e0437-400x400.jpg?prefix=media\" alt=\"\" loading=\"lazy\" width=\"400\" height=\"400\"></span><span class=\"media-title\">"
       }
     ]
   },
@@ -324,7 +324,7 @@
         "key": "A:Open the original file",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/api/media/file/9dce1940-81a1-4c09-a39f-adbf4670c415.jpg?prefix=media\" target=\"_blank\" rel=\"noreferrer\">Open the original file</a>"
+        "html": "<a href=\"/api/media/file/cccfccd4-d518-4fb5-8cc3-fecc79d3f41f.jpg?prefix=media\" target=\"_blank\" rel=\"noreferrer\">Open the original file</a>"
       },
       {
         "index": 4,
@@ -430,10 +430,10 @@
       {
         "index": 3,
         "tag": "INPUT",
-        "key": "INPUT:Select Seminar speaker beside the projector screen",
+        "key": "INPUT:Select Assembly audience in the main auditorium",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<input type=\"checkbox\" aria-label=\"Select Seminar speaker beside the projector screen\">"
+        "html": "<input type=\"checkbox\" aria-label=\"Select Assembly audience in the main auditorium\">"
       },
       {
         "index": 4,
@@ -441,15 +441,15 @@
         "key": "A:Open full details and preview",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/media/4\">Open full details and preview</a>"
+        "html": "<a href=\"/staff/media/2\">Open full details and preview</a>"
       },
       {
         "index": 5,
         "tag": "INPUT",
-        "key": "INPUT:Select Library reading room during examinations",
+        "key": "INPUT:Select Workshop participants at the robotics lab",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<input type=\"checkbox\" aria-label=\"Select Library reading room during examinations\">"
+        "html": "<input type=\"checkbox\" aria-label=\"Select Workshop participants at the robotics lab\">"
       },
       {
         "index": 6,
@@ -457,15 +457,15 @@
         "key": "A:Open full details and preview",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/media/5\">Open full details and preview</a>"
+        "html": "<a href=\"/staff/media/3\">Open full details and preview</a>"
       },
       {
         "index": 7,
         "tag": "INPUT",
-        "key": "INPUT:Select Orientation highlights video",
+        "key": "INPUT:Select Seminar speaker beside the projector screen",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<input type=\"checkbox\" aria-label=\"Select Orientation highlights video\">"
+        "html": "<input type=\"checkbox\" aria-label=\"Select Seminar speaker beside the projector screen\">"
       },
       {
         "index": 8,
@@ -473,15 +473,15 @@
         "key": "A:Open full details and preview",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/media/6\">Open full details and preview</a>"
+        "html": "<a href=\"/staff/media/4\">Open full details and preview</a>"
       },
       {
         "index": 9,
         "tag": "INPUT",
-        "key": "INPUT:Select Synthetic laboratory manual",
+        "key": "INPUT:Select Library reading room during examinations",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<input type=\"checkbox\" aria-label=\"Select Synthetic laboratory manual\">"
+        "html": "<input type=\"checkbox\" aria-label=\"Select Library reading room during examinations\">"
       },
       {
         "index": 10,
@@ -489,15 +489,15 @@
         "key": "A:Open full details and preview",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/media/7\">Open full details and preview</a>"
+        "html": "<a href=\"/staff/media/5\">Open full details and preview</a>"
       },
       {
         "index": 11,
         "tag": "INPUT",
-        "key": "INPUT:Select Synthetic AD-2 workshop photograph",
+        "key": "INPUT:Select Orientation highlights video",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<input type=\"checkbox\" aria-label=\"Select Synthetic AD-2 workshop photograph\">"
+        "html": "<input type=\"checkbox\" aria-label=\"Select Orientation highlights video\">"
       },
       {
         "index": 12,
@@ -505,7 +505,7 @@
         "key": "A:Open full details and preview",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/media/10\">Open full details and preview</a>"
+        "html": "<a href=\"/staff/media/6\">Open full details and preview</a>"
       }
     ]
   },
@@ -574,7 +574,7 @@
         "key": "A:View live",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/announcements/preserve-f348e845-f22f-4db1-989e-4204c15eb986\">View live</a>"
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/announcements/preserve-e0fb7410-733b-4eac-988b-0a65734a59e7\">View live</a>"
       },
       {
         "index": 8,
@@ -587,10 +587,10 @@
       {
         "index": 9,
         "tag": "A",
-        "key": "A:AD-3 scope 21b777",
+        "key": "A:AD-3 scope 126ba6",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/review/gallery-albums/8\">AD-3 scope 21b777</a>"
+        "html": "<a href=\"/staff/review/gallery-albums/9\">AD-3 scope 126ba6</a>"
       },
       {
         "index": 10,
@@ -598,7 +598,7 @@
         "key": "A:Open review",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a class=\"button-link\" href=\"/staff/review/gallery-albums/8\">Open review</a>"
+        "html": "<a class=\"button-link\" href=\"/staff/review/gallery-albums/9\">Open review</a>"
       },
       {
         "index": 11,
@@ -606,7 +606,7 @@
         "key": "A:Preview",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/preview/gallery-albums/8\">Preview</a>"
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/preview/gallery-albums/9\">Preview</a>"
       },
       {
         "index": 12,
@@ -614,7 +614,7 @@
         "key": "A:View live",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/gallery/ad-3-scope-21b777\">View live</a>"
+        "html": "<a target=\"_blank\" rel=\"noreferrer\" href=\"/gallery/ad-3-scope-126ba6\">View live</a>"
       }
     ]
   },
@@ -808,15 +808,15 @@
         "key": "A:",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a class=\"album-cover\" href=\"/staff/albums/8\"><img src=\"/api/media/file/741cdf19-2c6f-4520-9daa-a04c330df5e7.jpg?prefix=media\" alt=\"AD-3 scope 21b777\" loading=\"lazy\" width=\"200\" height=\"150\"></a>"
+        "html": "<a class=\"album-cover\" href=\"/staff/albums/9\"><img src=\"/api/media/file/568bac23-7af0-4be8-87ab-bf8c625e0437.jpg?prefix=media\" alt=\"AD-3 scope 126ba6\" loading=\"lazy\" width=\"200\" height=\"150\"></a>"
       },
       {
         "index": 12,
         "tag": "A",
-        "key": "A:AD-3 scope 21b777",
+        "key": "A:AD-3 scope 126ba6",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/albums/8\">AD-3 scope 21b777</a>"
+        "html": "<a href=\"/staff/albums/9\">AD-3 scope 126ba6</a>"
       }
     ]
   },
@@ -882,10 +882,10 @@
       {
         "index": 7,
         "tag": "SELECT",
-        "key": "SELECT:No linked eventAD-4 event 1723f3 (4/3/20",
+        "key": "SELECT:No linked eventAD-4 event d9747f (4/3/20",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<select><option value=\"\" selected=\"\">No linked event</option><option value=\"2\">AD-4 event 1723f3<!-- --> (<!-- -->4/3/2026<!-- -->)</option><option value=\"1\">Synthetic industry seminar<!-- --> (<!-- -->10/2/2026<!-- -->)</option></select>"
+        "html": "<select><option value=\"\" selected=\"\">No linked event</option><option value=\"2\">AD-4 event d9747f<!-- --> (<!-- -->4/3/2026<!-- -->)</option><option value=\"1\">Synthetic industry seminar<!-- --> (<!-- -->10/2/2026<!-- -->)</option></select>"
       },
       {
         "index": 8,
@@ -1023,10 +1023,10 @@
       {
         "index": 12,
         "tag": "SELECT",
-        "key": "SELECT:No linked eventAD-4 event 1723f3 (4/3/20",
+        "key": "SELECT:No linked eventAD-4 event d9747f (4/3/20",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<select><option value=\"\" selected=\"\">No linked event</option><option value=\"2\">AD-4 event 1723f3<!-- --> (<!-- -->4/3/2026<!-- -->)</option><option value=\"1\">Synthetic industry seminar<!-- --> (<!-- -->10/2/2026<!-- -->)</option></select>"
+        "html": "<select><option value=\"\" selected=\"\">No linked event</option><option value=\"2\">AD-4 event d9747f<!-- --> (<!-- -->4/3/2026<!-- -->)</option><option value=\"1\">Synthetic industry seminar<!-- --> (<!-- -->10/2/2026<!-- -->)</option></select>"
       }
     ]
   },
@@ -1504,26 +1504,26 @@
       {
         "index": 7,
         "tag": "A",
-        "key": "A:AD-6 permission fixture 1796909815310",
+        "key": "A:AD-6 permission fixture 1796964380526",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/announcements/6\">AD-6 permission fixture 1796909815310</a>"
+        "html": "<a href=\"/staff/announcements/6\">AD-6 permission fixture 1796964380526</a>"
       },
       {
         "index": 8,
         "tag": "A",
-        "key": "A:AD-4 revision edde24",
+        "key": "A:AD-4 revision fac3e3",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/announcements/5\">AD-4 revision edde24</a>"
+        "html": "<a href=\"/staff/announcements/5\">AD-4 revision fac3e3</a>"
       },
       {
         "index": 9,
         "tag": "A",
-        "key": "A:AD-4 notice 5536ad",
+        "key": "A:AD-4 notice b2365f",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/announcements/4\">AD-4 notice 5536ad</a>"
+        "html": "<a href=\"/staff/announcements/4\">AD-4 notice b2365f</a>"
       },
       {
         "index": 10,
@@ -1831,10 +1831,10 @@
       {
         "index": 7,
         "tag": "A",
-        "key": "A:AD-4 event 1723f3",
+        "key": "A:AD-4 event d9747f",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/events/2\">AD-4 event 1723f3</a>"
+        "html": "<a href=\"/staff/events/2\">AD-4 event d9747f</a>"
       },
       {
         "index": 8,
@@ -2153,7 +2153,7 @@
         "key": "INPUT:",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<input type=\"checkbox\" name=\"usePublishedStaff\">"
+        "html": "<input type=\"checkbox\" name=\"usePublishedStaff\" checked=\"\">"
       },
       {
         "index": 10,
@@ -2259,26 +2259,26 @@
       {
         "index": 9,
         "tag": "A",
-        "key": "A:AD-6 unrelated profile 1796909815382",
+        "key": "A:AD-6 unrelated profile 1796964380575",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/faculty/4\">AD-6 unrelated profile 1796909815382</a>"
+        "html": "<a href=\"/staff/manage/faculty/4\">AD-6 unrelated profile 1796964380575</a>"
       },
       {
         "index": 10,
         "tag": "A",
-        "key": "A:AD-5 Faculty 2d5949",
+        "key": "A:AD-5 Faculty 3b2215",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/faculty/3\">AD-5 Faculty 2d5949</a>"
+        "html": "<a href=\"/staff/manage/faculty/3\">AD-5 Faculty 3b2215</a>"
       },
       {
         "index": 11,
         "tag": "A",
-        "key": "A:AD-5 Other Faculty 317dc1",
+        "key": "A:AD-5 Other Faculty 6f4c33",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/faculty/2\">AD-5 Other Faculty 317dc1</a>"
+        "html": "<a href=\"/staff/manage/faculty/2\">AD-5 Other Faculty 6f4c33</a>"
       },
       {
         "index": 12,
@@ -2440,7 +2440,7 @@
         "key": "INPUT:",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<input type=\"text\" required=\"\" value=\"Assistant Professor, revised f585\">"
+        "html": "<input type=\"text\" required=\"\" value=\"Assistant Professor, revised f821\">"
       },
       {
         "index": 5,
@@ -2586,10 +2586,10 @@
       {
         "index": 9,
         "tag": "A",
-        "key": "A:AD-5 Staff 7b8a17",
+        "key": "A:AD-5 Staff f49e9a",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/staff/1\">AD-5 Staff 7b8a17</a>"
+        "html": "<a href=\"/staff/manage/staff/1\">AD-5 Staff f49e9a</a>"
       },
       {
         "index": 10,
@@ -2687,26 +2687,26 @@
       {
         "index": 10,
         "tag": "A",
-        "key": "A:AD-5 Audit 44825d",
+        "key": "A:AD-5 Audit 6dd9cb",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/achievements/5\">AD-5 Audit 44825d</a>"
+        "html": "<a href=\"/staff/manage/achievements/5\">AD-5 Audit 6dd9cb</a>"
       },
       {
         "index": 11,
         "tag": "A",
-        "key": "A:AD-5 Filter e708e6 Beta",
+        "key": "A:AD-5 Filter 225ece Beta",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/achievements/4\">AD-5 Filter e708e6 Beta</a>"
+        "html": "<a href=\"/staff/manage/achievements/4\">AD-5 Filter 225ece Beta</a>"
       },
       {
         "index": 12,
         "tag": "A",
-        "key": "A:AD-5 Filter e708e6 Alpha",
+        "key": "A:AD-5 Filter 225ece Alpha",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/achievements/3\">AD-5 Filter e708e6 Alpha</a>"
+        "html": "<a href=\"/staff/manage/achievements/3\">AD-5 Filter 225ece Alpha</a>"
       }
     ]
   },
@@ -2788,10 +2788,10 @@
       {
         "index": 9,
         "tag": "A",
-        "key": "A:AD-5 Rich text e32308",
+        "key": "A:AD-5 Rich text 3ad8d3",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/pages/1\">AD-5 Rich text e32308</a>"
+        "html": "<a href=\"/staff/manage/pages/1\">AD-5 Rich text 3ad8d3</a>"
       },
       {
         "index": 10,
@@ -3327,10 +3327,10 @@
       {
         "index": 7,
         "tag": "A",
-        "key": "A:AD-5 access company b25b88",
+        "key": "A:AD-5 access company dba2dd",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/companies/1\">AD-5 access company b25b88</a>"
+        "html": "<a href=\"/staff/manage/companies/1\">AD-5 access company dba2dd</a>"
       },
       {
         "index": 8,
@@ -3513,10 +3513,10 @@
       {
         "index": 10,
         "tag": "A",
-        "key": "A:AD-5 Account 7789ce",
+        "key": "A:AD-5 Account 8ded7d",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<a href=\"/staff/manage/users/7\">AD-5 Account 7789ce</a>"
+        "html": "<a href=\"/staff/manage/users/7\">AD-5 Account 8ded7d</a>"
       },
       {
         "index": 11,
@@ -3760,10 +3760,10 @@
       {
         "index": 5,
         "tag": "SELECT",
-        "key": "SELECT:AllAD-5 Account 7789ceAD-6 disabledTest ",
+        "key": "SELECT:AllAD-5 Account 8ded7dAD-6 disabledTest ",
         "outline": "solid",
         "focusVisible": true,
-        "html": "<select name=\"actor\"><option value=\"\" selected=\"\">All</option><option value=\"7\">AD-5 Account 7789ce</option><option value=\"8\">AD-6 disabled</option><option value=\"4\">Test admin</option><option value=\"5\">Test disabled</option><option value=\""
+        "html": "<select name=\"actor\"><option value=\"\" selected=\"\">All</option><option value=\"7\">AD-5 Account 8ded7d</option><option value=\"8\">AD-6 disabled</option><option value=\"4\">Test admin</option><option value=\"5\">Test disabled</option><option value=\""
       },
       {
         "index": 6,
@@ -3824,7 +3824,7 @@
     ]
   },
   {
-    "screen": "/staff/manage/audit-logs/36",
+    "screen": "/staff/manage/audit-logs/45",
     "stops": [
       {
         "index": 0,

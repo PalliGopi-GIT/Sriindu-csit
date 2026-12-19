@@ -4,7 +4,10 @@ import Link from 'next/link'
 import { LegacyEmpty, LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { getPublishedAnnouncements } from '@/server/content'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Announcements',
@@ -52,10 +55,7 @@ export default async function AnnouncementsPage() {
                   </time>
                   {announcement.pinned ? <span className="legacy-pill">Pinned</span> : null}
                 </div>
-                <Link
-                  href={`/announcements/${announcement.slug}`}
-                  className="resource-deck-btn"
-                >
+                <Link href={`/announcements/${announcement.slug}`} className="resource-deck-btn">
                   Read notice <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                 </Link>
               </div>

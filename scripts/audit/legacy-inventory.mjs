@@ -41,8 +41,10 @@ for (let index = 0; index < ids.length; index += 1) {
     subjects: count(/class="subject-row-entry"/g),
     labCards: count(/class="lab-card"/g),
     links: count(/<a\b/g),
-    classes: [...new Set([...slice.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)))].filter(
-      (name) => /card|pillar|slide|album|lab|stat|leader|semester|subject|news|hero/.test(name),
+    classes: [
+      ...new Set([...slice.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))),
+    ].filter((name) =>
+      /card|pillar|slide|album|lab|stat|leader|semester|subject|news|hero/.test(name),
     ),
   })
 }

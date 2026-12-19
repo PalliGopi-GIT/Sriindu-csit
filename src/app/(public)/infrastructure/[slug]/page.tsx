@@ -7,8 +7,12 @@ import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { formatDate } from '@/lib/format'
 import { getFacilityBySlug, getSiteSettings } from '@/server/content'
+import { siteUrl } from '@/lib/site-url'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -27,14 +31,12 @@ export default async function FacilityPage({ params }: Props) {
   const { slug } = await params
   const [facility, settings] = await Promise.all([getFacilityBySlug(slug), getSiteSettings()])
   if (!facility) notFound()
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const place = {
     '@context': 'https://schema.org',
     '@type': 'Place',
     name: facility.name,
     description: facility.summary ?? undefined,
-    url: `${siteUrl}/infrastructure/${facility.slug}`,
+    url: `${siteUrl()}/infrastructure/${facility.slug}`,
     containedInPlace: {
       '@type': 'CollegeOrUniversity',
       name: settings?.collegeName ?? 'Sri Indu College of Engineering & Technology',
@@ -51,12 +53,8 @@ export default async function FacilityPage({ params }: Props) {
             <h2>Overview</h2>
           </div>
           <div className="objective-content">
-            {facility.description ? (
-              <p className="legacy-preline">{facility.description}</p>
-            ) : null}
-            <p className="legacy-meta">
-              Last reviewed {formatDate(facility.updatedAt, 'long')}
-            </p>
+            {facility.description ? <p className="legacy-preline">{facility.description}</p> : null}
+            <p className="legacy-meta">Last reviewed {formatDate(facility.updatedAt, 'long')}</p>
           </div>
         </article>
 

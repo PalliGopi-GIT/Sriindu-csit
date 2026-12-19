@@ -73,10 +73,20 @@ export function Frame({
               </Link>
             </>
           )}
-          <details className="manage-nav"><summary>Manage records</summary>
-            {(Object.keys(catalog) as ManagedCollection[]).filter(key => canOpen(key, user)).map(key =>
-              <Link prefetch={false} key={key} href={'/staff/manage/' + key}>{catalog[key][0]}</Link>)}
-            {canManageUsers(user) && <Link prefetch={false} href="/staff/settings">Site settings</Link>}
+          <details className="manage-nav">
+            <summary>Manage records</summary>
+            {(Object.keys(catalog) as ManagedCollection[])
+              .filter((key) => canOpen(key, user))
+              .map((key) => (
+                <Link prefetch={false} key={key} href={'/staff/manage/' + key}>
+                  {catalog[key][0]}
+                </Link>
+              ))}
+            {canManageUsers(user) && (
+              <Link prefetch={false} href="/staff/settings">
+                Site settings
+              </Link>
+            )}
           </details>
           <Link prefetch={false} href="/admin">
             Open native CMS ↗

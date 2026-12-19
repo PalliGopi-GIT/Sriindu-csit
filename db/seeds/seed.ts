@@ -1,17 +1,30 @@
 import 'dotenv/config'
 
+import { randomBytes } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 
 import { getPayload } from 'payload'
 import sharp from 'sharp'
 
+import { assertSeedTarget } from '../../scripts/lib/seed-guard'
 import config from '../../src/payload.config'
+
+// Refuse production/main targets before Payload connects. `NEON_BRANCH=main`
+// is the operational `.env` value; an isolated branch or local disposable
+// Postgres must set a different branch (or leave it unset) and ALLOW_SEED=true.
+assertSeedTarget()
 
 const SEED_PASSWORD = process.env.SEED_PASSWORD
 
-if (!SEED_PASSWORD || SEED_PASSWORD.length < 12) {
-  throw new Error('SEED_PASSWORD must be set to at least 12 characters before seeding.')
+/**
+ * Fixture accounts are test scaffolding, not operators. Creating them is opt-in
+ * so an ordinary seed run can never mint an administrator with a known password.
+ */
+const SEED_TEST_ACCOUNTS = process.env.SEED_TEST_ACCOUNTS === '1'
+
+if (SEED_TEST_ACCOUNTS && (!SEED_PASSWORD || SEED_PASSWORD.length < 12)) {
+  throw new Error('SEED_PASSWORD must be set to at least 12 characters when SEED_TEST_ACCOUNTS=1.')
 }
 
 const payload = await getPayload({ config })
@@ -29,6 +42,12 @@ const seedUsers: SeedUser[] = [
   { email: 'wp2.faculty@example.test', name: 'WP2 Test Faculty', role: 'faculty' },
 ]
 
+/**
+ * Reconcile a fixture account without ever re-enabling it or resetting its
+ * password. An existing row only gets its cosmetic fields corrected; account
+ * state stays whatever the operator last set. Reactivating a disabled fixture
+ * here is what previously brought `WP2 Test Admin` back with a known password.
+ */
 async function ensureUser(seed: SeedUser) {
   const existing = await payload.find({
     collection: 'users',
@@ -44,13 +63,12 @@ async function ensureUser(seed: SeedUser) {
       data: {
         name: seed.name,
         role: seed.role,
-        status: 'active',
-        password: SEED_PASSWORD,
       },
       overrideAccess: true,
     })
   }
 
+  // A new fixture account is created disabled: it must be enabled deliberately.
   return payload.create({
     collection: 'users',
     context: { provisionStaff: true },
@@ -58,20 +76,68 @@ async function ensureUser(seed: SeedUser) {
       email: seed.email,
       name: seed.name,
       role: seed.role,
-      status: 'active',
+      status: 'disabled',
       password: SEED_PASSWORD,
     },
     overrideAccess: true,
   })
 }
 
-const users = new Map<string, Awaited<ReturnType<typeof ensureUser>>>()
-for (const seed of seedUsers) {
-  users.set(seed.role, await ensureUser(seed))
+if (SEED_TEST_ACCOUNTS) {
+  for (const seed of seedUsers) {
+    await ensureUser(seed)
+  }
+  payload.logger.info(
+    'SEED_TEST_ACCOUNTS=1: fixture accounts reconciled (existing rows left as-is).',
+  )
 }
 
-const admin = users.get('admin')
-if (!admin) throw new Error('Admin seed user missing')
+/**
+ * Synthetic content still needs a real publishing actor, because the workflow
+ * hooks require a publisher and attribution must point at a genuine account. A
+ * fixture is never used for this any more: it would mean seeding required a
+ * privileged test account to exist and be active.
+ *
+ * On a fresh isolated database (CI) there is no administrator yet. Setting
+ * SEED_CREATE_ACTOR=1 creates a one-off publisher with a random password that is
+ * never logged or recorded. The guard above prevents this on production/main.
+ */
+const SEED_CREATE_ACTOR = process.env.SEED_CREATE_ACTOR === '1'
+
+let admin = (
+  await payload.find({
+    collection: 'users',
+    where: { and: [{ role: { equals: 'admin' } }, { status: { equals: 'active' } }] },
+    limit: 1,
+    overrideAccess: true,
+  })
+).docs[0]
+
+if (!admin && SEED_CREATE_ACTOR) {
+  admin = await payload.create({
+    collection: 'users',
+    context: { provisionStaff: true },
+    data: {
+      email: `seed-publisher-${Date.now()}@seed.invalid`,
+      name: 'Synthetic Seed Publisher (non-login)',
+      role: 'admin',
+      status: 'active',
+      password: randomBytes(32).toString('hex'),
+    },
+    overrideAccess: true,
+  })
+  payload.logger.info(
+    `Created a one-off seed publisher (id=${admin.id}) with a random, unrecorded password.`,
+  )
+}
+
+if (!admin) {
+  throw new Error(
+    'Seeding needs an active administrator to act as the publisher. Sign in as a real admin ' +
+      'account first, or set SEED_CREATE_ACTOR=1 on an isolated target to create a one-off ' +
+      'publisher with an unrecorded random password. Fixture accounts are never reactivated.',
+  )
+}
 
 const fixturesDir = path.resolve(process.cwd(), 'tests/fixtures/generated')
 await mkdir(fixturesDir, { recursive: true })
@@ -696,6 +762,9 @@ async function ensureStaff() {
 await ensureStaff()
 
 payload.logger.info(
-  'WP3 seed complete: synthetic users, media, faculty, announcements, event, academic structure, resources, gallery, facilities, placements, achievements, pages and staff.',
+  'WP3 seed complete: synthetic media, faculty, announcements, event, academic structure, ' +
+    'resources, gallery, facilities, placements, achievements, pages and staff' +
+    (SEED_TEST_ACCOUNTS ? ' (fixture accounts reconciled)' : '') +
+    '.',
 )
 process.exit(0)

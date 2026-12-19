@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Payload } from 'payload'
 import sharp from 'sharp'
 
+import { createTestUser, deleteTestUsers } from './test-users'
+
 const hasDatabase = Boolean(process.env.DATABASE_URL)
 const suffix = Date.now().toString(36)
 
@@ -32,22 +34,10 @@ function buildFakeVideoWithBrand(brand: string): Buffer {
 
 describe.skipIf(!hasDatabase)('Video media and album memories (Neon)', () => {
   let payload: Payload
-  let publisher: Awaited<ReturnType<typeof findUser>>
-  let editor: Awaited<ReturnType<typeof findUser>>
+  let publisher: Awaited<ReturnType<typeof createTestUser>>
+  let editor: Awaited<ReturnType<typeof createTestUser>>
   const createdMedia: Array<number | string> = []
   const createdAlbums: Array<number | string> = []
-
-  async function findUser(email: string) {
-    const result = await payload.find({
-      collection: 'users',
-      where: { email: { equals: email } },
-      limit: 1,
-      overrideAccess: true,
-    })
-    const doc = result.docs[0]
-    if (!doc) throw new Error(`Seed user missing: ${email}. Run npm run seed first.`)
-    return doc
-  }
 
   async function poster(label: string, colour: { r: number; g: number; b: number }) {
     const bytes = await sharp({
@@ -86,8 +76,8 @@ describe.skipIf(!hasDatabase)('Video media and album memories (Neon)', () => {
     const { default: config } = await import('../../src/payload.config')
     const { getPayload } = await import('payload')
     payload = await getPayload({ config })
-    publisher = await findUser('wp2.publisher@example.test')
-    editor = await findUser('wp2.editor@example.test')
+    publisher = await createTestUser(payload, 'publisher', suffix)
+    editor = await createTestUser(payload, 'editor', suffix)
   })
 
   afterAll(async () => {
@@ -99,6 +89,7 @@ describe.skipIf(!hasDatabase)('Video media and album memories (Neon)', () => {
     for (const id of createdMedia) {
       await payload.delete({ collection: 'media', id, overrideAccess: true }).catch(() => {})
     }
+    await deleteTestUsers(payload, [publisher, editor])
   }, 120_000)
 
   it('accepts an MP4 upload and keeps the client extension out of the stored name', async () => {

@@ -1,5 +1,5 @@
 
- RUN  v5.1.2 C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT
+ RUN  v5.1.2 <repository-root>
 
 [21:29:30] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
 [21:29:47] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m

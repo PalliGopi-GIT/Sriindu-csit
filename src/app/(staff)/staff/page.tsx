@@ -18,11 +18,17 @@ const labels: Record<WorkflowCollection, string> = {
   pages: 'Page',
 }
 
-function activityLink(collection: WorkflowCollection, id: number, review: boolean, ownProfile: boolean) {
+function activityLink(
+  collection: WorkflowCollection,
+  id: number,
+  review: boolean,
+  ownProfile: boolean,
+) {
   if (review) return '/staff/review/' + collection + '/' + id
   if (collection === 'faculty' && ownProfile) return '/staff/profile'
   if (collection === 'gallery-albums') return '/staff/albums/' + id
-  if (collection === 'announcements' || collection === 'events') return '/staff/' + collection + '/' + id
+  if (collection === 'announcements' || collection === 'events')
+    return '/staff/' + collection + '/' + id
   return '/staff/manage/' + collection + '/' + id
 }
 
@@ -63,7 +69,9 @@ export default async function Dashboard({
         return {
           total: result.totalDocs,
           rows: result.docs.map((doc) => ({
-            title: ('title' in doc ? doc.title : 'name' in doc ? doc.name : doc.academicYear) || labels[collection],
+            title:
+              ('title' in doc ? doc.title : 'name' in doc ? doc.name : doc.academicYear) ||
+              labels[collection],
             note: doc.reviewNote,
             updated: doc.updatedAt,
             collection,
@@ -121,7 +129,12 @@ export default async function Dashboard({
                   <small>{labels[r.collection]}</small>
                   <Link
                     prefetch={false}
-                    href={activityLink(r.collection, r.id, publisher && view === 'in_review', faculty)}
+                    href={activityLink(
+                      r.collection,
+                      r.id,
+                      publisher && view === 'in_review',
+                      faculty,
+                    )}
                   >
                     {r.title}
                   </Link>

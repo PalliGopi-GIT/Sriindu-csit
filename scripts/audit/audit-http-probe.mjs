@@ -9,7 +9,13 @@ import path from 'node:path'
 const BASE = process.env.AUDIT_BASE_URL || 'http://localhost:3001'
 const OUT = path.resolve('docs/audit/final-evidence')
 const PASSWORD = process.env.SEED_PASSWORD
-const result = { generatedAt: new Date().toISOString(), base: BASE, routes: [], igris: {}, auth: {} }
+const result = {
+  generatedAt: new Date().toISOString(),
+  base: BASE,
+  routes: [],
+  igris: {},
+  auth: {},
+}
 
 const routes = [
   '/',
@@ -139,11 +145,15 @@ await igrisProbe('emptyMessage', {
   body: JSON.stringify({ message: '' }),
 })
 await igrisProbe('getMethod', { method: 'GET', headers: { Origin: origin } })
-await igrisProbe('streamValidOriginNoKey', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json', Origin: origin },
-  body: JSON.stringify({ message: 'hello', mode: 'study' }),
-}, '/api/chat/stream')
+await igrisProbe(
+  'streamValidOriginNoKey',
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: origin },
+    body: JSON.stringify({ message: 'hello', mode: 'study' }),
+  },
+  '/api/chat/stream',
+)
 
 // ---------------------------------------------------------------- auth checks
 async function login(body, headers = {}) {
@@ -233,10 +243,20 @@ fs.writeFileSync(path.join(OUT, 'http-probe.json'), JSON.stringify(result, null,
 console.log(
   JSON.stringify(
     {
-      routes: result.routes.map((r) => `${r.status} ${r.route} h1=${r.h1Count ?? '-'} jsonld=${r.jsonLdCount ?? '-'}`),
-      redirects: result.routes.filter((r) => r.status >= 300 && r.status < 400).map((r) => `${r.route} -> ${r.headers.location}`),
-      seo: { sitemapLocCount: result.seo.sitemapLocCount, adminLeak: result.seo.sitemapAdminLeak, robots: result.seo.robots.slice(0, 160) },
-      igris: Object.fromEntries(Object.entries(result.igris).map(([k, v]) => [k, `${v.status} ${v.body.slice(0, 90)}`])),
+      routes: result.routes.map(
+        (r) => `${r.status} ${r.route} h1=${r.h1Count ?? '-'} jsonld=${r.jsonLdCount ?? '-'}`,
+      ),
+      redirects: result.routes
+        .filter((r) => r.status >= 300 && r.status < 400)
+        .map((r) => `${r.route} -> ${r.headers.location}`),
+      seo: {
+        sitemapLocCount: result.seo.sitemapLocCount,
+        adminLeak: result.seo.sitemapAdminLeak,
+        robots: result.seo.robots.slice(0, 160),
+      },
+      igris: Object.fromEntries(
+        Object.entries(result.igris).map(([k, v]) => [k, `${v.status} ${v.body.slice(0, 90)}`]),
+      ),
       auth: result.auth,
     },
     null,

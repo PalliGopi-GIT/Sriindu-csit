@@ -46,7 +46,8 @@ export default async function EditEvent({ params }: Props) {
     draft: false,
     disableErrors: true,
   })
-  const publishedBefore = (live as unknown as { _status?: string | null } | null)?._status === 'published'
+  const publishedBefore =
+    (live as unknown as { _status?: string | null } | null)?._status === 'published'
   const status = event.workflowStatus as WorkflowStatus
   const covers = await loadPosterOptions(payload, user)
 
@@ -69,7 +70,12 @@ export default async function EditEvent({ params }: Props) {
               <>
                 {' '}
                 · Live at{' '}
-                <Link prefetch={false} href={'/events/' + event.slug} target="_blank" rel="noreferrer">
+                <Link
+                  prefetch={false}
+                  href={'/events/' + event.slug}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   /events/{event.slug}
                 </Link>
               </>

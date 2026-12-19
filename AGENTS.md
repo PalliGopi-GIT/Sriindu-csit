@@ -7,11 +7,29 @@
 > **Merged from:** (1) the repository/live-site audit, (2) the 14-page ZIP audit `CSIT-Website-Audit.docx` (findings F-01 to F-31), (3) the earlier planning `AGENTS.md`, (4) owner decisions below.
 > **Status:** Implementation on a **branch** is authorized. Production deploy, domain change, billing and history rewrites are **not** (see §1).
 
+<a id="documentation-authority"></a>
+
+## Documentation authority (owner consolidation, 17 December 2026)
+
+The owner has consolidated the repository’s project Markdown into **exactly four files**:
+
+| File | Authority / responsibility |
+|---|---|
+| `AGENTS.md` | This file — project specification, permissions, owner approval boundaries, locked/default decisions and project constraints. |
+| `README.md` | Concise entry point: project overview, local setup/checks and links to canonical documents. |
+| `PROJECT_STATUS.md` | Single source for current state, completed/outstanding work, blockers, decisions, acceptance criteria, provisional roadmap and project history. **Part I** is the 17 December 2026 audit (formerly `PROGRESS.md`); **Part II** preserves the former `PROJECT_STATUS.md` log. |
+| `PROJECT_REFERENCE.md` | Detailed architecture, ADRs, plans, audits, evidence/test records, staff portal/publishing guides, operations runbooks, migration, backup/restore, IGRIS and handoff snapshots, plus full source provenance map. |
+
+- Do **not** create additional Markdown files (`FINAL_PLAN.md`, `CONTINUATION_PLAN.md`, `EXECUTION_PLAN.md`, new handoff/status/plan docs) without explicit owner approval. Update the canonical documents; future contributors read `PROJECT_STATUS.md` Part I and `AGENTS.md` first.
+- References in this file and in archived content to former `docs/.../*.md` paths are provenance labels/original repository-plan locations. Their Markdown content is preserved in `PROJECT_REFERENCE.md` (or `PROJECT_STATUS.md`); non-Markdown evidence remains under `docs/` where present. Use the Source provenance map in `PROJECT_REFERENCE.md`.
+- Where dated snapshots conflict with the 17 December 2026 audit, `PROJECT_STATUS.md` Part I governs; this file remains authoritative for instructions, permissions and constraints unless the owner records a new decision.
+- Documentation consolidation is documentation-only: no application code, scripts, tests, configuration, database, migrations, secrets or Git history may be changed by it. The final four-file layout is subject to explicit owner approval before deleting/moving/renaming any original Markdown file.
+
 ---
 
 ## 0. Read this first
 
-You are upgrading a student-built, flat-file department website into a professional, fast, maintainable engineering-college department platform. You are running **inside the existing repository folder**. Preserve what works; replace the architecture.
+This project upgrades a student-built, flat-file department website into a professional, fast, maintainable engineering-college department platform. Work happens **inside the existing repository folder**. Preserve what works; replace the architecture.
 
 **The problem in one paragraph.** All content, 70 photos and 3 videos (~51–54 MB) live in the Git repo (via Git LFS). All 15 "pages" are `<div>`s in one 2,117-line `index.html` with a hash router. There is no database and no admin, so every notice, faculty change or photo upload needs a developer and a commit. The homepage downloads about 7 MB and on a simulated 4 Mbps connection the first photo took about 16 s to appear (measured in the earlier live review; **re-measure before claiming any improvement**). The two AI endpoints are unprotected.
 
@@ -46,7 +64,7 @@ You are upgrading a student-built, flat-file department website into a professio
 
 ### 1.3 Mandatory operating rules
 
-1. **Start read-only.** Identify repo root, active branch, HEAD, working-tree changes, existing deployment config, other agents' instructions. Never overwrite or discard uncommitted work.
+1. **Start read-only.** Identify repo root, active branch, HEAD, working-tree changes, existing deployment config, other contributor instructions. Never overwrite or discard uncommitted work.
 2. **Work on a branch** (`upgrade/v2`). Do **not** touch `main`, production, the Vercel production project, or the production domain.
 3. **Do not delete media**, rewrite Git history, force-push, `git filter-repo`, or purge LFS objects. History cleanup is a separate, explicitly approved operation (the ZIP audit suggested it; it is **deferred**).
 4. **No paid services**, billing changes, account-permission changes, or production data in tests without explicit owner approval. Stay on free tiers.
@@ -56,7 +74,7 @@ You are upgrading a student-built, flat-file department website into a professio
 8. **Small vertical slices.** Smallest useful slice first, reviewable commits, a decision log, and a handoff note at the end of each work package. **Stop at each gate** in §13; do not roll into the next work package without approval.
 9. Use the project's package manager after inspecting it; commit a lockfile; pin compatible stable versions; no dependency without a stated need.
 10. Do not reuse AuctionArena infrastructure or load assumptions. This is a read-heavy content site.
-11. If only asked to review or plan, change no application files.
+11. Review-only and planning requests change no application files.
 
 ### 1.4 Non-goals
 
@@ -425,7 +443,7 @@ Stop after each work package, report (§15), and wait for owner approval to cont
 
 | WP | Scope | Gate / acceptance |
 |---|---|---|
-| **0 Baseline & safety** (read-only, ~0.5 day) | Repo state, branch, HEAD, deployment config. Inventory all tracked media with **real bytes**, SHA-256, MIME, dimensions/duration (resolve LFS pointers vs real files). Content inventory of all 15 views: every card, heading, faculty, link, stat. Capture Lighthouse/PageSpeed, HAR and response headers (mobile + desktop, cold cache; record tool, version, commit, run count). Check Vercel LFS setting and GitHub LFS usage. Flag key-rotation need. | `docs/audit/baseline.md` with PASSED/FAILED/NOT RUN/BLOCKED and a before-score. No app changes. |
+| **0 Baseline & safety** (read-only, ~0.5 day) | Repo state, branch, HEAD, deployment config. Inventory all tracked media with **real bytes**, SHA-256, MIME, dimensions/duration (resolve LFS pointers vs real files). Content inventory of all 15 views: every card, heading, faculty, link, stat. Capture Lighthouse/PageSpeed, HAR and response headers (mobile + desktop, cold cache; record tool, version, commit, run count). Check Vercel LFS setting and GitHub LFS usage. Flag key-rotation need. | `PROJECT_REFERENCE.md` WP0 baseline section (anchor `#src-docs-audit-baseline-md`, originally `docs/audit/baseline.md`) with PASSED/FAILED/NOT RUN/BLOCKED and a before-score. No app changes. |
 | **1 Legacy stabilization** (optional, 2–4 days, **owner approval to deploy**) | On a hotfix branch of the old site: protect both AI routes (§10 Phase A), fix canonical/OG origin config, add basic security headers, add `preload="none"` + posters + width/height + correct lazy/eager, compress/convert images and move large videos to click-to-load — **originals preserved**. | Preview shows measurable improvement vs baseline; nothing deleted; production deploy only when owner says so. |
 | **2 Foundation + spike** (4–7 days) | `git mv` legacy into `legacy/`; scaffold Next.js/TS/Tailwind; ESLint, Prettier, TS, Vitest, Playwright; GitHub Actions (lint, types, build, tests, link check, Lighthouse CI); Neon dev branch + pooled/direct URLs; **CMS/auth/storage spike** with §9 criteria; ADR; `.env.example`; port design tokens. | ADR + owner approval of CMS/auth/storage choice. CI green on branch. |
 | **3 Data + media + migration** (4–7 days) | Schemas/migrations, seed data, media pipeline (§11), idempotent migration scripts with dry-run + manifest (§14). Import existing content as **drafts**. | Manifest shows every approved item imported/skipped/pending/failed with reasons. Restore test from empty. |
@@ -440,7 +458,7 @@ Stop after each work package, report (§15), and wait for owner approval to cont
 
 ## 14. Migration plan
 
-**Keep the legacy site live** (and shielded from agent changes) while building and testing the new one on an isolated, **non-indexable** preview. Apply only owner-approved urgent fixes to the old site, on their own reviewed branch. Coordinate a content freeze or incremental sync with staff to avoid lost updates.
+**Keep the legacy site live** (and shielded from contributor changes) while building and testing the new one on an isolated, **non-indexable** preview. Apply only owner-approved urgent fixes to the old site, on their own reviewed branch. Coordinate a content freeze or incremental sync with staff to avoid lost updates.
 
 **Import:**
 - Idempotent scripts: dry-run, explicit source/target env, stable source ids, mapping manifest, checksums, retryable batches.
@@ -510,7 +528,7 @@ Needs owner approval before continuing
 
 ### 15.6 Definition of Done (whole project)
 
-All of: new app live on the approved domain after owner sign-off; every approved content and media item migrated and verified; staff can complete the five §9 workflows unaided; targets in §15.1 met or exceptions documented with evidence; admin and draft content demonstrably not public; backups restored successfully at least once; IGRIS protected with a spend cap and works-or-degrades gracefully; docs (README, architecture, ADRs, runbooks, handover guide) match what exists; at least two institutional admins can operate and recover the system; old site archived, not deleted.
+All of: new app live on the approved domain after owner sign-off; every approved content and media item migrated and verified; staff can complete the five §9 workflows unaided; targets in §15.1 met or exceptions documented with evidence; admin and draft content demonstrably not public; backups restored successfully at least once; IGRIS protected with a spend cap and works-or-degrades gracefully; docs (the canonical `AGENTS.md`, `README.md`, `PROJECT_STATUS.md` and `PROJECT_REFERENCE.md`) match what exists; at least two institutional admins can operate and recover the system; old site archived, not deleted.
 
 ---
 
@@ -529,29 +547,32 @@ All of: new app live on the approved domain after owner sign-off; every approved
 
 ---
 
-## 17. Quick start for the agent
+## 17. Quick start
 
-1. Read this file fully. State the plan for **WP0 only** back to the owner.
-2. `git status`, branch, HEAD; confirm you are not on `main`; create `upgrade/v2` if allowed.
-3. Run WP0 read-only. Produce `docs/audit/baseline.md`.
-4. Stop. Report using §15.5. Wait for approval before WP1/WP2.
+> **Historical bootstrapping note:** this section records the original 3 December 2026 WP0 start. The project is far past WP0; current status, evidence and next actions are in `PROJECT_STATUS.md` Part I.
+
+1. Read this file fully, then `README.md` and `PROJECT_STATUS.md` Part I.
+2. Check `git status`, branch and HEAD; confirm you are not on `main`.
+3. Follow the setup and verification guidance in `README.md` for an isolated/synthetic environment only.
+4. Report work using §15.5. Wait for owner approval before starting the next work package.
 
 *Neon is locked. Everything else marked Default stays default until an ADR and the owner say otherwise. When facts are missing, mark them unverified — never fabricate.*
 
-<!-- BEGIN:nextjs-agent-rules -->
+<a id="consolidated-operating-rules"></a>
 
-## This is NOT the Next.js you know
+## 18. Consolidated operating rules (17 December 2026 audit — binding until owner revises)
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+Source: former `PROGRESS.md` §20.10, now preserved in `PROJECT_STATUS.md` Part I. These supplement §1–§17; current document locations use the four-file layout above.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+1. **Source of truth:** `PROJECT_STATUS.md` Part I (the 17 December 2026 audit) is the only current status/roadmap entry point. Historical audit/AD snapshots (`PROJECT_REFERENCE.md`, `PROJECT_STATUS.md` Part II) are dated evidence, not current status. Do not create additional planning/handover/status Markdown files without owner approval; update the canonical documents.
+2. **Changes require approval:** do not commit, push, open PRs, deploy, change billing, rotate secrets, alter DNS, delete/move/rename docs or files, or run database/application writes without explicit owner approval and an approved work package.
+3. **Protect the working tree:** never reset, stash, overwrite or discard uncommitted changes; inspect before editing; commit only owner-approved coherent slices.
+4. **Never touch operational data:** do not run seeds, migrations, integration/e2e tests or scripts with write side effects against operational Neon (`main`) or shared object storage unless a work package explicitly authorises a backed-up, transactional operation. Always verify the target environment first; use an isolated Neon branch/scratch DB and separate bucket.
+5. **Secrets:** never print, log, commit, screenshot or paste secrets/env values; `.env.example` stays placeholders; report masked identifiers only.
+6. **Evidence discipline:** claim PASS only with command/output/route/date/commit and scope; distinguish implementation, verification and deployment; do not cite stale docs or plan text as proof; re-run affected checks after changes.
+7. **Institutional integrity:** never invent faculty, stats, accreditation, placements, emails, documents, consent or testimonials. Unverified data stays draft/unpublished; escalate content questions to the owner. Do not auto-correct email domains.
+8. **Preserve architecture and approved decisions:** Neon, Next.js App Router + strict TypeScript, Payload, Tailwind, modular monolith, no Express/Redis/Docker/microservices, invite-only staff accounts, media out of Git/Postgres end-state. Any change to locked/default decisions needs recorded owner approval + ADR; no new paid service or dependency without stated need and owner approval.
+9. **Legacy media:** never delete `legacy/Assets` or LFS objects, never rewrite history/force-push/filter-repo; keep originals until verified backup + approved migration/cutover. `prepare-deploy.mjs` mutates tracked generated views — be aware and do not revert generated changes blindly.
+10. **Security/incident priority:** any work must first ensure operational fixtures/synthetic records are not exposed when sharing previews; do not repeat the root cause (tests/seeds on `main`). Treat upload/reference/audit gaps as release-blocking until the owner decides scope.
+11. **Expected command discipline (when authorised, with pinned Node 22.23.5):** `npm run check:node` → `lint` → `format:check` → `typecheck` → `test` (isolated DB) → `build` → `verify:prod` in enforced preview/production mode → `verify:runtime` / `verify:invalidation` / `verify:content` → E2E/staff/Lighthouse → backup/restore rehearsal. Never run destructive steps without explicit approval.
+12. **Status updates:** after each approved work package, update only the relevant sections of `PROJECT_STATUS.md` Part I (status/evidence/roadmap) and preserve superseded decisions in its Decision Ledger/history; do not create parallel status logs. Report in the §15.5 format (work package/branch/commits, implemented paths, checks with PASSED/FAILED/NOT RUN/BLOCKED, measured numbers vs baseline, decisions/assumptions, risks, approval needed next).

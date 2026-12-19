@@ -55,7 +55,10 @@ if (await bulk.count()) {
       .slice(0, 600),
     text: (document.body.innerText || '').slice(-800),
   }))
-  await page.screenshot({ path: path.join(SHOTS, '47-admin-media-bulk-upload.png'), fullPage: true })
+  await page.screenshot({
+    path: path.join(SHOTS, '47-admin-media-bulk-upload.png'),
+    fullPage: true,
+  })
   await page.keyboard.press('Escape')
 } else {
   out.afterBulkClick = { found: false }

@@ -6,7 +6,7 @@
       "view": "home",
       "viewport": "desktop",
       "heightDelta": 0,
-      "meanPixelDelta": 0.06
+      "meanPixelDelta": 0.13
     },
     {
       "view": "objectives",
@@ -24,25 +24,25 @@
       "view": "laboratories",
       "viewport": "desktop",
       "heightDelta": 0,
-      "meanPixelDelta": 0.09
+      "meanPixelDelta": 0.32
     },
     {
       "view": "classrooms",
       "viewport": "desktop",
       "heightDelta": 0,
-      "meanPixelDelta": 0.11
+      "meanPixelDelta": 0.26
     },
     {
       "view": "library",
       "viewport": "desktop",
       "heightDelta": 0,
-      "meanPixelDelta": 0.11
+      "meanPixelDelta": 0.29
     },
     {
       "view": "seminar-hall",
       "viewport": "desktop",
       "heightDelta": 0,
-      "meanPixelDelta": 0.11
+      "meanPixelDelta": 0.26
     },
     {
       "view": "faculty",
@@ -60,7 +60,7 @@
       "view": "gallery",
       "viewport": "desktop",
       "heightDelta": 0,
-      "meanPixelDelta": 0.07
+      "meanPixelDelta": 0.57
     },
     {
       "view": "placements",
@@ -96,7 +96,7 @@
       "view": "home",
       "viewport": "tablet",
       "heightDelta": 0,
-      "meanPixelDelta": 0.07
+      "meanPixelDelta": 0.13
     },
     {
       "view": "objectives",
@@ -114,25 +114,25 @@
       "view": "laboratories",
       "viewport": "tablet",
       "heightDelta": 0,
-      "meanPixelDelta": 0.03
+      "meanPixelDelta": 0.3
     },
     {
       "view": "classrooms",
       "viewport": "tablet",
       "heightDelta": 0,
-      "meanPixelDelta": 0.12
+      "meanPixelDelta": 0.54
     },
     {
       "view": "library",
       "viewport": "tablet",
       "heightDelta": 0,
-      "meanPixelDelta": 0.12
+      "meanPixelDelta": 0.67
     },
     {
       "view": "seminar-hall",
       "viewport": "tablet",
       "heightDelta": 0,
-      "meanPixelDelta": 0.12
+      "meanPixelDelta": 0.54
     },
     {
       "view": "faculty",
@@ -150,7 +150,7 @@
       "view": "gallery",
       "viewport": "tablet",
       "heightDelta": 0,
-      "meanPixelDelta": 0.07
+      "meanPixelDelta": 0.61
     },
     {
       "view": "placements",
@@ -186,7 +186,7 @@
       "view": "home",
       "viewport": "mobile",
       "heightDelta": 0,
-      "meanPixelDelta": 0.09
+      "meanPixelDelta": 0.29
     },
     {
       "view": "objectives",
@@ -204,25 +204,25 @@
       "view": "laboratories",
       "viewport": "mobile",
       "heightDelta": 0,
-      "meanPixelDelta": 0.07
+      "meanPixelDelta": 0.63
     },
     {
       "view": "classrooms",
       "viewport": "mobile",
       "heightDelta": 0,
-      "meanPixelDelta": 0.09
+      "meanPixelDelta": 0.39
     },
     {
       "view": "library",
       "viewport": "mobile",
       "heightDelta": 0,
-      "meanPixelDelta": 0.08
+      "meanPixelDelta": 0.52
     },
     {
       "view": "seminar-hall",
       "viewport": "mobile",
       "heightDelta": 0,
-      "meanPixelDelta": 0.05
+      "meanPixelDelta": 0.33
     },
     {
       "view": "faculty",
@@ -240,7 +240,7 @@
       "view": "gallery",
       "viewport": "mobile",
       "heightDelta": 0,
-      "meanPixelDelta": 0.13
+      "meanPixelDelta": 0.78
     },
     {
       "view": "placements",

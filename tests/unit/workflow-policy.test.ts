@@ -81,9 +81,21 @@ describe('revalidation paths', () => {
   })
 
   it('refreshes media consumers when an asset changes', () => {
-    expect(pathsForCollection('media', {})).toEqual(
-      expect.arrayContaining(['/faculty', '/gallery', '/events', '/infrastructure']),
+    const paths = pathsForCollection('media', {})
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        '/faculty',
+        '/gallery',
+        '/events',
+        '/infrastructure/laboratories',
+        '/infrastructure/library',
+        '/infrastructure/classrooms',
+        '/infrastructure/seminar-hall',
+        '/faculty/[slug]',
+      ]),
     )
+    // Redirect sources are not cache entries and must not be revalidated.
+    expect(paths).not.toContain('/infrastructure')
   })
 
   it('returns no paths for unknown collections', () => {

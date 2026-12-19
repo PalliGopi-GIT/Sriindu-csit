@@ -79,7 +79,11 @@ async function shot(page, name, { fullPage = false } = {}) {
 function attachProblemLogger(page, label) {
   page.on('console', (message) => {
     if (message.type() === 'error') {
-      result.consoleProblems.push({ page: label, kind: 'console', text: message.text().slice(0, 300) })
+      result.consoleProblems.push({
+        page: label,
+        kind: 'console',
+        text: message.text().slice(0, 300),
+      })
     }
   })
   page.on('requestfailed', (request) => {
@@ -109,9 +113,7 @@ async function sidebarItems(page) {
   return page
     .locator('nav a, aside a')
     .evaluateAll((nodes) =>
-      nodes
-        .map((node) => (node.textContent || '').replace(/\s+/g, ' ').trim())
-        .filter(Boolean),
+      nodes.map((node) => (node.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean),
     )
     .catch(() => [])
 }
@@ -150,14 +152,23 @@ try {
     await page.waitForTimeout(1500)
     result.anonymous.adminRequest = {
       finalUrl: page.url(),
-      heading: await page.locator('h1').first().textContent().catch(() => null),
+      heading: await page
+        .locator('h1')
+        .first()
+        .textContent()
+        .catch(() => null),
     }
     await shot(page, '01-anonymous-admin-redirect')
 
     await page.goto(`${BASE}/preview/gallery-albums/1`, { waitUntil: 'domcontentloaded' })
     result.anonymous.previewRequest = {
       finalUrl: page.url(),
-      bodyText: (await page.locator('body').innerText().catch(() => '')).slice(0, 300),
+      bodyText: (
+        await page
+          .locator('body')
+          .innerText()
+          .catch(() => '')
+      ).slice(0, 300),
     }
     await shot(page, '02-anonymous-preview-redirect')
     await context.close()
@@ -254,7 +265,8 @@ try {
         .catch(() => null)
       await shot(page, `12-${role}-album-edit`, { fullPage: true })
       const panel = page.locator('.csit-workflow')
-      if (await panel.count()) await panel.screenshot({ path: path.join(SHOTS, `13-${role}-workflow-panel.png`) })
+      if (await panel.count())
+        await panel.screenshot({ path: path.join(SHOTS, `13-${role}-workflow-panel.png`) })
     }
 
     if (role === 'admin') {
@@ -437,7 +449,10 @@ try {
     await page.locator('button[type=submit]').click()
     await page.waitForURL((url) => !url.pathname.includes('/admin/login'), { timeout: 120000 })
     await page.goto(`${BASE}/contact`, { waitUntil: 'networkidle' })
-    await page.getByRole('link', { name: /staff login/i }).first().click()
+    await page
+      .getByRole('link', { name: /staff login/i })
+      .first()
+      .click()
     await page.waitForTimeout(1500)
     result.publicEntry.authenticatedStaffLogin = { url: page.url() }
     await context.close()
@@ -482,10 +497,15 @@ try {
 }
 
 fs.writeFileSync(path.join(OUT, 'admin-walkthrough.json'), JSON.stringify(result, null, 2))
-console.log(JSON.stringify({
-  screenshots: fs.readdirSync(SHOTS).length,
-  roles: Object.keys(result.roles),
-  probes: Object.keys(result.permissionProbes),
-  consoleProblems: result.consoleProblems.length,
-}, null, 2))
-
+console.log(
+  JSON.stringify(
+    {
+      screenshots: fs.readdirSync(SHOTS).length,
+      roles: Object.keys(result.roles),
+      probes: Object.keys(result.permissionProbes),
+      consoleProblems: result.consoleProblems.length,
+    },
+    null,
+    2,
+  ),
+)

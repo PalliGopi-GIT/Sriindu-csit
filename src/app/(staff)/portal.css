@@ -1443,17 +1443,30 @@
     scroll-behavior: auto !important;
   }
 }
-.staff-portal .manage-nav a { display: block; }
-.staff-portal .manage-fields { display: grid; gap: 1rem; min-width: 0; }
-.staff-portal .manage-fields fieldset { min-width: 0; }
+.staff-portal .manage-nav a {
+  display: block;
+}
+.staff-portal .manage-fields {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.staff-portal .manage-fields fieldset {
+  min-width: 0;
+}
 .staff-portal .manage-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 0.8rem;
   align-items: end;
 }
-.staff-portal .manage-filters .actions { grid-column: 1 / -1; }
-.staff-portal .field-error { color: #9f2626; font-size: 0.85rem; }
+.staff-portal .manage-filters .actions {
+  grid-column: 1 / -1;
+}
+.staff-portal .field-error {
+  color: #9f2626;
+  font-size: 0.85rem;
+}
 .staff-portal .audit-metadata {
   max-height: 22rem;
   overflow: auto;

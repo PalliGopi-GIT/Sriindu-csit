@@ -204,7 +204,13 @@ export function AlbumArrangement({
                 <div className="arrange-thumb">
                   {photo.thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={photo.thumb} alt={photo.alt} loading="lazy" width={160} height={120} />
+                    <img
+                      src={photo.thumb}
+                      alt={photo.alt}
+                      loading="lazy"
+                      width={160}
+                      height={120}
+                    />
                   ) : (
                     <span aria-hidden="true">Image</span>
                   )}
@@ -462,11 +468,7 @@ export function AlbumArrangement({
                   >
                     Move down
                   </button>
-                  <button
-                    type="button"
-                    className="secondary"
-                    onClick={() => removeVideo(index)}
-                  >
+                  <button type="button" className="secondary" onClick={() => removeVideo(index)}>
                     Remove
                   </button>
                 </div>
@@ -480,7 +482,11 @@ export function AlbumArrangement({
         <button type="button" className="primary" onClick={save} disabled={pending}>
           {pending ? 'Saving...' : 'Save arrangement'}
         </button>
-        <Link prefetch={false} className="button-link" href={'/staff/albums/' + albumId + '?step=4'}>
+        <Link
+          prefetch={false}
+          className="button-link"
+          href={'/staff/albums/' + albumId + '?step=4'}
+        >
           Continue to preview
         </Link>
       </div>

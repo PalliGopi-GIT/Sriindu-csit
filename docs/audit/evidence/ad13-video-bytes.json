@@ -1,0 +1,46 @@
+{
+  "route": "/gallery",
+  "viewport": "412x823 @1.75 DPR",
+  "beforeInteraction": {
+    "requests": 0,
+    "bytes": 0,
+    "urls": []
+  },
+  "videoElements": [
+    {
+      "preload": "none",
+      "readyState": 0,
+      "networkState": 1,
+      "bufferedRanges": 0,
+      "bufferedEnd": 0,
+      "currentSrc": "http://localhost:3000/Assets/Gallery/Traditional%20day%20Video-1.mp4",
+      "hasSource": true
+    },
+    {
+      "preload": "none",
+      "readyState": 0,
+      "networkState": 1,
+      "bufferedRanges": 0,
+      "bufferedEnd": 0,
+      "currentSrc": "http://localhost:3000/Assets/Gallery/Traditional%20day%20Video-2.mp4",
+      "hasSource": true
+    },
+    {
+      "preload": "none",
+      "readyState": 0,
+      "networkState": 1,
+      "bufferedRanges": 0,
+      "bufferedEnd": 0,
+      "currentSrc": "http://localhost:3000/Assets/Gallery/Certificate%20Presentation.mp4",
+      "hasSource": true
+    }
+  ],
+  "afterDeliberatePlay": {
+    "requests": 1,
+    "bytes": 21709872,
+    "urls": [
+      "/Assets/Gallery/Traditional%20day%20Video-1.mp4"
+    ]
+  },
+  "verdict": "PASS — zero video requests before play"
+}

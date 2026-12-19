@@ -1,0 +1,79 @@
+Collecting legacy reference…
+Collecting upgraded site…
+FAIL nav.dropdownVisible
+  legacy   false
+  upgraded true
+
+50 matched, 1 differed
+Wrote <temp-dir>\staff-parity\interactions.json
+desktop home               height  2764 ->  2764 (+0)  pixel Δ 0.13
+desktop objectives         height  2544 ->  2544 (+0)  pixel Δ 0.06
+desktop academic-calendar  height  1047 ->  1047 (+0)  pixel Δ 0.02
+desktop laboratories       height  1683 ->  1683 (+0)  pixel Δ 0.32
+desktop classrooms         height  1469 ->  1469 (+0)  pixel Δ 0.26
+desktop library            height  1469 ->  1469 (+0)  pixel Δ 0.29
+desktop seminar-hall       height  1469 ->  1469 (+0)  pixel Δ 0.26
+desktop faculty            height  2662 ->  2662 (+0)  pixel Δ 0.06
+desktop technical-staff    height  1325 ->  1325 (+0)  pixel Δ 0.12
+desktop gallery            height  2396 ->  2396 (+0)  pixel Δ 0.57
+desktop placements         height  1872 ->  1872 (+0)  pixel Δ 0.08
+desktop notes              height  1831 ->  1831 (+0)  pixel Δ 0.09
+desktop igris              height  1375 ->  1375 (+0)  pixel Δ 0.11
+desktop placement-guide    height  3268 ->  3268 (+0)  pixel Δ 0.05
+desktop contact            height  1417 ->  1417 (+0)  pixel Δ 0.11
+tablet  home               height  3857 ->  3857 (+0)  pixel Δ 0.13
+tablet  objectives         height  3797 ->  3797 (+0)  pixel Δ 0.07
+tablet  academic-calendar  height  1860 ->  1860 (+0)  pixel Δ 0.06
+tablet  laboratories       height  2787 ->  2787 (+0)  pixel Δ 0.3
+tablet  classrooms         height  2210 ->  2210 (+0)  pixel Δ 0.54
+tablet  library            height  2210 ->  2210 (+0)  pixel Δ 0.67
+tablet  seminar-hall       height  2210 ->  2210 (+0)  pixel Δ 0.54
+tablet  faculty            height  3896 ->  3896 (+0)  pixel Δ 0.07
+tablet  technical-staff    height  1800 ->  1800 (+0)  pixel Δ 0.02
+tablet  gallery            height  3230 ->  3230 (+0)  pixel Δ 0.61
+tablet  placements         height  2785 ->  2785 (+0)  pixel Δ 0.1
+tablet  notes              height  2603 ->  2603 (+0)  pixel Δ 0.1
+tablet  igris              height  2048 ->  2048 (+0)  pixel Δ 0.13
+tablet  placement-guide    height  5067 ->  5067 (+0)  pixel Δ 0.05
+tablet  contact            height  2403 ->  2403 (+0)  pixel Δ 0.11
+mobile  home               height  6496 ->  6496 (+0)  pixel Δ 0.29
+mobile  objectives         height  5289 ->  5289 (+0)  pixel Δ 0.11
+mobile  academic-calendar  height  2760 ->  2760 (+0)  pixel Δ 0.21
+mobile  laboratories       height  4528 ->  4528 (+0)  pixel Δ 0.63
+mobile  classrooms         height  2903 ->  2903 (+0)  pixel Δ 0.39
+mobile  library            height  2930 ->  2930 (+0)  pixel Δ 0.52
+mobile  seminar-hall       height  2930 ->  2930 (+0)  pixel Δ 0.33
+mobile  faculty            height  6021 ->  6021 (+0)  pixel Δ 0.06
+mobile  technical-staff    height  2385 ->  2385 (+0)  pixel Δ 0.24
+mobile  gallery            height  4357 ->  4357 (+0)  pixel Δ 0.78
+mobile  placements         height  4836 ->  4836 (+0)  pixel Δ 0.12
+mobile  notes              height  3330 ->  3330 (+0)  pixel Δ 0.17
+mobile  igris              height  2747 ->  2747 (+0)  pixel Δ 0.21
+mobile  placement-guide    height  8112 ->  8112 (+0)  pixel Δ 0.07
+mobile  contact            height  3189 ->  3189 (+0)  pixel Δ 0.18
+
+Wrote <temp-dir>\staff-parity/summary.json
+node : node:internal/modules/run_main:123
+At line:2 char:1
++ node tests/staff/parity.mjs 2>&1 | Tee-Object -FilePath "docs\audit\e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:123:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+50 !== 51
+
+    at file:///<repository-root>/tests/staff/parity.mjs:30:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 50,
+  expected: 51,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

@@ -2,33 +2,23 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Payload } from 'payload'
 import sharp from 'sharp'
 
+import { createTestUser, deleteTestUsers } from './test-users'
+
 const hasDatabase = Boolean(process.env.DATABASE_URL)
 const suffix = Date.now().toString(36)
 
 describe.skipIf(!hasDatabase)('WP5 admin workflows (Neon)', () => {
   let payload: Payload
-  let admin: Awaited<ReturnType<typeof findUser>>
-  let publisher: Awaited<ReturnType<typeof findUser>>
-  let editor: Awaited<ReturnType<typeof findUser>>
-  let faculty: Awaited<ReturnType<typeof findUser>>
-  let secondEditor: Awaited<ReturnType<typeof findUser>>
+  let admin: Awaited<ReturnType<typeof createTestUser>>
+  let publisher: Awaited<ReturnType<typeof createTestUser>>
+  let editor: Awaited<ReturnType<typeof createTestUser>>
+  let faculty: Awaited<ReturnType<typeof createTestUser>>
+  let secondEditor: Awaited<ReturnType<typeof createTestUser>>
 
   const createdMedia: Array<number | string> = []
   const createdEvents: Array<number | string> = []
   const createdResources: Array<number | string> = []
   const createdFaculty: Array<number | string> = []
-
-  async function findUser(email: string) {
-    const result = await payload.find({
-      collection: 'users',
-      where: { email: { equals: email } },
-      limit: 1,
-      overrideAccess: true,
-    })
-    const doc = result.docs[0]
-    if (!doc) throw new Error(`Seed user missing: ${email}. Run npm run seed first.`)
-    return doc
-  }
 
   async function createImage(label: string) {
     const bytes = await sharp({
@@ -79,22 +69,11 @@ describe.skipIf(!hasDatabase)('WP5 admin workflows (Neon)', () => {
     const { default: config } = await import('../../src/payload.config')
     const { getPayload } = await import('payload')
     payload = await getPayload({ config })
-    admin = await findUser('wp2.admin@example.test')
-    publisher = await findUser('wp2.publisher@example.test')
-    editor = await findUser('wp2.editor@example.test')
-    faculty = await findUser('wp2.faculty@example.test')
-    secondEditor = await payload.create({
-      collection: 'users',
-      data: {
-        email: `wp5.editor2.${suffix}@example.test`,
-        name: 'WP5 Second Editor',
-        password: process.env.SEED_PASSWORD ?? 'SyntheticPassw0rd!',
-        role: 'editor',
-        status: 'active',
-      },
-      context: { provisionStaff: true },
-      overrideAccess: true,
-    })
+    admin = await createTestUser(payload, 'admin', suffix)
+    publisher = await createTestUser(payload, 'publisher', suffix)
+    editor = await createTestUser(payload, 'editor', suffix)
+    faculty = await createTestUser(payload, 'faculty', suffix)
+    secondEditor = await createTestUser(payload, 'editor', suffix + 'b')
   })
 
   afterAll(async () => {
@@ -115,6 +94,7 @@ describe.skipIf(!hasDatabase)('WP5 admin workflows (Neon)', () => {
         .delete({ collection: 'users', id: secondEditor.id, overrideAccess: true })
         .catch(() => {})
     }
+    await deleteTestUsers(payload, [admin, publisher, editor, faculty])
   }, 180_000)
 
   it('keeps a published revision live while an editor prepares changes', async () => {

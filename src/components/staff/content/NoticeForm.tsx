@@ -110,10 +110,16 @@ export function NoticeForm({
 
   async function move(next: WorkflowStatus, note?: string) {
     if (!noticeId) return
-    if (next === 'published' && !window.confirm('Publish this notice? It appears on the public site immediately.')) {
+    if (
+      next === 'published' &&
+      !window.confirm('Publish this notice? It appears on the public site immediately.')
+    ) {
       return
     }
-    if (next === 'archived' && !window.confirm('Archive this notice? It is removed from the public site.')) {
+    if (
+      next === 'archived' &&
+      !window.confirm('Archive this notice? It is removed from the public site.')
+    ) {
       return
     }
     setPending(true)
@@ -305,4 +311,3 @@ export function NoticeForm({
     </form>
   )
 }
-

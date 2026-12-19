@@ -125,8 +125,8 @@ export default async function EventList({ searchParams }: { searchParams: Promis
                   </div>
                   <p className="muted album-meta">
                     {formatDate(event.startDate)}
-                    {event.endDate ? ' to ' + formatDate(event.endDate) : ''} · {event.academicYear} ·{' '}
-                    {event.category}
+                    {event.endDate ? ' to ' + formatDate(event.endDate) : ''} · {event.academicYear}{' '}
+                    · {event.category}
                   </p>
                   {event.description ? <p>{event.description}</p> : null}
                 </div>

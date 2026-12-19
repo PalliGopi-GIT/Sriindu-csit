@@ -21,16 +21,31 @@ jobs:
       DATABASE_URL: postgresql://postgres:disposable-ci@localhost:5432/wp2_ci
       DATABASE_URL_UNPOOLED: postgresql://postgres:disposable-ci@localhost:5432/wp2_ci
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      # The seed guard refuses to run without an explicit opt-in. This job uses
+      # a disposable Postgres service, never the operational Neon branch.
+      ALLOW_SEED: 'true'
+      SEED_CREATE_ACTOR: '1'
     steps:
+      # The photo archive in `legacy/Assets` (and the 45 approved parity
+      # reference PNGs in `docs/audit/final-evidence/parity-wp7`) are Git LFS
+      # objects. Without `lfs: true` the checkout receives 134-byte pointer
+      # files instead of pixels: `build-image-variants.mjs` then cannot decode
+      # them, skips every source, and the build succeeds while emitting no
+      # variants and leaving every <img> pointed at a pointer file. Enabling LFS
+      # makes the build and the parity comparison operate on real bytes.
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
           cache: npm
       - name: Generate disposable fixture secrets
         run: |
           echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
           echo "SEED_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Verify Node runtime satisfies the declared engine floor
+        run: node scripts/ad8/check-node-version.mjs
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run migrate && npm run migrate && npm run verify:migration

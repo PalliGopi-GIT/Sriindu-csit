@@ -94,8 +94,7 @@ export async function saveMyProfile(input: {
   // A profile may only be edited by the account it is linked to. A publisher
   // editing someone else's profile goes through the native CMS or AD-5 screens.
   const owner = current.user
-  const ownerId =
-    owner && typeof owner === 'object' ? (owner as { id: number | string }).id : owner
+  const ownerId = owner && typeof owner === 'object' ? (owner as { id: number | string }).id : owner
   if (String(ownerId ?? '') !== String(user.id)) {
     return { ok: false, error: 'This profile belongs to another staff member.' }
   }

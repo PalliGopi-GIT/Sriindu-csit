@@ -4,12 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import {
-  archiveAlbum,
-  publishContent,
-  restoreAlbum,
-  submitAlbum,
-} from './album-actions'
+import { archiveAlbum, publishContent, restoreAlbum, submitAlbum } from './album-actions'
 import type { AlbumReadiness, AlbumStatus } from './album-types'
 
 const statusLabels: Record<AlbumStatus, string> = {
@@ -46,13 +41,26 @@ export function AlbumSubmitPanel({
   const [currentUpdatedAt, setCurrentUpdatedAt] = useState(updatedAt)
 
   async function run(action: 'submit' | 'publish' | 'archive' | 'restore') {
-    if (action === 'publish' && !window.confirm('Publish this album? It will appear on the public gallery immediately.')) {
+    if (
+      action === 'publish' &&
+      !window.confirm('Publish this album? It will appear on the public gallery immediately.')
+    ) {
       return
     }
-    if (action === 'archive' && !window.confirm('Archive this album? It will be removed from the public gallery. You can restore it later.')) {
+    if (
+      action === 'archive' &&
+      !window.confirm(
+        'Archive this album? It will be removed from the public gallery. You can restore it later.',
+      )
+    ) {
       return
     }
-    if (action === 'restore' && !window.confirm('Restore this album as a draft? It stays hidden until it is submitted and published again.')) {
+    if (
+      action === 'restore' &&
+      !window.confirm(
+        'Restore this album as a draft? It stays hidden until it is submitted and published again.',
+      )
+    ) {
       return
     }
     setPending(action)

@@ -36,11 +36,7 @@ function listHref(params: Params, patch: Record<string, string>): string {
   return '/staff/albums' + (search ? '?' + search : '')
 }
 
-export default async function AlbumList({
-  searchParams,
-}: {
-  searchParams: Promise<Params>
-}) {
+export default async function AlbumList({ searchParams }: { searchParams: Promise<Params> }) {
   const { payload, user } = await requireSession()
   if (!canEditContent(user)) {
     return (
@@ -245,8 +241,8 @@ export default async function AlbumList({
                       </span>
                     </div>
                     <p className="muted album-meta">
-                      {categoryLabels[album.category]} · {album.academicYear || 'No academic year'} ·{' '}
-                      {photoCount} photo{photoCount === 1 ? '' : 's'} · {videoCount} video
+                      {categoryLabels[album.category]} · {album.academicYear || 'No academic year'}{' '}
+                      · {photoCount} photo{photoCount === 1 ? '' : 's'} · {videoCount} video
                       {videoCount === 1 ? '' : 's'}
                     </p>
                     <p className="muted album-meta">

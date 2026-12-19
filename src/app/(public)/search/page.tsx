@@ -65,7 +65,11 @@ export default async function SearchPage({ searchParams }: Props) {
             {total} result{total === 1 ? '' : 's'} for &ldquo;{query}&rdquo;
           </p>
           {groups.map((group) => (
-            <section key={group.label} className="objective-box" aria-labelledby={`group-${group.label}`}>
+            <section
+              key={group.label}
+              className="objective-box"
+              aria-labelledby={`group-${group.label}`}
+            >
               <div className="objective-title">
                 <i className="fa-solid fa-folder-open" aria-hidden="true" />
                 <h2 id={`group-${group.label}`}>{group.label}</h2>

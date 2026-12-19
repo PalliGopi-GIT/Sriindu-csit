@@ -176,7 +176,9 @@ try {
     await uiLogin(page, 'wp2.admin@example.test')
 
     // Expand the sidebar and record its groups.
-    const menuButton = page.locator('button[aria-label*="Menu" i], button[aria-label*="menu" i]').first()
+    const menuButton = page
+      .locator('button[aria-label*="Menu" i], button[aria-label*="menu" i]')
+      .first()
     if (await menuButton.count()) {
       await menuButton.click()
       await page.waitForTimeout(800)
@@ -240,7 +242,11 @@ try {
       await page.waitForTimeout(1200)
       result.preview = {
         url: page.url(),
-        heading: await page.locator('h1').first().textContent().catch(() => null),
+        heading: await page
+          .locator('h1')
+          .first()
+          .textContent()
+          .catch(() => null),
         text: (await page.locator('body').innerText()).slice(0, 1200),
         images: await page.locator('img').count(),
       }
@@ -300,8 +306,14 @@ try {
     await page.waitForTimeout(1000)
     result.forgot.page = (await page.locator('body').innerText()).slice(0, 800)
     await shot(page, '40-admin-forgot-password')
-    await page.locator('input[name=email]').fill('wp2.admin@example.test').catch(() => {})
-    await page.locator('button[type=submit]').click().catch(() => {})
+    await page
+      .locator('input[name=email]')
+      .fill('wp2.admin@example.test')
+      .catch(() => {})
+    await page
+      .locator('button[type=submit]')
+      .click()
+      .catch(() => {})
     await page.waitForTimeout(1500)
     result.forgot.afterSubmit = (await page.locator('body').innerText()).slice(0, 800)
     await shot(page, '41-admin-forgot-password-submitted')
@@ -325,7 +337,10 @@ try {
       await page.waitForTimeout(1800)
       const entry = {
         url: page.url(),
-        workflowText: await page.locator('.csit-workflow').innerText().catch(() => null),
+        workflowText: await page
+          .locator('.csit-workflow')
+          .innerText()
+          .catch(() => null),
         workflowButtons: await page
           .locator('.csit-workflow button, .csit-workflow a')
           .evaluateAll((nodes) =>
@@ -376,7 +391,11 @@ try {
     await page.goto(`${BASE}/gallery/${result.album.slug}`, { waitUntil: 'networkidle' })
     result.publicAlbum = {
       url: page.url(),
-      heading: await page.locator('h1').first().textContent().catch(() => null),
+      heading: await page
+        .locator('h1')
+        .first()
+        .textContent()
+        .catch(() => null),
       images: await page.locator('main img').count(),
       videos: await page.locator('main video').count(),
       text: (await page.locator('body').innerText()).slice(0, 800),

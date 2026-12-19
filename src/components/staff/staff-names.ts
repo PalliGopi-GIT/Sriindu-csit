@@ -1,11 +1,7 @@
 import type { Payload } from 'payload'
 
 type RelationshipRef =
-  | number
-  | string
-  | { id: number | string; name?: string | null }
-  | null
-  | undefined
+  number | string | { id: number | string; name?: string | null } | null | undefined
 
 /**
  * Resolve submitter names for staff review screens.

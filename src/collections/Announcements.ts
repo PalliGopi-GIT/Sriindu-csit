@@ -7,6 +7,7 @@ import {
   requireApprovedMedia,
   reviewNoteField,
   workflowAdmin,
+  workflowReadVersions,
 } from '@/payload/collections/workflow'
 import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
@@ -60,6 +61,7 @@ export const Announcements: CollectionConfig = {
   access: {
     create: ({ req }) => canEditContent(req.user as AuthUser | null),
     read: readAnnouncements,
+    readVersions: workflowReadVersions(),
     update: updateAnnouncements,
     delete: isAdmin,
   },

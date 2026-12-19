@@ -5,7 +5,10 @@ import { NonTeachingView } from '@/components/public/legacy/views/NonTeachingVie
 import { DirectoryCard } from '@/components/public/legacy/PublishedContent'
 import { getPublishedStaff, getSiteSettings } from '@/server/content'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Technical Staff',

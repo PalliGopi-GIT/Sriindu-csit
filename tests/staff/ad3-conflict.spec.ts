@@ -16,7 +16,9 @@ test('stale version token is rejected, so a newer save is never overwritten', as
   const marker = 'AD-3 conflict ' + randomUUID().slice(0, 6)
   await signInAs(page, 'editor@example.test')
 
-  const bytes = await sharp({ create: { width: 200, height: 150, channels: 3, background: '#1d4ed8' } })
+  const bytes = await sharp({
+    create: { width: 200, height: 150, channels: 3, background: '#1d4ed8' },
+  })
     .jpeg({ quality: 70 })
     .toBuffer()
   const media = await page.request.post('/api/media', {

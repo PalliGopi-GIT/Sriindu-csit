@@ -28,11 +28,7 @@ function listHref(params: Params, patch: Record<string, string>): string {
   return '/staff/announcements' + (search ? '?' + search : '')
 }
 
-export default async function NoticeList({
-  searchParams,
-}: {
-  searchParams: Promise<Params>
-}) {
+export default async function NoticeList({ searchParams }: { searchParams: Promise<Params> }) {
   const { payload, user } = await requireSession()
   if (!canEditContent(user) && !canPublish(user)) {
     return (

@@ -122,7 +122,11 @@ async function verify() {
   const videoBytes = buildMp4()
   const videoForm = new FormData()
   videoForm.append('_payload', JSON.stringify({ alt: 'Synthetic video fixture' }))
-  videoForm.append('file', new Blob([videoBytes], { type: 'video/mp4' }), 'wp7-' + randomUUID() + '.mp4')
+  videoForm.append(
+    'file',
+    new Blob([videoBytes], { type: 'video/mp4' }),
+    'wp7-' + randomUUID() + '.mp4',
+  )
   const videoUpload = await request('/api/media', {
     method: 'POST',
     headers: editor,

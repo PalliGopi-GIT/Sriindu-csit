@@ -105,7 +105,15 @@ async function slowScroll(page) {
 
 async function measure(page, site, route, viewport, consoleErrors, failedRequests) {
   return page.evaluate(
-    ({ site, route, viewport, legacySelectors, upgradedSelectors, consoleErrors, failedRequests }) => {
+    ({
+      site,
+      route,
+      viewport,
+      legacySelectors,
+      upgradedSelectors,
+      consoleErrors,
+      failedRequests,
+    }) => {
       const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim()
       const rect = (el) => {
         if (!el) return null
@@ -205,7 +213,9 @@ async function captureSite(browser, site, base, routes) {
       })
       page.on('requestfailed', (req) => {
         if (failedRequests.length < 10) {
-          failedRequests.push(`${req.method()} ${req.url().slice(0, 200)} :: ${req.failure()?.errorText}`)
+          failedRequests.push(
+            `${req.method()} ${req.url().slice(0, 200)} :: ${req.failure()?.errorText}`,
+          )
         }
       })
       const url = `${base}${route}`
@@ -213,14 +223,7 @@ async function captureSite(browser, site, base, routes) {
         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 })
         await page.waitForTimeout(site === 'legacy' ? 1800 : 1200)
         await slowScroll(page)
-        const metrics = await measure(
-          page,
-          site,
-          route,
-          vpName,
-          consoleErrors,
-          failedRequests,
-        )
+        const metrics = await measure(page, site, route, vpName, consoleErrors, failedRequests)
         const file = path.join(OUT, site, `${name}--${vpName}.jpg`)
         await fs.mkdir(path.dirname(file), { recursive: true })
         await page.screenshot({ path: file, fullPage: true, type: 'jpeg', quality: 65 })

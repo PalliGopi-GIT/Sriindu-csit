@@ -21,7 +21,8 @@ const checks = [
     file: 'ContactView.tsx',
     marker: "import Link from 'next/link'",
     why: 'Staff Login uses next/link, not a raw anchor',
-    present: (s) => s.startsWith("import Link from 'next/link'") || s.includes("\nimport Link from 'next/link'"),
+    present: (s) =>
+      s.startsWith("import Link from 'next/link'") || s.includes("\nimport Link from 'next/link'"),
   },
   {
     file: 'ObjectivesView.tsx',
@@ -79,7 +80,5 @@ for (const c of checks) {
   )
   if (!survived) failed++
 }
-console.log(
-  `\nSUMMARY: ${checks.length - failed}/${checks.length} fixes survive regeneration`,
-)
+console.log(`\nSUMMARY: ${checks.length - failed}/${checks.length} fixes survive regeneration`)
 if (failed) process.exitCode = 1

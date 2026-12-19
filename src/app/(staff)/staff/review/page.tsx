@@ -3,10 +3,7 @@ import Link from 'next/link'
 
 import { Frame } from '@/components/staff/Frame'
 import { ReviewActions } from '@/components/staff/review/ReviewActions'
-import {
-  loadReviewQueue,
-  REVIEW_COLLECTION_LABELS,
-} from '@/components/staff/review/review-data'
+import { loadReviewQueue, REVIEW_COLLECTION_LABELS } from '@/components/staff/review/review-data'
 import { formatDate } from '@/components/staff/media/format'
 import { requireSession } from '@/components/staff/session'
 import { canPublish } from '@/lib/roles'
@@ -83,7 +80,9 @@ export default async function ReviewQueue({
       {rows.length ? (
         <section className="panel" aria-labelledby="queue-heading">
           <div className="panel-head">
-            <h2 id="queue-heading">{rows.length} item{rows.length === 1 ? '' : 's'} waiting</h2>
+            <h2 id="queue-heading">
+              {rows.length} item{rows.length === 1 ? '' : 's'} waiting
+            </h2>
             <span className="muted">Newest submission first</span>
           </div>
           <ul className="review-queue">
@@ -121,7 +120,10 @@ export default async function ReviewQueue({
                             ? row.mediaPending + ' file' + (row.mediaPending === 1 ? '' : 's')
                             : 'None'}
                           {row.mediaMissing
-                            ? ' · ' + row.mediaMissing + ' missing reference' + (row.mediaMissing === 1 ? '' : 's')
+                            ? ' · ' +
+                              row.mediaMissing +
+                              ' missing reference' +
+                              (row.mediaMissing === 1 ? '' : 's')
                             : ''}
                         </dd>
                       </div>

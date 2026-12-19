@@ -44,7 +44,8 @@ export default async function EditNotice({ params }: Props) {
     draft: false,
     disableErrors: true,
   })
-  const publishedBefore = (live as unknown as { _status?: string | null } | null)?._status === 'published'
+  const publishedBefore =
+    (live as unknown as { _status?: string | null } | null)?._status === 'published'
   const status = notice.workflowStatus as WorkflowStatus
   const bodyText = (() => {
     // The stored body is a Lexical document. Flatten it back to paragraphs for

@@ -5,7 +5,10 @@ import { NotesView } from '@/components/public/legacy/views/NotesView'
 import { ResourceRows } from '@/components/public/legacy/PublishedContent'
 import { getPublishedResources, getSiteSettings } from '@/server/content'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Notes & Resources',

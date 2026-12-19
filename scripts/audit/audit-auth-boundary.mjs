@@ -43,14 +43,28 @@ const adminToken = admin.body.token
 const faculty = await login('wp2.faculty@example.test')
 const facultyToken = faculty.body.token
 
-const out = { generatedAt: new Date().toISOString(), facultyDraftRead: {}, disabledToken: {}, notes: [] }
+const out = {
+  generatedAt: new Date().toISOString(),
+  facultyDraftRead: {},
+  disabledToken: {},
+  notes: [],
+}
 
 const statuses = async (token) => {
   const response = await api(token, '/api/announcements?limit=100&depth=0&draft=true')
   const docs = response.body?.docs ?? []
   const counts = {}
-  for (const doc of docs) counts[doc._status ?? 'unknown'] = (counts[doc._status ?? 'unknown'] ?? 0) + 1
-  return { status: response.status, total: response.body?.total, counts, sampleDraftTitles: docs.filter((d) => d._status !== 'published').slice(0, 5).map((d) => d.title) }
+  for (const doc of docs)
+    counts[doc._status ?? 'unknown'] = (counts[doc._status ?? 'unknown'] ?? 0) + 1
+  return {
+    status: response.status,
+    total: response.body?.total,
+    counts,
+    sampleDraftTitles: docs
+      .filter((d) => d._status !== 'published')
+      .slice(0, 5)
+      .map((d) => d.title),
+  }
 }
 out.facultyDraftRead.faculty = await statuses(facultyToken)
 out.facultyDraftRead.admin = await statuses(adminToken)
@@ -96,12 +110,22 @@ if (id) {
     createAlbum: (
       await api(token, '/api/gallery-albums', {
         method: 'POST',
-        body: JSON.stringify({ title: 'Synthetic disabled-token album', slug: `audit-disabled-${Date.now()}` }),
+        body: JSON.stringify({
+          title: 'Synthetic disabled-token album',
+          slug: `audit-disabled-${Date.now()}`,
+        }),
       })
     ).status,
-    adminPage: (await fetch(`${BASE}/admin`, { headers: { Authorization: `JWT ${token}` }, redirect: 'manual' })).status,
+    adminPage: (
+      await fetch(`${BASE}/admin`, {
+        headers: { Authorization: `JWT ${token}` },
+        redirect: 'manual',
+      })
+    ).status,
   }
-  out.disabledToken.cleanup = (await api(adminToken, `/api/users/${id}`, { method: 'DELETE' })).status
+  out.disabledToken.cleanup = (
+    await api(adminToken, `/api/users/${id}`, { method: 'DELETE' })
+  ).status
 }
 
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2))

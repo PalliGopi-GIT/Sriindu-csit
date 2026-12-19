@@ -47,9 +47,7 @@ export function reviewVerificationNeeded(
 ): boolean {
   const field = REVIEW_VERIFICATION_FIELDS[collection]
   if (!field) return false
-  return field === 'verifiedSource'
-    ? doc.verifiedSource !== true
-    : doc[field] !== 'verified'
+  return field === 'verifiedSource' ? doc.verifiedSource !== true : doc[field] !== 'verified'
 }
 
 function collectIds(value: unknown, ids: Set<number>) {
@@ -143,10 +141,7 @@ function titleOf(collection: WorkflowCollection, doc: Record<string, unknown>): 
  * come from the append-only audit log, not from updatedAt, because a later
  * correction changes updatedAt while the submit decision stays fixed.
  */
-export async function loadReviewQueue(
-  payload: Payload,
-  user: User,
-): Promise<ReviewQueueRow[]> {
+export async function loadReviewQueue(payload: Payload, user: User): Promise<ReviewQueueRow[]> {
   const perCollection = await Promise.all(
     WORKFLOW_COLLECTIONS.map(async (collection) => {
       const result = await payload.find({

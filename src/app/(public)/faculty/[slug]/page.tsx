@@ -7,8 +7,12 @@ import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { formatDate } from '@/lib/format'
 import { getFacultyBySlug, getSiteSettings } from '@/server/content'
+import { siteUrl } from '@/lib/site-url'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -29,14 +33,12 @@ export default async function FacultyProfilePage({ params }: Props) {
   const { slug } = await params
   const [member, settings] = await Promise.all([getFacultyBySlug(slug), getSiteSettings()])
   if (!member) notFound()
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: member.name,
     jobTitle: member.designation,
-    url: `${siteUrl}/faculty/${member.slug}`,
+    url: `${siteUrl()}/faculty/${member.slug}`,
     worksFor: {
       '@type': 'CollegeOrUniversity',
       name: settings?.collegeName ?? 'Sri Indu College of Engineering & Technology',
@@ -46,13 +48,13 @@ export default async function FacultyProfilePage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: 'Faculty', item: `${siteUrl}/faculty` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl() },
+      { '@type': 'ListItem', position: 2, name: 'Faculty', item: `${siteUrl()}/faculty` },
       {
         '@type': 'ListItem',
         position: 3,
         name: member.name,
-        item: `${siteUrl}/faculty/${member.slug}`,
+        item: `${siteUrl()}/faculty/${member.slug}`,
       },
     ],
   }

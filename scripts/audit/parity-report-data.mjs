@@ -71,9 +71,7 @@ const summary = {
     legacyName,
     legacyRoute,
     upgradedRoute,
-    legacy: Object.fromEntries(
-      viewports.map((v) => [v, compact(by('legacy', legacyRoute, v))]),
-    ),
+    legacy: Object.fromEntries(viewports.map((v) => [v, compact(by('legacy', legacyRoute, v))])),
     upgraded: Object.fromEntries(
       viewports.map((v) => [v, compact(by('upgraded', `/${upgradedRoute}`, v))]),
     ),
@@ -129,11 +127,12 @@ const rows = summary.pages
 
 const extra = summary.extraUpgraded
   .map(
-    (page) => `<section><h2>${esc(page.label)} <small>new route <code>/${esc(
-      page.route,
-    )}</code> — no direct legacy view</small></h2><div class="trio">${viewports
-      .map((v) => img(page.upgraded[v], `${page.label} — upgraded — ${v}`))
-      .join('')}</div></section>`,
+    (page) =>
+      `<section><h2>${esc(page.label)} <small>new route <code>/${esc(
+        page.route,
+      )}</code> — no direct legacy view</small></h2><div class="trio">${viewports
+        .map((v) => img(page.upgraded[v], `${page.label} — upgraded — ${v}`))
+        .join('')}</div></section>`,
   )
   .join('\n')
 

@@ -47,10 +47,22 @@ export function workflowUpdate(): Access {
   }
 }
 
+/**
+ * Version endpoints (`/api/<collection>/versions` and `/versions/<id>`) use
+ * Payload's `readVersions` access, which defaults to letting any authenticated
+ * user read every document's history. Draft revisions and reviewer notes are
+ * not public: only active admins and publishers may inspect history; editors
+ * and faculty use the document endpoints, which apply per-document access.
+ */
+export function workflowReadVersions(): Access {
+  return ({ req }) => canPublish(req.user as AuthUser | null)
+}
+
 export function workflowAccess(publicWhere: () => Where): CollectionConfig['access'] {
   return {
     create: ({ req }) => canEditContent(req.user as AuthUser | null),
     read: workflowRead(publicWhere),
+    readVersions: workflowReadVersions(),
     update: workflowUpdate(),
     delete: isAdmin,
   }

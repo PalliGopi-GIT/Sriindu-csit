@@ -100,6 +100,47 @@ export function LegacyRuntime() {
     }
 
     /* ---------------------------------------------------------------- */
+    /* On-demand slide loading (AD-12 decision B)                        */
+    /* ---------------------------------------------------------------- */
+    /*
+     * Both carousels render every slide at once: `.hero-slide` and `.gal-slide`
+     * are `position: absolute` inside a fixed-size box, so all of the images
+     * overlap the viewport and `loading="lazy"` never defers any of them — the
+     * browser fetches the entire set on first paint. On the home page that is
+     * five hero photos (≈1.05 MB at 960w) instead of the one actually visible,
+     * plus roughly a dozen gallery photos.
+     *
+     * The deferral is done at build time, not here: `prepare-deploy` writes the
+     * inactive slides with `data-src`/`data-srcset` and no `src` at all, so the
+     * preload scanner never sees a URL for them. Stripping `src` from an effect
+     * would be too late — the request has already been issued by then.
+     *
+     * This function only promotes a slide: it moves `data-src` to `src`. Markup,
+     * CSS and the cross-fade are untouched, so the composed frame is identical;
+     * the only change is *when* each file is requested.
+     */
+    const hydrate = (slide: HTMLElement) => {
+      /* `<picture>` candidates are deferred alongside the fallback `<img>`:
+         promoting only the image would leave the AVIF/WebP `<source>` URLs in
+         `srcSet`, which the browser would keep requesting for hidden slides. */
+      const picture = slide.closest('picture')
+      if (picture) {
+        picture.querySelectorAll<HTMLSourceElement>('source[data-srcset]').forEach((source) => {
+          const srcSet = source.getAttribute('data-srcset')
+          source.removeAttribute('data-srcset')
+          if (srcSet) source.setAttribute('srcset', srcSet)
+        })
+      }
+      const src = slide.getAttribute('data-src')
+      if (!src) return
+      const srcSet = slide.getAttribute('data-srcset')
+      slide.removeAttribute('data-src')
+      slide.removeAttribute('data-srcset')
+      if (srcSet) slide.setAttribute('srcset', srcSet)
+      slide.setAttribute('src', src)
+    }
+
+    /* ---------------------------------------------------------------- */
     /* Hero slider                                                      */
     /* ---------------------------------------------------------------- */
     const heroSlides = Array.from(document.querySelectorAll<HTMLElement>('.hero-slide'))
@@ -108,18 +149,69 @@ export function LegacyRuntime() {
         0,
         heroSlides.findIndex((slide) => slide.classList.contains('active')),
       )
+      // The visible slide is promoted now; the next one is promoted before the
+      // timer reaches it, so the 1.2 s opacity transition never fades into an
+      // empty box. Nothing further than one step away is requested.
+      hydrate(heroSlides[heroIndex])
+      const prefetchHero = (index: number) => {
+        const slide = heroSlides[(index + 1) % heroSlides.length]
+        if (slide) hydrate(slide)
+      }
+      prefetchHero(heroIndex)
       const showHero = (index: number) => {
         heroIndex = (index + heroSlides.length) % heroSlides.length
         heroSlides.forEach((slide, i) => slide.classList.toggle('active', i === heroIndex))
+        hydrate(heroSlides[heroIndex])
+        prefetchHero(heroIndex)
       }
-      let timer = window.setInterval(() => showHero(heroIndex + 1), 5000)
+      // Honour the reduced-motion preference: an auto-advancing hero is
+      // motion, so it does not start for those users. A visitor who did not
+      // request reduced motion also gets an explicit pause/play control (WCAG
+      // 2.2.2): hover-only pausing excluded keyboard and touch users.
+      const prefersReducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      let userPaused = prefersReducedMotion
+      let timer = 0
+      const start = () => {
+        window.clearInterval(timer)
+        if (!userPaused) timer = window.setInterval(() => showHero(heroIndex + 1), 5000)
+      }
       const restart = () => {
         window.clearInterval(timer)
-        timer = window.setInterval(() => showHero(heroIndex + 1), 5000)
+        start()
       }
+      start()
       const hero = document.querySelector<HTMLElement>('.hero-wrapper')
       const next = document.getElementById('heroNext')
       const prev = document.getElementById('heroPrev')
+      const heroControls = document.querySelector<HTMLElement>('.hero-controls')
+      if (heroControls && !prefersReducedMotion) {
+        const toggle = document.createElement('button')
+        toggle.type = 'button'
+        toggle.id = 'heroToggle'
+        toggle.className = 'hero-arrow-btn'
+        const icon = document.createElement('i')
+        icon.setAttribute('aria-hidden', 'true')
+        toggle.appendChild(icon)
+        const syncToggle = () => {
+          toggle.setAttribute(
+            'aria-label',
+            userPaused ? 'Play slideshow' : 'Pause slideshow',
+          )
+          toggle.setAttribute('aria-pressed', String(userPaused))
+          icon.className = `fa-solid ${userPaused ? 'fa-play' : 'fa-pause'}`
+        }
+        syncToggle()
+        on(toggle, 'click', () => {
+          userPaused = !userPaused
+          syncToggle()
+          if (userPaused) window.clearInterval(timer)
+          else start()
+        })
+        heroControls.appendChild(toggle)
+        disposers.push(() => toggle.remove())
+      }
       if (next) {
         on(next, 'click', () => {
           showHero(heroIndex + 1)
@@ -134,7 +226,9 @@ export function LegacyRuntime() {
       }
       if (hero) {
         on(hero, 'mouseenter', () => window.clearInterval(timer))
-        on(hero, 'mouseleave', restart)
+        on(hero, 'mouseleave', () => {
+          if (!userPaused) restart()
+        })
       }
       disposers.push(() => window.clearInterval(timer))
     }
@@ -155,9 +249,20 @@ export function LegacyRuntime() {
         0,
         slides.findIndex((slide) => slide.classList.contains('active')),
       )
+      // Same on-demand rule as the hero: the slide in view is promoted now, the
+      // next one is promoted ahead of it. Build-time `data-src` means the others
+      // were never requested.
+      hydrate(slides[index])
+      const prefetch = (target: number) => {
+        const slide = slides[(target + 1) % slides.length]
+        if (slide) hydrate(slide)
+      }
+      prefetch(index)
       const show = (target: number) => {
         index = (target + slides.length) % slides.length
         slides.forEach((slide, i) => slide.classList.toggle('active', i === index))
+        hydrate(slides[index])
+        prefetch(index)
         slides.forEach((slide, i) => {
           const video = (
             slide.tagName === 'VIDEO' ? slide : slide.querySelector('video')
@@ -202,12 +307,17 @@ export function LegacyRuntime() {
             0,
             items.findIndex((item) => item.classList.contains('active')),
           )
-          const timer = window.setInterval(() => {
-            items[active]?.classList.remove('active')
-            active = (active + 1) % items.length
-            items[active]?.classList.add('active')
-          }, 4500)
-          disposers.push(() => window.clearInterval(timer))
+          const reduceMotion =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          if (!reduceMotion) {
+            const timer = window.setInterval(() => {
+              items[active]?.classList.remove('active')
+              active = (active + 1) % items.length
+              items[active]?.classList.add('active')
+            }, 4500)
+            disposers.push(() => window.clearInterval(timer))
+          }
         }
         const dismiss = document.getElementById('newsDismiss')
         if (dismiss) {

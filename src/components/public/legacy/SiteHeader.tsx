@@ -113,7 +113,10 @@ export function SiteHeader() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/Assets/Campus/Sri indu logo.png" className="logo" alt="Sri Indu College Emblem" />
           <div className="nav-brand-text">
-            <h1>Department of CSIT</h1>
+            {/* The page itself owns the single H1. This brand line is a label,
+                not a heading, so it is a paragraph that keeps the exact legacy
+                typography (see `.nav-brand-text h1` in the parity stylesheet). */}
+            <p className="nav-brand-title">Department of CSIT</p>
             <span className="subtext">Sri Indu College (Autonomous)</span>
           </div>
         </Link>
@@ -166,6 +169,20 @@ export function SiteHeader() {
                     event.preventDefault()
                     setOpenGroup((current) => (current === entry.label ? null : entry.label))
                   }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'ArrowDown') {
+                      event.preventDefault()
+                      setOpenGroup(entry.label)
+                      const menu = event.currentTarget.parentElement?.querySelector<HTMLElement>(
+                        '.dropdown-menu',
+                      )
+                      window.requestAnimationFrame(() => {
+                        menu?.querySelector<HTMLAnchorElement>('a')?.focus()
+                      })
+                    } else if (event.key === 'Escape') {
+                      setOpenGroup(null)
+                    }
+                  }}
                 >
                   {entry.label} <i className={entry.icon} />
                 </a>
@@ -179,6 +196,33 @@ export function SiteHeader() {
                         onClick={() => {
                           setMenuOpen(false)
                           setOpenGroup(null)
+                        }}
+                        onKeyDown={(event) => {
+                          const menu = event.currentTarget.closest('.dropdown-menu')
+                          const links = Array.from(
+                            menu?.querySelectorAll<HTMLAnchorElement>('a') ?? [],
+                          )
+                          const index = links.indexOf(event.currentTarget)
+                          if (event.key === 'ArrowDown') {
+                            event.preventDefault()
+                            links[(index + 1) % links.length]?.focus()
+                          } else if (event.key === 'ArrowUp') {
+                            event.preventDefault()
+                            links[(index - 1 + links.length) % links.length]?.focus()
+                          } else if (event.key === 'Home') {
+                            event.preventDefault()
+                            links[0]?.focus()
+                          } else if (event.key === 'End') {
+                            event.preventDefault()
+                            links[links.length - 1]?.focus()
+                          } else if (event.key === 'Escape') {
+                            event.preventDefault()
+                            setOpenGroup(null)
+                            event.currentTarget
+                              .closest('.dropdown')
+                              ?.querySelector<HTMLAnchorElement>('a[aria-haspopup]')
+                              ?.focus()
+                          }
                         }}
                       >
                         <i className={item.icon} /> {item.label}

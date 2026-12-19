@@ -7,7 +7,10 @@ import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { mediaUrl } from '@/lib/media'
 import { getAnnouncementBySlug } from '@/server/content'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 type Props = {
   params: Promise<{ slug: string }>

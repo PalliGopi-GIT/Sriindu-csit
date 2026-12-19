@@ -133,7 +133,10 @@ async function main() {
   const pendingImages: Array<[string, string]> = [
     ['Assembly audience in the main auditorium', 'Students seated at the department assembly.'],
     ['Workshop participants at the robotics lab', 'Participants testing a small robot arm.'],
-    ['Seminar speaker beside the projector screen', 'Guest speaker answering questions after the seminar.'],
+    [
+      'Seminar speaker beside the projector screen',
+      'Guest speaker answering questions after the seminar.',
+    ],
   ]
   for (const [alt, notes] of pendingImages) {
     const bytes = await sharp({
@@ -210,7 +213,12 @@ async function main() {
     collection: 'media',
     user: editor,
     overrideAccess: false,
-    data: { alt: 'Synthetic laboratory manual', consentNotes: 'Synthetic fixture.', consentStatus: 'pending', visibility: 'private' },
+    data: {
+      alt: 'Synthetic laboratory manual',
+      consentNotes: 'Synthetic fixture.',
+      consentStatus: 'pending',
+      visibility: 'private',
+    },
     file: {
       name: randomUUID() + '.pdf',
       mimetype: 'application/pdf',
@@ -306,7 +314,11 @@ async function main() {
     collection: 'media',
     user: publisherUser,
     overrideAccess: false,
-    data: { alt: 'Auditorium during a department seminar', consentStatus: 'approved', visibility: 'public' },
+    data: {
+      alt: 'Auditorium during a department seminar',
+      consentStatus: 'approved',
+      visibility: 'public',
+    },
     file: {
       name: randomUUID() + '.jpg',
       mimetype: 'image/jpeg',

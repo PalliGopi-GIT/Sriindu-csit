@@ -1,5 +1,7 @@
 import 'server-only'
 
+import { resolveSiteOrigin } from '@/lib/site-url'
+
 import { loadIgrisConfig } from './config'
 import { createIgrisHandlers } from './handler'
 import { createIgrisPool, PostgresIgrisStore } from './limits'
@@ -26,8 +28,7 @@ export function getIgrisHandlers(): Handlers {
     baseUrl: config.baseUrl,
     model: config.model,
   })
-  const siteOrigin =
-    process.env.SITE_ORIGIN ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+  const siteOrigin = resolveSiteOrigin()
 
   const handlers = createIgrisHandlers({ config, store, provider, siteOrigin })
   globalForIgris.__igrisHandlers = handlers

@@ -8,8 +8,12 @@ import { MediaImage } from '@/components/public/MediaImage'
 import { formatDateRange, humanize } from '@/lib/format'
 import { mediaUrl } from '@/lib/media'
 import { getEventBySlug, getSiteSettings } from '@/server/content'
+import { siteUrl } from '@/lib/site-url'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -34,8 +38,6 @@ export default async function EventPage({ params }: Props) {
   const { slug } = await params
   const [event, settings] = await Promise.all([getEventBySlug(slug), getSiteSettings()])
   if (!event) notFound()
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const coverUrl = mediaUrl(event.cover)
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -44,26 +46,26 @@ export default async function EventPage({ params }: Props) {
     startDate: event.startDate,
     endDate: event.endDate ?? undefined,
     description: event.description ?? undefined,
-    url: `${siteUrl}/events/${event.slug}`,
-    image: coverUrl ? `${siteUrl}${coverUrl}` : undefined,
+    url: `${siteUrl()}/events/${event.slug}`,
+    image: coverUrl ? `${siteUrl()}${coverUrl}` : undefined,
     eventStatus: 'https://schema.org/EventScheduled',
     organizer: {
       '@type': 'CollegeOrUniversity',
       name: settings?.collegeName ?? 'Sri Indu College of Engineering & Technology',
-      url: siteUrl,
+      url: siteUrl(),
     },
   }
   const breadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: 'Events', item: `${siteUrl}/events` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl() },
+      { '@type': 'ListItem', position: 2, name: 'Events', item: `${siteUrl()}/events` },
       {
         '@type': 'ListItem',
         position: 3,
         name: event.title,
-        item: `${siteUrl}/events/${event.slug}`,
+        item: `${siteUrl()}/events/${event.slug}`,
       },
     ],
   }

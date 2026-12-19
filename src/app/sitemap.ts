@@ -8,14 +8,16 @@ import {
   getPublishedGalleryAlbums,
   getPublishedPages,
 } from '@/server/content'
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+import { indexingAllowed } from '@/lib/indexing'
+import { siteUrl } from '@/lib/site-url'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Preview builds are not indexed. The owner enables indexing only after the
-  // final domain and content are approved.
-  if (process.env.ALLOW_INDEXING !== 'true') return []
+  // final domain and content are approved. Read the shared flag so robots.txt
+  // and the sitemap can never disagree.
+  if (!indexingAllowed) return []
 
+  const base = siteUrl()
   const [announcements, faculty, events, albums, facilities, pages] = await Promise.all([
     getPublishedAnnouncements(500),
     getPublishedFaculty(),
@@ -25,14 +27,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getPublishedPages(),
   ])
 
+  // Real 200-rendering routes only. /about, /academics and /infrastructure are
+  // configured redirects (see next.config.ts), so listing them would submit
+  // non-canonical URLs to crawlers.
   const staticRoutes = [
     '',
-    '/about',
-    '/academics',
+    '/objectives',
+    '/academics/calendar',
     '/announcements',
     '/faculty',
-    '/infrastructure',
+    '/faculty/technical-staff',
+    '/infrastructure/laboratories',
+    '/infrastructure/library',
+    '/infrastructure/classrooms',
+    '/infrastructure/seminar-hall',
     '/placements',
+    '/placement-guide',
     '/resources',
     '/events',
     '/gallery',
@@ -46,42 +56,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes.map((route) => ({
-      url: `${siteUrl}${route}`,
+      url: `${base}${route}`,
       changeFrequency: 'weekly' as const,
       priority: route === '' ? 1 : 0.6,
     })),
     ...announcements.map((announcement) => ({
-      url: `${siteUrl}/announcements/${announcement.slug}`,
+      url: `${base}/announcements/${announcement.slug}`,
       lastModified: announcement.updatedAt ? new Date(announcement.updatedAt) : undefined,
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     })),
     ...faculty.map((member) => ({
-      url: `${siteUrl}/faculty/${member.slug}`,
+      url: `${base}/faculty/${member.slug}`,
       lastModified: member.updatedAt ? new Date(member.updatedAt) : undefined,
       changeFrequency: 'yearly' as const,
       priority: 0.4,
     })),
     ...events.map((event) => ({
-      url: `${siteUrl}/events/${event.slug}`,
+      url: `${base}/events/${event.slug}`,
       lastModified: event.updatedAt ? new Date(event.updatedAt) : undefined,
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     })),
     ...albums.map((album) => ({
-      url: `${siteUrl}/gallery/${album.slug}`,
+      url: `${base}/gallery/${album.slug}`,
       lastModified: album.updatedAt ? new Date(album.updatedAt) : undefined,
       changeFrequency: 'yearly' as const,
       priority: 0.4,
     })),
     ...facilities.map((facility) => ({
-      url: `${siteUrl}/infrastructure/${facility.slug}`,
+      url: `${base}/infrastructure/${facility.slug}`,
       lastModified: facility.updatedAt ? new Date(facility.updatedAt) : undefined,
       changeFrequency: 'yearly' as const,
       priority: 0.4,
     })),
     ...pages.map((page) => ({
-      url: `${siteUrl}/pages/${page.slug}`,
+      url: `${base}/pages/${page.slug}`,
       lastModified: page.updatedAt ? new Date(page.updatedAt) : undefined,
       changeFrequency: 'yearly' as const,
       priority: 0.4,

@@ -35,13 +35,22 @@ const browser = await chromium.launch({ headless: true })
   record('legacy.news.active', await page.locator('.news-item.active').textContent())
   await page.locator('#newsDismiss').click()
   await page.waitForTimeout(400)
-  record('legacy.news.dismissedDisplay', await page.locator('#newsBar').evaluate((el) => getComputedStyle(el).display))
-  record('legacy.news.sessionStorage', await page.evaluate(() => sessionStorage.getItem('csitNewsBarDismissed')))
+  record(
+    'legacy.news.dismissedDisplay',
+    await page.locator('#newsBar').evaluate((el) => getComputedStyle(el).display),
+  )
+  record(
+    'legacy.news.sessionStorage',
+    await page.evaluate(() => sessionStorage.getItem('csitNewsBarDismissed')),
+  )
   record('legacy.news.screenshot', await shot(page, 'legacy-home-news-dismissed--desktop'))
 
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(1500)
-  record('legacy.news.stillHiddenAfterReload', await page.locator('#newsBar').evaluate((el) => getComputedStyle(el).display))
+  record(
+    'legacy.news.stillHiddenAfterReload',
+    await page.locator('#newsBar').evaluate((el) => getComputedStyle(el).display),
+  )
   await page.evaluate(() => sessionStorage.clear())
 
   const beforeSlide = await page.locator('.hero-slide.active').getAttribute('alt')
@@ -57,7 +66,11 @@ const browser = await chromium.launch({ headless: true })
   await page.waitForTimeout(500)
   record(
     'legacy.nav.dropdownDisplay',
-    await page.locator('.nav-links .dropdown').first().locator('.dropdown-menu').evaluate((el) => getComputedStyle(el).visibility),
+    await page
+      .locator('.nav-links .dropdown')
+      .first()
+      .locator('.dropdown-menu')
+      .evaluate((el) => getComputedStyle(el).visibility),
   )
   record('legacy.nav.screenshot', await shot(page, 'legacy-home-nav-dropdown--desktop'))
 
@@ -72,7 +85,9 @@ const browser = await chromium.launch({ headless: true })
   await page.waitForTimeout(500)
   record(
     'legacy.faculty.visibleAfterSearch',
-    await page.locator('.faculty-card').evaluateAll((cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length),
+    await page
+      .locator('.faculty-card')
+      .evaluateAll((cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length),
   )
   record('legacy.faculty.screenshot', await shot(page, 'legacy-faculty-search--desktop'))
 
@@ -85,12 +100,17 @@ const browser = await chromium.launch({ headless: true })
   await page.locator('.sem-card-trigger').nth(1).click()
   await page.waitForTimeout(600)
   record('legacy.notes.panelBefore', beforeHeight)
-  record('legacy.notes.panelAfter', await secondPanel.evaluate((el) => getComputedStyle(el).maxHeight))
+  record(
+    'legacy.notes.panelAfter',
+    await secondPanel.evaluate((el) => getComputedStyle(el).maxHeight),
+  )
   await page.locator('#notesSearch').pressSequentially('DBMS', { delay: 40 })
   await page.waitForTimeout(600)
   record(
     'legacy.notes.visibleSemesterCardsAfterSearch',
-    await page.locator('.semester-accordion-card').evaluateAll((cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length),
+    await page
+      .locator('.semester-accordion-card')
+      .evaluateAll((cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length),
   )
   record('legacy.notes.screenshot', await shot(page, 'legacy-notes-search--desktop'))
 
@@ -102,12 +122,17 @@ const browser = await chromium.launch({ headless: true })
   await page.locator('#galNext').click()
   await page.waitForTimeout(900)
   record('legacy.gallery.slideBefore', galleryBefore)
-  record('legacy.gallery.slideAfterNext', await page.locator('.gal-slide.active').getAttribute('alt'))
+  record(
+    'legacy.gallery.slideAfterNext',
+    await page.locator('.gal-slide.active').getAttribute('alt'),
+  )
   await page.locator('[data-filter="workshops"]').click()
   await page.waitForTimeout(400)
   record(
     'legacy.gallery.visibleAlbumsAfterFilter',
-    await page.locator('.drive-album-card').evaluateAll((cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length),
+    await page
+      .locator('.drive-album-card')
+      .evaluateAll((cards) => cards.filter((c) => getComputedStyle(c).display !== 'none').length),
   )
   record('legacy.gallery.screenshot', await shot(page, 'legacy-gallery-filter--desktop'))
 
@@ -122,7 +147,14 @@ const browser = await chromium.launch({ headless: true })
   await page.waitForTimeout(1200)
   record('legacy.igris.badge', await page.locator('#igrisSubjectBadge').textContent())
   record('legacy.igris.mode', await page.locator('#igrisModeIndicator').textContent())
-  record('legacy.igris.firstMessage', await page.locator('.igris-message').first().textContent().catch(() => null))
+  record(
+    'legacy.igris.firstMessage',
+    await page
+      .locator('.igris-message')
+      .first()
+      .textContent()
+      .catch(() => null),
+  )
   record('legacy.igris.screenshot', await shot(page, 'legacy-igris-subject-context--desktop'))
   await page.locator('#igrisModeBtn').click()
   await page.waitForTimeout(500)
@@ -171,7 +203,10 @@ const browser = await chromium.launch({ headless: true })
 
   await page.goto(`${UPGRADED}/igris`, { waitUntil: 'networkidle', timeout: 60000 })
   await page.waitForTimeout(800)
-  record('upgraded.igris.inputs', await page.locator('form input, form select, form textarea').count())
+  record(
+    'upgraded.igris.inputs',
+    await page.locator('form input, form select, form textarea').count(),
+  )
   record('upgraded.igris.bodyText', (await page.locator('main').innerText()).slice(0, 700))
   record('upgraded.igris.screenshot', await shot(page, 'upgraded-igris-form--desktop'))
   await context.close()

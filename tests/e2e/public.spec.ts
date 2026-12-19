@@ -54,13 +54,15 @@ test.describe('public site', () => {
 })
 
 test.describe('WP4 public routes', () => {
-  test('the restored directory filters cards and published CMS profiles resolve', async ({ page }) => {
+  test('the restored directory filters cards and published CMS profiles resolve', async ({
+    page,
+  }) => {
     await page.goto('/faculty')
-    await expect(page.getByRole('heading', {name: 'Department Faculty Directory'})).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Department Faculty Directory' })).toBeVisible()
     await page.locator('#facultySearch').fill('charan')
     await expect(page.locator('.faculty-card:visible')).toHaveCount(1)
     await page.goto('/faculty/synthetic-faculty-a')
-    await expect(page.getByRole('heading', {name: 'Synthetic Faculty Record A'})).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Synthetic Faculty Record A' })).toBeVisible()
   })
 
   test('a draft faculty profile returns 404', async ({ page }) => {
@@ -68,7 +70,10 @@ test.describe('WP4 public routes', () => {
     expect(response?.status()).toBe(404)
   })
 
-  test('academic and facility navigation keeps legacy destinations and published records', async ({ page, request }) => {
+  test('academic and facility navigation keeps legacy destinations and published records', async ({
+    page,
+    request,
+  }) => {
     await page.goto('/academics')
     await expect(page).toHaveURL(/objectives$/)
     const programs = await request.get('/api/programs?where[slug][equals]=synthetic-btech-csit')
@@ -76,19 +81,32 @@ test.describe('WP4 public routes', () => {
     await page.goto('/infrastructure')
     await expect(page.getByRole('heading', { name: 'Department Laboratories' })).toBeVisible()
     await page.goto('/infrastructure/synthetic-computing-lab')
-    await expect(page.getByRole('heading', { name: 'Synthetic Computing Lab (test data)' })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Synthetic Computing Lab (test data)' }),
+    ).toBeVisible()
   })
 
-  test('placements retains the original presentation and published report data', async ({ page, request }) => {
+  test('placements retains the original presentation and published report data', async ({
+    page,
+    request,
+  }) => {
     await page.goto('/placements')
-    await expect(page.getByRole('heading', {name: 'Placement Achievements & Corporate Partners'})).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Placement Achievements & Corporate Partners' }),
+    ).toBeVisible()
     const reports = await request.get('/api/placement-reports')
-    expect((await reports.json()).docs.some((doc: {placementPercentage: number}) => doc.placementPercentage === 80)).toBe(true)
+    expect(
+      (await reports.json()).docs.some(
+        (doc: { placementPercentage: number }) => doc.placementPercentage === 80,
+      ),
+    ).toBe(true)
   })
 
   test('resources search filters the restored semester rows', async ({ page }) => {
     await page.goto('/resources')
-    await expect(page.getByRole('heading', {name: 'Academic Resources & Notes Portal'})).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Academic Resources & Notes Portal' }),
+    ).toBeVisible()
     await page.locator('#notesSearch').fill('Calculus')
     await expect(page.locator('.subject-row-entry:visible').first()).toContainText(/Calculus/i)
   })
@@ -100,7 +118,10 @@ test.describe('WP4 public routes', () => {
       page.getByRole('heading', { level: 1, name: /Events & Activities/i }),
     ).toBeVisible()
     await expect(
-      page.locator('article').filter({has: page.getByRole('heading', {name: 'Synthetic event album (test data)'})}).getByRole('link'),
+      page
+        .locator('article')
+        .filter({ has: page.getByRole('heading', { name: 'Synthetic event album (test data)' }) })
+        .getByRole('link'),
     ).toBeVisible()
 
     await page.getByRole('link', { name: 'Event details' }).first().click()
@@ -110,12 +131,18 @@ test.describe('WP4 public routes', () => {
     await expect(page.getByText('Synthetic image one')).toBeVisible()
   })
 
-  test('the campus gallery retains its filter controls and published album detail views', async ({ page }) => {
+  test('the campus gallery retains its filter controls and published album detail views', async ({
+    page,
+  }) => {
     await page.goto('/gallery')
-    await expect(page.getByRole('heading', {name: 'Campus Moments & Media Gallery'})).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Campus Moments & Media Gallery' }),
+    ).toBeVisible()
     await expect(page.locator('[data-filter=workshops]')).toBeVisible()
     await page.goto('/gallery/synthetic-campus-album')
-    await expect(page.getByRole('heading', {name: 'Synthetic campus album (test data)'})).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Synthetic campus album (test data)' }),
+    ).toBeVisible()
     await expect(page.getByText('Synthetic album image one')).toBeVisible()
   })
 
@@ -130,9 +157,7 @@ test.describe('WP4 public routes', () => {
   test('search returns published results only', async ({ page }) => {
     await page.goto('/search?q=synthetic')
 
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Search' }),
-    ).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Search' })).toBeVisible()
     await expect(
       page.getByRole('link', { name: /Synthetic published notice \(test data\)/i }),
     ).toBeVisible()
@@ -144,7 +169,7 @@ test.describe('WP4 public routes', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'IGRIS' })).toBeVisible()
     await page.locator('#igrisInput').fill('Explain a stack')
-    await page.getByRole('button', {name:'Send message'}).click()
+    await page.getByRole('button', { name: 'Send message' }).click()
     await expect(page.getByText(/not enabled in this environment/i)).toBeVisible()
   })
 
@@ -164,7 +189,9 @@ test.describe('WP4 public routes', () => {
     await page.goto('/about')
     await expect(page).toHaveURL(/objectives$/)
     await page.goto('/pages/synthetic-about')
-    await expect(page.getByRole('heading', {name:'Synthetic about page (test data)'})).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Synthetic about page (test data)' }),
+    ).toBeVisible()
   })
 
   test('the preview sitemap stays empty', async ({ request }) => {
@@ -195,9 +222,7 @@ test.describe('WP4 public routes', () => {
         name: /Department of Computer Science & IT/i,
       }),
     ).toBeVisible()
-    await expect(
-      page.locator('#newsRotator .news-item').first(),
-    ).toBeVisible()
+    await expect(page.locator('#newsRotator .news-item').first()).toBeVisible()
 
     await page.goto('/faculty')
     await expect(page.getByRole('heading', { name: 'Department Faculty Directory' })).toBeVisible()

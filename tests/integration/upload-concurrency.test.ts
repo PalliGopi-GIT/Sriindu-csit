@@ -71,7 +71,9 @@ describe.skipIf(!hasDatabase)('Staff upload limiter (Neon)', () => {
       await payload.delete({ collection: 'media', id, overrideAccess: true }).catch(() => undefined)
     }
     if (staff?.id) {
-      await payload.delete({ collection: 'users', id: staff.id, overrideAccess: true }).catch(() => undefined)
+      await payload
+        .delete({ collection: 'users', id: staff.id, overrideAccess: true })
+        .catch(() => undefined)
     }
     await direct.end()
   }, 120_000)

@@ -131,7 +131,11 @@ test('editor creates an album through the five steps and a publisher publishes i
   const attach = await page.request.patch('/api/gallery-albums/' + albumId + '?draft=true', {
     headers: { Origin: origin },
     data: {
-      items: photos.map((photo, order) => ({ image: photo.id, order, caption: 'Photo ' + (order + 1) })),
+      items: photos.map((photo, order) => ({
+        image: photo.id,
+        order,
+        caption: 'Photo ' + (order + 1),
+      })),
       videos: [{ video: video.id, order: 0, title: 'Synthetic video' }],
       cover: photos[0].id,
     },
@@ -307,7 +311,9 @@ test('a published album edit stays private until approved, then every change app
   await seedPublisher.close()
 
   const readPublic = async () => {
-    const response = await page.request.get('/api/gallery-albums?where[slug][equals]=' + slug + '&limit=1')
+    const response = await page.request.get(
+      '/api/gallery-albums?where[slug][equals]=' + slug + '&limit=1',
+    )
     const docs = (await response.json()).docs as Array<Record<string, unknown>>
     return docs[0] ?? null
   }
@@ -334,7 +340,11 @@ test('a published album edit stays private until approved, then every change app
   // The album is published right now, so the status shows Published and the
   // public link is offered.
   await expect(page.getByText('Published', { exact: true })).toBeVisible()
-  await page.locator('form').first().getByLabel('Title').fill(marker + ' orientation')
+  await page
+    .locator('form')
+    .first()
+    .getByLabel('Title')
+    .fill(marker + ' orientation')
   await page.getByRole('button', { name: 'Save details' }).click()
   await expect(page.getByText(/Draft revision saved/i)).toBeVisible({ timeout: 30000 })
   // After that save the album carries a draft revision, so the notice that the
@@ -359,14 +369,18 @@ test('a published album edit stays private until approved, then every change app
   // The draft must show the edits; the public record must not.
   const afterEditDraft = await readDraft()
   expect(afterEditDraft.title).toBe(marker + ' orientation')
-  const draftCaptions = (afterEditDraft.items as Array<{ caption?: string | null }>).map((item) => item.caption)
+  const draftCaptions = (afterEditDraft.items as Array<{ caption?: string | null }>).map(
+    (item) => item.caption,
+  )
   expect(draftCaptions).toContain(marker + ' caption 0')
 
   const afterEditPublic = await readPublic()
   expect(afterEditPublic, 'public record must still exist').not.toBeNull()
   expect(afterEditPublic!.title).not.toBe(marker + ' orientation')
   expect(afterEditPublic!.title).toBe(earlyPublic!.title)
-  const publicCaptions = (afterEditPublic!.items as Array<{ caption?: string | null }>).map((item) => item.caption)
+  const publicCaptions = (afterEditPublic!.items as Array<{ caption?: string | null }>).map(
+    (item) => item.caption,
+  )
   expect(publicCaptions).not.toContain(marker + ' caption 0')
 
   // The public page itself must still show the old title.
@@ -407,7 +421,9 @@ test('a published album edit stays private until approved, then every change app
   // --- Every change is now public -----------------------------------------
   const finalPublic = await readPublic()
   expect(finalPublic!.title).toBe(marker + ' orientation')
-  const finalCaptions = (finalPublic!.items as Array<{ caption?: string | null }>).map((item) => item.caption)
+  const finalCaptions = (finalPublic!.items as Array<{ caption?: string | null }>).map(
+    (item) => item.caption,
+  )
   expect(finalCaptions).toContain(marker + ' caption 0')
   expect(finalCaptions).not.toContain('Photo 1')
   const finalCover =

@@ -44,8 +44,10 @@ export const SiteSettings: GlobalConfig = {
       defaultValue: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
       required: true,
       admin: {
+        readOnly: true,
         description:
-          'Configurable until the owner approves the final public domain. Do not guess a production origin.',
+          'Deprecated informational field; this value is not read by the application. ' +
+          'Configure the public origin per deployment with NEXT_PUBLIC_SITE_URL.',
       },
     },
     {

@@ -10,6 +10,8 @@ const RELATIONSHIP_CHECKS = [
   { collection: 'resources', field: 'file', label: 'academic resource' },
   { collection: 'gallery-albums', field: 'cover', label: 'gallery album cover' },
   { collection: 'gallery-albums', field: 'items.image', label: 'gallery album' },
+  { collection: 'gallery-albums', field: 'videos.video', label: 'gallery album video' },
+  { collection: 'media', field: 'poster', label: 'video poster' },
   { collection: 'facilities', field: 'photos.image', label: 'facility' },
   { collection: 'achievements', field: 'media', label: 'achievement' },
   { collection: 'pages', field: 'heroImage', label: 'page' },

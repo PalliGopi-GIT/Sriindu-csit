@@ -99,7 +99,10 @@ export async function createEvent(input: { values: EventValues }): Promise<Event
       overrideAccess: false,
     })
     if (clash.totalDocs) {
-      return { ok: false, error: 'An event with this title already exists. Adjust the title slightly.' }
+      return {
+        ok: false,
+        error: 'An event with this title already exists. Adjust the title slightly.',
+      }
     }
     const created = await payload.create({
       collection: 'events',
@@ -217,7 +220,7 @@ export async function setEventStatus(input: {
   }
   const publish = input.next === 'published'
   try {
-    const updated = await payload.update({
+    const updated = (await payload.update({
       collection: 'events',
       id: input.id,
       data: {
@@ -229,7 +232,7 @@ export async function setEventStatus(input: {
       ...(publish || input.next === 'archived' ? {} : { draft: true }),
       user,
       overrideAccess: false,
-    }) as unknown as Doc
+    })) as unknown as Doc
     revalidateEvent(input.id)
     return {
       ok: true,
@@ -249,5 +252,3 @@ export async function setEventStatus(input: {
     return failure(error)
   }
 }
-
-

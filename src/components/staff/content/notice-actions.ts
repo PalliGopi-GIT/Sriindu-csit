@@ -99,7 +99,17 @@ function noticeData(values: Partial<NoticeValues>) {
               indent: 0,
               version: 1,
               direction: 'ltr',
-              children: [{ type: 'text', detail: 0, format: 0, mode: 'normal', style: '', text: paragraph, version: 1 }],
+              children: [
+                {
+                  type: 'text',
+                  detail: 0,
+                  format: 0,
+                  mode: 'normal',
+                  style: '',
+                  text: paragraph,
+                  version: 1,
+                },
+              ],
             })),
           },
         }
@@ -155,7 +165,10 @@ export async function createAnnouncement(input: { values: NoticeValues }): Promi
       overrideAccess: false,
     })
     if (existing.totalDocs) {
-      return { ok: false, error: 'A notice with this title already exists. Adjust the title slightly.' }
+      return {
+        ok: false,
+        error: 'A notice with this title already exists. Adjust the title slightly.',
+      }
     }
     const created = await payload.create({
       collection: 'announcements',
@@ -255,14 +268,21 @@ export async function setAnnouncementStatus(input: {
       ok: false,
       error:
         'Only a publisher or administrator can ' +
-        (input.next === 'published' ? 'publish' : input.next === 'rejected' ? 'return' : 'archive') +
+        (input.next === 'published'
+          ? 'publish'
+          : input.next === 'rejected'
+            ? 'return'
+            : 'archive') +
         ' this notice.',
     }
   }
   if (input.next === 'rejected') {
     const note = text(input.note, 1000)
     if (note.length < 5) {
-      return { ok: false, error: 'Add a reason of at least five characters for returning this notice.' }
+      return {
+        ok: false,
+        error: 'Add a reason of at least five characters for returning this notice.',
+      }
     }
   }
   const publish = input.next === 'published'

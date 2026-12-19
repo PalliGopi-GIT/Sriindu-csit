@@ -1,5 +1,5 @@
 
- RUN  v5.1.2 C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT
+ RUN  v5.1.2 <repository-root>
 
 
  Test Files  12 passed (12)

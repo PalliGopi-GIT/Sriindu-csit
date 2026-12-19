@@ -9,7 +9,30 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   DATABASE_URL_UNPOOLED: optionalString,
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
-  NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
+  NEXT_PUBLIC_SITE_URL: z
+    .string()
+    .url()
+    .refine(
+      (value) => {
+        try {
+          const url = new URL(value)
+          return (
+            (url.protocol === 'http:' || url.protocol === 'https:') &&
+            !url.username &&
+            !url.password &&
+            !url.search &&
+            !url.hash
+          )
+        } catch {
+          return false
+        }
+      },
+      {
+        message:
+          'NEXT_PUBLIC_SITE_URL must be an absolute http(s) URL without credentials, query or hash.',
+      },
+    )
+    .default('http://localhost:3000'),
   SEED_PASSWORD: optionalString,
   S3_BUCKET: optionalString,
   S3_REGION: optionalString,

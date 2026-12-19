@@ -109,10 +109,16 @@ export function EventForm({
 
   async function move(next: WorkflowStatus) {
     if (!eventId) return
-    if (next === 'published' && !window.confirm('Publish this event? It appears on the public site immediately.')) {
+    if (
+      next === 'published' &&
+      !window.confirm('Publish this event? It appears on the public site immediately.')
+    ) {
       return
     }
-    if (next === 'archived' && !window.confirm('Archive this event? It is removed from the public site.')) {
+    if (
+      next === 'archived' &&
+      !window.confirm('Archive this event? It is removed from the public site.')
+    ) {
       return
     }
     setPending(true)
@@ -215,7 +221,9 @@ export function EventForm({
           <span>Cover photo</span>
           <select
             value={values.cover ?? ''}
-            onChange={(event) => set('cover', event.target.value ? Number(event.target.value) : null)}
+            onChange={(event) =>
+              set('cover', event.target.value ? Number(event.target.value) : null)
+            }
           >
             <option value="">No cover photo</option>
             {covers.map((media) => (
@@ -301,4 +309,3 @@ export function EventForm({
     </form>
   )
 }
-

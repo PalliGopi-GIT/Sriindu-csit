@@ -150,7 +150,9 @@ export function AlbumDetailsForm({
           <span>Linked event</span>
           <select
             value={values.eventId ?? ''}
-            onChange={(event) => set('eventId', event.target.value ? Number(event.target.value) : null)}
+            onChange={(event) =>
+              set('eventId', event.target.value ? Number(event.target.value) : null)
+            }
           >
             <option value="">No linked event</option>
             {events.map((entry) => (
@@ -192,11 +194,7 @@ export function AlbumDetailsForm({
 
       <div className="actions">
         <button type="submit" className="primary" disabled={pending}>
-          {pending
-            ? 'Saving...'
-            : mode === 'create'
-              ? 'Create draft and continue'
-              : 'Save details'}
+          {pending ? 'Saving...' : mode === 'create' ? 'Create draft and continue' : 'Save details'}
         </button>
         {mode === 'edit' ? (
           <button

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/ad8/check-production-security.mjs && node scripts/ad8/prepare-deploy.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -39,7 +39,15 @@
     "lhci": "lhci autorun",
     "lhci:wp4": "lhci autorun --config=lighthouserc.wp4.json",
     "link-check": "start-server-and-test start http://localhost:3000 \"node scripts/link-check.mjs\"",
-    "verify:storage": "node scripts/verify-storage.mjs"
+    "verify:storage": "node scripts/verify-storage.mjs",
+    "verify:prod": "node scripts/ad8/check-production-security.mjs",
+    "verify:runtime": "node scripts/ad8/verify-runtime.mjs",
+    "verify:invalidation": "node scripts/ad8/verify-invalidation.mjs",
+    "verify:content": "node scripts/ad8/verify-content.mjs",
+    "lighthouse:summary": "node scripts/ad8/summarize-lighthouse.mjs",
+    "lhci:ad8": "lhci autorun --config=lighthouserc.ad8.json",
+    "lhci:ad8:desktop": "lhci autorun --config=lighthouserc.ad8-desktop.json",
+    "check:node": "node scripts/ad8/check-node-version.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.5.1",

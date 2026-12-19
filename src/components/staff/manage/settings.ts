@@ -72,7 +72,8 @@ export async function saveSettings(_: SettingsState, form: FormData): Promise<Se
     const current = await payload.findGlobal({ slug: 'site-settings', ...access })
     if (String(current.updatedAt ?? '') !== String(form.get('version') ?? '')) {
       return {
-        message: 'Settings changed in another tab or session. Reload before saving so you do not overwrite the newer values.',
+        message:
+          'Settings changed in another tab or session. Reload before saving so you do not overwrite the newer values.',
         conflict: true,
         values,
         stamp,

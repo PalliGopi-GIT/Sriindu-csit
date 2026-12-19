@@ -113,7 +113,8 @@ function albumValues(input: Partial<AlbumFormValues>) {
   if ('academicYear' in input) values.academicYear = optional(input.academicYear, 20)
   if ('category' in input) values.category = categoryOf(input.category)
   if ('eventId' in input) values.event = eventIdOf(input.eventId)
-  if ('listOnCampusGallery' in input) values.listOnCampusGallery = input.listOnCampusGallery !== false
+  if ('listOnCampusGallery' in input)
+    values.listOnCampusGallery = input.listOnCampusGallery !== false
   return values
 }
 
@@ -271,7 +272,9 @@ export async function addMediaToAlbum(input: {
       added: 0,
       skipped,
       id: input.albumId,
-      message: skipped ? 'Those files are already in this album or are not photos or videos.' : 'Nothing to add.',
+      message: skipped
+        ? 'Those files are already in this album or are not photos or videos.'
+        : 'Nothing to add.',
     }
   }
 
@@ -381,9 +384,7 @@ export async function saveAlbumArrangement(input: {
   updatedAt?: string
   cover: number | null
   photos: Array<Pick<AlbumPhoto, 'itemId' | 'mediaId' | 'caption' | 'credit' | 'order'>>
-  videos: Array<
-    Pick<AlbumVideoEntry, 'itemId' | 'mediaId' | 'title' | 'caption' | 'order'>
-  >
+  videos: Array<Pick<AlbumVideoEntry, 'itemId' | 'mediaId' | 'title' | 'caption' | 'order'>>
   media: Array<{
     id: number
     alt?: string
@@ -605,9 +606,7 @@ const VERIFICATION_FIELDS: Record<string, string> = {
 function verificationNeeded(collection: string, doc: Doc): boolean {
   const field = VERIFICATION_FIELDS[collection]
   if (!field) return false
-  return field === 'verifiedSource'
-    ? doc.verifiedSource !== true
-    : doc[field] !== 'verified'
+  return field === 'verifiedSource' ? doc.verifiedSource !== true : doc[field] !== 'verified'
 }
 
 export async function publishContent(input: {

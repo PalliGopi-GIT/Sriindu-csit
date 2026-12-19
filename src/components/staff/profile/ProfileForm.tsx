@@ -273,7 +273,12 @@ export function ProfileForm({
           </button>
         ) : null}
         {publisher && currentStatus !== 'published' ? (
-          <button type="button" className="primary" disabled={pending} onClick={() => void publish()}>
+          <button
+            type="button"
+            className="primary"
+            disabled={pending}
+            onClick={() => void publish()}
+          >
             {pending ? 'Working...' : 'Approve and publish'}
           </button>
         ) : null}

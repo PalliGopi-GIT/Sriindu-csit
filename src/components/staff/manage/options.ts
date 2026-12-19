@@ -69,9 +69,7 @@ export async function relationOptions(input: {
   }
 
   const access = { user, overrideAccess: false, depth: 0 } as const
-  const where: Where | undefined = query
-    ? { [titleField]: { like: query } }
-    : undefined
+  const where: Where | undefined = query ? { [titleField]: { like: query } } : undefined
   try {
     const result = await payload.find({
       collection: relation as CollectionSlug,

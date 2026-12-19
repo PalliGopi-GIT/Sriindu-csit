@@ -150,7 +150,12 @@ export function ReviewActions({
         >
           Return for changes
         </button>
-        <Link prefetch={false} href={'/preview/' + collection + '/' + id} target="_blank" rel="noreferrer">
+        <Link
+          prefetch={false}
+          href={'/preview/' + collection + '/' + id}
+          target="_blank"
+          rel="noreferrer"
+        >
           Open the staff preview
         </Link>
       </div>
@@ -167,7 +172,9 @@ export function ReviewActions({
               required
               autoFocus
             />
-            <small>The submitter sees this note and can correct the item before resubmitting.</small>
+            <small>
+              The submitter sees this note and can correct the item before resubmitting.
+            </small>
           </label>
           <div className="actions">
             <button type="submit" className="primary" disabled={pending !== null}>

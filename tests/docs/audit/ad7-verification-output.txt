@@ -17,7 +17,7 @@ page.waitForURL: Timeout 30000ms exceeded.
 =========================== logs ===========================
 waiting for navigation until "load"
 ============================================================
-    at C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\tmp-ad7-verify.mjs:82:14 {
+    at <repository-root>\tmp-ad7-verify.mjs:82:14 {
   log: [],
   name: 'TimeoutError'
 }

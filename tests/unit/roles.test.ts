@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { canEditContent, canManageUsers, canPublish, hasRole, isActive } from '@/lib/roles'
+import {
+  canEditContent,
+  canManageUsers,
+  canPublish,
+  hasRole,
+  isActive,
+  publishesOnUpload,
+} from '@/lib/roles'
 
 describe('role capabilities', () => {
   const admin = { id: 1, role: 'admin' as const, status: 'active' as const }
@@ -34,5 +41,23 @@ describe('role capabilities', () => {
     expect(hasRole(disabledAdmin, 'admin')).toBe(false)
     expect(canPublish(disabledAdmin)).toBe(false)
     expect(canManageUsers(disabledAdmin)).toBe(false)
+  })
+
+  it('publishes an administrator image on upload but keeps an editor upload pending', () => {
+    expect(publishesOnUpload(admin, false)).toBe(true)
+    expect(publishesOnUpload(publisher, false)).toBe(true)
+    expect(publishesOnUpload(editor, false)).toBe(false)
+    expect(publishesOnUpload(faculty, false)).toBe(false)
+    expect(publishesOnUpload(null, false)).toBe(false)
+  })
+
+  it('never publishes video on upload, because it needs a poster and captions', () => {
+    expect(publishesOnUpload(admin, true)).toBe(false)
+    expect(publishesOnUpload(publisher, true)).toBe(false)
+    expect(publishesOnUpload(editor, true)).toBe(false)
+  })
+
+  it('does not publish an upload from a disabled administrator', () => {
+    expect(publishesOnUpload({ ...admin, status: 'disabled' as const }, false)).toBe(false)
   })
 })

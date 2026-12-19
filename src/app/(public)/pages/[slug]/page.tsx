@@ -8,8 +8,12 @@ import { LegacyPage } from '@/components/public/legacy/LegacyPage'
 import { MediaImage } from '@/components/public/MediaImage'
 import { formatDate } from '@/lib/format'
 import { getPageBySlug, getSiteSettings } from '@/server/content'
+import { siteUrl } from '@/lib/site-url'
 
-export const dynamic = 'force-dynamic'
+// Content pages are anonymous and cacheable. Publishing a record calls
+// revalidatePath for the exact routes it affects, so a cache entry is
+// refreshed on publish instead of being invalidated on every request.
+export const revalidate = 60
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -28,18 +32,16 @@ export default async function ContentPage({ params }: Props) {
   const { slug } = await params
   const [page, settings] = await Promise.all([getPageBySlug(slug), getSiteSettings()])
   if (!page) notFound()
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: page.title,
     description: page.excerpt ?? undefined,
-    url: `${siteUrl}/pages/${page.slug}`,
+    url: `${siteUrl()}/pages/${page.slug}`,
     isPartOf: {
       '@type': 'WebSite',
       name: settings?.departmentName ?? 'CSIT Department',
-      url: siteUrl,
+      url: siteUrl(),
     },
     dateModified: page.updatedAt,
   }

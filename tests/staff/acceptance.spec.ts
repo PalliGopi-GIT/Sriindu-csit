@@ -147,10 +147,16 @@ async function sourcePhotos(): Promise<string[]> {
     const buffer = await sharp(raw, { raw: { width, height, channels: 3 } })
       .jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
       .toBuffer()
-    expect(buffer.length, 'source photo ' + index + ' exceeds 5 MB').toBeGreaterThan(5 * 1024 * 1024)
+    expect(buffer.length, 'source photo ' + index + ' exceeds 5 MB').toBeGreaterThan(
+      5 * 1024 * 1024,
+    )
     await save(index, buffer)
     findings.push(
-      'Source photo ' + index + ' is ' + (buffer.length / 1024 / 1024).toFixed(1) + ' MB before preparation.',
+      'Source photo ' +
+        index +
+        ' is ' +
+        (buffer.length / 1024 / 1024).toFixed(1) +
+        ' MB before preparation.',
     )
   }
   return paths
@@ -226,9 +232,11 @@ test('Section 10 acceptance: 25-photo album, review return, publication, edit is
     await expect(upload).toBeEnabled({ timeout: 180000 })
     await upload.click()
 
-    await expect(editor.getByText(/Network error\. The server may already have saved/)).toBeVisible({
-      timeout: 180000,
-    })
+    await expect(editor.getByText(/Network error\. The server may already have saved/)).toBeVisible(
+      {
+        timeout: 180000,
+      },
+    )
     await expect
       .poll(async () => editor.locator('.queue-summary p').innerText(), { timeout: 300000 })
       .toContain('24 of 25 uploaded, 1 failed')
@@ -289,7 +297,9 @@ test('Section 10 acceptance: 25-photo album, review return, publication, edit is
     await editor.getByRole('button', { name: 'Submit for review' }).click()
     await expect(editor.getByText(/Submitted for review/)).toBeVisible({ timeout: 60000 })
     expect((await draftAlbum(editor, albumId)).workflowStatus).toBe('in_review')
-    findings.push('Sign-out, resume at the saved draft, arrangement with a cover, and submission verified.')
+    findings.push(
+      'Sign-out, resume at the saved draft, arrangement with a cover, and submission verified.',
+    )
   })
 
   const publisherContext = await browser.newContext()
@@ -316,7 +326,9 @@ test('Section 10 acceptance: 25-photo album, review return, publication, edit is
       expect(media.consentStatus).toBe('approved')
       expect(media.visibility).toBe('public')
     }
-    findings.push('Publisher approved consent for all 25 files in bulk; every file is approved and public.')
+    findings.push(
+      'Publisher approved consent for all 25 files in bulk; every file is approved and public.',
+    )
   })
 
   await test.step('publisher returns the album with a required note', async () => {
@@ -409,7 +421,11 @@ test('Section 10 acceptance: 25-photo album, review return, publication, edit is
     await publicPage.setViewportSize({ width: 1440, height: 1000 })
     await publicPage.screenshot({ path: dir + '/acceptance-public-album.png', fullPage: true })
     await publicContext.close()
-    findings.push('Published album /gallery/' + slug + ' shows all 25 figures and the corrected description and caption.')
+    findings.push(
+      'Published album /gallery/' +
+        slug +
+        ' shows all 25 figures and the corrected description and caption.',
+    )
   })
 
   await test.step('a published edit stays private until the publisher approves the revision', async () => {
@@ -453,7 +469,9 @@ test('Section 10 acceptance: 25-photo album, review return, publication, edit is
     await expect(publisher.getByText(/Restored as a draft/)).toBeVisible({ timeout: 60000 })
     expect((await publisher.request.get('/gallery/' + slug)).status()).toBe(404)
     expect((await draftAlbum(publisher, albumId)).workflowStatus).toBe('draft')
-    findings.push('Archive removed the public page; restore returned the album to draft without republishing.')
+    findings.push(
+      'Archive removed the public page; restore returned the album to draft without republishing.',
+    )
   })
 
   await test.step('faculty edits the linked synthetic profile and the publisher publishes it', async () => {

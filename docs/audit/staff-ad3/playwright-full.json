@@ -2,12 +2,12 @@
   "config": {
     "argv": [
       "C:\\Program Files\\nodejs\\node.exe",
-      "C:\\Users\\palli\\OneDrive\\Desktop\\SRINDU-CSIT\\node_modules\\@playwright\\test\\cli.js",
+      "<repository-root>\\node_modules\\@playwright\\test\\cli.js",
       "test",
       "--config=tests/staff/playwright.config.ts"
     ],
-    "configFile": "C:\\Users\\palli\\OneDrive\\Desktop\\SRINDU-CSIT\\tests\\staff\\playwright.config.ts",
-    "rootDir": "C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT/tests/staff",
+    "configFile": "<repository-root>/tests/staff/playwright.config.ts",
+    "rootDir": "<repository-root>/tests/staff",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -23,7 +23,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT/test-results",
+        "outputDir": "<repository-root>/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -31,7 +31,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT/tests/staff",
+        "testDir": "<repository-root>/tests/staff",
         "testIgnore": [],
         "testMatch": [
           "ad1.spec.ts",
@@ -46,15 +46,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "C:\\Users\\palli\\OneDrive\\Desktop\\SRINDU-CSIT\\test-results",
+        "outputDir": "<repository-root>/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "C:\\Users\\palli\\OneDrive\\Desktop\\SRINDU-CSIT\\tests\\staff",
-        "snapshotDir": "C:\\Users\\palli\\OneDrive\\Desktop\\SRINDU-CSIT\\tests\\staff",
+        "testDir": "<repository-root>/tests/staff",
+        "snapshotDir": "<repository-root>/tests/staff",
         "testIgnore": [],
         "testMatch": [
           "ad1.spec.ts",

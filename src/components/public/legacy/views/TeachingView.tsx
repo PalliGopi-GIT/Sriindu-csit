@@ -29,7 +29,7 @@ export function TeachingView({ slots }: { slots?: ReactNode[] }) {
           <div className="faculty-grid">{slots ? slots[0] : <>
             <div className="faculty-card">
               <div className="faculty-img-box">
-                <img src="/Assets/Faculty/HOD SIR.jpeg" alt="Dr. T. Charan Singh Profile" loading="lazy" />
+                <img src="/Assets/Faculty/HOD SIR.jpeg" alt="Dr. T. Charan Singh Profile" loading="lazy" width={413} height={531} />
               </div>
               <h3>Dr. T. Charan Singh</h3>
               <p className="qualification">M.Tech., Ph.D.</p>
@@ -54,7 +54,7 @@ export function TeachingView({ slots }: { slots?: ReactNode[] }) {
             
             <div className="faculty-card">
               <div className="faculty-img-box">
-                <img src="/Assets/Faculty/Sudha maam.png" alt="Mrs. M. Suda Rani" loading="lazy" />
+                <picture><source type="image/avif" srcSet={"/media-optimized/faculty-sudha-maam-240.7253a11f22.avif 240w"} sizes="110px" /><source type="image/webp" srcSet={"/media-optimized/faculty-sudha-maam-240.414eddf6f1.webp 240w"} sizes="110px" /><img src="/media-optimized/faculty-sudha-maam-240.95e2b316db.jpg" alt="Mrs. M. Suda Rani" loading="lazy" srcSet={"/media-optimized/faculty-sudha-maam-240.95e2b316db.jpg 240w"} sizes="110px" width={240} height={293} /></picture>
               </div>
               <h3>Mrs. M. Suda Rani</h3>
               <p className="qualification">M.Tech.</p>
@@ -69,7 +69,7 @@ export function TeachingView({ slots }: { slots?: ReactNode[] }) {
             
             <div className="faculty-card">
               <div className="faculty-img-box">
-                <img src="/Assets/Faculty/Sumanjali maam.png" alt="Ms. M. Sumanjali" loading="lazy" />
+                <picture><source type="image/avif" srcSet={"/media-optimized/faculty-sumanjali-maam-240.1eb2abba9b.avif 240w"} sizes="110px" /><source type="image/webp" srcSet={"/media-optimized/faculty-sumanjali-maam-240.238ce0abc2.webp 240w"} sizes="110px" /><img src="/media-optimized/faculty-sumanjali-maam-240.a4f651f6ef.jpg" alt="Ms. M. Sumanjali" loading="lazy" srcSet={"/media-optimized/faculty-sumanjali-maam-240.a4f651f6ef.jpg 240w"} sizes="110px" width={240} height={294} /></picture>
               </div>
               <h3>Ms. M. Sumanjali</h3>
               <p className="qualification">M.Tech.</p>
@@ -83,7 +83,7 @@ export function TeachingView({ slots }: { slots?: ReactNode[] }) {
             
             <div className="faculty-card">
               <div className="faculty-img-box">
-                <img src="/Assets/Faculty/Venu sir.png" alt="Mr. A. Venu" loading="lazy" />
+                <picture><source type="image/avif" srcSet={"/media-optimized/faculty-venu-sir-240.c6d93802af.avif 240w"} sizes="110px" /><source type="image/webp" srcSet={"/media-optimized/faculty-venu-sir-240.36747ac728.webp 240w"} sizes="110px" /><img src="/media-optimized/faculty-venu-sir-240.633c6af74e.jpg" alt="Mr. A. Venu" loading="lazy" srcSet={"/media-optimized/faculty-venu-sir-240.633c6af74e.jpg 240w"} sizes="110px" width={240} height={236} /></picture>
               </div>
               <h3>Mr. A. Venu</h3>
               <p className="qualification">M.Tech.</p>
@@ -97,7 +97,7 @@ export function TeachingView({ slots }: { slots?: ReactNode[] }) {
             
             <div className="faculty-card">
               <div className="faculty-img-box">
-                <img src="/Assets/Faculty/Glory maam.png" alt="Ms. T. Glory" loading="lazy" />
+                <picture><source type="image/avif" srcSet={"/media-optimized/faculty-glory-maam-240.4bd1fa54f9.avif 240w"} sizes="110px" /><source type="image/webp" srcSet={"/media-optimized/faculty-glory-maam-240.5617ceb640.webp 240w"} sizes="110px" /><img src="/media-optimized/faculty-glory-maam-240.1ed1bd6c3c.jpg" alt="Ms. T. Glory" loading="lazy" srcSet={"/media-optimized/faculty-glory-maam-240.1ed1bd6c3c.jpg 240w"} sizes="110px" width={240} height={275} /></picture>
               </div>
               <h3>Ms. T. Glory</h3>
               <p className="qualification">M.Tech.</p>
@@ -111,7 +111,7 @@ export function TeachingView({ slots }: { slots?: ReactNode[] }) {
             
             <div className="faculty-card">
               <div className="faculty-img-box">
-                <img src="/Assets/Faculty/Manasa maam.jpeg" alt="Mrs. P. Manasa" loading="lazy" />
+                <picture><source type="image/avif" srcSet={"/media-optimized/faculty-manasa-maam-240.0e2a895a36.avif 240w"} sizes="110px" /><source type="image/webp" srcSet={"/media-optimized/faculty-manasa-maam-240.6ea6d2d76d.webp 240w"} sizes="110px" /><img src="/media-optimized/faculty-manasa-maam-240.76498b2e81.jpg" alt="Mrs. P. Manasa" loading="lazy" srcSet={"/media-optimized/faculty-manasa-maam-240.76498b2e81.jpg 240w"} sizes="110px" width={240} height={355} /></picture>
               </div>
               <h3>Mrs. P. Manasa</h3>
               <p className="qualification">M.Tech.</p>
@@ -125,7 +125,7 @@ export function TeachingView({ slots }: { slots?: ReactNode[] }) {
             
             <div className="faculty-card">
               <div className="faculty-img-box">
-                <img src="/Assets/Faculty/Soujanya ma'am.png" alt="Mrs. P. Soujanya" loading="lazy" />
+                <picture><source type="image/avif" srcSet={"/media-optimized/faculty-soujanya-ma-am-240.aed8259cab.avif 240w"} sizes="110px" /><source type="image/webp" srcSet={"/media-optimized/faculty-soujanya-ma-am-240.48b08e903d.webp 240w"} sizes="110px" /><img src="/media-optimized/faculty-soujanya-ma-am-240.1bf69e8e0b.jpg" alt="Mrs. P. Soujanya" loading="lazy" srcSet={"/media-optimized/faculty-soujanya-ma-am-240.1bf69e8e0b.jpg 240w"} sizes="110px" width={240} height={288} /></picture>
               </div>
               <h3>Mrs. P. Soujanya</h3>
               <p className="qualification">M.Tech.</p>

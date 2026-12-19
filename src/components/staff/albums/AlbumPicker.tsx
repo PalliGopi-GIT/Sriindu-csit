@@ -68,8 +68,8 @@ export function AlbumPicker({
         <span className="muted">{filtered.length} files shown</span>
       </div>
       <p className="muted">
-        Files stay private and consent-pending until a publisher approves them. You can arrange
-        them now; publication waits for approval.
+        Files stay private and consent-pending until a publisher approves them. You can arrange them
+        now; publication waits for approval.
       </p>
 
       <div className="filters">

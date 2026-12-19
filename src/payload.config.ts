@@ -29,11 +29,12 @@ import { Subjects } from './collections/Subjects'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { env } from './lib/env'
+import { resolveSiteOrigin } from './lib/site-url'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const origin = process.env.SITE_ORIGIN || env.NEXT_PUBLIC_SITE_URL
+const origin = resolveSiteOrigin()
 
 const storageBucket = env.S3_BUCKET
 const storageEndpoint = env.S3_ENDPOINT ?? env.AWS_ENDPOINT_URL_S3

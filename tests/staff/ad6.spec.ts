@@ -620,12 +620,32 @@ test('public routes load no staff stylesheet, image or portal class', async ({ b
     expect(response?.status(), path).toBe(200)
     const html = await response!.text()
     expect(html, path + ' body class').not.toContain('staff-portal')
-    const assets = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1])
+
+    // Distinguish resources the page *loads* from links the visitor can follow.
+    // The contact view intentionally offers a "Staff Login" navigation link to
+    // /staff/login; that is a destination, not a staff stylesheet, image or
+    // portal asset leaking into the public bundle.
+    const stylesheets = [...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(
+      (match) => match[1],
+    )
+    const scripts = [...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map((match) => match[1])
+    const images = [...html.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map((match) => match[1])
+    const loaded = [...stylesheets, ...scripts, ...images]
+
     expect(
-      assets.filter((url) => url.includes('/staff/')),
+      loaded.filter((url) => url.includes('/staff/')),
       path + ' staff assets',
     ).toEqual([])
-    const css = assets.filter((url) => url.includes('.css'))
+
+    // Any staff URL that survives must be the approved public entry point.
+    const staffLinks = [...html.matchAll(/href="([^"]*\/staff\/[^"]*)"/g)]
+      .map((match) => match[1])
+      .filter((url) => !loaded.includes(url))
+    for (const link of staffLinks) {
+      expect(link, path + ' staff link').toBe('/staff/login')
+    }
+
+    const css = stylesheets.filter((url) => url.includes('.css'))
     for (const href of css) {
       const asset = await page.request.get(new URL(href, origin).toString())
       expect(asset.status()).toBe(200)

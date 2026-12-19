@@ -132,8 +132,8 @@ export default async function AlbumWizard({ params, searchParams }: Props) {
         <div>
           <h1>{album.title}</h1>
           <p className="muted">
-            <span className={'badge status-' + status}>{workflowLabels[status]}</span>{' '}
-            Updated {formatDate(album.updatedAt)}
+            <span className={'badge status-' + status}>{workflowLabels[status]}</span> Updated{' '}
+            {formatDate(album.updatedAt)}
             {publishedBefore && slug ? (
               <>
                 {' '}

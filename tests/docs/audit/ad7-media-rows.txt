@@ -108,14 +108,14 @@ MEDIA SIZES COLUMNS
 
 
 MEDIA SIZES
-C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\node_modules\pg\lib\client.js:694
+<repository-root>\node_modules\pg\lib\client.js:694
           Error.captureStackTrace(err)
                 ^
 System.Management.Automation.RemoteException
 error: relation "media_sizes" does not exist
-    at C:\Users\palli\OneDrive\Desktop\SRINDU-CSIT\node_modules\pg\lib\client.js:694:17
+    at <repository-root>\node_modules\pg\lib\client.js:694:17
     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at async file:///C:/Users/palli/OneDrive/Desktop/SRINDU-CSIT/tmp-media-rows.mjs:16:15 {
+    at async file:///<repository-root>/tmp-media-rows.mjs:16:15 {
   length: 110,
   severity: 'ERROR',
   code: '42P01',

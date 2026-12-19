@@ -1,0 +1,86 @@
+PASS  / returns 200  (200)
+PASS  / has exactly one h1  (h1=1)
+PASS  / is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  / has a canonical link  (http://localhost:3000)
+PASS  /objectives returns 200  (200)
+PASS  /objectives has exactly one h1  (h1=1)
+PASS  /objectives is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /objectives has a canonical link  (http://localhost:3000/objectives)
+PASS  /faculty returns 200  (200)
+PASS  /faculty has exactly one h1  (h1=1)
+PASS  /faculty is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /faculty has a canonical link  (http://localhost:3000/faculty)
+PASS  /gallery returns 200  (200)
+PASS  /gallery has exactly one h1  (h1=1)
+PASS  /gallery is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /gallery has a canonical link  (http://localhost:3000/gallery)
+PASS  /contact returns 200  (200)
+PASS  /contact has exactly one h1  (h1=1)
+PASS  /contact is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /contact has a canonical link  (http://localhost:3000/contact)
+PASS  /resources returns 200  (200)
+PASS  /resources has exactly one h1  (h1=1)
+PASS  /resources is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /resources has a canonical link  (http://localhost:3000/resources)
+PASS  /placements returns 200  (200)
+PASS  /placements has exactly one h1  (h1=1)
+PASS  /placements is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /placements has a canonical link  (http://localhost:3000/placements)
+PASS  /events returns 200  (200)
+PASS  /events has exactly one h1  (h1=1)
+PASS  /events is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /events has a canonical link  (http://localhost:3000/events)
+PASS  /announcements returns 200  (200)
+PASS  /announcements has exactly one h1  (h1=1)
+PASS  /announcements is publicly cacheable  (public, max-age=0, s-maxage=60, stale-while-revalidate=300)
+PASS  /announcements has a canonical link  (http://localhost:3000/announcements)
+PASS  canonical origin is consistent  (http://localhost:3000)
+PASS  /staff is private  (private, no-store)
+PASS  /staff is noindex  (noindex, nofollow, noarchive)
+PASS  /staff never public-cacheable  (private, no-store)
+PASS  /staff/login is private  (private, no-store)
+PASS  /staff/login is noindex  (noindex, nofollow, noarchive)
+PASS  /staff/login never public-cacheable  (private, no-store)
+PASS  /staff/announcements is private  (private, no-store)
+PASS  /staff/announcements is noindex  (noindex, nofollow, noarchive)
+PASS  /staff/announcements never public-cacheable  (private, no-store)
+PASS  /staff/media is private  (private, no-store)
+PASS  /staff/media is noindex  (noindex, nofollow, noarchive)
+PASS  /staff/media never public-cacheable  (private, no-store)
+PASS  /admin is private  (private, no-store)
+PASS  /admin is noindex  (noindex, nofollow, noarchive)
+PASS  /admin never public-cacheable  (private, no-store)
+PASS  /preview/announcements/1 is private  (private, no-store)
+PASS  /preview/announcements/1 is noindex  (noindex, nofollow, noarchive)
+PASS  /preview/announcements/1 never public-cacheable  (private, no-store)
+PASS  /api/users/me is no-store  (private, no-store)
+PASS  /api/announcements is no-store  (private, no-store)
+PASS  CSP present
+PASS  CSP sets default-src 'self'  (default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://cdn.codechef.com <storage-host>; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; media-src 'self' <storage-host>; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none')
+PASS  CSP blocks objects
+PASS  CSP blocks framing
+PASS  X-Content-Type-Options nosniff
+PASS  X-Frame-Options DENY
+PASS  Referrer-Policy set
+PASS  Permissions-Policy set
+PASS  home images use srcset  (5/9)
+PASS  home images declare dimensions  (7/9)
+PASS  hero uses an optimized variant  (<img src="/media-optimized/campus-main-block-960.dcbb121e09.jpg" class="hero-slide active")
+PASS  optimized variant is served  (/media-optimized/campus-main-block-960.dcbb121e09.jpg)
+PASS  variant is sent as an image  (image/jpeg)
+PASS  hero variant under 200 KB  (171 KB)
+PASS  no unapproved hero pause control
+PASS  /sitemap.xml responds  (200)
+PASS  /robots.txt responds  (200)
+PASS  robots blocks crawling before domain approval  (User-Agent: *
+Disallow: /
+
+Sitemap: http://localhost:3000/sitemap.xml)
+PASS  pages send noindex while indexing is off
+PASS  sitemap omits redirect /about
+PASS  sitemap omits redirect /academics
+PASS  sitemap omits redirect /infrastructure
+PASS  public page sets no session cookie
+PASS  public page has no staff shell
+
+VERIFY PASSED
