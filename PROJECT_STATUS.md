@@ -142,6 +142,23 @@ Environment loaded from gitignored `.env`/`.env.local`: `NEON_BRANCH=main`, `NEX
 
 **Interpretation:** test/seed activity reached the database configured as operational `main`. Root cause is not established (seed has no non-local guard; fixture accounts have been created repeatedly), but public reachability is proven. `scripts/ad8/verify-content.mjs` must be fixed: it missed the public synthetic records. Existing cleanup SQL cannot be reused for IDs 352–432. No cleanup was performed — owner approval, backup and a reviewed transaction are required first.
 
+##### 3.4 PR #1 CI repair (20 December 2026)
+
+Branch `release/production-readiness`, PR #1 (`main` ← `release/production-readiness`), release commit `9354f80`. Read-only diagnosis followed by an owner-approved repair; no merge, push, deploy, Vercel or Neon change.
+
+| Check | Result | Evidence / scope |
+|---|---|---|
+| GitHub Actions run `50524778993` (`WP2 verification`) | **FAILED** | `npm ci`, `npm audit`, migrate ×2 + `verify:migration`, `seed`, `lint`, `format:check`, `typecheck` passed. `vitest`: 169/170 — `tests/integration/staff-accounts.test.ts > keeps the owner administrator and the uploader enabled` failed (`enabled non-fixture accounts: expected 1 to be >= 2`). `build`, E2E, `link-check`, `lhci:wp4` **skipped**. |
+| Root cause | Confirmed | The test filtered out `@example.test` and required ≥2 active non-fixture accounts (admin + editor). CI's fresh disposable Postgres with `SEED_CREATE_ACTOR=1` creates exactly one active non-fixture admin and no editor; `SEED_TEST_ACCOUNTS` is unset and fixtures are disabled by design. The assertion encoded operational-DB state (ids 105/106), not a code invariant. |
+| Fix A — `tests/integration/staff-accounts.test.ts` | **APPLIED, typecheck/lint/prettier PASSED** | Operational-account assertion now gated by `EXPECTED_ACTIVE_USER_IDS` (same opt-in convention as `verify-content.mjs`); three unconditional tests still run. Verified locally against the `.env` database: 3 passed, 1 skipped. |
+| Fix C — E2E fixture accounts | **APPLIED, typecheck/lint/prettier PASSED; E2E NOT RUN** | New `scripts/ci/provision-e2e-users.ts` (`npm run ci:provision-e2e-users`) enables the four `wp2.*@example.test` accounts with `SEED_PASSWORD`; guarded by `assertSeedTarget()`, `NODE_ENV !== 'production'`, localhost-only host, and password ≥ 12 chars. Workflow runs it after `npm run build`, before Playwright. Refusal against the operational `.env` target confirmed (`NEON_BRANCH=main`). |
+| Vercel Preview | **FAILED (external), log NOT RETRIEVABLE** | Automatic preview build failed; raw log unavailable from the local session (no CLI/token/`.vercel` link). Deterministic build gates that fail closed on missing/partial preview env: `scripts/ad8/check-production-security.mjs` (`NEXT_PUBLIC_SITE_URL` unset, `PAYLOAD_SECRET < 32`), `src/payload.config.ts` + `src/lib/env.ts` (`DATABASE_URL`/`PAYLOAD_SECRET` missing, partial S3 set). Owner-side Preview env configuration and log retrieval required; no Vercel setting changed. |
+| `npm run test:unit` (local, no DB) | **PASSED 118/118** | 16 files. |
+| `npm run typecheck`, `npm run lint`, `prettier --check` on changed files | **PASSED** | Exit 0. |
+| Local disposable-Postgres CI replay | **BLOCKED** | No Docker or local Postgres available in this session; not run against operational Neon. |
+
+**Disclosure:** one verification command (`vitest run tests/integration/staff-accounts.test.ts` with `DATABASE_URL` cleared) loaded `.env` via `dotenv/config` and executed **read-only** `payload.find` queries against the operational Neon database (`push: false`); no writes occurred. The run confirmed 30 active `@example.test` fixtures remain (existing NO-GO finding unchanged).
+
 ---
 
 #### 4. Architecture (As Built)
@@ -233,6 +250,7 @@ next.config.ts, tsconfig.json, eslint.config.mjs, .prettierrc.json, vitest.confi
 | L10 | AD-14 partial remediation: 240w rung, Font Awesome subset, eager active slides, modern AVIF/WebP variants across 5 widths, `<picture>` promotion | **Uncommitted, partially complete; not Lighthouse-verified** | 13/13 `ad14-gates` pass; 588 variants; AD-14 Lighthouse campaign/report/register NOT RUN; Playwright measurements still fail P1/P2. Needs review/commit decision. |
 | L11 | README/architecture/ADR descriptions ("WP2 spike; decision awaiting approval"; old test counts/status; plan docs) | **Superseded / outdated** | Preserve for history; use this file for current truth; schedule doc rewrite (§16). |
 | L12 | Cleanup immutability rules: no deletion without approval, no Git history rewrite/LFS purge, no paid services without approval, no fabricated facts | **Binding** | Carried into Agent Instructions (§20.10) and cleanup proposal (§17). |
+| L13 | PR #1 CI repair (20 December 2026): gate the operational staff-accounts assertion on `EXPECTED_ACTIVE_USER_IDS`; add CI-only e2e fixture provisioning | **Applied locally; CI re-run NOT RUN; not pushed/merged** | Fixes the run `50524778993` failure (fresh disposable DB has one active seed admin and no editor). Provisioning script is localhost-only and `ALLOW_SEED`-gated. Vercel Preview failure is an owner-side Preview env issue (log not retrieved); no Vercel/Neon change made. |
 
 ---
 

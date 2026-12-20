@@ -30,6 +30,7 @@
     "db:check": "tsx scripts/check-neon.ts",
     "db:reset": "tsx scripts/reset-db.ts",
     "verify:migration": "tsx scripts/verify-migration.ts",
+    "ci:provision-e2e-users": "tsx scripts/ci/provision-e2e-users.ts",
     "verify:fresh": "tsx scripts/replay-migration.ts",
     "parity:sync": "node scripts/parity/sync-legacy-assets.mjs",
     "parity:views": "node scripts/parity/build-legacy-views.mjs",
