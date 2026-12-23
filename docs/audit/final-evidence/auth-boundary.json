@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-07T15:00:53.055Z",
+  "facultyDraftRead": {
+    "faculty": {
+      "status": 200,
+      "counts": {
+        "published": 4
+      },
+      "sampleDraftTitles": []
+    },
+    "admin": {
+      "status": 200,
+      "counts": {
+        "draft": 27,
+        "published": 5
+      },
+      "sampleDraftTitles": [
+        "Browser approval fixture",
+        "Browser approval fixture",
+        "Browser approval fixture",
+        "Browser approval fixture",
+        "Browser approval fixture"
+      ]
+    },
+    "anonymous": {
+      "status": 200,
+      "counts": {
+        "published": 4
+      },
+      "sampleDraftTitles": []
+    },
+    "usersVisible": {
+      "status": 200,
+      "emails": [
+        "wp2.faculty@example.test"
+      ]
+    }
+  },
+  "disabledToken": {
+    "created": {
+      "status": 201,
+      "id": 78
+    },
+    "login": {
+      "status": 200,
+      "tokenIssued": true
+    },
+    "beforeDisable": {
+      "me": 200,
+      "announcements": 200
+    },
+    "disable": 200,
+    "afterDisable": {
+      "me": 403,
+      "announcements": {
+        "status": 200,
+        "counts": {
+          "published": 4
+        },
+        "sampleDraftTitles": []
+      },
+      "createAlbum": 403,
+      "adminPage": 307
+    },
+    "cleanup": 200
+  },
+  "notes": []
+}

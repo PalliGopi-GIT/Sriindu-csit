@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens ported from the legacy site's style.css `:root` block.
+ * Brand colours are unchanged so the v2 site keeps the department's identity.
+ * The two muted ink tones are darkened from the legacy values so normal text
+ * meets WCAG 2.2 AA contrast on both white and the subtle surface.
+ * Typography uses a system stack (no Google Fonts request) until the
+ * self-hosted font decision is approved.
+ */
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #0f2b82;
+  --color-brand-900: #172554;
+
+  --color-cyan-accent: #06b6d4;
+  --color-amber-accent: #f59e0b;
+  --color-emerald-accent: #10b981;
+  --color-rose-accent: #f43f5e;
+
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #5b6b82;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-body: #f8fafc;
+  --color-line: #e2e8f0;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --shadow-card: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.04);
+}
+
+@layer base {
+  /*
+   * The public legacy stylesheet is unlayered and wins wherever it sets a
+   * value, but it relied on two user-agent defaults that Tailwind Preflight
+   * resets: heading sizes/weights and the `normal` line-height of form
+   * controls. Restore those defaults here (inside `base`, after Preflight,
+   * before `utilities`) so the ported pages render exactly like the legacy
+   * document while Tailwind utilities still win where they are used.
+   */
+  h1 {
+    font-size: 2em;
+    font-weight: bold;
+  }
+
+  h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+
+  h3 {
+    font-size: 1.17em;
+    font-weight: bold;
+  }
+
+  h4 {
+    font-size: 1em;
+    font-weight: bold;
+  }
+
+  h5 {
+    font-size: 0.83em;
+    font-weight: bold;
+  }
+
+  h6 {
+    font-size: 0.67em;
+    font-weight: bold;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    line-height: normal;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-body text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .prose-csit {
+    @apply text-ink max-w-3xl text-base leading-relaxed;
+  }
+
+  .prose-csit p {
+    @apply mt-4;
+  }
+
+  .prose-csit h2 {
+    @apply mt-8 text-2xl font-bold;
+  }
+
+  .prose-csit h3 {
+    @apply mt-6 text-xl font-semibold;
+  }
+
+  .prose-csit ul {
+    @apply mt-4 list-disc space-y-2 pl-5;
+  }
+
+  .prose-csit ol {
+    @apply mt-4 list-decimal space-y-2 pl-5;
+  }
+
+  .prose-csit a {
+    @apply text-brand-700 font-medium underline;
+  }
+
+  .prose-csit blockquote {
+    @apply border-brand-200 text-ink-muted mt-4 border-l-4 pl-4 italic;
+  }
+}

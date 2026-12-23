@@ -1,7 +1,65 @@
-.env 
+# Local environment and secrets
+.env
 .env.local
+.env.*.local
+.env.development
 .env.production
-api/.env 
-.claude/ 
-node_modules/ 
-api/node_modules/ 
+!.env.example
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Payload local uploads (repository root only; source folders named media are tracked)
+/media/
+tests/fixtures/generated/
+
+# Generated legacy media copy for parity (the source stays in legacy/Assets)
+public/Assets/
+# Derived responsive image variants, rebuilt from legacy/Assets on every build
+public/media-optimized/
+
+# Regenerable parity screenshots and contact sheets
+docs/audit/parity/
+docs/audit/parity-r1/
+
+# Neon CLI
+.neon
+
+# Vercel
+.vercel/
+
+# Test and coverage output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local Lighthouse reports and temporary runner configuration
+.lighthouseci/
+.wp2-lhci.json
+docs/audit/evidence/lighthouse-wp2/
+docs/audit/evidence/lighthouse-wp4-cold/
+docs/audit/evidence/lighthouse-wp4-warm/
+docs/audit/evidence/lighthouse-ad8-desktop/
+docs/audit/evidence/lighthouse-ad8-mobile/
+docs/audit/evidence/lighthouse-ad13-desktop/
+docs/audit/evidence/lighthouse-ad13-mobile/
+docs/audit/parity-ad8/
+
+# Local agent configuration and operational artifacts — never commit
+.commandcode/
+docs/audit/AD-9-ACCOUNT-CLEANUP.sql

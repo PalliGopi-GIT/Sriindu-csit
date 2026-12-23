@@ -1,0 +1,5 @@
+Notice create, submit, publish and public rich text verified (id 4).
+Notice revision isolation and post-approval visibility verified.
+Event create, submit, publish and public listing verified (id 2).
+Faculty self-service edit, submit and publisher approval verified.
+Faculty refusal on review queue, notices and publish verified.

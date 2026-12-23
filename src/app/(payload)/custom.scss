@@ -1,0 +1,146 @@
+/* WP5 workflow panel shown above the document controls in the admin editor. */
+.csit-workflow {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: calc(var(--base, 1rem) * 1.25);
+  padding: calc(var(--base, 1rem) * 0.9);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 8px;
+  background: var(--theme-elevation-50);
+  color: var(--theme-text);
+}
+
+.csit-workflow__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.csit-workflow__badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--theme-elevation-150);
+  color: var(--theme-text);
+}
+
+.csit-workflow__badge--published {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.csit-workflow__badge--in_review {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.csit-workflow__badge--rejected {
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.csit-workflow__badge--archived {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.csit-workflow__hint {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--theme-elevation-800);
+}
+
+.csit-workflow__note {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid var(--theme-warning-500, #d97706);
+  background: var(--theme-elevation-100);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.csit-workflow__error {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid var(--theme-error-500, #dc2626);
+  background: var(--theme-elevation-100);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.csit-workflow__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.csit-workflow__button {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.csit-workflow__button:hover:not(:disabled) {
+  background: var(--theme-elevation-100);
+}
+
+.csit-workflow__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.csit-workflow__button--published {
+  border-color: #166534;
+  background: #166534;
+  color: #ffffff;
+}
+
+.csit-workflow__button--published:hover:not(:disabled) {
+  background: #14532d;
+}
+
+.csit-workflow__button--rejected {
+  border-color: #b45309;
+  color: #92400e;
+}
+
+.csit-workflow__link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--theme-text);
+}
+
+.csit-workflow__reject {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--theme-elevation-250);
+  border-radius: 6px;
+}
+
+.csit-workflow__reject label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.csit-workflow__reject textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  font: inherit;
+}

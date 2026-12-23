@@ -1,0 +1,59 @@
+{
+  "capturedAt": "2026-12-03T15:56:25.867Z",
+  "url": "https://sriindu-csit.vercel.app/",
+  "throttle": {
+    "latencyMs": 150,
+    "downloadBps": 500000,
+    "uploadBps": 125000
+  },
+  "requests": [
+    {
+      "file": "Traditional%20day%20Video-2.mp4",
+      "status": 206,
+      "bytesReceived": 164957,
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "file": "Certificate%20Presentation.mp4",
+      "status": 206,
+      "bytesReceived": 229500,
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "file": "Traditional%20day%20Video-1.mp4",
+      "status": 206,
+      "bytesReceived": 229500,
+      "failed": "net::ERR_ABORTED"
+    }
+  ],
+  "totalBytesReceived": 623957,
+  "videos": [
+    {
+      "src": "https://sriindu-csit.vercel.app/Assets/Gallery/Traditional%20day%20Video-1.mp4",
+      "readyState": 4,
+      "networkState": 1,
+      "buffered": 1.161,
+      "preload": null,
+      "autoplay": false,
+      "paused": true
+    },
+    {
+      "src": "https://sriindu-csit.vercel.app/Assets/Gallery/Traditional%20day%20Video-2.mp4",
+      "readyState": 4,
+      "networkState": 1,
+      "buffered": 0.839,
+      "preload": null,
+      "autoplay": false,
+      "paused": true
+    },
+    {
+      "src": "https://sriindu-csit.vercel.app/Assets/Gallery/Certificate%20Presentation.mp4",
+      "readyState": 4,
+      "networkState": 1,
+      "buffered": 0.676,
+      "preload": null,
+      "autoplay": false,
+      "paused": true
+    }
+  ]
+}

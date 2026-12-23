@@ -1,0 +1,53 @@
+{
+  "tool": "Lighthouse CI 0.16.1 / Lighthouse 13.6.0",
+  "conditions": "Production build, local Chromium, 1 run per route, synthetic seeded data, Windows, no network/CPU throttling beyond Lighthouse defaults",
+  "generatedAt": "2026-12-04T18:22:02.488Z",
+  "assertions": {
+    "performance": "warn at 0.90; home 0.89 (warning), announcements 0.92",
+    "accessibility": "error at 0.95; both routes 1.00 (passed)"
+  },
+  "routes": [
+    {
+      "url": "http://localhost:3000/",
+      "fetchTime": "2026-12-04T18:20:31.462Z",
+      "categories": {
+        "performance": 0.89,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 0.63,
+        "agentic-browsing": 1
+      },
+      "metrics": {
+        "firstContentfulPaint": 799.002,
+        "largestContentfulPaint": 799.002,
+        "totalBlockingTime": 221.99999999999955,
+        "cumulativeLayoutShift": 0,
+        "speedIndex": 7010.068440005289,
+        "interactive": 2280.503
+      },
+      "transferBytes": 170211,
+      "requests": 19
+    },
+    {
+      "url": "http://localhost:3000/announcements",
+      "fetchTime": "2026-12-04T18:20:52.925Z",
+      "categories": {
+        "performance": 0.95,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 0.63,
+        "agentic-browsing": 1
+      },
+      "metrics": {
+        "firstContentfulPaint": 771.1990000000001,
+        "largestContentfulPaint": 2212.7985,
+        "totalBlockingTime": 175,
+        "cumulativeLayoutShift": 0,
+        "speedIndex": 3563.902841997541,
+        "interactive": 2212.7985000000003
+      },
+      "transferBytes": 183301,
+      "requests": 27
+    }
+  ]
+}

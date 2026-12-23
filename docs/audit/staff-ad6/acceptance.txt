@@ -1,0 +1,11 @@
+Source photo 24 is 10.6 MB before preparation.
+Source photo 25 is 10.6 MB before preparation.
+25 photos uploaded through the browser uploader (one network failure retried to success); 23 small and 2 sources over 5 MB prepared under the 4.5 MB request limit.
+Sign-out, resume at the saved draft, arrangement with a cover, and submission verified.
+Publisher approved consent for all 25 files in bulk; every file is approved and public.
+Return-with-note round trip verified with the required note field.
+Editor correction and resubmission after the return note verified.
+Published album /gallery/ad-6-acceptance-94660d-orientation shows all 25 figures and the corrected description and caption.
+Published-edit isolation and revision approval verified for the album title.
+Archive removed the public page; restore returned the album to draft without republishing.
+Linked synthetic faculty profile edited and submitted by faculty, approved by the publisher, and the public page shows the revision.

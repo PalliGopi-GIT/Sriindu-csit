@@ -1,0 +1,274 @@
+AD-6 scope inventory
+Branch: staff/portal-redesign
+Starting commit: ce503d8
+Verified parent commit: 7d7733d
+Generated: 10 December 2026, immediately before the local AD-6 commit
+
+Authorized locations (master plan section 4): src/app/(staff)/, src/components/staff/,
+public/staff/, new staff tests under tests/staff/, docs/, plus PROJECT_STATUS.md.
+The owner accepted the root-only media ignore rule in .gitignore at e0bf8ff.
+
+## Files changed since the starting commit
+
+.gitignore
+NEXT_AGENT_HANDOFF.md
+PROJECT_STATUS.md
+docs/architecture/ADMIN-FRONTEND.md
+docs/audit/ADMIN-PORTAL-AUDIT.md
+docs/audit/ADMIN-REDESIGN-VERIFICATION.md
+docs/audit/ADMIN-USER-GUIDE.md
+docs/audit/staff-ad1/dashboard-1440.png
+docs/audit/staff-ad1/dashboard-390.png
+docs/audit/staff-ad1/disabled-desktop.png
+docs/audit/staff-ad1/disabled-mobile.png
+docs/audit/staff-ad1/locked-desktop.png
+docs/audit/staff-ad1/locked-mobile.png
+docs/audit/staff-ad1/login-desktop.png
+docs/audit/staff-ad1/login-error-desktop.png
+docs/audit/staff-ad1/login-error-mobile.png
+docs/audit/staff-ad1/login-mobile.png
+docs/audit/staff-ad1/public-parity.json
+docs/audit/staff-ad2/delete-blocked-desktop.png
+docs/audit/staff-ad2/detail-desktop.png
+docs/audit/staff-ad2/library-desktop.png
+docs/audit/staff-ad2/library-mobile.png
+docs/audit/staff-ad2/permission-denied-desktop.png
+docs/audit/staff-ad2/rate-limit-mobile.png
+docs/audit/staff-ad2/review-desktop.png
+docs/audit/staff-ad2/review-mobile.png
+docs/audit/staff-ad2/upload-failed-desktop.png
+docs/audit/staff-ad2/upload-failed-mobile.png
+docs/audit/staff-ad3/albums-list-desktop.png
+docs/audit/staff-ad3/albums-list-mobile.png
+docs/audit/staff-ad3/arrange-desktop.png
+docs/audit/staff-ad3/arrange-mobile.png
+docs/audit/staff-ad3/findings.txt
+docs/audit/staff-ad3/playwright-full.json
+docs/audit/staff-ad3/published-actions-desktop.png
+docs/audit/staff-ad3/queue-desktop.png
+docs/audit/staff-ad3/queue-mobile.png
+docs/audit/staff-ad3/restored-desktop.png
+docs/audit/staff-ad3/return-desktop.png
+docs/audit/staff-ad3/returned-note-desktop.png
+docs/audit/staff-ad3/review-detail-desktop.png
+docs/audit/staff-ad3/revision-pending-desktop.png
+docs/audit/staff-ad3/revision-review-desktop.png
+docs/audit/staff-ad3/submit-desktop.png
+docs/audit/staff-ad3/submit-mobile.png
+docs/audit/staff-ad3/verification.json
+docs/audit/staff-ad4/events-list-desktop.png
+docs/audit/staff-ad4/events-list-mobile.png
+docs/audit/staff-ad4/findings.txt
+docs/audit/staff-ad4/notice-edit-desktop.png
+docs/audit/staff-ad4/notice-review-desktop.png
+docs/audit/staff-ad4/notices-list-desktop.png
+docs/audit/staff-ad4/notices-list-mobile.png
+docs/audit/staff-ad4/profile-desktop.png
+docs/audit/staff-ad4/profile-mobile.png
+docs/audit/staff-ad4/profile-review-desktop.png
+docs/audit/staff-ad5/accounts-list-desktop.png
+docs/audit/staff-ad5/accounts-list-mobile.png
+docs/audit/staff-ad5/achievements-empty-mobile.png
+docs/audit/staff-ad5/achievements-list-desktop.png
+docs/audit/staff-ad5/audit-detail-mobile.png
+docs/audit/staff-ad5/audit-list-desktop.png
+docs/audit/staff-ad5/capability-inventory.md
+docs/audit/staff-ad5/faculty-form-desktop.png
+docs/audit/staff-ad5/faculty-list-desktop.png
+docs/audit/staff-ad5/faculty-list-mobile.png
+docs/audit/staff-ad5/faculty-review-desktop.png
+docs/audit/staff-ad5/findings.txt
+docs/audit/staff-ad5/relationship-picker-editor.png
+docs/audit/staff-ad5/rich-text-desktop.png
+docs/audit/staff-ad5/rich-text-mobile.png
+docs/audit/staff-ad5/settings-desktop.png
+docs/audit/staff-ad5/settings-mobile.png
+docs/audit/staff-ad5/staff-review-desktop.png
+docs/plans/ADMIN-PORTAL-MASTER-PLAN.md
+docs/plans/ADMIN-PORTAL-REDESIGN.md
+public/staff/emblem.webp
+public/staff/main-block.webp
+src/app/(staff)/layout.tsx
+src/app/(staff)/portal.css
+src/app/(staff)/staff/account/page.tsx
+src/app/(staff)/staff/albums/[id]/page.tsx
+src/app/(staff)/staff/albums/new/page.tsx
+src/app/(staff)/staff/albums/page.tsx
+src/app/(staff)/staff/announcements/[id]/page.tsx
+src/app/(staff)/staff/announcements/new/page.tsx
+src/app/(staff)/staff/announcements/page.tsx
+src/app/(staff)/staff/events/[id]/page.tsx
+src/app/(staff)/staff/events/new/page.tsx
+src/app/(staff)/staff/events/page.tsx
+src/app/(staff)/staff/login/help/page.tsx
+src/app/(staff)/staff/login/page.tsx
+src/app/(staff)/staff/manage/[collection]/[[...record]]/page.tsx
+src/app/(staff)/staff/manage/error.tsx
+src/app/(staff)/staff/manage/loading.tsx
+src/app/(staff)/staff/media/[id]/page.tsx
+src/app/(staff)/staff/media/page.tsx
+src/app/(staff)/staff/media/review/page.tsx
+src/app/(staff)/staff/page.tsx
+src/app/(staff)/staff/profile/page.tsx
+src/app/(staff)/staff/review/[collection]/[id]/page.tsx
+src/app/(staff)/staff/review/page.tsx
+src/app/(staff)/staff/settings/error.tsx
+src/app/(staff)/staff/settings/loading.tsx
+src/app/(staff)/staff/settings/page.tsx
+src/app/(staff)/staff/upload/route.ts
+src/components/staff/Frame.tsx
+src/components/staff/SignIn.tsx
+src/components/staff/SignOut.tsx
+src/components/staff/actions.ts
+src/components/staff/albums/AlbumArrangement.tsx
+src/components/staff/albums/AlbumDetailsForm.tsx
+src/components/staff/albums/AlbumMediaStep.tsx
+src/components/staff/albums/AlbumPicker.tsx
+src/components/staff/albums/AlbumSubmitPanel.tsx
+src/components/staff/albums/album-actions.ts
+src/components/staff/albums/album-data.ts
+src/components/staff/albums/album-types.ts
+src/components/staff/albums/use-unsaved-warning.ts
+src/components/staff/content/EventForm.tsx
+src/components/staff/content/NoticeForm.tsx
+src/components/staff/content/date-input.ts
+src/components/staff/content/event-actions.ts
+src/components/staff/content/notice-actions.ts
+src/components/staff/content/slug.ts
+src/components/staff/manage/RecordForm.tsx
+src/components/staff/manage/RelationField.tsx
+src/components/staff/manage/RichTextField.tsx
+src/components/staff/manage/SettingsForm.tsx
+src/components/staff/manage/actions.ts
+src/components/staff/manage/catalog.ts
+src/components/staff/manage/fields.ts
+src/components/staff/manage/options.ts
+src/components/staff/manage/settings.ts
+src/components/staff/media/BulkReview.tsx
+src/components/staff/media/DeleteMedia.tsx
+src/components/staff/media/MediaEditor.tsx
+src/components/staff/media/MediaThumb.tsx
+src/components/staff/media/Uploader.tsx
+src/components/staff/media/format.ts
+src/components/staff/media/prepare-image.ts
+src/components/staff/media/used-in.ts
+src/components/staff/profile/ProfileForm.tsx
+src/components/staff/profile/profile-actions.ts
+src/components/staff/review/ReviewActions.tsx
+src/components/staff/review/review-data.ts
+src/components/staff/session.ts
+src/components/staff/staff-names.ts
+tests/staff/ad1.spec.ts
+tests/staff/ad2.spec.ts
+tests/staff/ad3-conflict.spec.ts
+tests/staff/ad3.spec.ts
+tests/staff/ad4-preservation.spec.ts
+tests/staff/ad4.spec.ts
+tests/staff/ad5.spec.ts
+tests/staff/fixtures.ts
+tests/staff/focus.ps1
+tests/staff/isolated.ps1
+tests/staff/parity.mjs
+tests/staff/playwright.config.ts
+tests/staff/playwright.focus.config.ts
+tests/staff/playwright.release.config.ts
+tests/staff/smoke.ps1
+tests/staff/verify-release.ps1
+
+Count: 164 (plus this generated file, which git diff does not list while untracked)
+
+## Working tree before staging
+
+ M PROJECT_STATUS.md
+ M docs/architecture/ADMIN-FRONTEND.md
+ M docs/audit/ADMIN-PORTAL-AUDIT.md
+ M docs/audit/ADMIN-REDESIGN-VERIFICATION.md
+ M docs/audit/ADMIN-USER-GUIDE.md
+ M docs/audit/staff-ad1/dashboard-1440.png
+ M docs/audit/staff-ad1/dashboard-390.png
+ M docs/audit/staff-ad1/disabled-mobile.png
+ M docs/audit/staff-ad1/locked-mobile.png
+ M docs/audit/staff-ad1/public-parity.json
+ M docs/audit/staff-ad2/delete-blocked-desktop.png
+ M docs/audit/staff-ad2/detail-desktop.png
+ M docs/audit/staff-ad2/library-desktop.png
+ M docs/audit/staff-ad2/library-mobile.png
+ M docs/audit/staff-ad2/permission-denied-desktop.png
+ M docs/audit/staff-ad2/rate-limit-mobile.png
+ M docs/audit/staff-ad2/review-desktop.png
+ M docs/audit/staff-ad2/review-mobile.png
+ M docs/audit/staff-ad2/upload-failed-desktop.png
+ M docs/audit/staff-ad2/upload-failed-mobile.png
+ M docs/audit/staff-ad3/albums-list-desktop.png
+ M docs/audit/staff-ad3/albums-list-mobile.png
+ M docs/audit/staff-ad3/arrange-desktop.png
+ M docs/audit/staff-ad3/arrange-mobile.png
+ M docs/audit/staff-ad3/findings.txt
+ M docs/audit/staff-ad3/published-actions-desktop.png
+ M docs/audit/staff-ad3/queue-desktop.png
+ M docs/audit/staff-ad3/queue-mobile.png
+ M docs/audit/staff-ad3/restored-desktop.png
+ M docs/audit/staff-ad3/return-desktop.png
+ M docs/audit/staff-ad3/returned-note-desktop.png
+ M docs/audit/staff-ad3/review-detail-desktop.png
+ M docs/audit/staff-ad3/revision-pending-desktop.png
+ M docs/audit/staff-ad3/revision-review-desktop.png
+ M docs/audit/staff-ad3/submit-desktop.png
+ M docs/audit/staff-ad3/submit-mobile.png
+ M docs/audit/staff-ad4/events-list-desktop.png
+ M docs/audit/staff-ad4/events-list-mobile.png
+ M docs/audit/staff-ad4/findings.txt
+ M docs/audit/staff-ad4/notice-edit-desktop.png
+ M docs/audit/staff-ad4/notice-review-desktop.png
+ M docs/audit/staff-ad4/notices-list-desktop.png
+ M docs/audit/staff-ad4/notices-list-mobile.png
+ M docs/audit/staff-ad4/profile-desktop.png
+ M docs/audit/staff-ad4/profile-mobile.png
+ M docs/audit/staff-ad4/profile-review-desktop.png
+ M docs/audit/staff-ad5/accounts-list-desktop.png
+ M docs/audit/staff-ad5/accounts-list-mobile.png
+ M docs/audit/staff-ad5/achievements-empty-mobile.png
+ M docs/audit/staff-ad5/achievements-list-desktop.png
+ M docs/audit/staff-ad5/audit-detail-mobile.png
+ M docs/audit/staff-ad5/audit-list-desktop.png
+ M docs/audit/staff-ad5/capability-inventory.md
+ M docs/audit/staff-ad5/faculty-form-desktop.png
+ M docs/audit/staff-ad5/faculty-review-desktop.png
+ M docs/audit/staff-ad5/rich-text-desktop.png
+ M docs/audit/staff-ad5/rich-text-mobile.png
+ M docs/audit/staff-ad5/staff-review-desktop.png
+ M docs/plans/ADMIN-PORTAL-REDESIGN.md
+ M src/app/(staff)/portal.css
+ M src/components/staff/Frame.tsx
+ M src/components/staff/albums/AlbumDetailsForm.tsx
+ M tests/staff/ad2.spec.ts
+?? .commandcode/settings.json
+?? .commandcode/taste/taste.md
+?? docs/audit/staff-ad6/acceptance-faculty-public.png
+?? docs/audit/staff-ad6/acceptance-media-review.png
+?? docs/audit/staff-ad6/acceptance-public-album.png
+?? docs/audit/staff-ad6/acceptance-return-note.png
+?? docs/audit/staff-ad6/acceptance-upload-25.png
+?? docs/audit/staff-ad6/acceptance.txt
+?? docs/audit/staff-ad6/findings.txt
+?? docs/audit/staff-ad6/keyboard-trace.json
+?? tests/docs/audit/.staff-focus.json
+?? tests/staff/acceptance.spec.ts
+?? tests/staff/ad6.spec.ts
+?? tests/staff/verify-parity.ps1
+?? docs/audit/staff-ad6/scope.txt
+
+## Not committed
+
+- .commandcode/ (pre-existing tool directory, outside the project)
+- tests/docs/audit/.staff-focus.json (temporary harness report)
+- test-results/, playwright-report/ (generated and gitignored)
+- .env files and credentials
+
+## Protected paths
+
+Checked with:
+git diff --name-only ce503d8 -- src/collections src/hooks db/migrations src/payload.config.ts
+  next.config.ts package.json package-lock.json legacy api src/styles scripts
+Result: empty. The only public changes are the two authorized public/staff images.
+scripts/parity/*.mjs are byte-identical to ce503d8. NEXT_AGENT_HANDOFF.md is not in the commit.

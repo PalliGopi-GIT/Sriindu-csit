@@ -1,0 +1,632 @@
+[
+  {
+    "path": "Assets/Campus/Campus2.JPG",
+    "local_bytes": 807594,
+    "url": "https://sriindu-csit.vercel.app/Assets/Campus/Campus2.JPG",
+    "status": 200,
+    "content_length": "807594",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Campus/Campus3.JPG",
+    "local_bytes": 1106973,
+    "url": "https://sriindu-csit.vercel.app/Assets/Campus/Campus3.JPG",
+    "status": 200,
+    "content_length": "1106973",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Campus/Campus4.JPG",
+    "local_bytes": 997139,
+    "url": "https://sriindu-csit.vercel.app/Assets/Campus/Campus4.JPG",
+    "status": 200,
+    "content_length": "997139",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Campus/Campus5.JPG",
+    "local_bytes": 899104,
+    "url": "https://sriindu-csit.vercel.app/Assets/Campus/Campus5.JPG",
+    "status": 200,
+    "content_length": "899104",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Campus/Main Block.png",
+    "local_bytes": 2704789,
+    "url": "https://sriindu-csit.vercel.app/Assets/Campus/Main%20Block.png",
+    "status": 200,
+    "content_length": "2704789",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Campus/Sri indu logo.png",
+    "local_bytes": 50236,
+    "url": "https://sriindu-csit.vercel.app/Assets/Campus/Sri%20indu%20logo.png",
+    "status": 200,
+    "content_length": "50236",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Campus/Srindulogo.png",
+    "local_bytes": 40424,
+    "url": "https://sriindu-csit.vercel.app/Assets/Campus/Srindulogo.png",
+    "status": 200,
+    "content_length": "40424",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/Chairman.jpg",
+    "local_bytes": 56613,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/Chairman.jpg",
+    "status": 200,
+    "content_length": "56613",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/Glory maam.png",
+    "local_bytes": 173094,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/Glory%20maam.png",
+    "status": 200,
+    "content_length": "173094",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/HOD SIR.jpeg",
+    "local_bytes": 20524,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/HOD%20SIR.jpeg",
+    "status": 200,
+    "content_length": "20524",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/Manasa maam.jpeg",
+    "local_bytes": 199966,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/Manasa%20maam.jpeg",
+    "status": 200,
+    "content_length": "199966",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/Soujanya ma'am.png",
+    "local_bytes": 308372,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/Soujanya%20ma%27am.png",
+    "status": 200,
+    "content_length": "308372",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/Sudha maam.png",
+    "local_bytes": 198242,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/Sudha%20maam.png",
+    "status": 200,
+    "content_length": "198242",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/Sumanjali maam.png",
+    "local_bytes": 153975,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/Sumanjali%20maam.png",
+    "status": 200,
+    "content_length": "153975",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Faculty/Venu sir.png",
+    "local_bytes": 183637,
+    "url": "https://sriindu-csit.vercel.app/Assets/Faculty/Venu%20sir.png",
+    "status": 200,
+    "content_length": "183637",
+    "content_type": "image/png",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/2nd Csit Group Photo(M).jpeg",
+    "local_bytes": 2071074,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/2nd%20Csit%20Group%20Photo%28M%29.jpeg",
+    "status": 200,
+    "content_length": "2071074",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Boys Group Photo(M).jpeg",
+    "local_bytes": 141938,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Boys%20Group%20Photo%28M%29.jpeg",
+    "status": 200,
+    "content_length": "141938",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Boys Group Photo.jpeg",
+    "local_bytes": 1381509,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Boys%20Group%20Photo.jpeg",
+    "status": 200,
+    "content_length": "1381509",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Certificate Presentation.mp4",
+    "local_bytes": 4113158,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Certificate%20Presentation.mp4",
+    "status": 200,
+    "content_length": "4113158",
+    "content_type": "video/mp4",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Faculty AO.jpeg",
+    "local_bytes": 109908,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Faculty%20AO.jpeg",
+    "status": 200,
+    "content_length": "109908",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Faculty Group Photo.jpeg",
+    "local_bytes": 205650,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Faculty%20Group%20Photo.jpeg",
+    "status": 200,
+    "content_length": "205650",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Freshers Decoration.jpeg",
+    "local_bytes": 106515,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Freshers%20Decoration.jpeg",
+    "status": 200,
+    "content_length": "106515",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Group Photo 2.jpeg",
+    "local_bytes": 658269,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Group%20Photo%202.jpeg",
+    "status": 200,
+    "content_length": "658269",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Group Photo 3.jpeg",
+    "local_bytes": 243349,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Group%20Photo%203.jpeg",
+    "status": 200,
+    "content_length": "243349",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Group Photo 4.jpeg",
+    "local_bytes": 152321,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Group%20Photo%204.jpeg",
+    "status": 200,
+    "content_length": "152321",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Group Photo 5.jpeg",
+    "local_bytes": 1215893,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Group%20Photo%205.jpeg",
+    "status": 200,
+    "content_length": "1215893",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Hod Invitation.jpeg",
+    "local_bytes": 101410,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Hod%20Invitation.jpeg",
+    "status": 200,
+    "content_length": "101410",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Traditional day Video-1.mp4",
+    "local_bytes": 21709872,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Traditional%20day%20Video-1.mp4",
+    "status": 200,
+    "content_length": "21709872",
+    "content_type": "video/mp4",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Traditional day Video-2.mp4",
+    "local_bytes": 1461476,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Traditional%20day%20Video-2.mp4",
+    "status": 200,
+    "content_length": "1461476",
+    "content_type": "video/mp4",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Gallery/Venkat sir Invitation.jpeg",
+    "local_bytes": 94721,
+    "url": "https://sriindu-csit.vercel.app/Assets/Gallery/Venkat%20sir%20Invitation.jpeg",
+    "status": 200,
+    "content_length": "94721",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Class Room1.JPG",
+    "local_bytes": 474789,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Class%20Room1.JPG",
+    "status": 200,
+    "content_length": "474789",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Class Room2.JPG",
+    "local_bytes": 509181,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Class%20Room2.JPG",
+    "status": 200,
+    "content_length": "509181",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Class Room3.jpg",
+    "local_bytes": 1426648,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Class%20Room3.jpg",
+    "status": 200,
+    "content_length": "1426648",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Class Room4.JPG",
+    "local_bytes": 460841,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Class%20Room4.JPG",
+    "status": 200,
+    "content_length": "460841",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/LAB-I.jpeg",
+    "local_bytes": 175592,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/LAB-I.jpeg",
+    "status": 200,
+    "content_length": "175592",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/LAB-III.jpeg",
+    "local_bytes": 156714,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/LAB-III.jpeg",
+    "status": 200,
+    "content_length": "156714",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/LAB-VI.JPG",
+    "local_bytes": 414772,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/LAB-VI.JPG",
+    "status": 200,
+    "content_length": "414772",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Lab-II.JPG",
+    "local_bytes": 483025,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Lab-II.JPG",
+    "status": 200,
+    "content_length": "483025",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Lab-IV.JPG",
+    "local_bytes": 497053,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Lab-IV.JPG",
+    "status": 200,
+    "content_length": "497053",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Lab-V.JPG",
+    "local_bytes": 393940,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Lab-V.JPG",
+    "status": 200,
+    "content_length": "393940",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library1.JPG",
+    "local_bytes": 709112,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library1.JPG",
+    "status": 200,
+    "content_length": "709112",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library2.JPG",
+    "local_bytes": 650475,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library2.JPG",
+    "status": 200,
+    "content_length": "650475",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library3.jpg",
+    "local_bytes": 362633,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library3.jpg",
+    "status": 200,
+    "content_length": "362633",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library4.JPG",
+    "local_bytes": 448223,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library4.JPG",
+    "status": 200,
+    "content_length": "448223",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library5.jpg",
+    "local_bytes": 265340,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library5.jpg",
+    "status": 200,
+    "content_length": "265340",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library6.JPG",
+    "local_bytes": 1302510,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library6.JPG",
+    "status": 200,
+    "content_length": "1302510",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library7.JPG",
+    "local_bytes": 441171,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library7.JPG",
+    "status": 200,
+    "content_length": "441171",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library8.jpg",
+    "local_bytes": 363910,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library8.jpg",
+    "status": 200,
+    "content_length": "363910",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Library9.JPG",
+    "local_bytes": 489090,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Library9.JPG",
+    "status": 200,
+    "content_length": "489090",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Seminar Hall1.JPG",
+    "local_bytes": 358688,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Seminar%20Hall1.JPG",
+    "status": 200,
+    "content_length": "358688",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Seminar Hall2.JPG",
+    "local_bytes": 589522,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Seminar%20Hall2.JPG",
+    "status": 200,
+    "content_length": "589522",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Seminar Hall3.JPG",
+    "local_bytes": 557444,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Seminar%20Hall3.JPG",
+    "status": 200,
+    "content_length": "557444",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Laboratories/Seminar Hall4.JPG",
+    "local_bytes": 527378,
+    "url": "https://sriindu-csit.vercel.app/Assets/Laboratories/Seminar%20Hall4.JPG",
+    "status": 200,
+    "content_length": "527378",
+    "content_type": "image/jpeg",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Accenture-Logo.svg",
+    "local_bytes": 2574,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Accenture-Logo.svg",
+    "status": 200,
+    "content_length": "2574",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Amazon-Logo.svg",
+    "local_bytes": 4430,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Amazon-Logo.svg",
+    "status": 200,
+    "content_length": "4430",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Bridgestone-Logo.svg",
+    "local_bytes": 6308,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Bridgestone-Logo.svg",
+    "status": 200,
+    "content_length": "6308",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Capgemini-Logo.svg",
+    "local_bytes": 6053,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Capgemini-Logo.svg",
+    "status": 200,
+    "content_length": "6053",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Cognizant-Logo.svg",
+    "local_bytes": 5924,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Cognizant-Logo.svg",
+    "status": 200,
+    "content_length": "5924",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/HCL-Logo.svg",
+    "local_bytes": 2087,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/HCL-Logo.svg",
+    "status": 200,
+    "content_length": "2087",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Hetero-Logo.svg",
+    "local_bytes": 4150,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Hetero-Logo.svg",
+    "status": 200,
+    "content_length": "4150",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Hexaware-Logo.svg",
+    "local_bytes": 6837,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Hexaware-Logo.svg",
+    "status": 200,
+    "content_length": "6837",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/IBM-Logo.svg",
+    "local_bytes": 3735,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/IBM-Logo.svg",
+    "status": 200,
+    "content_length": "3735",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Infosys_logo.svg",
+    "local_bytes": 10786,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Infosys_logo.svg",
+    "status": 200,
+    "content_length": "10786",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/LTIMindtree_Logo.svg",
+    "local_bytes": 2682,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/LTIMindtree_Logo.svg",
+    "status": 200,
+    "content_length": "2682",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/LeetCode.svg",
+    "local_bytes": 1474,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/LeetCode.svg",
+    "status": 200,
+    "content_length": "1474",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/RoadMap.svg",
+    "local_bytes": 100574,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/RoadMap.svg",
+    "status": 200,
+    "content_length": "100574",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Tata_Consultancy-Logo.svg",
+    "local_bytes": 11295,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Tata_Consultancy-Logo.svg",
+    "status": 200,
+    "content_length": "11295",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Tech_Mahindra-Logo.svg",
+    "local_bytes": 7186,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Tech_Mahindra-Logo.svg",
+    "status": 200,
+    "content_length": "7186",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Virtusa_Logo.svg",
+    "local_bytes": 2460,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Virtusa_Logo.svg",
+    "status": 200,
+    "content_length": "2460",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  },
+  {
+    "path": "Assets/Logos/Wipro-Primary-Logo.svg",
+    "local_bytes": 12643,
+    "url": "https://sriindu-csit.vercel.app/Assets/Logos/Wipro-Primary-Logo.svg",
+    "status": 200,
+    "content_length": "12643",
+    "content_type": "image/svg+xml",
+    "cache_control": "public, max-age=0, must-revalidate"
+  }
+]

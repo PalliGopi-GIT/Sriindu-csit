@@ -1,0 +1,170 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m<repository-root>[39m
+
+node.exe : (node:2044) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as 
+aliases for 'verify-full'.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:2044) War... 'verify-full'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[22:23:59] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ [32m✓[39m tests/integration/wp5.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 142380[2mms[22m[39m
+   [32m✓[39m WP5 admin workflows (Neon) [2m(9)[22m
+     [33m[2m✓[22m[39m keeps a published revision live while an editor prepares changes[33m 10568[2mms[22m[39m
+     [33m[2m✓[22m[39m lets faculty edit their own profile draft and a publisher approve it[33m 6196[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes an event album with ten approved photos[33m 12906[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes a PDF timetable only after a publisher verifies the source[33m 9035[2mms[22m[39m
+     [33m[2m✓[22m[39m hides a private upload from other staff and anonymous visitors[33m 2284[2mms[22m[39m
+     [33m[2m✓[22m[39m archives a published record, removes it from public reads and restores it[33m 6907[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to delete media that a published record still references[33m 1351[2mms[22m[39m
+     [33m[2m✓[22m[39m scopes audit log reads to the actor unless the user can publish[33m 3347[2mms[22m[39m
+     [33m[2m✓[22m[39m lets staff preview their own draft but not another editor’s draft[33m 5622[2mms[22m[39m
+(node:3044) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[22:26:20] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ [32m✓[39m tests/integration/video-media.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 56158[2mms[22m[39m
+   [32m✓[39m Video media and album memories (Neon) [2m(5)[22m
+     [33m[2m✓[22m[39m accepts an MP4 upload and keeps the client extension out of the stored name[33m 1512[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to publish a video without a poster and captions note[33m 752[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes a video once a poster and captions note are supplied[33m 2200[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an album with an unapproved video private, then publishes it[33m 8785[2mms[22m[39m
+(node:20744) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[22:27:21] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ [32m✓[39m tests/integration/upload-concurrency.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 100120[2mms[22m[39m
+   [32m✓[39m Staff upload limiter (Neon) [2m(5)[22m
+     [33m[2m✓[22m[39m completes more concurrent uploads than the default connection pool holds[33m 3489[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects the upload after the per-minute allowance is spent[33m 812[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an attempt when the file itself is rejected[33m 375[2mms[22m[39m
+(node:14884) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[22:28:57] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ [32m✓[39m tests/integration/workflow.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 58221[2mms[22m[39m
+   [32m✓[39m WP2 acceptance workflows (Neon) [2m(11)[22m
+     [33m[2m✓[22m[39m lets an editor create a draft that anonymous visitors cannot read[33m 1198[2mms[22m[39m
+     [33m[2m✓[22m[39m blocks an editor from publishing, then allows a publisher to approve[33m 1486[2mms[22m[39m
+     [33m[2m✓[22m[39m hides an archived notice, then restores it as a draft and republishes[33m 3812[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps expired notices and the seeded draft out of public reads[33m 581[2mms[22m[39m
+     [33m[2m✓[22m[39m does not show one editor the other editor’s drafts[33m 3335[2mms[22m[39m
+     [33m[2m✓[22m[39m lets faculty edit their own draft profile but not publish or self-verify[33m 6879[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to delete media that a faculty profile still references[33m 8229[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps an editor upload private until a publisher approves it[33m 2162[2mms[22m[39m
+     [33m[2m✓[22m[39m records publish transitions in the append-only audit log[33m 580[2mms[22m[39m
+     [33m[2m✓[22m[39m denies a disabled account both login and role-based access[33m 7114[2mms[22m[39m
+(node:17620) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[22:29:57] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ [32m✓[39m tests/integration/content.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 49743[2mms[22m[39m
+   [32m✓[39m WP3 content, media and verification workflows [2m(6)[22m
+     [33m[2m✓[22m[39m refuses to publish a placement report until an official source is verified[33m 5117[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to publish a resource whose source has not been verified[33m 4742[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps a gallery album private while any referenced image is unapproved[33m 6906[2mms[22m[39m
+     [33m[2m✓[22m[39m strips EXIF, records dimensions and checksums the stored bytes[33m 845[2mms[22m[39m
+     [33m[2m✓[22m[39m publishes verified staff and hides the draft staff record[33m 2744[2mms[22m[39m
+(node:13584) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/integration/igris-store.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 6411[2mms[22m[39m
+   [32m✓[39m IGRIS usage store (Neon) [2m(5)[22m
+     [33m[2m✓[22m[39m increments counters atomically under concurrency[33m 1336[2mms[22m[39m
+     [33m[2m✓[22m[39m reserves day and month together under contention[33m 1786[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces the shared concurrency lease and releases it[33m 2251[2mms[22m[39m
+     [33m[2m✓[22m[39m clears an expired lease before counting active leases[33m 717[2mms[22m[39m
+(node:460) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m tests/integration/upload-limit.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2927[2mms[22m[39m
+   [33m[2m✓[22m[39m limits simultaneous uploads per staff account and resets next minute[33m 2921[2mms[22m[39m
+ [32m✓[39m tests/unit/igris-validation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m tests/unit/migrate-legacy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 709[2mms[22m[39m
+   [32m✓[39m migration manifest [2m(2)[22m
+     [33m[2m✓[22m[39m accounts for every content record and asset with the required columns[33m 347[2mms[22m[39m
+ [32m✓[39m tests/unit/igris-limits.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 228[2mms[22m[39m
+[90mstderr[2m | tests/unit/igris-handler.test.ts[2m > [22m[2mIGRIS handler — policy[2m > [22m[2mis unavailable 
+when disabled or when the usage store fails
+[22m[39migris_unexpected_error { requestId: [32m'45190646-350d-454f-bf45-23adf9ad554f'[39m, name: 
+[32m'Error'[39m }
+
+ [32m✓[39m tests/unit/igris-handler.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 544[2mms[22m[39m
+   [32m✓[39m IGRIS handler — complete [2m(2)[22m
+     [33m[2m✓[22m[39m returns the legacy-compatible success shape with security headers[33m 307[2mms[22m[39m
+ [32m✓[39m tests/unit/igris-provider.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 190[2mms[22m[39m
+ [32m✓[39m tests/unit/igris-markdown.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m tests/unit/workflow-policy.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m tests/unit/published-legacy-views.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 110[2mms[22m[39m
+ [32m✓[39m tests/unit/roles.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m tests/unit/workflow.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m tests/unit/announcement.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m tests/unit/slug.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m      Tests [22m [1m[32m138 passed[39m[22m[90m (138)[39m
+[2m   Start at [22m 22:23:39
+[2m   Duration [22m 456.96s[2m (tests 95%, import 5%)[22m
+
+[2m    Isolate [22m [33m19 workers spawned[39m[2m · ~787ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~14.16s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
