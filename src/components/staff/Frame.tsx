@@ -2,7 +2,13 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import type { User } from '@/payload-types'
-import { canEditContent, canManageUsers, canPublish, roleLabels } from '@/lib/roles'
+import {
+  canEditContent,
+  canManageUsers,
+  canPublish,
+  isReadOnlyViewer,
+  roleLabels,
+} from '@/lib/roles'
 import { SignOut } from './SignOut'
 import { catalog, canOpen, type ManagedCollection } from './manage/catalog'
 
@@ -43,13 +49,21 @@ export function Frame({
           <Link prefetch={false} href="/staff/account">
             My account
           </Link>
-          <Link prefetch={false} href="/staff/profile">
-            My profile
-          </Link>
-          <h2>Content</h2>
-          <Link prefetch={false} href="/staff/media">
-            Media library
-          </Link>
+          {isReadOnlyViewer(user) ? (
+            <Link prefetch={false} href="/">
+              View the public site
+            </Link>
+          ) : (
+            <>
+              <Link prefetch={false} href="/staff/profile">
+                My profile
+              </Link>
+              <h2>Content</h2>
+              <Link prefetch={false} href="/staff/media">
+                Media library
+              </Link>
+            </>
+          )}
           {canPublish(user) && (
             <>
               <Link prefetch={false} href="/staff/review">
@@ -73,24 +87,28 @@ export function Frame({
               </Link>
             </>
           )}
-          <details className="manage-nav">
-            <summary>Manage records</summary>
-            {(Object.keys(catalog) as ManagedCollection[])
-              .filter((key) => canOpen(key, user))
-              .map((key) => (
-                <Link prefetch={false} key={key} href={'/staff/manage/' + key}>
-                  {catalog[key][0]}
-                </Link>
-              ))}
-            {canManageUsers(user) && (
-              <Link prefetch={false} href="/staff/settings">
-                Site settings
+          {!isReadOnlyViewer(user) && (
+            <>
+              <details className="manage-nav">
+                <summary>Manage records</summary>
+                {(Object.keys(catalog) as ManagedCollection[])
+                  .filter((key) => canOpen(key, user))
+                  .map((key) => (
+                    <Link prefetch={false} key={key} href={'/staff/manage/' + key}>
+                      {catalog[key][0]}
+                    </Link>
+                  ))}
+                {canManageUsers(user) && (
+                  <Link prefetch={false} href="/staff/settings">
+                    Site settings
+                  </Link>
+                )}
+              </details>
+              <Link prefetch={false} href="/admin">
+                Open native CMS ↗
               </Link>
-            )}
-          </details>
-          <Link prefetch={false} href="/admin">
-            Open native CMS ↗
-          </Link>
+            </>
+          )}
         </nav>
       </details>
       <main id="workspace" className="desk" tabIndex={-1}>

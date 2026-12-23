@@ -4,8 +4,11 @@ import {
   canEditContent,
   canManageUsers,
   canPublish,
+  canUploadMedia,
+  canViewContent,
   hasRole,
   isActive,
+  isReadOnlyViewer,
   publishesOnUpload,
 } from '@/lib/roles'
 
@@ -14,6 +17,7 @@ describe('role capabilities', () => {
   const publisher = { id: 2, role: 'publisher' as const, status: 'active' as const }
   const editor = { id: 3, role: 'editor' as const, status: 'active' as const }
   const faculty = { id: 4, role: 'faculty' as const, status: 'active' as const }
+  const viewer = { id: 5, role: 'viewer' as const, status: 'active' as const }
 
   it('grants publishing only to admin and publisher', () => {
     expect(canPublish(admin)).toBe(true)
@@ -59,5 +63,30 @@ describe('role capabilities', () => {
 
   it('does not publish an upload from a disabled administrator', () => {
     expect(publishesOnUpload({ ...admin, status: 'disabled' as const }, false)).toBe(false)
+  })
+
+  it('denies every write capability to the read-only viewer', () => {
+    expect(canPublish(viewer)).toBe(false)
+    expect(canManageUsers(viewer)).toBe(false)
+    expect(canEditContent(viewer)).toBe(false)
+    expect(canUploadMedia(viewer)).toBe(false)
+    expect(publishesOnUpload(viewer, false)).toBe(false)
+  })
+
+  it('grants the viewer read-only content access and no other capability', () => {
+    expect(canViewContent(viewer)).toBe(true)
+    expect(isReadOnlyViewer(viewer)).toBe(true)
+    expect(isReadOnlyViewer(admin)).toBe(false)
+    expect(canViewContent({ ...viewer, status: 'disabled' as const })).toBe(false)
+    expect(isReadOnlyViewer({ ...viewer, status: 'disabled' as const })).toBe(false)
+    expect(canViewContent(null)).toBe(false)
+  })
+
+  it('keeps upload rights for the existing four roles', () => {
+    expect(canUploadMedia(admin)).toBe(true)
+    expect(canUploadMedia(publisher)).toBe(true)
+    expect(canUploadMedia(editor)).toBe(true)
+    expect(canUploadMedia(faculty)).toBe(true)
+    expect(canUploadMedia(null)).toBe(false)
   })
 })

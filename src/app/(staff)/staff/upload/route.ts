@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { session } from '@/components/staff/session'
-import { publishesOnUpload } from '@/lib/roles'
+import { canUploadMedia, publishesOnUpload } from '@/lib/roles'
 import type { Media } from '@/payload-types'
 
 export const runtime = 'nodejs'
@@ -36,6 +36,12 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: 'Your session has expired. Sign in again.' },
       { status: 401 },
+    )
+  }
+  if (!canUploadMedia(staff.user)) {
+    return NextResponse.json(
+      { ok: false, error: 'Your role cannot upload media.' },
+      { status: 403 },
     )
   }
 

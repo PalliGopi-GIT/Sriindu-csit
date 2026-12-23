@@ -32,7 +32,7 @@ const payload = await getPayload({ config })
 type SeedUser = {
   email: string
   name: string
-  role: 'admin' | 'publisher' | 'editor' | 'faculty'
+  role: 'admin' | 'publisher' | 'editor' | 'faculty' | 'viewer'
 }
 
 const seedUsers: SeedUser[] = [
@@ -40,6 +40,7 @@ const seedUsers: SeedUser[] = [
   { email: 'wp2.publisher@example.test', name: 'WP2 Test Publisher', role: 'publisher' },
   { email: 'wp2.editor@example.test', name: 'WP2 Test Editor', role: 'editor' },
   { email: 'wp2.faculty@example.test', name: 'WP2 Test Faculty', role: 'faculty' },
+  { email: 'wp2.viewer@example.test', name: 'WP2 Test Viewer', role: 'viewer' },
 ]
 
 /**

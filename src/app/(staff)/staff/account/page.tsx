@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import { requireSession } from '@/components/staff/session'
 import { Frame } from '@/components/staff/Frame'
-import { roleLabels } from '@/lib/roles'
+import { isReadOnlyViewer, roleLabels } from '@/lib/roles'
 export default async function Account() {
   const { user } = await requireSession()
+  const viewer = isReadOnlyViewer(user)
   return (
     <Frame user={user} title="My account">
       <h1>My account</h1>
@@ -15,9 +16,16 @@ export default async function Account() {
           <dt>Access</dt>
           <dd>{roleLabels[user.role]}</dd>
         </dl>
-        <Link prefetch={false} href="/admin/account">
-          Edit profile or change password in the CMS ↗
-        </Link>
+        {viewer ? (
+          <p className="muted">
+            This account is read-only. It can view approved published content through the public
+            site and cannot edit content, upload media or use the CMS.
+          </p>
+        ) : (
+          <Link prefetch={false} href="/admin/account">
+            Edit profile or change password in the CMS ↗
+          </Link>
+        )}
       </section>
     </Frame>
   )

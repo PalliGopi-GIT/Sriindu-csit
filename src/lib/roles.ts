@@ -1,4 +1,4 @@
-export const ROLES = ['admin', 'publisher', 'editor', 'faculty'] as const
+export const ROLES = ['admin', 'publisher', 'editor', 'faculty', 'viewer'] as const
 
 export type Role = (typeof ROLES)[number]
 
@@ -13,6 +13,7 @@ export const roleLabels: Record<Role, string> = {
   publisher: 'HOD / publisher',
   editor: 'Editor / coordinator',
   faculty: 'Faculty',
+  viewer: 'Viewer (read-only)',
 }
 
 export function isActive(user: AuthUser | null | undefined): user is AuthUser {
@@ -34,6 +35,27 @@ export function canManageUsers(user: AuthUser | null | undefined): boolean {
 
 export function canEditContent(user: AuthUser | null | undefined): boolean {
   return hasRole(user, 'admin', 'publisher', 'editor')
+}
+
+/**
+ * Whether the account may upload media. Every existing role keeps its upload
+ * capability; the read-only viewer is explicitly excluded and denied by default.
+ */
+export function canUploadMedia(user: AuthUser | null | undefined): boolean {
+  return hasRole(user, 'admin', 'publisher', 'editor', 'faculty')
+}
+
+/**
+ * Whether the account may read approved published content. The read-only
+ * viewer is granted only this capability; every write capability stays false.
+ */
+export function canViewContent(user: AuthUser | null | undefined): boolean {
+  return hasRole(user, 'admin', 'publisher', 'editor', 'faculty', 'viewer')
+}
+
+/** True only for an active account carrying the read-only viewer role. */
+export function isReadOnlyViewer(user: AuthUser | null | undefined): boolean {
+  return hasRole(user, 'viewer')
 }
 
 /**

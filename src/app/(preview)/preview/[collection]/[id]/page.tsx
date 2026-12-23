@@ -7,7 +7,7 @@ import { notFound, redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 
 import { MediaImage } from '@/components/public/MediaImage'
-import { isActive, type AuthUser } from '@/lib/roles'
+import { isActive, isReadOnlyViewer, type AuthUser } from '@/lib/roles'
 import {
   isWorkflowCollection,
   isWorkflowStatus,
@@ -239,6 +239,7 @@ export default async function StaffPreviewPage({ params }: Props) {
   const { user } = await payload.auth({ headers: await headers() })
   if (!user) redirect('/admin/login')
   if (!isActive(user as AuthUser)) notFound()
+  if (isReadOnlyViewer(user as AuthUser)) notFound()
 
   let doc: Record<string, unknown>
   try {

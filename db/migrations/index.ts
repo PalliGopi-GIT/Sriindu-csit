@@ -1,4 +1,5 @@
 import * as videoMedia from './20261206_120000_video_media';
+import * as viewerRole from './20261221_120000_add_viewer_role';
 import * as publicSources from './20261206_093000_public_sources';
 import * as campusGallery from './20261206_090000_campus_gallery';
 import * as uploadLimits from './20261205_220000_wp7_upload_limits';
@@ -44,4 +45,5 @@ export const migrations = [
   { up: campusGallery.up, down: campusGallery.down, name: '20261206_090000_campus_gallery' },
   { up: publicSources.up, down: publicSources.down, name: '20261206_093000_public_sources' },
   { up: videoMedia.up, down: videoMedia.down, name: '20261206_120000_video_media' },
+  { up: viewerRole.up, down: viewerRole.down, name: '20261221_120000_add_viewer_role' },
 ];

@@ -12,7 +12,7 @@ import { APIError } from 'payload'
 import sharp from 'sharp'
 import type { Sharp } from 'sharp'
 
-import { isAdmin, isStaff, publicReadMedia, publisherOnlyField, updateMedia } from '@/access'
+import { canCreateMedia, isAdmin, publicReadMedia, publisherOnlyField, updateMedia } from '@/access'
 import { admitUpload, uploadCounterPool } from '@/lib/upload-limit'
 import { env } from '@/lib/env'
 import { legacySourceField } from '@/payload/collections/workflow'
@@ -293,7 +293,7 @@ export const Media: CollectionConfig = {
   },
   access: {
     read: publicReadMedia,
-    create: isStaff,
+    create: canCreateMedia,
     update: updateMedia,
     delete: isAdmin,
   },

@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-export type TestRole = 'admin' | 'publisher' | 'editor' | 'faculty'
+export type TestRole = 'admin' | 'publisher' | 'editor' | 'faculty' | 'viewer'
 
 /**
  * Integration suites need accounts to act as. They used to borrow the standing

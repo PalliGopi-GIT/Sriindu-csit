@@ -14,7 +14,7 @@ const checkOperationalAccounts = Boolean(process.env.EXPECTED_ACTIVE_USER_IDS)
  * mutation, so this suite records the current state rather than failing the build
  * while that is pending. It still asserts the invariants that must hold
  * unconditionally: no fixture may be an administrator after cleanup, and every
- * account stays within the four supported roles. Once the cleanup is authorised
+ * account stays within the five supported roles. Once the cleanup is authorised
  * this suite is the proof it worked.
  *
  * The operational-account test encodes the state of the live database (user ids
@@ -32,14 +32,14 @@ describe.skipIf(!hasDatabase)('Staff accounts', () => {
     payload = await getPayload({ config })
   })
 
-  it('keeps every account within the four supported roles', async () => {
+  it('keeps every account within the five supported roles', async () => {
     const users = await payload.find({
       collection: 'users',
       limit: 200,
       overrideAccess: true,
       depth: 0,
     })
-    const allowed = new Set(['admin', 'publisher', 'editor', 'faculty'])
+    const allowed = new Set(['admin', 'publisher', 'editor', 'faculty', 'viewer'])
     for (const user of users.docs) {
       expect(allowed.has(String(user.role)), `unexpected role for ${user.email}`).toBe(true)
     }

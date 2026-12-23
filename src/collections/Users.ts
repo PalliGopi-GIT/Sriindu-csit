@@ -2,7 +2,7 @@ import type { CollectionBeforeLoginHook, CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 
 import { adminOnlyField, isAdmin, isAdminOrSelf } from '@/access'
-import { isActive, roleLabels, ROLES, type AuthUser } from '@/lib/roles'
+import { isActive, hasRole, roleLabels, ROLES, type AuthUser } from '@/lib/roles'
 
 const denyDisabledUser: CollectionBeforeLoginHook = async ({ user }) => {
   if (!isActive(user as AuthUser)) {
@@ -23,7 +23,8 @@ export const Users: CollectionConfig = {
     group: 'Administration',
   },
   access: {
-    admin: ({ req }) => isActive(req.user as AuthUser | null),
+    admin: ({ req }) =>
+      hasRole(req.user as AuthUser | null, 'admin', 'publisher', 'editor', 'faculty'),
     create: isAdmin,
     read: isAdminOrSelf,
     update: isAdminOrSelf,

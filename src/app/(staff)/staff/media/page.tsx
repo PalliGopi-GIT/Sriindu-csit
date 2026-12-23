@@ -8,7 +8,7 @@ import { displayFilename, formatBytes, formatDate, mediaTypeLabel } from '@/comp
 import { MediaThumb } from '@/components/staff/media/MediaThumb'
 import { MediaUploader } from '@/components/staff/media/MediaUploader'
 import { findMediaReferences } from '@/components/staff/media/used-in'
-import { canPublish } from '@/lib/roles'
+import { canPublish, canUploadMedia } from '@/lib/roles'
 
 export const metadata: Metadata = { title: 'Media library | Staff portal' }
 
@@ -112,7 +112,7 @@ export default async function MediaLibrary({
         ) : null}
       </div>
 
-      <MediaUploader />
+      {canUploadMedia(user) ? <MediaUploader /> : null}
 
       <section className="panel" aria-labelledby="library-heading">
         <div className="panel-head">

@@ -1,7 +1,13 @@
 import { APIError } from 'payload'
 import type { Access, CollectionConfig, Where } from 'payload'
 
-import { adminOnlyField, isAdmin, publisherOnlyField } from '@/access'
+import {
+  adminOnlyField,
+  isAdmin,
+  publisherOnlyField,
+  staffEmailRead,
+  staffEmailUpdate,
+} from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
 import {
   legacySourceField,
@@ -31,6 +37,10 @@ const readFaculty: Access = ({ req }) => {
       or: [{ _status: { equals: 'published' } }, { user: { equals: user.id } }],
     }
     return own
+  }
+  if (user.role === 'viewer') {
+    const where: Where = { _status: { equals: 'published' } }
+    return where
   }
   return false
 }
@@ -100,10 +110,8 @@ export const Faculty: CollectionConfig = {
       name: 'email',
       type: 'email',
       access: {
-        read: ({ req, doc }) =>
-          Boolean(req.user) ||
-          (doc as { emailApproved?: boolean } | undefined)?.emailApproved === true,
-        update: ({ req }) => Boolean(req.user),
+        read: staffEmailRead,
+        update: staffEmailUpdate,
       },
       admin: { description: 'Publish only with the staff member’s consent.' },
     },

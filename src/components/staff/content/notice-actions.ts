@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import type { CollectionSlug } from 'payload'
 
-import { canEditContent, canManageUsers } from '@/lib/roles'
+import { canEditContent, canManageUsers, canPublish } from '@/lib/roles'
 import { canTransition, isWorkflowStatus, type WorkflowStatus } from '@/lib/workflow'
 import { slugify } from './slug'
 import { session } from '../session'
@@ -199,6 +199,7 @@ export async function saveAnnouncement(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canEditContent(user)) return { ok: false, error: 'Your role cannot edit notices.' }
   const current = await load('announcements', input.id, user, true)
   if (!current) return { ok: false, error: 'This notice was not found or you cannot edit it.' }
   if (input.updatedAt && current.updatedAt !== input.updatedAt) {
@@ -253,6 +254,9 @@ export async function setAnnouncementStatus(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canEditContent(user) && !canPublish(user)) {
+    return { ok: false, error: 'Your role cannot change a notice status.' }
+  }
   const current = await load('announcements', input.id, user, true)
   if (!current) return { ok: false, error: 'This notice was not found or you cannot edit it.' }
   if (input.updatedAt && current.updatedAt !== input.updatedAt) {

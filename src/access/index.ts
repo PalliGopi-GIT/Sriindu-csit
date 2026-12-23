@@ -1,6 +1,6 @@
 import type { Access, FieldAccess, Where } from 'payload'
 
-import { canPublish, hasRole, isActive, type AuthUser } from '@/lib/roles'
+import { canPublish, canUploadMedia, hasRole, isActive, type AuthUser } from '@/lib/roles'
 
 export const anyone: Access = () => true
 
@@ -9,6 +9,13 @@ export const isAdmin: Access = ({ req }) => hasRole(req.user as AuthUser | null,
 export const isPublisher: Access = ({ req }) => canPublish(req.user as AuthUser | null)
 
 export const isStaff: Access = ({ req }) => isActive(req.user as AuthUser | null)
+
+/**
+ * Media creation requires an upload-capable role. The read-only viewer is
+ * denied by default; this replaces the earlier "any active user" check so a
+ * viewer cannot inherit upload rights.
+ */
+export const canCreateMedia: Access = ({ req }) => canUploadMedia(req.user as AuthUser | null)
 
 export const isAdminOrSelf: Access = ({ req }) => {
   if (!req.user) return false
@@ -41,6 +48,7 @@ export const publicReadMedia: Access = ({ req }) => {
   const user = req.user as AuthUser | null
   if (canPublish(user)) return true
   if (!isActive(user)) return approvedMedia
+  if (user.role === 'viewer') return approvedMedia
   return { or: [approvedMedia, { uploadedBy: { equals: user.id } }] }
 }
 
@@ -48,8 +56,21 @@ export const updateMedia: Access = ({ req }) => {
   const user = req.user as AuthUser | null
   if (canPublish(user)) return true
   if (!isActive(user)) return false
+  if (user.role === 'viewer') return false
   const where: Where = {
     and: [{ uploadedBy: { equals: user.id } }, { visibility: { equals: 'private' } }],
   }
   return where
 }
+
+/**
+ * Field-level read guard for addresses that are only published with consent.
+ * Any active staff role that already had access keeps it; the read-only viewer
+ * is denied and may only see an address when the public consent flag is set.
+ */
+export const staffEmailRead: FieldAccess = ({ req, doc }) =>
+  hasRole(req.user as AuthUser | null, 'admin', 'publisher', 'editor', 'faculty') ||
+  (doc as { emailApproved?: boolean } | undefined)?.emailApproved === true
+
+export const staffEmailUpdate: FieldAccess = ({ req }) =>
+  hasRole(req.user as AuthUser | null, 'admin', 'publisher', 'editor', 'faculty')

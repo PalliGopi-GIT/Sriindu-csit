@@ -2,7 +2,7 @@ name: WP2 verification
 on:
   pull_request:
   push:
-    branches: [upgrade/v2]
+    branches: [upgrade/v2, release/production-readiness]
 permissions:
   contents: read
 jobs:
@@ -52,7 +52,7 @@ jobs:
       - run: npm run seed
       - run: npm run lint && npm run format:check && npm run typecheck && npm test
       - run: npm run build
-      # The Playwright suite signs in as the four wp2.*@example.test fixture
+      # The Playwright suite signs in as the five wp2.*@example.test fixture
       # accounts. The seed leaves fixtures disabled by design, so a disposable
       # CI Postgres needs an explicit opt-in step to enable them with SEED_PASSWORD.
       - run: npm run ci:provision-e2e-users

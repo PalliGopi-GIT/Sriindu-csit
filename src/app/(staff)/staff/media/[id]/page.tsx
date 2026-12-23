@@ -15,7 +15,7 @@ import {
 import { MediaEditor } from '@/components/staff/media/MediaEditor'
 import { MediaThumb } from '@/components/staff/media/MediaThumb'
 import { findMediaReferences } from '@/components/staff/media/used-in'
-import { canPublish, canManageUsers } from '@/lib/roles'
+import { canPublish, canManageUsers, canUploadMedia } from '@/lib/roles'
 import type { Media } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'Media details | Staff portal' }
@@ -139,6 +139,7 @@ export default async function MediaDetail({ params }: { params: Promise<{ id: st
 
         <section className="panel" aria-labelledby="details-heading">
           <h2 id="details-heading">File details</h2>
+          {canUploadMedia(user) ? (
           <MediaEditor
             media={{
               id: media.id,
@@ -159,6 +160,16 @@ export default async function MediaDetail({ params }: { params: Promise<{ id: st
             canPublish={publisher}
             posterOptions={posters}
           />
+          ) : (
+            <dl className="technical">
+              <dt>Alt text</dt>
+              <dd>{media.alt}</dd>
+              <dt>Caption</dt>
+              <dd>{media.caption ?? 'Not provided'}</dd>
+              <dt>Visibility</dt>
+              <dd>{media.visibility === 'public' ? 'Public' : 'Private'}</dd>
+            </dl>
+          )}
         </section>
       </div>
 

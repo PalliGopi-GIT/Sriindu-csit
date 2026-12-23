@@ -166,7 +166,7 @@ export interface User {
   /**
    * Admins manage accounts, publishers approve content, editors prepare drafts, faculty edit their own profile.
    */
-  role: 'admin' | 'publisher' | 'editor' | 'faculty';
+  role: 'admin' | 'publisher' | 'editor' | 'faculty' | 'viewer';
   /**
    * Disabled accounts cannot sign in, even with an existing session.
    */

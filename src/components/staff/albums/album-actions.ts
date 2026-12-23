@@ -166,6 +166,9 @@ export async function saveAlbumDetails(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canEditContent(user)) {
+    return { ok: false, error: 'Your role cannot edit gallery albums.' }
+  }
   const current = await findDoc(payload, 'gallery-albums', input.id, user, true)
   if (!current) return { ok: false, error: 'This album was not found or you cannot edit it.' }
   if (input.updatedAt && current.updatedAt !== input.updatedAt) {
@@ -325,6 +328,9 @@ export async function removeAlbumItem(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canEditContent(user)) {
+    return { ok: false, error: 'Your role cannot edit gallery albums.' }
+  }
   const current = await findDoc(payload, 'gallery-albums', input.albumId, user, true)
   if (!current) return { ok: false, error: 'This album was not found or you cannot edit it.' }
   if (input.updatedAt && current.updatedAt !== input.updatedAt) {
@@ -396,6 +402,9 @@ export async function saveAlbumArrangement(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canEditContent(user)) {
+    return { ok: false, error: 'Your role cannot edit gallery albums.' }
+  }
   const current = await findDoc(payload, 'gallery-albums', input.id, user, true)
   if (!current) return { ok: false, error: 'This album was not found or you cannot edit it.' }
   if (input.updatedAt && current.updatedAt !== input.updatedAt) {

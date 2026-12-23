@@ -1,6 +1,6 @@
 import type { CollectionConfig, Where } from 'payload'
 
-import { publisherOnlyField } from '@/access'
+import { publisherOnlyField, staffEmailRead, staffEmailUpdate } from '@/access'
 import { slugField } from '@/fields/slugField'
 import {
   requireApprovedMedia,
@@ -36,10 +36,8 @@ export const Staff: CollectionConfig = {
       name: 'email',
       type: 'email',
       access: {
-        read: ({ req, doc }) =>
-          Boolean(req.user) ||
-          (doc as { emailApproved?: boolean } | undefined)?.emailApproved === true,
-        update: ({ req }) => Boolean(req.user),
+        read: staffEmailRead,
+        update: staffEmailUpdate,
       },
       admin: { description: 'Publish only with the staff member’s consent.' },
     },

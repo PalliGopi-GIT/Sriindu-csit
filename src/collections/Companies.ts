@@ -6,7 +6,8 @@ import { slugField } from '@/fields/slugField'
 import { legacySourceField, validateExternalUrl } from '@/payload/collections/workflow'
 
 const readCompanies: Access = ({ req }) => {
-  if (isActive(req.user as AuthUser | null)) return true
+  const user = req.user as AuthUser | null
+  if (isActive(user) && user.role !== 'viewer') return true
   return { verified: { equals: true } }
 }
 

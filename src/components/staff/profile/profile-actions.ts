@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 
-import { canPublish } from '@/lib/roles'
+import { canPublish, isReadOnlyViewer } from '@/lib/roles'
 import { canTransition, isWorkflowStatus, type WorkflowStatus } from '@/lib/workflow'
 import { session } from '../session'
 
@@ -40,6 +40,7 @@ export async function loadMyFacultyProfile(): Promise<FacultyDoc | null> {
   const staff = await session()
   if (!staff) return null
   const { payload, user } = staff
+  if (isReadOnlyViewer(user)) return null
   try {
     const found = await payload.find({
       collection: 'faculty',
@@ -74,6 +75,9 @@ export async function saveMyProfile(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (isReadOnlyViewer(user)) {
+    return { ok: false, error: 'Your role cannot edit profiles.' }
+  }
 
   let current: FacultyDoc | null = null
   try {
@@ -155,6 +159,9 @@ export async function submitMyProfile(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (isReadOnlyViewer(user)) {
+    return { ok: false, error: 'Your role cannot submit profiles.' }
+  }
 
   let current: FacultyDoc | null = null
   try {

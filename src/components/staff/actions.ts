@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 
-import { canPublish, hasRole } from '@/lib/roles'
+import { canPublish, canUploadMedia, hasRole } from '@/lib/roles'
 import type { Media } from '@/payload-types'
 import { session } from './session'
 
@@ -55,6 +55,9 @@ export async function saveMedia(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canUploadMedia(user)) {
+    return { ok: false, error: 'Your role cannot change media.' }
+  }
   try {
     const current = await payload.findByID({
       collection: 'media',

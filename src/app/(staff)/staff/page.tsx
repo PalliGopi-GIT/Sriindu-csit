@@ -3,7 +3,7 @@ import type { Where } from 'payload'
 import { requireSession } from '@/components/staff/session'
 import { Frame } from '@/components/staff/Frame'
 import { WORKFLOW_COLLECTIONS, workflowLabels, type WorkflowCollection } from '@/lib/workflow'
-import { canPublish } from '@/lib/roles'
+import { canPublish, isReadOnlyViewer } from '@/lib/roles'
 
 const labels: Record<WorkflowCollection, string> = {
   announcements: 'Announcement',
@@ -38,6 +38,37 @@ export default async function Dashboard({
   searchParams: Promise<{ view?: string }>
 }) {
   const { payload, user } = await requireSession()
+  if (isReadOnlyViewer(user)) {
+    return (
+      <Frame user={user} title="Dashboard">
+        <h1>Read-only viewer</h1>
+        <section className="panel">
+          <h2>Approved content</h2>
+          <p className="muted">
+            This account can view approved published content only. It cannot create, edit, upload,
+            publish or manage anything.
+          </p>
+          <div className="actions">
+            <Link prefetch={false} href="/">
+              Open the public site
+            </Link>
+            <Link prefetch={false} href="/announcements">
+              Announcements
+            </Link>
+            <Link prefetch={false} href="/faculty">
+              Faculty
+            </Link>
+            <Link prefetch={false} href="/events">
+              Events
+            </Link>
+            <Link prefetch={false} href="/gallery">
+              Gallery
+            </Link>
+          </div>
+        </section>
+      </Frame>
+    )
+  }
   const publisher = canPublish(user)
   const faculty = user.role === 'faculty'
   const views = publisher

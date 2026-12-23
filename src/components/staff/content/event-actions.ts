@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 
-import { canEditContent } from '@/lib/roles'
+import { canEditContent, canPublish } from '@/lib/roles'
 import { canTransition, isWorkflowStatus, type WorkflowStatus } from '@/lib/workflow'
 import { slugify } from './slug'
 import { session } from '../session'
@@ -133,6 +133,7 @@ export async function saveEvent(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canEditContent(user)) return { ok: false, error: 'Your role cannot edit events.' }
   let current: Doc | null = null
   try {
     current = (await payload.findByID({
@@ -192,6 +193,9 @@ export async function setEventStatus(input: {
   const staff = await session()
   if (!staff) return { ok: false, error: 'Your session has expired. Sign in again.' }
   const { payload, user } = staff
+  if (!canEditContent(user) && !canPublish(user)) {
+    return { ok: false, error: 'Your role cannot change an event status.' }
+  }
   let current: Doc | null = null
   try {
     current = (await payload.findByID({

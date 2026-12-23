@@ -1,4 +1,11 @@
-import { canEditContent, canManageUsers, canPublish, isActive, type AuthUser } from '@/lib/roles'
+import {
+  canEditContent,
+  canManageUsers,
+  canPublish,
+  isActive,
+  isReadOnlyViewer,
+  type AuthUser,
+} from '@/lib/roles'
 
 export const catalog = {
   faculty: [
@@ -59,6 +66,7 @@ export function isManaged(value: string): value is ManagedCollection {
 }
 
 export function canOpen(collection: ManagedCollection, user: AuthUser) {
+  if (isReadOnlyViewer(user)) return false
   if (collection === 'users') return canManageUsers(user)
   if (collection === 'audit-logs') return isActive(user)
   if (collection === 'staff') return canPublish(user)
