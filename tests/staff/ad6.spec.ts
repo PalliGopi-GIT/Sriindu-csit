@@ -179,8 +179,10 @@ test('complete role matrix rejects direct URL, API, publication, archive, delete
 }) => {
   test.setTimeout(300_000)
 
-  // Anonymous visitors cannot open any staff screen. The redirect is a server
-  // response, not a client-side hide.
+  // Anonymous visitors cannot open any staff screen. The redirect must be a
+  // real server response (not a streamed 200 loading shell with a client-side
+  // redirect): the session gate runs in the protected layout, above every
+  // route's loading.tsx Suspense boundary.
   const anon = await browser.newContext()
   const anonPage = await anon.newPage()
   for (const path of [
@@ -188,24 +190,22 @@ test('complete role matrix rejects direct URL, API, publication, archive, delete
     '/staff/account',
     '/staff/media',
     '/staff/settings',
+    '/staff/manage/faculty',
     '/staff/manage/users',
   ]) {
     const response = await anonPage.request.get(path, { maxRedirects: 0 })
-    if (response.status() === 200) {
-      // A route with a loading boundary may stream a shell before the server
-      // redirect completes. The shell must contain only the redirect target,
-      // never the private screen content.
-      const body = await response.text()
-      expect(body, path).toContain('/staff/login')
-      expect(body, path).not.toContain('Sign out')
-    } else {
-      expect([302, 307, 308], path).toContain(response.status())
-      expect(response.headers().location ?? '', path).toContain('/staff/login')
-    }
+    expect(response.status(), path).toBe(307)
+    expect(response.headers().location ?? '', path).toContain('/staff/login')
+    const body = await response.text()
+    expect(body, path).not.toContain('Sign out')
+    expect(body, path).not.toContain('Staff accounts')
   }
-  // The native CMS serves its own login shell at 200 (it is not a staff route).
-  // What matters is that an anonymous visitor is sent to the CMS login screen
-  // and cannot see a signed-in CMS frame.
+  // The native CMS route is Payload's generated page under a streaming
+  // generateMetadata boundary. An anonymous request may therefore receive a
+  // 200 shell that carries only the RSC redirect instruction (see the 26 Dec
+  // note in PROJECT_REFERENCE.md §3.1) or a 302/307/308 from the server-side
+  // redirect. In every case there must be no signed-in CMS frame, and the
+  // browser must land on the CMS login form.
   const adminResponse = await anonPage.request.get('/admin', { maxRedirects: 0 })
   expect([200, 302, 307, 308]).toContain(adminResponse.status())
   await anonPage.goto('/admin')

@@ -817,8 +817,8 @@ test('settings validate input, warn on empty collections and detect conflicting 
   browser,
 }) => {
   test.setTimeout(300_000)
-  expect(existsSync('src/app/(staff)/staff/settings/loading.tsx')).toBe(true)
-  expect(existsSync('src/app/(staff)/staff/settings/error.tsx')).toBe(true)
+  expect(existsSync('src/app/(staff)/staff/(protected)/settings/loading.tsx')).toBe(true)
+  expect(existsSync('src/app/(staff)/staff/(protected)/settings/error.tsx')).toBe(true)
 
   const adminContext = await browser.newContext()
   const page = await adminContext.newPage()
