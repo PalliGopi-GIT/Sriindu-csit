@@ -273,6 +273,31 @@ describe.skipIf(!hasDatabase)('Read-only viewer role (server-side authorization)
     expect(after.role).toBe('viewer')
   })
 
+  it('denies the viewer even a harmless update to its own account row', async () => {
+    const before = await payload.findByID({
+      collection: 'users',
+      id: viewer.id,
+      overrideAccess: true,
+      depth: 0,
+    })
+    await expect(
+      payload.update({
+        collection: 'users',
+        id: viewer.id,
+        data: { name: 'Viewer must not rename itself' },
+        overrideAccess: false,
+        user: viewer,
+      }),
+    ).rejects.toThrow()
+    const after = await payload.findByID({
+      collection: 'users',
+      id: viewer.id,
+      overrideAccess: true,
+      depth: 0,
+    })
+    expect(after.name).toBe(before.name)
+  })
+
   it('denies an unlisted privileged action (staff user creation with provisionStaff context)', async () => {
     await expect(
       payload.create({

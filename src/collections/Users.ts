@@ -1,7 +1,7 @@
 import type { CollectionBeforeLoginHook, CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 
-import { adminOnlyField, isAdmin, isAdminOrSelf } from '@/access'
+import { adminOnlyField, isAdmin, isAdminOrSelf, updateUser } from '@/access'
 import { isActive, hasRole, roleLabels, ROLES, type AuthUser } from '@/lib/roles'
 import { shouldUseSecureCookies } from '@/lib/secure-cookies'
 
@@ -32,7 +32,7 @@ export const Users: CollectionConfig = {
       hasRole(req.user as AuthUser | null, 'admin', 'publisher', 'editor', 'faculty'),
     create: isAdmin,
     read: isAdminOrSelf,
-    update: isAdminOrSelf,
+    update: updateUser,
     delete: isAdmin,
   },
   fields: [

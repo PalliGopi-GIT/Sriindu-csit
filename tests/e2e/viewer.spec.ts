@@ -41,6 +41,17 @@ test('viewer signs in read-only and is denied every write surface', async ({
     expect(me.status()).toBe(200)
     expect((await me.json())?.user?.role).toBe('viewer')
 
+    // The strict read-only rule includes the viewer's own account row: even a
+    // harmless non-role field must be rejected at the HTTP boundary.
+    const selfPatch = await context.request.patch(`/api/users/${String(body.user.id)}`, {
+      headers: auth,
+      data: { name: 'Viewer must not rename itself' },
+    })
+    expect(selfPatch.status()).toBe(403)
+    const meAfterSelfPatch = await context.request.get('/api/users/me', { headers: auth })
+    expect(meAfterSelfPatch.status()).toBe(200)
+    expect((await meAfterSelfPatch.json())?.user?.name).toBe(body.user.name)
+
     const read = await context.request.get('/api/announcements', { headers: auth })
     expect(read.status()).toBe(200)
 

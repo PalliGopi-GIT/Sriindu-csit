@@ -26,6 +26,24 @@ export const isAdminOrSelf: Access = ({ req }) => {
   return where
 }
 
+/**
+ * Update guard for staff accounts.
+ *
+ * The read-only viewer may read its own row (for sign-in and session checks)
+ * but must never modify it — not even its own name or email. Admins keep full
+ * access; every other active role may update only its own account. A disabled
+ * account and an anonymous request are denied outright.
+ */
+export const updateUser: Access = ({ req }) => {
+  if (!req.user) return false
+  const user = req.user as AuthUser
+  if (!isActive(user)) return false
+  if (user.role === 'viewer') return false
+  if (user.role === 'admin') return true
+  const where: Where = { id: { equals: user.id } }
+  return where
+}
+
 export const adminOnlyField: FieldAccess = ({ req }) =>
   hasRole(req.user as AuthUser | null, 'admin')
 

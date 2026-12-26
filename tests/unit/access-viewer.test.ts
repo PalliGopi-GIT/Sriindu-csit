@@ -10,6 +10,7 @@ import {
   staffEmailRead,
   staffEmailUpdate,
   updateMedia,
+  updateUser,
 } from '@/access'
 import { canOpen } from '@/components/staff/manage/catalog'
 import { Announcements } from '@/collections/Announcements'
@@ -85,7 +86,7 @@ describe('viewer role — denied by default', () => {
     }
     await expect(resolve(access.admin, viewer)).resolves.toBe(false)
     expect(await resolve(access.read, viewer)).toEqual({ id: { equals: viewer.id } })
-    expect(await resolve(access.update, viewer)).toEqual({ id: { equals: viewer.id } })
+    await expect(resolve(access.update, viewer)).resolves.toBe(false)
     await expect(resolve(access.create, viewer)).resolves.toBe(false)
     await expect(resolve(access.delete, viewer)).resolves.toBe(false)
     await expect(resolve(access.admin, admin)).resolves.toBe(true)
@@ -94,6 +95,16 @@ describe('viewer role — denied by default', () => {
     await expect(resolve(access.admin, faculty)).resolves.toBe(true)
     await expect(resolve(access.admin, disabledViewer)).resolves.toBe(false)
     await expect(resolve(isAdminOrSelf, viewer)).resolves.toEqual({ id: { equals: viewer.id } })
+  })
+
+  it('makes the viewer strictly read-only on its own account row', async () => {
+    await expect(resolve(updateUser, viewer)).resolves.toBe(false)
+    await expect(resolve(updateUser, disabledViewer)).resolves.toBe(false)
+    await expect(resolve(updateUser, null)).resolves.toBe(false)
+    await expect(resolve(updateUser, admin)).resolves.toBe(true)
+    expect(await resolve(updateUser, publisher)).toEqual({ id: { equals: publisher.id } })
+    expect(await resolve(updateUser, editor)).toEqual({ id: { equals: editor.id } })
+    expect(await resolve(updateUser, faculty)).toEqual({ id: { equals: faculty.id } })
   })
 
   it('never lets the viewer read a private staff email address', async () => {
