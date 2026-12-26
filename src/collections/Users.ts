@@ -3,6 +3,7 @@ import { APIError } from 'payload'
 
 import { adminOnlyField, isAdmin, isAdminOrSelf } from '@/access'
 import { isActive, hasRole, roleLabels, ROLES, type AuthUser } from '@/lib/roles'
+import { shouldUseSecureCookies } from '@/lib/secure-cookies'
 
 const denyDisabledUser: CollectionBeforeLoginHook = async ({ user }) => {
   if (!isActive(user as AuthUser)) {
@@ -16,6 +17,10 @@ export const Users: CollectionConfig = {
     tokenExpiration: 60 * 60 * 8,
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
+    cookies: {
+      sameSite: 'Lax',
+      secure: shouldUseSecureCookies(),
+    },
   },
   admin: {
     useAsTitle: 'email',
