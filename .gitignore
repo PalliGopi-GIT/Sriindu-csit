@@ -62,4 +62,5 @@ docs/audit/parity-ad8/
 
 # Local agent configuration and operational artifacts — never commit
 .commandcode/
+.opencode/
 docs/audit/AD-9-ACCOUNT-CLEANUP.sql
