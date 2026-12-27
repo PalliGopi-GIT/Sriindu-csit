@@ -1,0 +1,470 @@
+{
+  "mediaList": {
+    "buttons": [
+      {
+        "text": "",
+        "aria": "Open Menu"
+      },
+      {
+        "text": "Administration",
+        "aria": null
+      },
+      {
+        "text": "Content",
+        "aria": null
+      },
+      {
+        "text": "Academics",
+        "aria": null
+      },
+      {
+        "text": "People",
+        "aria": null
+      },
+      {
+        "text": "Memories",
+        "aria": null
+      },
+      {
+        "text": "Campus",
+        "aria": null
+      },
+      {
+        "text": "Placements",
+        "aria": null
+      },
+      {
+        "text": "Configuration",
+        "aria": null
+      },
+      {
+        "text": "",
+        "aria": null
+      },
+      {
+        "text": "",
+        "aria": "Open Menu"
+      },
+      {
+        "text": "Bulk Upload",
+        "aria": "Bulk Upload"
+      },
+      {
+        "text": "Columns",
+        "aria": null
+      },
+      {
+        "text": "Filters",
+        "aria": null
+      },
+      {
+        "text": "File Name",
+        "aria": null
+      },
+      {
+        "text": "Alt",
+        "aria": null
+      },
+      {
+        "text": "Consent Status",
+        "aria": null
+      },
+      {
+        "text": "Visibility",
+        "aria": null
+      },
+      {
+        "text": "Processing Status",
+        "aria": null
+      },
+      {
+        "text": "Updated At",
+        "aria": null
+      },
+      {
+        "text": "ID",
+        "aria": null
+      },
+      {
+        "text": "Caption",
+        "aria": null
+      },
+      {
+        "text": "Credit",
+        "aria": null
+      },
+      {
+        "text": "Copyright",
+        "aria": null
+      },
+      {
+        "text": "Consent Notes",
+        "aria": null
+      },
+      {
+        "text": "Academic Year",
+        "aria": null
+      },
+      {
+        "text": "Poster",
+        "aria": null
+      },
+      {
+        "text": "Duration Seconds",
+        "aria": null
+      },
+      {
+        "text": "Captions Note",
+        "aria": null
+      },
+      {
+        "text": "Original Filename",
+        "aria": null
+      },
+      {
+        "text": "Checksum",
+        "aria": null
+      },
+      {
+        "text": "Storage Provider",
+        "aria": null
+      },
+      {
+        "text": "Bucket",
+        "aria": null
+      },
+      {
+        "text": "Object Key",
+        "aria": null
+      },
+      {
+        "text": "Approved At",
+        "aria": null
+      },
+      {
+        "text": "Approved By",
+        "aria": null
+      },
+      {
+        "text": "Uploaded By",
+        "aria": null
+      },
+      {
+        "text": "Legacy Source Id",
+        "aria": null
+      },
+      {
+        "text": "Created At",
+        "aria": null
+      },
+      {
+        "text": "URL",
+        "aria": null
+      },
+      {
+        "text": "Thumbnail URL",
+        "aria": null
+      },
+      {
+        "text": "MIME Type",
+        "aria": null
+      },
+      {
+        "text": "File Size",
+        "aria": null
+      },
+      {
+        "text": "Width",
+        "aria": null
+      },
+      {
+        "text": "Height",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Thumbnail > URL",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Thumbnail > Width",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Thumbnail > Height",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Thumbnail > MIME Type",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Thumbnail > File Size",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Thumbnail > File Name",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Card > URL",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Card > Width",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Card > Height",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Card > MIME Type",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Card > File Size",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Card > File Name",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Hero > URL",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Hero > Width",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Hero > Height",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Hero > MIME Type",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Hero > File Size",
+        "aria": null
+      },
+      {
+        "text": "Sizes > Hero > File Name",
+        "aria": null
+      },
+      {
+        "text": "Add Filter",
+        "aria": null
+      },
+      {
+        "text": "",
+        "aria": "Sort by File Name Ascending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by File Name Descending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Alt Ascending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Alt Descending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Consent Status Ascending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Consent Status Descending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Visibility Ascending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Visibility Descending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Processing Status Ascending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Processing Status Descending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Updated At Ascending"
+      },
+      {
+        "text": "",
+        "aria": "Sort by Updated At Descending"
+      },
+      {
+        "text": "Per Page: 10",
+        "aria": null
+      },
+      {
+        "text": "5",
+        "aria": null
+      },
+      {
+        "text": "10",
+        "aria": null
+      },
+      {
+        "text": "25",
+        "aria": null
+      },
+      {
+        "text": "50",
+        "aria": null
+      },
+      {
+        "text": "100",
+        "aria": null
+      }
+    ],
+    "links": [
+      {
+        "text": "Users",
+        "href": "/admin/collections/users"
+      },
+      {
+        "text": "Audit Logs",
+        "href": "/admin/collections/audit-logs"
+      },
+      {
+        "text": "Announcements",
+        "href": "/admin/collections/announcements"
+      },
+      {
+        "text": "Events",
+        "href": "/admin/collections/events"
+      },
+      {
+        "text": "Achievements",
+        "href": "/admin/collections/achievements"
+      },
+      {
+        "text": "Pages",
+        "href": "/admin/collections/pages"
+      },
+      {
+        "text": "Academic Years",
+        "href": "/admin/collections/academic-years"
+      },
+      {
+        "text": "Programs",
+        "href": "/admin/collections/programs"
+      },
+      {
+        "text": "Regulations",
+        "href": "/admin/collections/regulations"
+      },
+      {
+        "text": "Subjects",
+        "href": "/admin/collections/subjects"
+      },
+      {
+        "text": "Resources",
+        "href": "/admin/collections/resources"
+      },
+      {
+        "text": "Faculties",
+        "href": "/admin/collections/faculty"
+      },
+      {
+        "text": "Staff",
+        "href": "/admin/collections/staff"
+      },
+      {
+        "text": "Gallery Albums",
+        "href": "/admin/collections/gallery-albums"
+      },
+      {
+        "text": "Facilities",
+        "href": "/admin/collections/facilities"
+      },
+      {
+        "text": "Companies",
+        "href": "/admin/collections/companies"
+      },
+      {
+        "text": "Placement Reports",
+        "href": "/admin/collections/placement-reports"
+      },
+      {
+        "text": "Site Settings",
+        "href": "/admin/globals/site-settings"
+      },
+      {
+        "text": "",
+        "href": "/admin/logout"
+      },
+      {
+        "text": "",
+        "href": "/admin"
+      },
+      {
+        "text": "",
+        "href": "/admin/account"
+      },
+      {
+        "text": "Create New",
+        "href": "/admin/collections/media/create"
+      },
+      {
+        "text": "60ea233b-1ab7-420f-a130-579fa79675b5.mp4",
+        "href": "/admin/collections/media/515"
+      },
+      {
+        "text": "bc5adcb2-d62a-4e44-806a-bb38eee95420.png",
+        "href": "/admin/collections/media/514"
+      },
+      {
+        "text": "1b978bdd-cfce-4e73-9270-5979055babb0.pdf",
+        "href": "/admin/collections/media/68"
+      },
+      {
+        "text": "6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png",
+        "href": "/admin/collections/media/67"
+      },
+      {
+        "text": "43560e18-c911-4df7-a8cb-ada0444ec9f0.png",
+        "href": "/admin/collections/media/66"
+      },
+      {
+        "text": "9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png",
+        "href": "/admin/collections/media/3"
+      },
+      {
+        "text": "309b515e-a9df-43e1-939a-d93df9c41936.png",
+        "href": "/admin/collections/media/2"
+      },
+      {
+        "text": "0a0193e3-0470-44d7-8eee-e105d3c3cfad.png",
+        "href": "/admin/collections/media/1"
+      }
+    ],
+    "fileInputs": [],
+    "text": "Administration\nContent\nMedia\nAnnouncements\nEvents\nAchievements\nPages\nAcademics\nAcademic Years\nPrograms\nRegulations\nSubjects\nResources\nPeople\nFaculties\nStaff\nMemories\nGallery Albums\nCampus\nFacilities\nPlacements\nCompanies\nPlacement Reports\nConfiguration\nSite Settings\n/\nMedia\nMedia\nCreate New\nBulk Upload\nUploads start private and unapproved. A publisher must approve consent and visibility before the file can be published.\nColumns\nFilters\n\t\nFile Name\n\t\nAlt\n\t\nConsent Status\n\t\nVisibility\n\t\nProcessing Status\n\t\nUpdated At\n\n\n\t\n60ea233b-1ab7-420f-a130-579fa79675b5.mp4\n\t\nSynthetic video fixture\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 6th 2026, 11:44 PM\n\n\n\t\nbc5adcb2-d62a-4e44-806a-bb38eee95420.png\n\t\nSynthetic WP2 storage fixture\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 6th 2026, 11:44 PM\n\n\n\t\n1b978bdd-cfce-4e73-9270-5979055babb0.pdf\n\t\nWP5 timetable PDF\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n\n\n\t\n6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png\n\t\nwp5-event-mxafb0sm-9\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n\n\n\t\n43560e18-c911-4df7-a8cb-ada0444ec9f0.png\n\t\nwp5-event-mxafb0sm-6\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n\n\n\t\n9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png"
+  },
+  "afterBulkClick": {
+    "fileInputs": [
+      {
+        "multiple": true,
+        "accept": "image/jpeg, image/png, image/webp, image/avif, application/pdf, video/mp4"
+      }
+    ],
+    "dialogText": "",
+    "text": "03-a1cb-d6d8276f3852.png\n\t\nwp5-event-mxafb0sm-9\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n\n\n\t\n43560e18-c911-4df7-a8cb-ada0444ec9f0.png\n\t\nwp5-event-mxafb0sm-6\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n\n\n\t\n9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png\n\t\nSolid amber placeholder used for the synthetic event album.\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n\n\n\t\n309b515e-a9df-43e1-939a-d93df9c41936.png\n\t\nSolid cyan placeholder used for the synthetic event album.\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n\n\n\t\n0a0193e3-0470-44d7-8eee-e105d3c3cfad.png\n\t\nSolid blue placeholder used for the synthetic faculty test record.\n\t\nApproved\n\t\nPublic\n\t\nReady\n\t\nDecember 5th 2026, 7:40 PM\n1-8 of 8\nPer Page: 10\n \nAdd files\nSelect a file\n\nor drag and drop a file"
+  },
+  "forgotPage": "Forgot Password\n\nPlease enter your email below. You will receive an email message with instructions on how to reset your password.\n\nEmail\n*\nSubmit\nBack to login",
+  "forgotAfterSubmit": "Email Sent\n\nIf the email address is associated with an account, you will receive instructions to reset your password shortly. Please check your spam or junk mail folder if you don't see the email in your inbox.\n\nResend (0:14)\nBack to login\nSubmission Successful."
+}

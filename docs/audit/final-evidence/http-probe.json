@@ -1,0 +1,806 @@
+{
+  "generatedAt": "2026-12-07T14:59:24.046Z",
+  "base": "http://localhost:3001",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/",
+      "title": "Department of CSIT | Sri Indu College of Engineering &amp; Technology",
+      "description": "Department of Computer Science and Information Technology (CSIT) at Sri Indu College of Engineering and Technology (Autonomous). Explore curriculum, faculty, placement records, and academic resources.",
+      "canonical": "http://localhost:3000",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 45369,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/objectives",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/objectives",
+      "title": "Vision, Mission &amp; Objectives | CSIT, Sri Indu",
+      "description": "Institution and department vision, mission, PEOs, PSOs and program outcomes for B.Tech CSIT at Sri Indu College.",
+      "canonical": "http://localhost:3000/objectives",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 38546,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/about",
+      "status": 307,
+      "headers": {
+        "location": "/objectives"
+      },
+      "finalUrl": "/objectives"
+    },
+    {
+      "route": "/academics",
+      "status": 307,
+      "headers": {
+        "location": "/objectives"
+      },
+      "finalUrl": "/objectives"
+    },
+    {
+      "route": "/academics/calendar",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/academics/calendar",
+      "title": "Academic Calendar 2026-27 | CSIT, Sri Indu",
+      "description": "Official B.Tech CSIT academic calendar for II, III and IV year — semester schedules and examination dates.",
+      "canonical": "http://localhost:3000/academics/calendar",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 28746,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/faculty",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/faculty",
+      "title": "Faculty Directory | CSIT, Sri Indu",
+      "description": "Meet the teaching faculty of the Department of Computer Science and Information Technology at Sri Indu College.",
+      "canonical": "http://localhost:3000/faculty",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 40983,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/faculty/technical-staff",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/faculty/technical-staff",
+      "title": "Technical Staff | CSIT, Sri Indu",
+      "description": "Laboratory and technical support staff of the CSIT department at Sri Indu College.",
+      "canonical": "http://localhost:3000/faculty/technical-staff",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 26469,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/faculty/publications",
+      "status": 307,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+        "location": "/"
+      },
+      "finalUrl": "/",
+      "title": "Department of CSIT | Sri Indu College of Engineering &amp; Technology",
+      "description": "Department of Computer Science and Information Technology (CSIT) at Sri Indu College of Engineering and Technology (Autonomous). Explore curriculum, faculty, placement records, and academic resources.",
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "h1Count": 0,
+      "jsonLdCount": 0,
+      "htmlBytes": 20002,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/infrastructure",
+      "status": 307,
+      "headers": {
+        "location": "/infrastructure/laboratories"
+      },
+      "finalUrl": "/infrastructure/laboratories"
+    },
+    {
+      "route": "/infrastructure/laboratories",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/infrastructure/laboratories",
+      "title": "Computing Laboratories | CSIT, Sri Indu",
+      "description": "8 advanced computing labs with 300+ workstations, industry-grade software, and high-speed connectivity.",
+      "canonical": "http://localhost:3000/infrastructure/laboratories",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 33240,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/infrastructure/classrooms",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/infrastructure/classrooms",
+      "title": "Smart Classrooms | CSIT, Sri Indu",
+      "description": "Acoustically designed smart lecture halls with interactive projection and campus-wide Wi-Fi 6 connectivity.",
+      "canonical": "http://localhost:3000/infrastructure/classrooms",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 29562,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/infrastructure/library",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/infrastructure/library",
+      "title": "Central Library | CSIT, Sri Indu",
+      "description": "50,000+ volumes and digital library access via IEEE Xplore, DELNET, NPTEL and SpringerLink at Sri Indu College.",
+      "canonical": "http://localhost:3000/infrastructure/library",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 30941,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/infrastructure/seminar-hall",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/infrastructure/seminar-hall",
+      "title": "Auditorium &amp; Seminar Halls | CSIT, Sri Indu",
+      "description": "500+ seat auditorium and departmental seminar hall for conferences, hackathons and guest lectures.",
+      "canonical": "http://localhost:3000/infrastructure/seminar-hall",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 29548,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/gallery",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/gallery",
+      "title": "Campus Gallery | CSIT, Sri Indu",
+      "description": "Photos and videos from CSIT department events, hackathons, workshops and celebrations.",
+      "canonical": "http://localhost:3000/gallery",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 40437,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/placements",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/placements",
+      "title": "Placement Records | CSIT, Sri Indu",
+      "description": "Placement highlights, recruiting partners and training programmes for CSIT graduates at Sri Indu College.",
+      "canonical": "http://localhost:3000/placements",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 32335,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/resources",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/resources",
+      "title": "Notes &amp; Resources | CSIT, Sri Indu",
+      "description": "Semester-wise lecture notes, lab manuals, question banks and previous exam papers for B.Tech CSIT.",
+      "canonical": "http://localhost:3000/resources",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 77169,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/events",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/events",
+      "title": "Events | CSIT, Sri Indu",
+      "description": "Upcoming and past events from the CSIT department.",
+      "canonical": "http://localhost:3000/events",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 30246,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/announcements",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/announcements",
+      "title": "Announcements | CSIT, Sri Indu",
+      "description": "Published announcements from the CSIT department.",
+      "canonical": "http://localhost:3000/announcements",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 30710,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/achievements",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/achievements",
+      "title": "Achievements | CSIT, Sri Indu",
+      "description": "Verified student, faculty and department achievements.",
+      "canonical": "http://localhost:3000/achievements",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 25596,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/igris",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/igris",
+      "title": "IGRIS AI Study Assistant | CSIT, Sri Indu",
+      "description": "AI-powered study assistant for B.Tech CSIT students. Get instant answers from lecture notes, lab manuals, and academic materials.",
+      "canonical": "http://localhost:3000/igris",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 24981,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/placement-guide",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/placement-guide",
+      "title": "Placement Preparation Guide | CSIT, Sri Indu",
+      "description": "A 4-year roadmap covering DSA, projects, internships, mock interviews and curated prep resources.",
+      "canonical": "http://localhost:3000/placement-guide",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 49550,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/contact",
+      "title": "Contact Us | CSIT, Sri Indu",
+      "description": "Address, phone numbers and email contacts for the Department of CSIT, Sri Indu College of Engineering and Technology.",
+      "canonical": "http://localhost:3000/contact",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 31772,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/privacy",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/privacy",
+      "title": "Privacy | CSIT, Sri Indu",
+      "description": "Privacy statement for the CSIT department site (draft).",
+      "canonical": "http://localhost:3000/privacy",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 27456,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/accessibility",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/accessibility",
+      "title": "Accessibility | CSIT, Sri Indu",
+      "description": "Accessibility statement for the CSIT department site (draft).",
+      "canonical": "http://localhost:3000/accessibility",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 26311,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/search?q=csit",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/search?q=csit",
+      "title": "Search | CSIT, Sri Indu",
+      "description": "Search published announcements, faculty, events, resources and facilities.",
+      "canonical": "http://localhost:3000/search",
+      "robots": "noindex, nofollow",
+      "h1Count": 2,
+      "jsonLdCount": 0,
+      "htmlBytes": 25652,
+      "hasSkipLink": true
+    },
+    {
+      "route": "/does-not-exist-audit",
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/does-not-exist-audit",
+      "title": "404: This page could not be found.",
+      "description": null,
+      "canonical": null,
+      "robots": "noindex",
+      "h1Count": 1,
+      "jsonLdCount": 0,
+      "htmlBytes": 11335,
+      "hasSkipLink": false
+    },
+    {
+      "route": "/admin",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow, noarchive",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/admin",
+      "title": "Dashboard  — CSIT Administration",
+      "description": null,
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "h1Count": 0,
+      "jsonLdCount": 0,
+      "htmlBytes": 56876,
+      "hasSkipLink": false
+    },
+    {
+      "route": "/admin/login",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow, noarchive",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/admin/login",
+      "title": "Login  — CSIT Administration",
+      "description": "Login",
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "h1Count": 0,
+      "jsonLdCount": 0,
+      "htmlBytes": 62838,
+      "hasSkipLink": false
+    },
+    {
+      "route": "/preview/gallery-albums/1",
+      "status": 307,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow, noarchive",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+        "location": "/admin/login"
+      },
+      "finalUrl": "/admin/login",
+      "title": "Staff preview",
+      "description": null,
+      "canonical": null,
+      "robots": "noindex, nofollow, nocache",
+      "h1Count": 0,
+      "jsonLdCount": 0,
+      "htmlBytes": 17021,
+      "hasSkipLink": false
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "headers": {
+        "content-type": "application/xml",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/sitemap.xml"
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "finalUrl": "http://localhost:3001/robots.txt"
+    }
+  ],
+  "igris": {
+    "validOriginNoKey": {
+      "status": 503,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "body": "{\"error\":\"IGRIS is not available yet. Please try again once the department enables it.\"}"
+    },
+    "wrongOrigin": {
+      "status": 403,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "body": "{\"error\":\"This request is not allowed.\"}"
+    },
+    "wrongContentType": {
+      "status": 415,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "body": "{\"error\":\"Send an application/json request body.\"}"
+    },
+    "oversizedBody": {
+      "status": 413,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "body": "{\"error\":\"Request body is too large.\"}"
+    },
+    "emptyMessage": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "body": "{\"error\":\"Please enter a message.\"}"
+    },
+    "getMethod": {
+      "status": 405,
+      "headers": {
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "body": ""
+    },
+    "streamValidOriginNoKey": {
+      "status": 503,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+      },
+      "body": "{\"error\":\"IGRIS is not available yet. Please try again once the department enables it.\"}"
+    }
+  },
+  "auth": {
+    "login": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "private, no-store",
+        "x-robots-tag": "noindex, nofollow",
+        "content-security-policy": "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+        "set-cookie": "payload-token=<redacted>; Expires=Mon, 07 Dec 2026 22:59:33 GMT; Path=/; HttpOnly=true; SameSite=Lax"
+      }
+    },
+    "logout": {
+      "status": 200,
+      "meAfterLogout": 200
+    },
+    "lockout": {
+      "createStatus": 201,
+      "id": 77,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 401,
+          "message": "The email or password provided is incorrect."
+        },
+        {
+          "attempt": 2,
+          "status": 401,
+          "message": "The email or password provided is incorrect."
+        },
+        {
+          "attempt": 3,
+          "status": 401,
+          "message": "The email or password provided is incorrect."
+        },
+        {
+          "attempt": 4,
+          "status": 401,
+          "message": "The email or password provided is incorrect."
+        },
+        {
+          "attempt": 5,
+          "status": 401,
+          "message": "The email or password provided is incorrect."
+        },
+        {
+          "attempt": 6,
+          "status": 401,
+          "message": "This user is locked due to having too many failed login attempts."
+        }
+      ],
+      "correctWhileLocked": {
+        "status": 401,
+        "message": "This user is locked due to having too many failed login attempts."
+      },
+      "cleanup": 200
+    },
+    "anonymousSignup": {
+      "status": 403,
+      "message": "{\"errors\":[{\"message\":\"You are not allowed to perform this action.\"}]}"
+    }
+  },
+  "seo": {
+    "robots": "User-Agent: *\nDisallow: /\n\nSitemap: http://localhost:3000/sitemap.xml\n",
+    "sitemapLocCount": 0,
+    "sitemapAdminLeak": false,
+    "sitemapDraftLeak": false,
+    "sitemapSample": []
+  }
+}

@@ -1,0 +1,10 @@
+Anonymous staff URLs and the native CMS route redirect to sign-in.
+Editor direct URLs, account, settings, publish, archive, delete, consent and other-person writes denied; account list limited to self.
+Faculty saw the linked profile; content creation, other-profile writes, account creation, delete and review denied.
+Publisher consent approval allowed; account creation, settings, delete and account listing denied beyond self.
+Admin account/settings screens, unconstrained account listing and guarded delete path allowed.
+Disabled account refused at sign-in; an existing session lost portal access immediately and content writes and account lists were denied (identity echo until token expiry is the documented session-revocation limit).
+Locked account refuses the correct password and shows the temporary lock message.
+axe and keyboard traversal passed on 41 signed-in portal screens.
+axe and keyboard traversal passed on both anonymous screens.
+Public home, about, contact, faculty and gallery loaded no staff stylesheet, image or portal class.

@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-12-07T00:00:00.000Z",
+  "method": "Read of each public page source, live HTML probes on the port-3001 development server, and the public Payload REST API on 7 December 2026. Status describes what a visitor currently receives, not what the code could do with different settings.",
+  "siteSettings": {
+    "usePublishedNews": false,
+    "usePublishedFaculty": false,
+    "usePublishedStaff": false,
+    "usePublishedResources": false,
+    "canonicalBaseUrl": "http://localhost:3000",
+    "contactEmail": null,
+    "contactPhone": null,
+    "address": null
+  },
+  "publicCollections": {
+    "announcements": 4,
+    "events": 1,
+    "gallery-albums": 1,
+    "achievements": 1,
+    "faculty": 1,
+    "facilities": 1,
+    "resources": 1,
+    "placement-reports": 1,
+    "pages": 1
+  },
+  "routes": [
+    {
+      "route": "/",
+      "source": "legacy HomeView markup",
+      "dbBacked": false,
+      "reason": "usePublishedNews is false; the news rotator is the hard-coded legacy copy."
+    },
+    {
+      "route": "/objectives",
+      "source": "legacy ObjectivesView markup",
+      "dbBacked": false
+    },
+    {
+      "route": "/academics/calendar",
+      "source": "legacy CalendarView markup with external Drive/college links",
+      "dbBacked": false
+    },
+    {
+      "route": "/faculty",
+      "source": "legacy TeachingView markup",
+      "dbBacked": false,
+      "reason": "usePublishedFaculty is false. /faculty/[slug] reads published faculty records."
+    },
+    {
+      "route": "/faculty/technical-staff",
+      "source": "legacy staff markup",
+      "dbBacked": false,
+      "reason": "usePublishedStaff is false."
+    },
+    {
+      "route": "/faculty/publications",
+      "source": "307 redirect to /",
+      "dbBacked": false,
+      "reason": "Legacy view was a placeholder; no publications module exists."
+    },
+    {
+      "route": "/infrastructure/laboratories",
+      "source": "legacy LaboratoriesView markup",
+      "dbBacked": false
+    },
+    {
+      "route": "/infrastructure/classrooms",
+      "source": "legacy ClassroomsView markup",
+      "dbBacked": false
+    },
+    {
+      "route": "/infrastructure/library",
+      "source": "legacy LibraryView markup",
+      "dbBacked": false
+    },
+    {
+      "route": "/infrastructure/seminar-hall",
+      "source": "legacy SeminarView markup",
+      "dbBacked": false
+    },
+    {
+      "route": "/infrastructure/[slug]",
+      "source": "published facilities collection",
+      "dbBacked": true,
+      "reason": "One synthetic facility is currently public."
+    },
+    {
+      "route": "/placements",
+      "source": "legacy PlacementsView markup",
+      "dbBacked": false,
+      "reason": "placement-reports collection is not read by this page."
+    },
+    {
+      "route": "/placement-guide",
+      "source": "legacy placement guide markup",
+      "dbBacked": false
+    },
+    {
+      "route": "/resources",
+      "source": "legacy NotesView markup",
+      "dbBacked": false,
+      "reason": "usePublishedResources is false. Resources are shown only as list rows; there is no /resources/[slug] route."
+    },
+    {
+      "route": "/events",
+      "source": "published events collection",
+      "dbBacked": true,
+      "reason": "DB-only list. One synthetic event is public."
+    },
+    {
+      "route": "/gallery",
+      "source": "legacy GalleryView markup plus published albums flagged listOnCampusGallery",
+      "dbBacked": true,
+      "reason": "The one published synthetic album has listOnCampusGallery=false, so the grid still shows the four legacy albums."
+    },
+    {
+      "route": "/gallery/[slug]",
+      "source": "published gallery-albums collection",
+      "dbBacked": true,
+      "reason": "The synthetic album detail is reachable by direct URL with two images and no videos."
+    },
+    {
+      "route": "/achievements",
+      "source": "published achievements collection",
+      "dbBacked": true,
+      "reason": "DB-only list. One synthetic achievement is public."
+    },
+    {
+      "route": "/announcements",
+      "source": "published announcements collection",
+      "dbBacked": true,
+      "reason": "DB-only list. Four records are public: three probe notices and one synthetic notice."
+    },
+    {
+      "route": "/announcements/[slug]",
+      "source": "published announcements collection",
+      "dbBacked": true
+    },
+    {
+      "route": "/contact",
+      "source": "legacy contact markup plus one approved Staff Login line",
+      "dbBacked": false
+    },
+    {
+      "route": "/igris",
+      "source": "legacy chat UI; disabled notice",
+      "dbBacked": false,
+      "reason": "IGRIS_ENABLED=false and no provider key; the page explains the protected release is disabled."
+    },
+    {
+      "route": "/search",
+      "source": "published collections via LIKE queries",
+      "dbBacked": true
+    },
+    {
+      "route": "/privacy",
+      "source": "static policy page",
+      "dbBacked": false
+    },
+    {
+      "route": "/accessibility",
+      "source": "static policy page",
+      "dbBacked": false
+    },
+    {
+      "route": "/pages/[slug]",
+      "source": "published pages collection",
+      "dbBacked": true,
+      "reason": "No published page is linked from navigation; one synthetic page exists."
+    }
+  ],
+  "observations": [
+    "No public page is currently served from cache; every route returned Cache-Control: no-store.",
+    "The home, faculty, staff and resources pages are visually unchanged by CMS edits until the corresponding Site Settings switch is enabled.",
+    "Public DB content is entirely synthetic or probe data and must not be presented as departmental content."
+  ]
+}

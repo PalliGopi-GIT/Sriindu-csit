@@ -1,0 +1,11 @@
+﻿/ 200 ERROR=False
+/gallery 200 ERROR=False
+/gallery/empty-test 404 (handled)
+/faculty 200 ERROR=False
+/announcements 200 ERROR=False
+/events 200 ERROR=False
+/resources 200 ERROR=False
+/contact 200 ERROR=False
+/staff/login 200 ERROR=False
+/sitemap.xml 200 ERROR=False
+/robots.txt 200 ERROR=False

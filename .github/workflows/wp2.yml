@@ -1,0 +1,64 @@
+name: WP2 verification
+on:
+  pull_request:
+  push:
+    branches: [upgrade/v2, release/production-readiness]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: wp2_ci
+          POSTGRES_PASSWORD: disposable-ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://postgres:disposable-ci@localhost:5432/wp2_ci
+      DATABASE_URL_UNPOOLED: postgresql://postgres:disposable-ci@localhost:5432/wp2_ci
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      # The seed guard refuses to run without an explicit opt-in. This job uses
+      # a disposable Postgres service, never the operational Neon branch.
+      ALLOW_SEED: 'true'
+      SEED_CREATE_ACTOR: '1'
+    steps:
+      # The photo archive in `legacy/Assets` (and the 45 approved parity
+      # reference PNGs in `docs/audit/final-evidence/parity-wp7`) are Git LFS
+      # objects. Without `lfs: true` the checkout receives 134-byte pointer
+      # files instead of pixels: `build-image-variants.mjs` then cannot decode
+      # them, skips every source, and the build succeeds while emitting no
+      # variants and leaving every <img> pointed at a pointer file. Enabling LFS
+      # makes the build and the parity comparison operate on real bytes.
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - name: Generate disposable fixture secrets
+        run: |
+          echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "SEED_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Verify Node runtime satisfies the declared engine floor
+        run: node scripts/ad8/check-node-version.mjs
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run migrate && npm run migrate && npm run verify:migration
+      - run: npm run seed
+      - run: npm run lint && npm run format:check && npm run typecheck && npm test
+      - run: npm run build
+      # The Playwright suite signs in as the five wp2.*@example.test fixture
+      # accounts. The seed leaves fixtures disabled by design, so a disposable
+      # CI Postgres needs an explicit opt-in step to enable them with SEED_PASSWORD.
+      - run: npm run ci:provision-e2e-users
+      - run: npx playwright install --with-deps chromium
+      - run: npx start-server-and-test start http://localhost:3000 'npm run test:e2e'
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3000
+      - run: npm run link-check
+      - run: npm run lhci:wp4

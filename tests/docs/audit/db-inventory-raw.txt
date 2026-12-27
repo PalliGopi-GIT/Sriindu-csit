@@ -1,0 +1,119 @@
+
+### USERS (7)
+{"id":1,"email":"wp2.admin@example.test","name":"WP2 Test Admin","role":"admin","status":"active","created_at":"2026-12-03T16:40:45.353Z","updated_at":"2026-12-07T14:53:50.918Z","login_attempts":"0","lock_until":null}
+{"id":2,"email":"wp2.publisher@example.test","name":"WP2 Test Publisher","role":"publisher","status":"active","created_at":"2026-12-03T16:40:45.922Z","updated_at":"2026-12-05T13:15:48.534Z","login_attempts":"0","lock_until":null}
+{"id":3,"email":"wp2.editor@example.test","name":"WP2 Test Editor","role":"editor","status":"active","created_at":"2026-12-03T16:40:46.532Z","updated_at":"2026-12-05T13:15:50.704Z","login_attempts":"0","lock_until":null}
+{"id":4,"email":"wp2.faculty@example.test","name":"WP2 Test Faculty","role":"faculty","status":"active","created_at":"2026-12-03T16:40:47.165Z","updated_at":"2026-12-05T13:15:52.263Z","login_attempts":"0","lock_until":null}
+{"id":23,"email":"wp5.editor2.mxafb0sm@example.test","name":"WP5 Second Editor","role":"editor","status":"active","created_at":"2026-12-05T13:03:32.230Z","updated_at":"2026-12-05T13:03:32.234Z","login_attempts":"0","lock_until":null}
+{"id":39,"email":"wp5.editor2.mxapalte@example.test","name":"WP5 Second Editor","role":"editor","status":"active","created_at":"2026-12-05T17:43:02.317Z","updated_at":"2026-12-05T17:43:02.319Z","login_attempts":"0","lock_until":null}
+{"id":43,"email":"wp5.editor2.mxapso07@example.test","name":"WP5 Second Editor","role":"editor","status":"active","created_at":"2026-12-05T17:57:07.182Z","updated_at":"2026-12-05T17:57:07.186Z","login_attempts":"0","lock_until":null}
+
+### MEDIA (9)
+{"id":1,"filename":"0a0193e3-0470-44d7-8eee-e105d3c3cfad.png","alt":"Solid blue placeholder used for the synthetic faculty test record.","mime_type":"image/png","filesize":"772","consent_status":"approved","visibility":"public","created_at":"2026-12-03T16:40:48.119Z","uploaded_by_id":1,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/0a0193e3-0470-44d7-8eee-e105d3c3cfad.png"}
+{"id":2,"filename":"309b515e-a9df-43e1-939a-d93df9c41936.png","alt":"Solid cyan placeholder used for the synthetic event album.","mime_type":"image/png","filesize":"773","consent_status":"approved","visibility":"public","created_at":"2026-12-03T16:40:48.814Z","uploaded_by_id":1,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/309b515e-a9df-43e1-939a-d93df9c41936.png"}
+{"id":3,"filename":"9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png","alt":"Solid amber placeholder used for the synthetic event album.","mime_type":"image/png","filesize":"772","consent_status":"approved","visibility":"public","created_at":"2026-12-03T16:40:49.509Z","uploaded_by_id":1,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png"}
+{"id":66,"filename":"43560e18-c911-4df7-a8cb-ada0444ec9f0.png","alt":"wp5-event-mxafb0sm-6","mime_type":"image/png","filesize":"109","consent_status":"approved","visibility":"public","created_at":"2026-12-05T13:03:41.770Z","uploaded_by_id":2,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/43560e18-c911-4df7-a8cb-ada0444ec9f0.png"}
+{"id":67,"filename":"6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png","alt":"wp5-event-mxafb0sm-9","mime_type":"image/png","filesize":"109","consent_status":"approved","visibility":"public","created_at":"2026-12-05T13:03:41.833Z","uploaded_by_id":2,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/6afd6919-6aa9-4d03-a1cb-d6d8276f3852.png"}
+{"id":68,"filename":"1b978bdd-cfce-4e73-9270-5979055babb0.pdf","alt":"WP5 timetable PDF","mime_type":"application/pdf","filesize":"414","consent_status":"approved","visibility":"public","created_at":"2026-12-05T13:03:45.850Z","uploaded_by_id":3,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/1b978bdd-cfce-4e73-9270-5979055babb0.pdf"}
+{"id":514,"filename":"bc5adcb2-d62a-4e44-806a-bb38eee95420.png","alt":"Synthetic WP2 storage fixture","mime_type":"image/png","filesize":"99","consent_status":"approved","visibility":"public","created_at":"2026-12-06T18:14:38.243Z","uploaded_by_id":3,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/bc5adcb2-d62a-4e44-806a-bb38eee95420.png"}
+{"id":515,"filename":"60ea233b-1ab7-420f-a130-579fa79675b5.mp4","alt":"Synthetic video fixture","mime_type":"video/mp4","filesize":"4096","consent_status":"approved","visibility":"public","created_at":"2026-12-06T18:14:44.656Z","uploaded_by_id":3,"legacy_source_id":null,"bucket":"csit-media","object_key":"media/60ea233b-1ab7-420f-a130-579fa79675b5.mp4"}
+{"id":691,"filename":"a609cb29-bfb6-4f27-8aa4-6eaf85423811.png","alt":"wp5-event-mxenxyg2-3","mime_type":"image/png","filesize":"109","consent_status":"approved","visibility":"public","created_at":"2026-12-08T12:16:44.502Z","uploaded_by_id":2,"legacy_source_id":null,"bucket":"local","object_key":"a609cb29-bfb6-4f27-8aa4-6eaf85423811.png"}
+
+### ALBUMS (1)
+{"id":1,"title":"Synthetic campus album (test data)","slug":"synthetic-campus-album","academic_year":"2026-27","category":"technical","workflow_status":"published","published_at":"2026-12-04T19:04:48.543Z","created_at":"2026-12-04T19:04:48.735Z","created_by_id":1,"legacy_source_id":null}
+
+### ALBUM_ITEMS (2)
+{"_parent_id":1,"_order":1,"id":"6b140e9ccd9f2d4b9079b953","image_id":2}
+{"_parent_id":1,"_order":2,"id":"6b140e9ccd9f2d4b9079b954","image_id":3}
+
+### ANNOUNCEMENTS (32)
+{"id":1,"title":"Synthetic published notice (test data)","slug":"synthetic-published-notice","workflow_status":"published","published_at":"2026-12-04T13:15:57.480Z","expires_at":null,"created_at":"2026-12-03T16:40:52.364Z","created_by_id":1,"legacy_source_id":null}
+{"id":2,"title":"Synthetic draft notice (must stay private)","slug":"synthetic-draft-notice","workflow_status":"draft","published_at":null,"expires_at":null,"created_at":"2026-12-03T16:40:53.225Z","created_by_id":1,"legacy_source_id":null}
+{"id":3,"title":"Synthetic expired notice (must stay hidden)","slug":"synthetic-expired-notice","workflow_status":"published","published_at":"2025-01-10T00:00:00.000Z","expires_at":"2025-02-10T00:00:00.000Z","created_at":"2026-12-03T16:40:53.902Z","created_by_id":1,"legacy_source_id":null}
+{"id":8,"title":"Browser approval fixture","slug":"browser-notice-1796408362946","workflow_status":"archived","published_at":"2026-12-04T18:19:29.767Z","expires_at":null,"created_at":"2026-12-04T18:19:28.360Z","created_by_id":2,"legacy_source_id":null}
+{"id":17,"title":"Browser approval fixture","slug":"browser-notice-1796412877435","workflow_status":"draft","published_at":null,"expires_at":null,"created_at":"2026-12-04T19:35:29.105Z","created_by_id":2,"legacy_source_id":null}
+{"id":18,"title":"Browser approval fixture","slug":"browser-notice-1796413035665","workflow_status":"archived","published_at":"2026-12-04T19:38:05.238Z","expires_at":null,"created_at":"2026-12-04T19:37:43.632Z","created_by_id":2,"legacy_source_id":null}
+{"id":21,"title":"Browser approval fixture","slug":"browser-notice-1796415796489","workflow_status":"archived","published_at":"2026-12-04T20:23:45.360Z","expires_at":null,"created_at":"2026-12-04T20:23:35.506Z","created_by_id":2,"legacy_source_id":null}
+{"id":24,"title":"Browser approval fixture","slug":"browser-notice-1796417355328","workflow_status":"archived","published_at":"2026-12-04T20:49:52.609Z","expires_at":null,"created_at":"2026-12-04T20:49:37.104Z","created_by_id":2,"legacy_source_id":null}
+{"id":30,"title":"Probe 3 published","slug":"probe3-mxaewbb1","workflow_status":"published","published_at":"2026-12-05T12:51:52.222Z","expires_at":null,"created_at":"2026-12-05T12:51:52.239Z","created_by_id":2,"legacy_source_id":null}
+{"id":31,"title":"Probe 3 published","slug":"probe3-mxaeww97","workflow_status":"published","published_at":"2026-12-05T12:52:19.462Z","expires_at":null,"created_at":"2026-12-05T12:52:19.479Z","created_by_id":2,"legacy_source_id":null}
+{"id":32,"title":"Probe 3 initial draft","slug":"probe3-mxaexp3h","workflow_status":"published","published_at":"2026-12-05T12:52:59.385Z","expires_at":null,"created_at":"2026-12-05T12:52:56.499Z","created_by_id":3,"legacy_source_id":null}
+{"id":48,"title":"Workflow debug fixture","slug":"workflow-debug-1796477111877","workflow_status":"draft","published_at":null,"expires_at":null,"created_at":"2026-12-05T13:25:12.170Z","created_by_id":3,"legacy_source_id":null}
+{"id":49,"title":"Workflow debug fixture","slug":"workflow-debug-1796477187628","workflow_status":"draft","published_at":null,"expires_at":null,"created_at":"2026-12-05T13:26:27.816Z","created_by_id":3,"legacy_source_id":null}
+{"id":57,"title":"Browser approval fixture","slug":"browser-notice-1796479501603","workflow_status":"archived","published_at":"2026-12-05T14:05:31.374Z","expires_at":null,"created_at":"2026-12-05T14:05:17.123Z","created_by_id":2,"legacy_source_id":null}
+{"id":60,"title":"Browser approval fixture","slug":"browser-notice-1796479896204","workflow_status":"archived","published_at":"2026-12-05T14:12:06.168Z","expires_at":null,"created_at":"2026-12-05T14:11:53.160Z","created_by_id":2,"legacy_source_id":null}
+{"id":61,"title":"Browser approval fixture","slug":"browser-notice-1796480010614","workflow_status":"archived","published_at":"2026-12-05T14:14:00.213Z","expires_at":null,"created_at":"2026-12-05T14:13:47.318Z","created_by_id":2,"legacy_source_id":null}
+{"id":64,"title":"Browser approval fixture","slug":"browser-notice-1796480387967","workflow_status":"archived","published_at":"2026-12-05T14:20:24.012Z","expires_at":null,"created_at":"2026-12-05T14:20:09.445Z","created_by_id":2,"legacy_source_id":null}
+{"id":67,"title":"Browser approval fixture","slug":"browser-notice-1796480849654","workflow_status":"archived","published_at":"2026-12-05T14:28:07.836Z","expires_at":null,"created_at":"2026-12-05T14:27:51.788Z","created_by_id":2,"legacy_source_id":null}
+{"id":82,"title":"Browser approval fixture","slug":"browser-notice-1796490659419","workflow_status":"archived","published_at":"2026-12-05T17:11:09.831Z","expires_at":null,"created_at":"2026-12-05T17:11:06.506Z","created_by_id":2,"legacy_source_id":null}
+{"id":94,"title":"Browser approval fixture","slug":"browser-notice-1796497016093","workflow_status":"archived","published_at":"2026-12-05T18:57:43.110Z","expires_at":null,"created_at":"2026-12-05T18:57:24.569Z","created_by_id":2,"legacy_source_id":null}
+{"id":97,"title":"Browser approval fixture","slug":"browser-notice-1796498143737","workflow_status":"archived","published_at":"2026-12-05T19:15:57.733Z","expires_at":null,"created_at":"2026-12-05T19:15:52.891Z","created_by_id":2,"legacy_source_id":null}
+{"id":100,"title":"Browser approval fixture","slug":"browser-notice-1796498423909","workflow_status":"archived","published_at":"2026-12-05T19:20:39.768Z","expires_at":null,"created_at":"2026-12-05T19:20:33.625Z","created_by_id":2,"legacy_source_id":null}
+{"id":103,"title":"Browser approval fixture","slug":"browser-notice-1796498792407","workflow_status":"archived","published_at":"2026-12-05T19:27:10.833Z","expires_at":null,"created_at":"2026-12-05T19:26:57.469Z","created_by_id":2,"legacy_source_id":null}
+{"id":106,"title":"Browser approval fixture","slug":"browser-notice-1796499374864","workflow_status":"archived","published_at":"2026-12-05T19:36:37.204Z","expires_at":null,"created_at":"2026-12-05T19:36:30.389Z","created_by_id":2,"legacy_source_id":null}
+{"id":109,"title":"Browser approval fixture","slug":"browser-notice-1796573129227","workflow_status":"archived","published_at":"2026-12-06T16:05:46.303Z","expires_at":null,"created_at":"2026-12-06T16:05:40.992Z","created_by_id":2,"legacy_source_id":null}
+{"id":130,"title":"Browser approval fixture","slug":"browser-notice-1796578576863","workflow_status":"archived","published_at":"2026-12-06T17:36:23.578Z","expires_at":null,"created_at":"2026-12-06T17:36:21.187Z","created_by_id":2,"legacy_source_id":null}
+{"id":136,"title":"Browser approval fixture","slug":"browser-notice-1796580964230","workflow_status":"archived","published_at":"2026-12-06T18:16:11.982Z","expires_at":null,"created_at":"2026-12-06T18:16:07.943Z","created_by_id":2,"legacy_source_id":null}
+{"id":139,"title":"Browser approval fixture","slug":"browser-notice-1796581432653","workflow_status":"archived","published_at":"2026-12-06T18:24:08.784Z","expires_at":null,"created_at":"2026-12-06T18:24:03.607Z","created_by_id":2,"legacy_source_id":null}
+{"id":142,"title":"Browser approval fixture","slug":"browser-notice-1796582037472","workflow_status":"archived","published_at":"2026-12-06T18:34:12.708Z","expires_at":null,"created_at":"2026-12-06T18:34:06.987Z","created_by_id":2,"legacy_source_id":null}
+{"id":147,"title":"Browser approval fixture","slug":"browser-notice-1796583415415","workflow_status":"archived","published_at":"2026-12-06T18:57:15.135Z","expires_at":null,"created_at":"2026-12-06T18:57:11.344Z","created_by_id":2,"legacy_source_id":null}
+{"id":154,"title":"Browser approval fixture","slug":"browser-notice-1796584815681","workflow_status":"archived","published_at":"2026-12-06T19:20:28.559Z","expires_at":null,"created_at":"2026-12-06T19:20:25.462Z","created_by_id":2,"legacy_source_id":null}
+{"id":157,"title":"Browser approval fixture","slug":"browser-notice-1796585385121","workflow_status":"archived","published_at":"2026-12-06T19:30:02.948Z","expires_at":null,"created_at":"2026-12-06T19:29:57.418Z","created_by_id":2,"legacy_source_id":null}
+
+### EVENTS (1)
+{"id":1,"title":"Synthetic event album (test data)","slug":"synthetic-event-album","academic_year":"2026-27","workflow_status":"published","start_date":"2026-11-01T00:00:00.000Z","created_at":"2026-12-03T16:40:54.690Z","created_by_id":1,"legacy_source_id":null}
+
+### FACULTY (2)
+{"id":1,"name":"Synthetic Faculty Record A","slug":"synthetic-faculty-a","designation":"Test record — not a real appointment","email":null,"workflow_status":"published","created_at":"2026-12-03T16:40:50.416Z","created_by_id":1,"user_id":null,"legacy_source_id":null}
+{"id":2,"name":"Synthetic Faculty Record B","slug":"synthetic-faculty-b","designation":"Test record — not a real appointment","email":null,"workflow_status":"draft","created_at":"2026-12-03T16:40:51.385Z","created_by_id":1,"user_id":null,"legacy_source_id":null}
+
+### STAFF (1)
+{"id":1,"name":"Synthetic Lab Assistant (test data)","slug":"synthetic-lab-assistant","workflow_status":"published","created_at":"2026-12-04T19:04:54.151Z","created_by_id":1,"legacy_source_id":null}
+
+### PAGES (1)
+{"id":1,"title":"Synthetic about page (test data)","slug":"synthetic-about","workflow_status":"published","created_at":"2026-12-04T19:04:53.347Z","created_by_id":1,"legacy_source_id":null}
+
+### FACILITIES (1)
+{"id":1,"name":"Synthetic Computing Lab (test data)","slug":"synthetic-computing-lab","workflow_status":"published","created_at":"2026-12-04T19:04:49.955Z","legacy_source_id":null}
+
+### AUDIT_ACTORS (4)
+{"actor_id":1,"n":33}
+{"actor_id":2,"n":472}
+{"actor_id":3,"n":141}
+{"actor_id":4,"n":18}
+
+### AUDIT_ACTIONS (18)
+{"action":"published","collection_slug":"achievements","n":1}
+{"action":"published","collection_slug":"announcements","n":155}
+{"action":"published","collection_slug":"events","n":22}
+{"action":"published","collection_slug":"facilities","n":1}
+{"action":"published","collection_slug":"faculty","n":60}
+{"action":"published","collection_slug":"gallery-albums","n":59}
+{"action":"published","collection_slug":"pages","n":1}
+{"action":"published","collection_slug":"placement-reports","n":28}
+{"action":"published","collection_slug":"resources","n":48}
+{"action":"published","collection_slug":"staff","n":28}
+{"action":"archived","collection_slug":"announcements","n":73}
+{"action":"archived","collection_slug":"events","n":21}
+{"action":"archived","collection_slug":"gallery-albums","n":8}
+{"action":"workflow_changed","collection_slug":"announcements","n":76}
+{"action":"workflow_changed","collection_slug":"events","n":22}
+{"action":"workflow_changed","collection_slug":"faculty","n":18}
+{"action":"workflow_changed","collection_slug":"gallery-albums","n":22}
+{"action":"workflow_changed","collection_slug":"resources","n":21}
+
+### UPLOAD_LIMITS (3)
+{"staff_id":1,"window_start":"2026-12-08T17:27:00.000Z","attempts":2}
+{"staff_id":2,"window_start":"2026-12-08T17:25:00.000Z","attempts":3}
+{"staff_id":3,"window_start":"2026-12-08T17:27:00.000Z","attempts":1}
+
+### IGRIS_USAGE (7)
+{"scope":"client_day","key":"f88f65f50950f5eadef2e3299a48ebf1:2026-12-05","count":2,"updated_at":"2026-12-05T17:13:16.512Z"}
+{"scope":"client_minute","key":"test-mxapnenl-atomic","count":9,"updated_at":"2026-12-05T17:52:52.693Z"}
+{"scope":"client_minute","key":"f88f65f50950f5eadef2e3299a48ebf1:2026-12-05T22:43","count":2,"updated_at":"2026-12-05T17:13:16.564Z"}
+{"scope":"global_day","key":"2026-12-05","count":2,"updated_at":"2026-12-05T17:13:16.615Z"}
+{"scope":"global_month","key":"2026-12","count":2,"updated_at":"2026-12-05T17:13:16.667Z"}
+{"scope":"reserved_day","key":"2026-12-05","count":4286,"updated_at":"2026-12-05T17:13:17.082Z"}
+{"scope":"reserved_month","key":"2026-12","count":4286,"updated_at":"2026-12-05T17:13:17.082Z"}
+
+### PREFERENCES ERROR column "user_id" does not exist

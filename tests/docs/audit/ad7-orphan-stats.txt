@@ -1,0 +1,9 @@
+﻿
+media/0fdddd5e-7494-42cc-8496-1dc0f3d0f657.png 320x320 png channels 245-245 mean 245.0 | 158-158 mean 158.0 | 11-11 
+mean 11.0 entropy 0.000
+media/55a6e30b-0b0f-46d5-9b13-4166044b0eb0.png 320x320 png channels 6-6 mean 6.0 | 182-182 mean 182.0 | 212-212 mean 
+212.0 entropy 0.000
+media/e51a7c2f-f515-403a-999d-5a80367a15a9.png 320x320 png channels 29-29 mean 29.0 | 78-78 mean 78.0 | 216-216 mean 
+216.0 entropy 0.000
+
+

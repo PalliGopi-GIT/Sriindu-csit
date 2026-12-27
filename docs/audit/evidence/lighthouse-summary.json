@@ -1,0 +1,1179 @@
+[
+  {
+    "run": "mobile-1",
+    "fetchTime": "2026-12-03T15:26:06.260Z",
+    "url": "https://sriindu-csit.vercel.app/",
+    "lighthouseVersion": "12.8.2",
+    "chromeVersion": "158.0.0.0",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 69,
+      "accessibility": 93,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP_ms": 2961,
+      "LCP_ms": 16484,
+      "TBT_ms": 0,
+      "CLS": 0,
+      "SI_ms": 3252,
+      "TTI_ms": 16492,
+      "totalByteWeight": 7404761,
+      "requestCount": 40
+    },
+    "lcpElement": {
+      "selector": "div#home-page > section.hero-wrapper > div.hero-slider-bg > img.hero-slide",
+      "snippet": "<img src=\"Assets/Campus/Main Block.png\" class=\"hero-slide\" alt=\"Sri Indu Main Block Campus\" loading=\"eager\">"
+    },
+    "failingAudits": {
+      "performance": [
+        {
+          "id": "first-contentful-paint",
+          "score": 0.51,
+          "title": "First Contentful Paint",
+          "displayValue": "3.0\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "score": 0,
+          "title": "Largest Contentful Paint",
+          "displayValue": "16.5\u00a0s"
+        },
+        {
+          "id": "speed-index",
+          "score": 0.91,
+          "title": "Speed Index",
+          "displayValue": "3.3\u00a0s"
+        },
+        {
+          "id": "cache-insight",
+          "score": 0.5,
+          "title": "Use efficient cache lifetimes",
+          "displayValue": "Est savings of 33\u00a0KiB"
+        },
+        {
+          "id": "font-display-insight",
+          "score": 0,
+          "title": "Font display",
+          "displayValue": "Est savings of 130\u00a0ms"
+        },
+        {
+          "id": "image-delivery-insight",
+          "score": 0,
+          "title": "Improve image delivery",
+          "displayValue": "Est savings of 5,991\u00a0KiB"
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "score": 0,
+          "title": "LCP request discovery",
+          "displayValue": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree",
+          "displayValue": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "title": "Render blocking requests",
+          "displayValue": "Est savings of 1,460\u00a0ms"
+        },
+        {
+          "id": "interactive",
+          "score": 0.05,
+          "title": "Time to Interactive",
+          "displayValue": "16.5\u00a0s"
+        },
+        {
+          "id": "render-blocking-resources",
+          "score": 0,
+          "title": "Eliminate render-blocking resources",
+          "displayValue": "Est savings of 1,460\u00a0ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "score": 0,
+          "title": "Properly size images",
+          "displayValue": "Est savings of 3,230\u00a0KiB"
+        },
+        {
+          "id": "offscreen-images",
+          "score": 0.5,
+          "title": "Defer offscreen images",
+          "displayValue": "Est savings of 20\u00a0KiB"
+        },
+        {
+          "id": "unminified-css",
+          "score": 0.5,
+          "title": "Minify CSS",
+          "displayValue": "Est savings of 4\u00a0KiB"
+        },
+        {
+          "id": "unminified-javascript",
+          "score": 0,
+          "title": "Minify JavaScript",
+          "displayValue": "Est savings of 6\u00a0KiB"
+        },
+        {
+          "id": "modern-image-formats",
+          "score": 0,
+          "title": "Serve images in next-gen formats",
+          "displayValue": "Est savings of 3,949\u00a0KiB"
+        },
+        {
+          "id": "total-byte-weight",
+          "score": 0.5,
+          "title": "Avoid enormous network payloads",
+          "displayValue": "Total size was 7,231\u00a0KiB"
+        },
+        {
+          "id": "uses-long-cache-ttl",
+          "score": 0.5,
+          "title": "Serve static assets with an efficient cache policy",
+          "displayValue": "5 resources found"
+        },
+        {
+          "id": "dom-size",
+          "score": 0.5,
+          "title": "Avoid an excessive DOM size",
+          "displayValue": "1,371 elements"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "score": 0.5,
+          "title": "Minimize main-thread work",
+          "displayValue": "4.1\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint-element",
+          "score": 0,
+          "title": "Largest Contentful Paint element",
+          "displayValue": "16,480\u00a0ms"
+        },
+        {
+          "id": "unsized-images",
+          "score": 0.5,
+          "title": "Image elements do not have explicit `width` and `height`",
+          "displayValue": null
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "score": 0,
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "displayValue": null
+        },
+        {
+          "id": "heading-order",
+          "score": 0,
+          "title": "Heading elements are not in a sequentially-descending order",
+          "displayValue": null
+        }
+      ],
+      "best-practices": [],
+      "seo": []
+    }
+  },
+  {
+    "run": "mobile-2",
+    "fetchTime": "2026-12-03T15:27:04.022Z",
+    "url": "https://sriindu-csit.vercel.app/",
+    "lighthouseVersion": "12.8.2",
+    "chromeVersion": "158.0.0.0",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 71,
+      "accessibility": 93,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP_ms": 2321,
+      "LCP_ms": 17192,
+      "TBT_ms": 0,
+      "CLS": 0,
+      "SI_ms": 3819,
+      "TTI_ms": 17208,
+      "totalByteWeight": 7583514,
+      "requestCount": 40
+    },
+    "lcpElement": {
+      "selector": "div#home-page > section.hero-wrapper > div.hero-slider-bg > img.hero-slide",
+      "snippet": "<img src=\"Assets/Campus/Main Block.png\" class=\"hero-slide\" alt=\"Sri Indu Main Block Campus\" loading=\"eager\">"
+    },
+    "failingAudits": {
+      "performance": [
+        {
+          "id": "first-contentful-paint",
+          "score": 0.74,
+          "title": "First Contentful Paint",
+          "displayValue": "2.3\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "score": 0,
+          "title": "Largest Contentful Paint",
+          "displayValue": "17.2\u00a0s"
+        },
+        {
+          "id": "speed-index",
+          "score": 0.84,
+          "title": "Speed Index",
+          "displayValue": "3.8\u00a0s"
+        },
+        {
+          "id": "cache-insight",
+          "score": 0.5,
+          "title": "Use efficient cache lifetimes",
+          "displayValue": "Est savings of 33\u00a0KiB"
+        },
+        {
+          "id": "font-display-insight",
+          "score": 0,
+          "title": "Font display",
+          "displayValue": "Est savings of 140\u00a0ms"
+        },
+        {
+          "id": "image-delivery-insight",
+          "score": 0,
+          "title": "Improve image delivery",
+          "displayValue": "Est savings of 5,991\u00a0KiB"
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "score": 0,
+          "title": "LCP request discovery",
+          "displayValue": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree",
+          "displayValue": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "title": "Render blocking requests",
+          "displayValue": "Est savings of 730\u00a0ms"
+        },
+        {
+          "id": "interactive",
+          "score": 0.04,
+          "title": "Time to Interactive",
+          "displayValue": "17.2\u00a0s"
+        },
+        {
+          "id": "render-blocking-resources",
+          "score": 0,
+          "title": "Eliminate render-blocking resources",
+          "displayValue": "Est savings of 570\u00a0ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "score": 0,
+          "title": "Properly size images",
+          "displayValue": "Est savings of 3,230\u00a0KiB"
+        },
+        {
+          "id": "offscreen-images",
+          "score": 0.5,
+          "title": "Defer offscreen images",
+          "displayValue": "Est savings of 20\u00a0KiB"
+        },
+        {
+          "id": "unminified-css",
+          "score": 0.5,
+          "title": "Minify CSS",
+          "displayValue": "Est savings of 4\u00a0KiB"
+        },
+        {
+          "id": "modern-image-formats",
+          "score": 0,
+          "title": "Serve images in next-gen formats",
+          "displayValue": "Est savings of 3,949\u00a0KiB"
+        },
+        {
+          "id": "total-byte-weight",
+          "score": 0.5,
+          "title": "Avoid enormous network payloads",
+          "displayValue": "Total size was 7,406\u00a0KiB"
+        },
+        {
+          "id": "uses-long-cache-ttl",
+          "score": 0.5,
+          "title": "Serve static assets with an efficient cache policy",
+          "displayValue": "5 resources found"
+        },
+        {
+          "id": "dom-size",
+          "score": 0.5,
+          "title": "Avoid an excessive DOM size",
+          "displayValue": "1,371 elements"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "score": 0.5,
+          "title": "Minimize main-thread work",
+          "displayValue": "3.6\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint-element",
+          "score": 0,
+          "title": "Largest Contentful Paint element",
+          "displayValue": "17,190\u00a0ms"
+        },
+        {
+          "id": "unsized-images",
+          "score": 0.5,
+          "title": "Image elements do not have explicit `width` and `height`",
+          "displayValue": null
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "score": 0,
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "displayValue": null
+        },
+        {
+          "id": "heading-order",
+          "score": 0,
+          "title": "Heading elements are not in a sequentially-descending order",
+          "displayValue": null
+        }
+      ],
+      "best-practices": [],
+      "seo": []
+    }
+  },
+  {
+    "run": "mobile-3",
+    "fetchTime": "2026-12-03T15:27:32.811Z",
+    "url": "https://sriindu-csit.vercel.app/",
+    "lighthouseVersion": "12.8.2",
+    "chromeVersion": "158.0.0.0",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "scores": {
+      "performance": 71,
+      "accessibility": 93,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP_ms": 2237,
+      "LCP_ms": 17252,
+      "TBT_ms": 0,
+      "CLS": 0,
+      "SI_ms": 3828,
+      "TTI_ms": 17275,
+      "totalByteWeight": 7634942,
+      "requestCount": 40
+    },
+    "lcpElement": {
+      "selector": "div#home-page > section.hero-wrapper > div.hero-slider-bg > img.hero-slide",
+      "snippet": "<img src=\"Assets/Campus/Main Block.png\" class=\"hero-slide\" alt=\"Sri Indu Main Block Campus\" loading=\"eager\">"
+    },
+    "failingAudits": {
+      "performance": [
+        {
+          "id": "first-contentful-paint",
+          "score": 0.76,
+          "title": "First Contentful Paint",
+          "displayValue": "2.2\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "score": 0,
+          "title": "Largest Contentful Paint",
+          "displayValue": "17.3\u00a0s"
+        },
+        {
+          "id": "speed-index",
+          "score": 0.83,
+          "title": "Speed Index",
+          "displayValue": "3.8\u00a0s"
+        },
+        {
+          "id": "cache-insight",
+          "score": 0.5,
+          "title": "Use efficient cache lifetimes",
+          "displayValue": "Est savings of 33\u00a0KiB"
+        },
+        {
+          "id": "font-display-insight",
+          "score": 0,
+          "title": "Font display",
+          "displayValue": "Est savings of 240\u00a0ms"
+        },
+        {
+          "id": "image-delivery-insight",
+          "score": 0,
+          "title": "Improve image delivery",
+          "displayValue": "Est savings of 5,991\u00a0KiB"
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "score": 0,
+          "title": "LCP request discovery",
+          "displayValue": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree",
+          "displayValue": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "title": "Render blocking requests",
+          "displayValue": "Est savings of 710\u00a0ms"
+        },
+        {
+          "id": "interactive",
+          "score": 0.04,
+          "title": "Time to Interactive",
+          "displayValue": "17.3\u00a0s"
+        },
+        {
+          "id": "render-blocking-resources",
+          "score": 0,
+          "title": "Eliminate render-blocking resources",
+          "displayValue": "Est savings of 710\u00a0ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "score": 0,
+          "title": "Properly size images",
+          "displayValue": "Est savings of 3,230\u00a0KiB"
+        },
+        {
+          "id": "offscreen-images",
+          "score": 0.5,
+          "title": "Defer offscreen images",
+          "displayValue": "Est savings of 20\u00a0KiB"
+        },
+        {
+          "id": "unminified-css",
+          "score": 0.5,
+          "title": "Minify CSS",
+          "displayValue": "Est savings of 4\u00a0KiB"
+        },
+        {
+          "id": "unminified-javascript",
+          "score": 0.5,
+          "title": "Minify JavaScript",
+          "displayValue": "Est savings of 6\u00a0KiB"
+        },
+        {
+          "id": "unused-css-rules",
+          "score": 0.5,
+          "title": "Reduce unused CSS",
+          "displayValue": "Est savings of 18\u00a0KiB"
+        },
+        {
+          "id": "modern-image-formats",
+          "score": 0,
+          "title": "Serve images in next-gen formats",
+          "displayValue": "Est savings of 3,949\u00a0KiB"
+        },
+        {
+          "id": "total-byte-weight",
+          "score": 0.5,
+          "title": "Avoid enormous network payloads",
+          "displayValue": "Total size was 7,456\u00a0KiB"
+        },
+        {
+          "id": "uses-long-cache-ttl",
+          "score": 0.5,
+          "title": "Serve static assets with an efficient cache policy",
+          "displayValue": "5 resources found"
+        },
+        {
+          "id": "dom-size",
+          "score": 0.5,
+          "title": "Avoid an excessive DOM size",
+          "displayValue": "1,371 elements"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "score": 0.5,
+          "title": "Minimize main-thread work",
+          "displayValue": "3.7\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint-element",
+          "score": 0,
+          "title": "Largest Contentful Paint element",
+          "displayValue": "17,250\u00a0ms"
+        },
+        {
+          "id": "unsized-images",
+          "score": 0.5,
+          "title": "Image elements do not have explicit `width` and `height`",
+          "displayValue": null
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "score": 0,
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "displayValue": null
+        },
+        {
+          "id": "heading-order",
+          "score": 0,
+          "title": "Heading elements are not in a sequentially-descending order",
+          "displayValue": null
+        }
+      ],
+      "best-practices": [],
+      "seo": []
+    }
+  },
+  {
+    "run": "desktop-1",
+    "fetchTime": "2026-12-03T15:28:02.412Z",
+    "url": "https://sriindu-csit.vercel.app/",
+    "lighthouseVersion": "12.8.2",
+    "chromeVersion": "158.0.0.0",
+    "formFactor": "desktop",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "scores": {
+      "performance": 72,
+      "accessibility": 94,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP_ms": 1101,
+      "LCP_ms": 3365,
+      "TBT_ms": 0,
+      "CLS": 0.1131,
+      "SI_ms": 2047,
+      "TTI_ms": 3367,
+      "totalByteWeight": 7683944,
+      "requestCount": 41
+    },
+    "lcpElement": {
+      "selector": "div#home-page > section.hero-wrapper > div.hero-slider-bg > img.hero-slide",
+      "snippet": "<img src=\"Assets/Campus/Main Block.png\" class=\"hero-slide\" alt=\"Sri Indu Main Block Campus\" loading=\"eager\">"
+    },
+    "failingAudits": {
+      "performance": [
+        {
+          "id": "first-contentful-paint",
+          "score": 0.81,
+          "title": "First Contentful Paint",
+          "displayValue": "1.1\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "score": 0.26,
+          "title": "Largest Contentful Paint",
+          "displayValue": "3.4\u00a0s"
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "score": 0.86,
+          "title": "Cumulative Layout Shift",
+          "displayValue": "0.113"
+        },
+        {
+          "id": "speed-index",
+          "score": 0.6,
+          "title": "Speed Index",
+          "displayValue": "2.0\u00a0s"
+        },
+        {
+          "id": "cache-insight",
+          "score": 0.5,
+          "title": "Use efficient cache lifetimes",
+          "displayValue": "Est savings of 33\u00a0KiB"
+        },
+        {
+          "id": "cls-culprits-insight",
+          "score": 0,
+          "title": "Layout shift culprits",
+          "displayValue": null
+        },
+        {
+          "id": "font-display-insight",
+          "score": 0,
+          "title": "Font display",
+          "displayValue": "Est savings of 490\u00a0ms"
+        },
+        {
+          "id": "image-delivery-insight",
+          "score": 0,
+          "title": "Improve image delivery",
+          "displayValue": "Est savings of 5,584\u00a0KiB"
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "score": 0,
+          "title": "LCP request discovery",
+          "displayValue": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree",
+          "displayValue": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "title": "Render blocking requests",
+          "displayValue": "Est savings of 550\u00a0ms"
+        },
+        {
+          "id": "interactive",
+          "score": 0.73,
+          "title": "Time to Interactive",
+          "displayValue": "3.4\u00a0s"
+        },
+        {
+          "id": "render-blocking-resources",
+          "score": 0,
+          "title": "Eliminate render-blocking resources",
+          "displayValue": "Est savings of 550\u00a0ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "score": 0,
+          "title": "Properly size images",
+          "displayValue": "Est savings of 3,007\u00a0KiB"
+        },
+        {
+          "id": "offscreen-images",
+          "score": 0.5,
+          "title": "Defer offscreen images",
+          "displayValue": "Est savings of 20\u00a0KiB"
+        },
+        {
+          "id": "unminified-css",
+          "score": 0.5,
+          "title": "Minify CSS",
+          "displayValue": "Est savings of 4\u00a0KiB"
+        },
+        {
+          "id": "unused-css-rules",
+          "score": 0.5,
+          "title": "Reduce unused CSS",
+          "displayValue": "Est savings of 18\u00a0KiB"
+        },
+        {
+          "id": "uses-optimized-images",
+          "score": 0.5,
+          "title": "Efficiently encode images",
+          "displayValue": "Est savings of 25\u00a0KiB"
+        },
+        {
+          "id": "modern-image-formats",
+          "score": 0,
+          "title": "Serve images in next-gen formats",
+          "displayValue": "Est savings of 3,990\u00a0KiB"
+        },
+        {
+          "id": "total-byte-weight",
+          "score": 0.5,
+          "title": "Avoid enormous network payloads",
+          "displayValue": "Total size was 7,504\u00a0KiB"
+        },
+        {
+          "id": "uses-long-cache-ttl",
+          "score": 0.5,
+          "title": "Serve static assets with an efficient cache policy",
+          "displayValue": "5 resources found"
+        },
+        {
+          "id": "dom-size",
+          "score": 0.5,
+          "title": "Avoid an excessive DOM size",
+          "displayValue": "1,371 elements"
+        },
+        {
+          "id": "largest-contentful-paint-element",
+          "score": 0,
+          "title": "Largest Contentful Paint element",
+          "displayValue": "3,360\u00a0ms"
+        },
+        {
+          "id": "layout-shifts",
+          "score": 0,
+          "title": "Avoid large layout shifts",
+          "displayValue": "3 layout shifts found"
+        },
+        {
+          "id": "unsized-images",
+          "score": 0.5,
+          "title": "Image elements do not have explicit `width` and `height`",
+          "displayValue": null
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "score": 0,
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "displayValue": null
+        },
+        {
+          "id": "heading-order",
+          "score": 0,
+          "title": "Heading elements are not in a sequentially-descending order",
+          "displayValue": null
+        }
+      ],
+      "best-practices": [],
+      "seo": []
+    }
+  },
+  {
+    "run": "desktop-2",
+    "fetchTime": "2026-12-03T15:28:32.219Z",
+    "url": "https://sriindu-csit.vercel.app/",
+    "lighthouseVersion": "12.8.2",
+    "chromeVersion": "158.0.0.0",
+    "formFactor": "desktop",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "scores": {
+      "performance": 77,
+      "accessibility": 94,
+      "best-practices": 100,
+      "seo": 92
+    },
+    "metrics": {
+      "FCP_ms": 1047,
+      "LCP_ms": 3168,
+      "TBT_ms": 0,
+      "CLS": 0.1109,
+      "SI_ms": 1166,
+      "TTI_ms": 3173,
+      "totalByteWeight": 7081761,
+      "requestCount": 41
+    },
+    "lcpElement": {
+      "selector": "div#home-page > section.hero-wrapper > div.hero-slider-bg > img.hero-slide",
+      "snippet": "<img src=\"Assets/Campus/Main Block.png\" class=\"hero-slide\" alt=\"Sri Indu Main Block Campus\" loading=\"eager\">"
+    },
+    "failingAudits": {
+      "performance": [
+        {
+          "id": "first-contentful-paint",
+          "score": 0.84,
+          "title": "First Contentful Paint",
+          "displayValue": "1.0\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "score": 0.3,
+          "title": "Largest Contentful Paint",
+          "displayValue": "3.2\u00a0s"
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "score": 0.87,
+          "title": "Cumulative Layout Shift",
+          "displayValue": "0.111"
+        },
+        {
+          "id": "speed-index",
+          "score": 0.94,
+          "title": "Speed Index",
+          "displayValue": "1.2\u00a0s"
+        },
+        {
+          "id": "cache-insight",
+          "score": 0.5,
+          "title": "Use efficient cache lifetimes",
+          "displayValue": "Est savings of 33\u00a0KiB"
+        },
+        {
+          "id": "cls-culprits-insight",
+          "score": 0,
+          "title": "Layout shift culprits",
+          "displayValue": null
+        },
+        {
+          "id": "font-display-insight",
+          "score": 0,
+          "title": "Font display",
+          "displayValue": "Est savings of 180\u00a0ms"
+        },
+        {
+          "id": "image-delivery-insight",
+          "score": 0,
+          "title": "Improve image delivery",
+          "displayValue": "Est savings of 5,584\u00a0KiB"
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "score": 0,
+          "title": "LCP request discovery",
+          "displayValue": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree",
+          "displayValue": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "title": "Render blocking requests",
+          "displayValue": "Est savings of 540\u00a0ms"
+        },
+        {
+          "id": "interactive",
+          "score": 0.77,
+          "title": "Time to Interactive",
+          "displayValue": "3.2\u00a0s"
+        },
+        {
+          "id": "render-blocking-resources",
+          "score": 0,
+          "title": "Eliminate render-blocking resources",
+          "displayValue": "Est savings of 540\u00a0ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "score": 0,
+          "title": "Properly size images",
+          "displayValue": "Est savings of 3,007\u00a0KiB"
+        },
+        {
+          "id": "unminified-css",
+          "score": 0.5,
+          "title": "Minify CSS",
+          "displayValue": "Est savings of 4\u00a0KiB"
+        },
+        {
+          "id": "unminified-javascript",
+          "score": 0.5,
+          "title": "Minify JavaScript",
+          "displayValue": "Est savings of 6\u00a0KiB"
+        },
+        {
+          "id": "unused-css-rules",
+          "score": 0,
+          "title": "Reduce unused CSS",
+          "displayValue": "Est savings of 18\u00a0KiB"
+        },
+        {
+          "id": "uses-optimized-images",
+          "score": 0.5,
+          "title": "Efficiently encode images",
+          "displayValue": "Est savings of 25\u00a0KiB"
+        },
+        {
+          "id": "modern-image-formats",
+          "score": 0,
+          "title": "Serve images in next-gen formats",
+          "displayValue": "Est savings of 3,990\u00a0KiB"
+        },
+        {
+          "id": "total-byte-weight",
+          "score": 0.5,
+          "title": "Avoid enormous network payloads",
+          "displayValue": "Total size was 6,916\u00a0KiB"
+        },
+        {
+          "id": "uses-long-cache-ttl",
+          "score": 0.5,
+          "title": "Serve static assets with an efficient cache policy",
+          "displayValue": "5 resources found"
+        },
+        {
+          "id": "dom-size",
+          "score": 0.5,
+          "title": "Avoid an excessive DOM size",
+          "displayValue": "1,371 elements"
+        },
+        {
+          "id": "largest-contentful-paint-element",
+          "score": 0,
+          "title": "Largest Contentful Paint element",
+          "displayValue": "3,170\u00a0ms"
+        },
+        {
+          "id": "layout-shifts",
+          "score": 0,
+          "title": "Avoid large layout shifts",
+          "displayValue": "3 layout shifts found"
+        },
+        {
+          "id": "unsized-images",
+          "score": 0.5,
+          "title": "Image elements do not have explicit `width` and `height`",
+          "displayValue": null
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "score": 0,
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "displayValue": null
+        },
+        {
+          "id": "heading-order",
+          "score": 0,
+          "title": "Heading elements are not in a sequentially-descending order",
+          "displayValue": null
+        }
+      ],
+      "best-practices": [],
+      "seo": [
+        {
+          "id": "robots-txt",
+          "score": 0,
+          "title": "robots.txt is not valid",
+          "displayValue": null
+        }
+      ]
+    }
+  },
+  {
+    "run": "desktop-3",
+    "fetchTime": "2026-12-03T15:42:53.631Z",
+    "url": "https://sriindu-csit.vercel.app/",
+    "lighthouseVersion": "12.8.2",
+    "chromeVersion": "158.0.0.0",
+    "formFactor": "desktop",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "scores": {
+      "performance": 80,
+      "accessibility": 94,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "FCP_ms": 1081,
+      "LCP_ms": 3112,
+      "TBT_ms": 0,
+      "CLS": 0.0116,
+      "SI_ms": 1180,
+      "TTI_ms": 3116,
+      "totalByteWeight": 7972042,
+      "requestCount": 41
+    },
+    "lcpElement": {
+      "selector": "div#home-page > section.hero-wrapper > div.hero-slider-bg > img.hero-slide",
+      "snippet": "<img src=\"Assets/Campus/Main Block.png\" class=\"hero-slide\" alt=\"Sri Indu Main Block Campus\" loading=\"eager\">"
+    },
+    "failingAudits": {
+      "performance": [
+        {
+          "id": "first-contentful-paint",
+          "score": 0.82,
+          "title": "First Contentful Paint",
+          "displayValue": "1.1\u00a0s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "score": 0.31,
+          "title": "Largest Contentful Paint",
+          "displayValue": "3.1\u00a0s"
+        },
+        {
+          "id": "speed-index",
+          "score": 0.93,
+          "title": "Speed Index",
+          "displayValue": "1.2\u00a0s"
+        },
+        {
+          "id": "cache-insight",
+          "score": 0.5,
+          "title": "Use efficient cache lifetimes",
+          "displayValue": "Est savings of 33\u00a0KiB"
+        },
+        {
+          "id": "font-display-insight",
+          "score": 0,
+          "title": "Font display",
+          "displayValue": "Est savings of 350\u00a0ms"
+        },
+        {
+          "id": "image-delivery-insight",
+          "score": 0,
+          "title": "Improve image delivery",
+          "displayValue": "Est savings of 5,584\u00a0KiB"
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "score": 0,
+          "title": "LCP request discovery",
+          "displayValue": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "title": "Network dependency tree",
+          "displayValue": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "title": "Render blocking requests",
+          "displayValue": "Est savings of 560\u00a0ms"
+        },
+        {
+          "id": "interactive",
+          "score": 0.78,
+          "title": "Time to Interactive",
+          "displayValue": "3.1\u00a0s"
+        },
+        {
+          "id": "render-blocking-resources",
+          "score": 0,
+          "title": "Eliminate render-blocking resources",
+          "displayValue": "Est savings of 560\u00a0ms"
+        },
+        {
+          "id": "uses-responsive-images",
+          "score": 0,
+          "title": "Properly size images",
+          "displayValue": "Est savings of 3,007\u00a0KiB"
+        },
+        {
+          "id": "offscreen-images",
+          "score": 0.5,
+          "title": "Defer offscreen images",
+          "displayValue": "Est savings of 20\u00a0KiB"
+        },
+        {
+          "id": "unminified-css",
+          "score": 0.5,
+          "title": "Minify CSS",
+          "displayValue": "Est savings of 4\u00a0KiB"
+        },
+        {
+          "id": "unused-css-rules",
+          "score": 0.5,
+          "title": "Reduce unused CSS",
+          "displayValue": "Est savings of 18\u00a0KiB"
+        },
+        {
+          "id": "uses-optimized-images",
+          "score": 0.5,
+          "title": "Efficiently encode images",
+          "displayValue": "Est savings of 25\u00a0KiB"
+        },
+        {
+          "id": "modern-image-formats",
+          "score": 0,
+          "title": "Serve images in next-gen formats",
+          "displayValue": "Est savings of 3,990\u00a0KiB"
+        },
+        {
+          "id": "total-byte-weight",
+          "score": 0.5,
+          "title": "Avoid enormous network payloads",
+          "displayValue": "Total size was 7,785\u00a0KiB"
+        },
+        {
+          "id": "uses-long-cache-ttl",
+          "score": 0.5,
+          "title": "Serve static assets with an efficient cache policy",
+          "displayValue": "5 resources found"
+        },
+        {
+          "id": "dom-size",
+          "score": 0.5,
+          "title": "Avoid an excessive DOM size",
+          "displayValue": "1,371 elements"
+        },
+        {
+          "id": "largest-contentful-paint-element",
+          "score": 0,
+          "title": "Largest Contentful Paint element",
+          "displayValue": "3,110\u00a0ms"
+        },
+        {
+          "id": "unsized-images",
+          "score": 0.5,
+          "title": "Image elements do not have explicit `width` and `height`",
+          "displayValue": null
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "score": 0,
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "displayValue": null
+        },
+        {
+          "id": "heading-order",
+          "score": 0,
+          "title": "Heading elements are not in a sequentially-descending order",
+          "displayValue": null
+        }
+      ],
+      "best-practices": [],
+      "seo": []
+    }
+  }
+]

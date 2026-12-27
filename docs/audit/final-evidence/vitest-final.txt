@@ -1,0 +1,243 @@
+
+> sriindu-csit@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 <repository-root>
+
+node.exe : (node:15644) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as 
+aliases for 'verify-full'.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:15644) Wa... 'verify-full'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[20:33:37] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > keeps a published revision live while an editor prepares changes 6083ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > lets faculty edit their own profile draft and a publisher approve it 4771ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > publishes an event album with ten approved photos 4357ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > publishes a PDF timetable only after a publisher verifies the source 4214ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > hides a private upload from other staff and anonymous visitors 1359ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > archives a published record, removes it from public reads and restores it 3517ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > refuses to delete media that a published record still references 1183ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > scopes audit log reads to the actor unless the user can publish 495ms
+ Γ£ô tests/integration/wp5.test.ts > WP5 admin workflows (Neon) > lets staff preview their own draft but not another editorΓÇÖs draft 1518ms
+(node:20976) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[20:34:48] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ Γ£ô tests/integration/upload-concurrency.test.ts > Staff upload limiter (Neon) > completes more concurrent uploads than the default connection pool holds 2075ms
+ Γ£ô tests/integration/upload-concurrency.test.ts > Staff upload limiter (Neon) > rejects the upload after the per-minute allowance is spent 348ms
+ Γ£ô tests/integration/upload-concurrency.test.ts > Staff upload limiter (Neon) > keeps an attempt when the file itself is rejected 262ms
+ Γ£ô tests/integration/upload-concurrency.test.ts > Staff upload limiter (Neon) > resets the allowance in the next window 217ms
+ Γ£ô tests/integration/upload-concurrency.test.ts > Staff upload limiter (Neon) > does not admit anonymous uploads 116ms
+(node:9220) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[20:35:26] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ Γ£ô tests/integration/video-media.test.ts > Video media and album memories (Neon) > accepts an MP4 upload and keeps the client extension out of the stored name 790ms
+ Γ£ô tests/integration/video-media.test.ts > Video media and album memories (Neon) > rejects a video container whose brand is not on the allow list 165ms
+ Γ£ô tests/integration/video-media.test.ts > Video media and album memories (Neon) > refuses to publish a video without a poster and captions note 687ms
+ Γ£ô tests/integration/video-media.test.ts > Video media and album memories (Neon) > publishes a video once a poster and captions note are supplied 1219ms
+ Γ£ô tests/integration/video-media.test.ts > Video media and album memories (Neon) > keeps an album with an unapproved video private, then publishes it 4803ms
+(node:18692) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[20:35:56] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > lets an editor create a draft that anonymous visitors cannot read 656ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > blocks an editor from publishing, then allows a publisher to approve 4714ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > makes the approved notice public without any deploy 131ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > hides an archived notice, then restores it as a draft and republishes 3301ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > keeps expired notices and the seeded draft out of public reads 339ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > does not show one editor the other editorΓÇÖs drafts 1754ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > lets faculty edit their own draft profile but not publish or self-verify 3655ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > refuses to delete media that a faculty profile still references 16612ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > keeps an editor upload private until a publisher approves it 2030ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > records publish transitions in the append-only audit log 423ms
+ Γ£ô tests/integration/workflow.test.ts > WP2 acceptance workflows (Neon) > denies a disabled account both login and role-based access 3646ms
+(node:14020) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[20:36:46] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+ Γ£ô tests/integration/content.test.ts > WP3 content, media and verification workflows > refuses to publish a placement report until an official source is verified 2199ms
+ Γ£ô tests/integration/content.test.ts > WP3 content, media and verification workflows > refuses to publish a resource whose source has not been verified 1617ms
+ Γ£ô tests/integration/content.test.ts > WP3 content, media and verification workflows > keeps a gallery album private while any referenced image is unapproved 3233ms
+ Γ£ô tests/integration/content.test.ts > WP3 content, media and verification workflows > strips EXIF, records dimensions and checksums the stored bytes 500ms
+ Γ£ô tests/integration/content.test.ts > WP3 content, media and verification workflows > rejects a spoofed image type based on magic bytes 184ms
+ Γ£ô tests/integration/content.test.ts > WP3 content, media and verification workflows > publishes verified staff and hides the draft staff record 1585ms
+(node:16004) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ Γ£ô tests/integration/igris-store.test.ts > IGRIS usage store (Neon) > increments counters atomically under concurrency 1054ms
+ Γ£ô tests/integration/igris-store.test.ts > IGRIS usage store (Neon) > reserves day and month together under contention 1136ms
+ Γ£ô tests/integration/igris-store.test.ts > IGRIS usage store (Neon) > accumulates token totals across separate calls 198ms
+ Γ£ô tests/integration/igris-store.test.ts > IGRIS usage store (Neon) > enforces the shared concurrency lease and releases it 2074ms
+ Γ£ô tests/integration/igris-store.test.ts > IGRIS usage store (Neon) > clears an expired lease before counting active leases 564ms
+(node:23700) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 
+'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq 
+semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ Γ£ô tests/integration/upload-limit.test.ts > limits simultaneous uploads per staff account and resets next minute 1606ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > extracts every faculty and staff card with its stated details 15ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > detects duplicate gallery album URLs instead of silently merging them 2ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > maps every subject chip to a resource with the right year and semester 4ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > extracts the four facility pages and their specification lists 6ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > extracts recruiter names and the unverified placement statistics separately 5ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > builds draft page bodies and avoids importing the same text twice 3ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > collects local media references and ignores remote images 4ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy HTML parser > creates URL-safe slugs without dropping names 0ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > migration manifest > accounts for every content record and asset with the required columns 175ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > migration manifest > keeps media rows unuploaded and placement claims unpublished 152ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy import guard > refuses the temporary claimable database even with every flag set 1ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy import guard > requires both explicit owner flags 0ms
+ Γ£ô tests/unit/migrate-legacy.test.ts > legacy import guard > allows a durable database only when both flags are present 0ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö complete > returns the legacy-compatible success shape with security headers 84ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö complete > records token totals without storing question content 7ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö streaming > emits session, chunk and done events 8ms
+stderr | tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > is unavailable when disabled or when the usage 
+store fails
+igris_unexpected_error { requestId: '48dc6d92-f925-4713-9d6d-e95488c81a72', name: 'Error' }
+
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö streaming > holds a concurrency lease until the stream closes 37ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > rejects cross-origin, non-JSON and oversized requests 4ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > rejects invalid bodies and oversized messages 8ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > is unavailable when disabled or when the usage store fails 8ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > enforces per-connection rate limits with Retry-After 7ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > denies a request exceeding the remaining token allowance before contacting the provider 4ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > maps provider rate limits and upstream failures 6ms
+ Γ£ô tests/unit/igris-handler.test.ts > IGRIS handler ΓÇö policy > does not call the provider when policy rejects the request 1ms
+ Γ£ô tests/unit/igris-validation.test.ts > IGRIS request validation > trims and normalises accepted input 14ms
+ Γ£ô tests/unit/igris-validation.test.ts > IGRIS request validation > strips control characters 6ms
+ Γ£ô tests/unit/igris-validation.test.ts > IGRIS request validation > rejects empty, oversized and malformed input 9ms
+ Γ£ô tests/unit/igris-validation.test.ts > IGRIS request validation > reads a JSON body and enforces the byte limit 54ms
+ Γ£ô tests/unit/igris-validation.test.ts > IGRIS request validation > stops reading a chunked body once it exceeds the limit 2ms
+ Γ£ô tests/unit/igris-validation.test.ts > IGRIS request validation > requires JSON content type 2ms
+ Γ£ô tests/unit/igris-validation.test.ts > IGRIS request validation > allows same-origin and non-browser requests only 2ms
+ Γ£ô tests/unit/igris-provider.test.ts > consumeOpenAiStream > buffers split lines, forwards deltas and reads usage 15ms
+ Γ£ô tests/unit/igris-provider.test.ts > consumeOpenAiStream > skips malformed events and caps the output 1ms
+ Γ£ô tests/unit/igris-provider.test.ts > TokenRouterProvider > returns text and usage from a non-streaming response 45ms
+ Γ£ô tests/unit/igris-provider.test.ts > TokenRouterProvider > maps provider failures without leaking the body 5ms
+ Γ£ô tests/unit/igris-provider.test.ts > TokenRouterProvider > retries a stream once without usage options after a 400 3ms
+ Γ£ô tests/unit/igris-provider.test.ts > TokenRouterProvider > rejects a provider without a key before making a request 1ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS period keys > uses the Asia/Kolkata calendar day around UTC midnight 4ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS period keys > keeps the previous IST day before 18:30 UTC 0ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS retry windows > returns the seconds left in the minute 1ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS retry windows > returns the seconds left in the IST day 1ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS retry windows > returns the seconds left in the IST month 0ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS client fingerprint > is stable and does not expose the raw address 38ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS client fingerprint > separates different addresses and salts 3ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS client fingerprint > ignores a spoofable forwarded header unless a proxy is trusted 1ms
+ Γ£ô tests/unit/igris-limits.test.ts > IGRIS client fingerprint > ignores the Vercel header outside a trusted proxy 2ms
+ Γ£ô tests/unit/igris-limits.test.ts > MemoryIgrisStore > allows exactly the configured number of counter events 1ms
+ Γ£ô tests/unit/igris-limits.test.ts > MemoryIgrisStore > limits concurrent leases and releases them 1ms
+ Γ£ô tests/unit/igris-limits.test.ts > MemoryIgrisStore > expires stale leases 0ms
+ Γ£ô tests/unit/igris-limits.test.ts > MemoryIgrisStore > accumulates token totals 0ms
+ Γ£ô tests/unit/igris-markdown.test.tsx > SafeMarkdown > renders headings, lists, emphasis and code blocks 19ms
+ Γ£ô tests/unit/igris-markdown.test.tsx > SafeMarkdown > escapes raw HTML instead of rendering it 2ms
+ Γ£ô tests/unit/igris-markdown.test.tsx > SafeMarkdown > drops unsafe link protocols but keeps safe ones 3ms
+ Γ£ô tests/unit/igris-markdown.test.tsx > SafeMarkdown > treats a link-like string without a valid target as text 1ms
+ Γ£ô tests/unit/igris-markdown.test.tsx > SafeMarkdown > renders blockquotes and horizontal rules 1ms
+ Γ£ô tests/unit/published-legacy-views.test.tsx > keeps the restored views until their individual content sources are selected 15ms
+ Γ£ô tests/unit/published-legacy-views.test.tsx > uses approved projections inside the original controls and respects email consent 15ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > rejects an editor trying to publish 3ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > rejects an editor trying to archive 0ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > rejects a non-publisher setting _status=published directly 0ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > turns an editor edit of a live document into a draft revision 1ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > lets a publisher publish and stamps publishedAt when missing 2ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > creates editor submissions as drafts regardless of the default status 1ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > lets a publisher create a record directly as published 1ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > lets an editor submit a draft for review 0ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > lets a publisher archive an unpublished draft 2ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > archives a published record even when the merged status still says published 2ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > restores an archived record to draft 1ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > turns a non-publisher save of a live record into a draft revision 0ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > rejects a non-publisher archiving a live record 0ms
+ Γ£ô tests/unit/workflow.test.ts > enforceWorkflow > rejects a publisher approving from a state that is already published without changes 0ms
+ Γ£ô tests/unit/workflow-policy.test.ts > workflow policy > lets contributors submit but not publish 3ms
+ Γ£ô tests/unit/workflow-policy.test.ts > workflow policy > lets publishers approve, return and archive 1ms
+ Γ£ô tests/unit/workflow-policy.test.ts > workflow policy > exposes only the transitions the role can use 1ms
+ Γ£ô tests/unit/workflow-policy.test.ts > workflow policy > labels transitions in staff language 1ms
+ Γ£ô tests/unit/workflow-policy.test.ts > workflow policy > recognises workflow collections only 0ms
+ Γ£ô tests/unit/workflow-policy.test.ts > workflow policy > maps documents to public paths 0ms
+ Γ£ô tests/unit/workflow-policy.test.ts > revalidation paths > invalidates the detail page, list, search and sitemap for a notice 1ms
+ Γ£ô tests/unit/workflow-policy.test.ts > revalidation paths > invalidates faculty list and profile without touching unrelated pages 1ms
+ Γ£ô tests/unit/workflow-policy.test.ts > revalidation paths > refreshes media consumers when an asset changes 1ms
+ Γ£ô tests/unit/workflow-policy.test.ts > revalidation paths > returns no paths for unknown collections 0ms
+ Γ£ô tests/unit/slug.test.ts > slugify > normalises names to lowercase hyphenated slugs 3ms
+ Γ£ô tests/unit/slug.test.ts > slugify > produces an empty string when nothing survives 0ms
+ Γ£ô tests/unit/slug.test.ts > isValidSlug > accepts lowercase words separated by single hyphens 0ms
+ Γ£ô tests/unit/slug.test.ts > isValidSlug > rejects uppercase, spaces, leading/trailing and repeated hyphens 1ms
+ Γ£ô tests/unit/slug.test.ts > reserved slugs > protects application routes 0ms
+ Γ£ô tests/unit/slug.test.ts > reserved slugs > throws for invalid and reserved slugs 1ms
+ Γ£ô tests/unit/roles.test.ts > role capabilities > grants publishing only to admin and publisher 2ms
+ Γ£ô tests/unit/roles.test.ts > role capabilities > grants account management only to admin 0ms
+ Γ£ô tests/unit/roles.test.ts > role capabilities > lets admin, publisher and editor create content 0ms
+ Γ£ô tests/unit/roles.test.ts > role capabilities > denies every capability to a disabled account, even with a valid role 0ms
+ Γ£ô tests/unit/announcement.test.ts > isAnnouncementPublic > accepts a published, unexpired notice 4ms
+ Γ£ô tests/unit/announcement.test.ts > isAnnouncementPublic > rejects drafts, archived and rejected records 1ms
+ Γ£ô tests/unit/announcement.test.ts > isAnnouncementPublic > rejects notices published in the future 0ms
+ Γ£ô tests/unit/announcement.test.ts > isAnnouncementPublic > rejects expired notices, including exactly at expiry 1ms
+ Γ£ô tests/unit/announcement.test.ts > isAnnouncementPublic > rejects unparseable dates instead of failing open 0ms
+
+ Test Files  19 passed (19)
+      Tests  138 passed (138)
+   Start at  20:33:30
+   Duration  229.60s (tests 97%, import 2%)
+

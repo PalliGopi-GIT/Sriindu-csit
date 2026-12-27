@@ -1,0 +1,217 @@
+<div id="home-page" class="page-view active-page">
+    <!-- News & Updates Bar: rotating single-line messages, dismissible.
+         See script.js section "NEWS BANNER" for the rotation/dismiss logic. -->
+    <section class="news-bar" id="newsBar" aria-label="Department News">
+      <div class="news-badge">
+        <i class="fa-solid fa-bolt"></i> Latest News
+      </div>
+      <div class="news-rotator" id="newsRotator" role="status" aria-live="polite">
+        <span class="news-item active">Admissions Open for Academic Year 2026-27</span>
+        <span class="news-item">Congratulations to Final Year CSIT Students for 92% Campus Placement Success</span>
+        <span class="news-item">Department Faculty Published 14+ Research Papers in IEEE & Springer International Journals</span>
+        <span class="news-item">Technical Workshop on Generative AI & Cloud Architecture Scheduled Next Month</span>
+        <span class="news-item">Campus Placement Drive with Top Tier MNCs Underway</span>
+        <span class="news-item">EAPCET Code: INDU</span>
+      </div>
+      <button class="news-dismiss-btn" id="newsDismiss" aria-label="Dismiss announcement bar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </section>
+
+    <!-- Ultra-Modern Hero Section -->
+    <section class="hero-wrapper">
+      <div class="hero-slider-bg">
+        <img src="Assets/Campus/Main Block.png" class="hero-slide active" alt="Sri Indu Main Block Campus"
+          loading="eager">
+        <img src="Assets/Campus/Campus2.JPG" class="hero-slide" alt="Campus Quadrangle Exterior" loading="lazy">
+        <img src="Assets/Campus/Campus3.JPG" class="hero-slide" alt="Academic Building Facilities" loading="lazy">
+        <img src="Assets/Campus/Campus4.JPG" class="hero-slide" alt="Department Campus Pathway" loading="lazy">
+        <img src="Assets/Campus/Campus5.JPG" class="hero-slide" alt="Campus Architecture Elevation" loading="lazy">
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <i class="fa-solid fa-award"></i> Autonomous | NBA & NAAC 'A+' Accredited | EAPCET: INDU
+          </div>
+          <h1 class="hero-headline">
+            Department of <br>
+            <span class="text-gradient">Computer Science & IT</span>
+          </h1>
+          <p class="hero-subheadline">
+            Pioneering excellence in software engineering, artificial intelligence, and cutting-edge computing. We
+            empower aspiring engineers with modern curricula, hands-on lab ecosystems, and stellar global career
+            pathways.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary-hero" onclick="openPage('objectives-page')">
+              <i class="fa-solid fa-compass"></i> Explore Academics
+            </button>
+            <button class="btn-secondary-hero" onclick="openPage('placement-guide-page')">
+              <i class="fa-solid fa-book-bookmark"></i> Placement Guide
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-controls">
+        <button class="hero-arrow-btn" id="heroPrev" aria-label="Previous Slide"><i
+            class="fa-solid fa-arrow-left"></i></button>
+        <button class="hero-arrow-btn" id="heroNext" aria-label="Next Slide"><i
+            class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- Key Metrics & Statistics Strip -->
+    <div class="stats-banner">
+      <div class="stats-grid">
+        <div class="stat-card-modern">
+          <div class="stat-icon-circle stat-icon-blue"><i class="fa-solid fa-user-graduate"></i></div>
+          <div class="stat-info">
+            <div class="stat-number count-number" data-count="720" data-suffix="+">720+</div>
+            <div class="stat-label">Students Enrolled</div>
+          </div>
+        </div>
+        <div class="stat-card-modern">
+          <div class="stat-icon-circle stat-icon-green"><i class="fa-solid fa-chart-pie"></i></div>
+          <div class="stat-info">
+            <div class="stat-number count-number" data-count="92" data-suffix="%">92%</div>
+            <div class="stat-label">Placement Success</div>
+          </div>
+        </div>
+        <div class="stat-card-modern">
+          <div class="stat-icon-circle stat-icon-amber"><i class="fa-solid fa-trophy"></i></div>
+          <div class="stat-info">
+            <div class="stat-number count-number" data-count="20" data-suffix=" LPA">20 LPA</div>
+            <div class="stat-label">Highest Package</div>
+          </div>
+        </div>
+        <div class="stat-card-modern">
+          <div class="stat-icon-circle stat-icon-purple"><i class="fa-solid fa-handshake"></i></div>
+          <div class="stat-info">
+            <div class="stat-number count-number" data-count="12" data-suffix="+">12+</div>
+            <div class="stat-label">Industry MoUs & Labs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Specializations / Department Pillars -->
+    <section class="section-wrapper">
+      <div class="section-header-center">
+        <span class="section-tag">Core Competencies</span>
+        <h2 class="section-title">Program Specializations & Learning Pillars</h2>
+        <p class="section-subtitle">Our dynamic curriculum is engineered to align with global industry demands,
+          preparing students to lead in next-generation computing fields.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3>Artificial Intelligence & ML</h3>
+          <p>Deep dive into neural networks, machine learning pipelines, natural language processing, and computer
+            vision frameworks.</p>
+          <div class="pillar-topics">
+            <span>PyTorch</span>
+            <span>TensorFlow</span>
+            <span>LLMs</span>
+            <span>Data Science</span>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <h3>Cloud Computing & DevOps</h3>
+          <p>Architect scalable, fault-tolerant cloud infrastructure, microservices, containerization, and automated
+            CI/CD deployment pipelines.</p>
+          <div class="pillar-topics">
+            <span>AWS / Azure</span>
+            <span>Docker</span>
+            <span>Kubernetes</span>
+            <span>CI/CD</span>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Full-Stack Web Engineering</h3>
+          <p>Master end-to-end modern software development using industry-standard frontend and backend frameworks with
+            robust database design.</p>
+          <div class="pillar-topics">
+            <span>React / Node</span>
+            <span>TypeScript</span>
+            <span>PostgreSQL</span>
+            <span>GraphQL</span>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Cybersecurity & Networks</h3>
+          <p>Analyze network protocols, implement defense architectures, cryptosystems, penetration testing, and
+            enterprise data security.</p>
+          <div class="pillar-topics">
+            <span>Network Security</span>
+            <span>Cryptography</span>
+            <span>Ethical Hacking</span>
+            <span>SOC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Messages -->
+    <section class="section-wrapper" style="background: var(--bg-subtle); border-radius: var(--radius-xl);">
+      <div class="section-header-center">
+        <span class="section-tag">Leadership Vision</span>
+        <h2 class="section-title">Messages from Our Mentors</h2>
+        <p class="section-subtitle">Guiding the department towards academic distinction, continuous innovation, and
+          ethical engineering excellence.</p>
+      </div>
+
+      <div class="leadership-grid">
+        <!-- HOD Message -->
+        <div class="leadership-card">
+          <div class="leader-photo-wrapper">
+            <img src="Assets/Faculty/HOD SIR.jpeg" alt="Dr. T. Charan Singh - HOD CSIT" class="leader-photo"
+              loading="lazy">
+            <span class="leader-badge">Head of Department</span>
+          </div>
+          <div class="leader-content">
+            <i class="fa-solid fa-quote-left leader-quote-icon"></i>
+            <p class="leader-message">
+              "Our department strives to bridge theoretical computer science with transformative real-world software
+              engineering. We empower students with problem-solving acumen, industry readiness, and research curiosity
+              to excel globally."
+            </p>
+            <h4 class="leader-name">Dr. T. Charan Singh</h4>
+            <span class="leader-title">M.Tech., Ph.D. | Associate Professor & HOD, CSIT</span>
+          </div>
+        </div>
+
+        <!-- Chairman Message -->
+        <div class="leadership-card">
+          <div class="leader-photo-wrapper">
+            <img src="Assets/Faculty/Chairman.jpg" alt="Sri R. Venkat Rao - Chairman" class="leader-photo"
+              loading="lazy">
+            <span class="leader-badge">Chairman</span>
+          </div>
+          <div class="leader-content">
+            <i class="fa-solid fa-quote-left leader-quote-icon"></i>
+            <p class="leader-message">
+              "We are steadfast in providing world-class infrastructure, distinguished faculty mentorship, and holistic
+              career platforms that nurture ambitious engineers into societal leaders and innovators."
+            </p>
+            <h4 class="leader-name">Sri. R. Venkat Rao</h4>
+            <span class="leader-title">M.A., B.Ed. | Chairman, Sri Indu Group of Institutions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==========================================================================
+       PAGE VIEW 2: OBJECTIVES PAGE
+       ========================================================================== -->
+  

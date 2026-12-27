@@ -1,0 +1,71 @@
+<div id="igris-page" class="page-view">
+    <section class="igris-section">
+      <div class="igris-header">
+        <div class="igris-header-left">
+          <div class="igris-logo">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="igris-header-info">
+            <h1>IGRIS</h1>
+            <p>AI Study Assistant</p>
+          </div>
+        </div>
+        <div class="igris-header-right">
+          <span id="igrisSubjectBadge" class="igris-subject-badge">Select a subject from Notes</span>
+          <span id="igrisModeIndicator" class="igris-mode-indicator study">Study Mode</span>
+        </div>
+      </div>
+
+      <div class="igris-chat-container">
+        <div id="igrisChatMessages" class="igris-chat-messages">
+          <!-- Messages will be dynamically added here -->
+        </div>
+
+        <div class="igris-input-area">
+          <div class="igris-input-wrapper">
+            <textarea
+              id="igrisInput"
+              class="igris-input"
+              placeholder="Ask IGRIS about your subject..."
+              rows="1"
+              onkeypress="handleIgrisKeypress(event)"
+            ></textarea>
+            <button onclick="sendIgrisMessage()" class="igris-send-btn" title="Send message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+          <div class="igris-input-actions">
+            <button id="igrisModeBtn" onclick="toggleIgrisMode()" class="igris-action-btn">
+              <i class="fa-solid fa-graduation-cap"></i> Switch to Exam Mode
+            </button>
+            <button onclick="openPage('notes-page')" class="igris-action-btn secondary">
+              <i class="fa-solid fa-arrow-left"></i> Back to Notes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="igris-info-panel">
+        <div class="igris-info-card">
+          <i class="fa-solid fa-lightbulb"></i>
+          <h4>Study Mode</h4>
+          <p>Ask questions about concepts, get explanations, and explore topics from your course materials.</p>
+        </div>
+        <div class="igris-info-card">
+          <i class="fa-solid fa-clipboard-question"></i>
+          <h4>Exam Mode</h4>
+          <p>Practice with AI-generated questions based on your syllabus. Test your knowledge before exams.</p>
+        </div>
+        <div class="igris-info-card">
+          <i class="fa-solid fa-book-open"></i>
+          <h4>Source Citations</h4>
+          <p>Every answer includes references to your actual course materials - notes, lab manuals, and more.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==========================================================================
+       PAGE VIEW 14: PLACEMENT PREPARATION GUIDE (NEW ULTRA-VALUE PORTAL)
+       ========================================================================== -->
+  

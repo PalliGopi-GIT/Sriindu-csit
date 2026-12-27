@@ -1,0 +1,194 @@
+[
+  {
+    "route": "home",
+    "active": "home-page",
+    "title": "Department of CSIT | Sri Indu College of Engineering & Technology",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".section-wrapper:nth-child(5) > .section-header-center > .section-subtitle"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "objectives",
+    "active": "objectives-page",
+    "title": "Vision, Mission & Objectives | CSIT, Sri Indu",
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": 1,
+        "targets": [
+          ".scroll-big"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "calendar",
+    "active": "calendar-page",
+    "title": "Academic Calendar 2026-27 | CSIT, Sri Indu",
+    "violations": []
+  },
+  {
+    "route": "laboratories",
+    "active": "laboratories-page",
+    "title": "Computing Laboratories | CSIT, Sri Indu",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "#laboratories-page > .infra-section > .infra-specs-grid > .spec-card-box:nth-child(2) > .spec-header > h3"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "classrooms",
+    "active": "classrooms-page",
+    "title": "Smart Classrooms | CSIT, Sri Indu",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          "#classrooms-page > .infra-section > .infra-specs-grid > .spec-card-box:nth-child(2) > .spec-header > h3",
+          "#classrooms-page > .infra-section > .infra-specs-grid > .spec-card-box:nth-child(3) > .spec-header > h3"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "library",
+    "active": "library-page",
+    "title": "Central Library | CSIT, Sri Indu",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "#library-page > .infra-section > .infra-specs-grid > .spec-card-box:nth-child(2) > .spec-header > h3"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "seminar",
+    "active": "seminar-page",
+    "title": "Auditorium & Seminar Halls | CSIT, Sri Indu",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 2,
+        "targets": [
+          "#seminar-page > .infra-section > .infra-specs-grid > .spec-card-box:nth-child(2) > .spec-header > h3",
+          "#seminar-page > .infra-section > .infra-specs-grid > .spec-card-box:nth-child(3) > .spec-header > h3"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "faculty",
+    "active": "teaching-page",
+    "title": "Faculty Directory | CSIT, Sri Indu",
+    "violations": []
+  },
+  {
+    "route": "staff",
+    "active": "non-teaching-page",
+    "title": "Technical Staff | CSIT, Sri Indu",
+    "violations": []
+  },
+  {
+    "route": "gallery",
+    "active": "gallery-page",
+    "title": "Campus Gallery | CSIT, Sri Indu",
+    "violations": []
+  },
+  {
+    "route": "placements",
+    "active": "placements-page",
+    "title": "Placement Records | CSIT, Sri Indu",
+    "violations": []
+  },
+  {
+    "route": "notes",
+    "active": "notes-page",
+    "title": "Notes & Resources | CSIT, Sri Indu",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 11,
+        "targets": [
+          "#sem1-panel > .subject-row-entry:nth-child(1) > .resource-badge-chips-row > .notes.chip-link[target=\"_blank\"]",
+          "#sem1-panel > .subject-row-entry:nth-child(1) > .resource-badge-chips-row > .qbank.chip-link[target=\"_blank\"]",
+          "#sem1-panel > .subject-row-entry:nth-child(2) > .resource-badge-chips-row > .notes.chip-link[target=\"_blank\"]",
+          "#sem1-panel > .subject-row-entry:nth-child(2) > .resource-badge-chips-row > .manual.chip-link[target=\"_blank\"]",
+          "#sem1-panel > .subject-row-entry:nth-child(2) > .resource-badge-chips-row > .qbank.chip-link[target=\"_blank\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "igris",
+    "active": "igris-page",
+    "title": "IGRIS AI Study Assistant | CSIT, Sri Indu",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          "#igrisModeIndicator"
+        ]
+      }
+    ]
+  },
+  {
+    "route": "placement-guide",
+    "active": "placement-guide-page",
+    "title": "Placement Preparation Guide | CSIT, Sri Indu",
+    "violations": []
+  },
+  {
+    "route": "contact",
+    "active": "contact-page",
+    "title": "Contact Us | CSIT, Sri Indu",
+    "violations": []
+  },
+  {
+    "route": "faculty-publications",
+    "active": "home-page",
+    "title": "Department of CSIT | Sri Indu College of Engineering & Technology",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1,
+        "targets": [
+          ".section-wrapper:nth-child(5) > .section-header-center > .section-subtitle"
+        ]
+      }
+    ]
+  }
+]

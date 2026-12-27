@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-03T15:58:21.311269+00:00",
+  "url": "https://sriindu-csit.vercel.app/",
+  "files": {
+    "index.html": {
+      "status": 200,
+      "liveBytes": 106049,
+      "localBytes": 108166,
+      "liveSha256Raw": "2d5989e7a0de69de7cda6a19b39aa9f5d95041d08c8fcf5e0291a7c9eccf249c",
+      "localSha256Raw": "9385c1542b56230d3c1ab31bd17d35625199ba4947191d7d547d9b5771ef71c4",
+      "liveSha256Normalized": "2d5989e7a0de69de7cda6a19b39aa9f5d95041d08c8fcf5e0291a7c9eccf249c",
+      "localSha256Normalized": "2d5989e7a0de69de7cda6a19b39aa9f5d95041d08c8fcf5e0291a7c9eccf249c",
+      "normalizedEqual": true,
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": "Thu, 03 Dec 2026 15:58:19 GMT"
+    },
+    "style.css": {
+      "status": 200,
+      "liveBytes": 68255,
+      "localBytes": 71684,
+      "liveSha256Raw": "4ebe168c6033ba7a766420eb2d224980bfec79985009f499eb64dcf3f61e3968",
+      "localSha256Raw": "5a2b9ff5258bb72374ae869ad82cc496b970ee573a731293a2adacd916294ea5",
+      "liveSha256Normalized": "4ebe168c6033ba7a766420eb2d224980bfec79985009f499eb64dcf3f61e3968",
+      "localSha256Normalized": "4ebe168c6033ba7a766420eb2d224980bfec79985009f499eb64dcf3f61e3968",
+      "normalizedEqual": true,
+      "contentType": "text/css; charset=utf-8",
+      "lastModified": "Sun, 29 Nov 2026 13:22:21 GMT"
+    },
+    "script.js": {
+      "status": 200,
+      "liveBytes": 50699,
+      "localBytes": 52080,
+      "liveSha256Raw": "a188c745db98f1aeffa649ffd61ad800babb5530c8b0dd713e6d73f3c39a3a26",
+      "localSha256Raw": "9d17c6c80e4f3b1a5ab1e11469411d9a5ff207666b9c0679f0e3e8fd4154e267",
+      "liveSha256Normalized": "a188c745db98f1aeffa649ffd61ad800babb5530c8b0dd713e6d73f3c39a3a26",
+      "localSha256Normalized": "a188c745db98f1aeffa649ffd61ad800babb5530c8b0dd713e6d73f3c39a3a26",
+      "normalizedEqual": true,
+      "contentType": "application/javascript; charset=utf-8",
+      "lastModified": "Sun, 29 Nov 2026 13:22:21 GMT"
+    }
+  }
+}

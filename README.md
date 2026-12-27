@@ -1,116 +1,71 @@
-# Department of CSIT — Sri Indu College of Engineering & Technology
+# Sri Indu CSIT Department Platform
 
-Official website for the **Department of Computer Science and Information Technology (CSIT)** at **Sri Indu College of Engineering & Technology (Autonomous)**, Hyderabad, Telangana. The site presents the department's academics, infrastructure, faculty, placements, and student resources, and includes **IGRIS**, an AI-powered study assistant for students.
+Department platform for the Computer Science & Information Technology (CSIT) department at Sri Indu College of Engineering & Technology (SICET), Hyderabad. The repository contains the upgraded Next.js App Router + TypeScript modular monolith (Payload CMS, Neon PostgreSQL, custom `/staff` portal, legacy-parity public pages) and the preserved original static site under `legacy/`.
 
-🔗 Live target: "https://sriindu-csit.vercel.app"
+> **Current status: `NO-GO` for production (latest audit 17 December 2026).** The operational (`.env`-configured Neon `main`) database contains **30 active `@example.test` fixture accounts with known credentials** (including privileged roles) and publicly reachable **synthetic/probe records**; 41 users / 32 active in total. The branch `staff/portal-redesign` at HEAD `c4202f9` is unpushed with a dirty working tree. **Do not deploy, share previews, enable indexing, or run seeds/tests against the operational database.** Start with [PROJECT_STATUS.md Part I](PROJECT_STATUS.md#current-status).
 
----
+## Canonical documentation
 
-## ✨ Features
+The project's canonical documentation set has exactly four Markdown files; do not create additional plan/status/handoff Markdown files without owner approval:
 
-- **Single-Page Application (SPA)** with a lightweight, dependency-free hash-based router (`#/objectives`, `#/faculty`, `#/notes`, etc.) — every section has a real, shareable URL and its own `<title>` / meta description.
-- **IGRIS AI Study Assistant** — an in-app chat interface that answers student questions from course material, with support for streaming responses, Markdown/LaTeX rendering, and subject-aware context (year, semester, subject).
-- **Academics** — objectives, vision/mission, and academic calendar.
-- **Infrastructure** — computing laboratories, smart classrooms, central library, and seminar hall / auditorium pages.
-- **Faculty & Staff** — searchable/filterable teaching faculty directory and technical staff listing.
-- **Student Corner** — campus photo/video gallery, placement records, and a filterable notes & resources library (lecture notes, lab manuals, question banks).
-- **Placement Guide** — a step-by-step roadmap from preparation to final placement.
-- **Contact** — campus address, phone helpline, department/admissions emails, and Google Maps link.
-- **UI details** — animated counters, scroll-reveal animations, hero image slider, media carousels with audio/skip controls, accordion panels, mobile-responsive navigation, and a "scroll to top" button.
-- **Graceful degradation** — a `<noscript>` banner informs visitors that JavaScript is required, with a phone/email fallback.
-- **SEO-ready** — Open Graph tags, a canonical URL, and `EducationalOrganization` JSON-LD structured data.
+| File                                         | Purpose                                                                                                                                                                                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)                       | Project specification, permissions, owner approval boundaries, locked/default decisions, quality bar and consolidated binding operating rules.                                                                                                          |
+| [README.md](README.md)                       | This concise entry point: overview, local setup/checks, links to canonical documents.                                                                                                                                                                   |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md)       | Current state, completed/outstanding work, blockers, decisions, acceptance criteria, provisional roadmap and project history. **Part I** is the 17 December 2026 audit (formerly `PROGRESS.md`); **Part II** is the historical `PROJECT_STATUS.md` log. |
+| [PROJECT_REFERENCE.md](PROJECT_REFERENCE.md) | Detailed architecture, ADRs, plans, audits, evidence/test records, staff guides, operations runbooks, migration, backup/restore, IGRIS and handoff snapshots, plus source provenance map.                                                               |
 
----
+Quick links: [current status](PROJECT_STATUS.md#current-status) · [historical status log](PROJECT_STATUS.md#project-history) · [documentation authority](AGENTS.md#documentation-authority) · [operating rules](AGENTS.md#consolidated-operating-rules) · [architecture/ADRs](PROJECT_REFERENCE.md#part-a) · [audit evidence](PROJECT_REFERENCE.md#part-c) · [staff publishing guides](PROJECT_REFERENCE.md#part-d) · [operations/migration/backup/IGRIS](PROJECT_REFERENCE.md#part-e) · [source provenance map](PROJECT_REFERENCE.md#source-provenance-map).
 
-## 🗂️ Project Structure
+## What is in the repository
 
-```
-.
-├── index.html        # Markup for all page sections (SPA "pages" live in one document)
-├── style.css         # Design system (CSS custom properties) + component/page styles
-├── script.js         # SPA router, UI interactions, and the IGRIS chat client
-├── vercel.json        # Vercel deployment configuration
-└── Assets/            # Images referenced by index.html (e.g. Assets/Campus/...)
-```
+- **Public site:** Next.js 16 App Router server-rendered routes covering the 15 legacy views via real URLs (redirects/hash map preserved), with legacy parity views, metadata/sitemap/robots/redirects, security headers/CSP, and legacy media optimization (hashed AVIF/WebP/JPEG variants, img srcset/dimensions, video poster + click-to-load, Font Awesome subset). CMS-backed public home/faculty/staff/resources are behind switches that default off; `/placements`, `/resources` and static pages still carry unverified legacy content (see current status).
+- **CMS/backend:** Payload 3 embedded in the app (`/(payload)`, `/admin`), 18 collections + `site-settings` global, Neon PostgreSQL via `@payloadcms/db-postgres`, versioned drafts and server-enforced workflow on 10 collections, validation/audit/revalidation hooks, media library with private upload/approval/consent fields and S3-compatible/local storage support.
+- **Staff portal:** custom `/staff` route group (role-scoped dashboard, notices/events, 5-step album wizard, faculty self-profile, publisher review queue, media library/review/bulk approval, 14 manage screens, settings/accounts; server actions re-check access).
+- **IGRIS study assistant:** `/api/chat/stream` and `/api/study/chat`, shared handler with Phase A limits/budgets/leases; disabled by env (`IGRIS_ENABLED` unset) and not yet grounded (Phase B not started).
+- **Tests/scripts/DB:** Vitest unit/integration suites, Playwright public/staff suites, axe/Lighthouse configs and `scripts/ad8/*` verifiers; migrations under `db/migrations/`, seeds under `db/seeds/`; evidence/reference in `docs/` and `legacy/Assets` (LFS original media as build input). See current status for verified/stale test and evidence state.
 
-> **Note:** `script.js` calls `/api/chat/stream` and `/api/study/chat` for the IGRIS assistant. These are expected to be serverless/Edge Functions deployed alongside this static site (e.g. under an `api/` directory) — they are not part of the front-end files in this repository. Without them, IGRIS falls back to local mock responses during development.
+## Local development and verification — isolated/synthetic environments only
 
----
+> **Safety warning — read first.** The operational Neon database (`main`) is contaminated with fixture accounts and synthetic/probe records and is **NO-GO**. Never point migrations, seeds, integration/staff tests or destructive scripts at it or at production/shared storage. Use a separate Neon branch/project and a dedicated test bucket, verify the target environment before any write, and never print, commit or share secrets. Backup and environment isolation are required before any DB remediation (owner approval required).
 
-## 🛠️ Tech Stack
+### Setup
 
-- **HTML5 / CSS3** — semantic markup and a token-based design system (CSS custom properties for colors, spacing, radii, shadows).
-- **Vanilla JavaScript (ES6+)** — no frameworks; a custom hash router drives the SPA.
-- **Font Awesome 6** — iconography.
-- **Google Fonts** — `Outfit`, `Plus Jakarta Sans`, and `Poppins`.
-- **Vercel** — static hosting, with `api/` routes for the IGRIS backend.
+1. Use **Node 22.23.5** (pinned in `.nvmrc`; `engines` requires `>=22.23.5`) and install with `npm ci`.
+2. Copy `.env.example` to `.env` (placeholders only in the template). Set a pooled runtime URL and a direct migration URL for an **isolated** development database; generate fresh `PAYLOAD_SECRET` and `SEED_PASSWORD`. Confirm `.env.local`, if present, points to the same isolated database (Next reads it before `.env`). Production/preview/production-like secrets must remain separate.
+3. On the isolated database only, run `npm run db:check`, `npm run migrate`, `npm run verify:migration`, then `npm run seed`. Seeding creates synthetic content and optional fixture accounts (`SEED_TEST_ACCOUNTS=1`); it has no non-local environment guard, so verify the target yourself.
+4. Run `npm run dev` and open `http://localhost:3000`. Staff sign-in is `/staff/login` (custom portal) and Payload's built-in `/admin/login` remains as fallback/manage UI. Seeded fixture emails are in `db/seeds/seed.ts`; use your local seed password. Local development uploads use the ignored `media/` directory; live object storage requires a dedicated private test bucket.
+5. Preview/development must keep `ALLOW_INDEXING=false` (default). Only the owner-approved production deployment may enable crawling/sitemap/indexing.
 
----
-
-## 🚀 Getting Started
-
-### Run locally
-No build step is required for the front end — it's a static site.
+### Checks (run on Node 22.23.5; see PROJECT_STATUS for latest verified results)
 
 ```bash
-# Clone the repository
-git clone https://github.com/PalliGopi-GIT/Sriindu-csit.git
-cd Sriindu-csit
-
-# Serve the folder with any static file server, e.g.:
-npx serve .
-# or
-python -m http.server 8000
+npm run lint
+npm run format:check
+npm run typecheck
+npm test                 # unit + integration; integration requires isolated DATABASE_URL
+npm run build
 ```
 
-Then open `http://localhost:8000` (or the port shown) in your browser.
-
-> If you have the Vercel CLI and the `api/` functions for IGRIS, run `vercel dev` instead so the chat endpoints resolve correctly.
-
-### Deploy
-This project is configured for **Vercel**:
+With Chromium (`npx playwright install chromium`), a built server via `npm start` and `PLAYWRIGHT_BASE_URL` set to its loopback origin:
 
 ```bash
-vercel deploy
+npm run test:e2e         # public browser/axe checks
+npm run link-check       # starts its own server on port 3000
+npm run lhci             # starts its own server; Lighthouse runs
 ```
 
-`vercel.json` sets `buildCommand` to a no-op and serves the repository root as-is (`outputDirectory: "."`), since no build tooling is used.
+Do not cite historical test counts or Lighthouse scores as current.
 
----
+**18 December 2026 verification (Node 22.23.5, production build, local):** `tsc`, `eslint`, `prettier` PASSED; unit tests **118/118**; `next build` exit 0; `verify-runtime` **81/81**; axe accessibility **14/14** routes; public Playwright **22/22**; production security check PASSED preview/local only; `verify-content` **FAILED 23** (operational DB contamination — owner-gated, not modified). Integration/staff suites were **not run** because they write to the operational `main` database; they require an isolated Neon branch. The 17 December 2026 audit's other findings and full evidence/scope are in [PROJECT_STATUS.md Part I](PROJECT_STATUS.md#current-status) and §21.
 
-## 📄 Pages
+### Verify object storage (dedicated test bucket only)
 
-| Section | Route |
-|---|---|
-| Home | `#/` |
-| Objectives | `#/objectives` |
-| Academic Calendar | `#/academic-calendar` |
-| Laboratories | `#/laboratories` |
-| Classrooms | `#/classrooms` |
-| Central Library | `#/library` |
-| Seminar Hall | `#/seminar-hall` |
-| Faculty Directory | `#/faculty` |
-| Technical Staff | `#/technical-staff` |
-| Campus Gallery | `#/gallery` |
-| Placement Records | `#/placements` |
-| Notes & Resources | `#/notes` |
-| IGRIS AI Study Assistant | `#/igris` |
-| Placement Guide | `#/placement-guide` |
-| Contact | `#/contact` |
+Use an isolated seeded development database and a dedicated private test bucket. Configure the S3-compatible endpoint, bucket, region and credentials in the local environment; set `S3_FORCE_PATH_STYLE=true` for Neon. Run `npm run migrate` on the direct connection to install media storage fields, start the built app on a loopback address, then run `npm run verify:storage` with the same environment as the server. It signs in as synthetic editor and publisher, uploads a generated image privately, checks anonymous denial and a signed download, compares SHA-256 and publishes the image; it leaves the fixture in the test bucket/database. It does not log tokens, credentials or signed URLs. CDN behaviour, expiry enforcement and provider quotas need separate checks; the verifier was not run by the 17 Dec audit.
 
----
+## Operations, security and owner gates
 
-## 🎓 About the Department
-
-Department of Computer Science and Information Technology (CSIT), Sri Indu College of Engineering & Technology (Autonomous) — a **UGC Autonomous**, **NBA-accredited**, **NAAC 'A+'** graded institution approved by AICTE, offering B.Tech under JNTUH affiliation.
-
-- 📍 Main Road, Sheriguda (V), Ibrahimpatnam (M), R.R. Dist., Telangana — 501510
-- 📞 +91-93473 63999
-- ✉️ csitdeptsriindu@gmail.com
-- 🆔 EAPCET / ICET Code: **INDU**
-
----
-
-## 📜 License
-
-© Department of Computer Science & Information Technology, Sri Indu College of Engineering and Technology. All rights reserved.
+- **Operational guides** (as archived, some dated): backup/restore, handover, IGRIS, staff publishing/portal guides, campus gallery and legacy migration runbook are in [PROJECT_REFERENCE.md Part D](PROJECT_REFERENCE.md#part-d) and [Part E](PROJECT_REFERENCE.md#part-e). Check current status before executing; backup destination/schedule, production domain/origin, auth recovery/MFA/session policy, upload path and monitoring remain owner decisions.
+- **Dependencies/security:** historical dependency notes and original setup instructions are preserved in the archived [pre-consolidation README snapshot](PROJECT_REFERENCE.md#src-readme-md-original); re-run dependency and security checks before production. The 17 Dec security check passed preview/local only and is not production-attested.
+- **Approval boundaries:** no deploy, domain/DNS change, billing/paid service, credential rotation, DB/migration write, media deletion, Git history rewrite, commit/push or destructive cleanup without explicit owner approval — see [AGENTS.md](AGENTS.md). Existing uncommitted working-tree changes must not be reset/stashed/discarded.
+- **Owner decisions:** the open questions blocking roadmap finalisation are listed in [PROJECT_STATUS.md Part I §18](PROJECT_STATUS.md#18-open-questions-for-owner-roadmap-is-provisional-until-answered) and summarised in `AGENTS.md` §16. The roadmap is provisional until they are answered.

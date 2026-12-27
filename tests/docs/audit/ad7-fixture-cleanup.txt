@@ -1,0 +1,14 @@
+(node:16440) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[21:23:15] [33mWARN[39m: [36mNo email adapter provided. Email will be written to console. More info at https://payloadcms.com/docs/email/overview.[39m
+DELETED_ALBUM 73 AD-7 verification album
+DELETED_MEDIA 822 Projector showing the AD-7 verification slide
+DELETED_MEDIA 821 Students at the AD-7 verification seminar
+COUNTS {"gallery_albums":0,"media":0,"announcements":0,"events":0,"users":9,"audit_logs":668,"upload_limits":1,"igris_usage":0}

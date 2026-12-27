@@ -1,0 +1,755 @@
+{
+  "generatedAt": "2026-12-07T14:45:08.516Z",
+  "base": "http://localhost:3001",
+  "users": [
+    {
+      "id": 43,
+      "email": "wp5.editor2.mxapso07@example.test",
+      "role": "editor",
+      "status": "active"
+    },
+    {
+      "id": 39,
+      "email": "wp5.editor2.mxapalte@example.test",
+      "role": "editor",
+      "status": "active"
+    },
+    {
+      "id": 23,
+      "email": "wp5.editor2.mxafb0sm@example.test",
+      "role": "editor",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "email": "wp2.faculty@example.test",
+      "role": "faculty",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "email": "wp2.editor@example.test",
+      "role": "editor",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "email": "wp2.publisher@example.test",
+      "role": "publisher",
+      "status": "active"
+    },
+    {
+      "id": 1,
+      "email": "wp2.admin@example.test",
+      "role": "admin",
+      "status": "active"
+    }
+  ],
+  "album": {
+    "id": 1,
+    "title": "Synthetic campus album (test data)",
+    "slug": "synthetic-campus-album",
+    "workflowStatus": "published",
+    "academicYear": "2026-27",
+    "category": "technical",
+    "items": 2,
+    "videos": 0,
+    "cover": "309b515e-a9df-43e1-939a-d93df9c41936.png",
+    "addPhotoPicker": {
+      "text": "d: \n\nDecember 5th 2026, 12:34 AM\n\nPublished\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\n\nSave your changes first; workflow actions apply to the saved version.\n\nOpen staff preview\nArchive\nUnpublish to draft\nSave Draft\nPublish changes\nTitle\n*\nSlug\n*\nStable, lowercase URL slug. Changing it changes the public URL.\nList on Campus Gallery\nShow this album in the campus gallery after publication.\nAcademic Year\nFor example: 2026-27. Leave blank only when the source does not state it.\nCategory\n*\nTechnical\nDescription\nCover\n309b515e-a9df-43e1-939a-d93df9c41936.png\nItems\nCollapse All\nShow All\nOrdered local album. Every image must be approved before publication.\nToggle block\nItem 01\nImage\n*\n309b515e-a9df-43e1-939a-d93df9c41936.png\nCaption\nCredit\nOrder\nToggle block\nItem 02\nImage\n*\n9ec713b2-b9ce-4891-9a02-9b055c14fdc1.png\nCaption\nCredit\nOrder\nToggle block\nAdd Item\nVideos\nApproved videos in this album. Each needs a poster and a captions note; nothing loads until a visitor presses play.\nAdd Video\nExternal Album Url\nApproved external album. Duplicate links must be merged or documented before publication.\nEvent\nSelect a value\nWorkflow Status\n*\npublished\nChanged with the workflow actions above, not by typing a status.\nPublished At\nReview Note\nReviewer feedback or the reason an item was returned for changes. Visible to staff only.\nCreated By\nwp2.admin@example.test\nLegacy Source Id\nStable source identifier for an idempotent legacy import."
+    }
+  },
+  "fields": {
+    "galleryAlbum": [
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "title",
+        "label": "Title*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "slug",
+        "label": "Slug*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "name": "listOnCampusGallery",
+        "label": "List on Campus Gallery",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "academicYear",
+        "label": "Academic Year",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Category*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "textarea",
+        "type": null,
+        "name": "description",
+        "label": "Description",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Cover",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Image*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "items.0.caption",
+        "label": "Caption",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "items.0.credit",
+        "label": "Credit",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "name": "items.0.order",
+        "label": "Order",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Image*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "items.1.caption",
+        "label": "Caption",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "items.1.credit",
+        "label": "Credit",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "name": "items.1.order",
+        "label": "Order",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "externalAlbumUrl",
+        "label": "External Album Url",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Event",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Workflow Status*",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Published At",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "textarea",
+        "type": null,
+        "name": "reviewNote",
+        "label": "Review Note",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Created By",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "legacySourceId",
+        "label": "Legacy Source Id",
+        "required": false,
+        "disabled": true
+      }
+    ],
+    "media": [
+      {
+        "tag": "input",
+        "type": "file",
+        "name": null,
+        "label": null,
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "alt",
+        "label": "Alt*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "caption",
+        "label": "Caption",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "credit",
+        "label": "Credit",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "copyright",
+        "label": "Copyright",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Consent Status*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "textarea",
+        "type": null,
+        "name": "consentNotes",
+        "label": "Consent Notes",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Visibility*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Processing Status",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "academicYear",
+        "label": "Academic Year",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Poster",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "name": "durationSeconds",
+        "label": "Duration Seconds",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "captionsNote",
+        "label": "Captions Note",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "originalFilename",
+        "label": "Original Filename",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "checksum",
+        "label": "Checksum",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Storage Provider",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "bucket",
+        "label": "Bucket",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "objectKey",
+        "label": "Object Key",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Uploaded By",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Approved At",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Approved By",
+        "required": false,
+        "disabled": true
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "legacySourceId",
+        "label": "Legacy Source Id",
+        "required": false,
+        "disabled": true
+      }
+    ],
+    "user": [
+      {
+        "tag": "input",
+        "type": "email",
+        "name": "email",
+        "label": "Email*",
+        "required": true,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "password",
+        "name": "password",
+        "label": "New Password*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "password",
+        "name": "confirm-password",
+        "label": "Confirm Password*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "name",
+        "label": "Name*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Role*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": null,
+        "label": "Status*",
+        "required": false,
+        "disabled": false
+      }
+    ],
+    "siteSettings": [
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "name": "usePublishedNews",
+        "label": "Use published news in the original layout",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "name": "usePublishedFaculty",
+        "label": "Use published faculty in the original layout",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "name": "usePublishedStaff",
+        "label": "Use published staff in the original layout",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "name": "usePublishedResources",
+        "label": "Use published resources in the original layout",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "departmentName",
+        "label": "Department Name*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "collegeName",
+        "label": "College Name*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "canonicalBaseUrl",
+        "label": "Canonical Base Url*",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "email",
+        "name": "contactEmail",
+        "label": "Contact Email",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "input",
+        "type": "text",
+        "name": "contactPhone",
+        "label": "Contact Phone",
+        "required": false,
+        "disabled": false
+      },
+      {
+        "tag": "textarea",
+        "type": null,
+        "name": "address",
+        "label": "Address",
+        "required": false,
+        "disabled": false
+      }
+    ]
+  },
+  "media": {
+    "fileInput": {
+      "multiple": false,
+      "accept": "image/jpeg, image/png, image/webp, image/avif, application/pdf, video/mp4",
+      "capture": null
+    },
+    "bodyText": "Administration\nContent\nMedia\nAnnouncements\nEvents\nAchievements\nPages\nAcademics\nAcademic Years\nPrograms\nRegulations\nSubjects\nResources\nPeople\nFaculties\nStaff\nMemories\nGallery Albums\nCampus\nFacilities\nPlacements\nCompanies\nPlacement Reports\nConfiguration\nSite Settings\n/\nMedia\n/\nCreate New\n[Untitled]\nUploads start private and unapproved. A publisher must approve consent and visibility before the file can be published.\n\nCreating new Media\n\nSave\nSelect a file\nor\nPaste URL\n\nor drag and drop a file\n\nAlt\n*\nDescribe the image for screen-reader users. Required.\nCaption\nCredit\nCopyright\nConsent Status\n*\nPending\nOnly approved media may be published.\nConsent Notes\nWho consented, for what, and where is the record kept?\nVisibility\n*\nPrivate\nProcessing Status\nPending\nAcademic Year\nPoster\nSelect a value\nRequired for video. An approved still shown before anyone plays the video, so no video bytes load on page view.\nDuration Seconds\nOptional running time in seconds, shown next to the video.\nCaptions Note\nWhere the transcript or captions can be obtained. Required by the accessibility policy before publishing video.\nOriginal Filename\nChecksum\nStorage Provider\nLocal development disk\nBucket\nObject Key\nUploaded By\nSelect a value\nApproved At\nApproved By\nSelect a value\nLegacy Source Id\nStable source identifier for an idempotent legacy import."
+  },
+  "preview": {
+    "url": "http://localhost:3001/preview/gallery-albums/1",
+    "heading": "Synthetic campus album (test data)",
+    "text": "Staff preview — not public\nPublished\ngallery-albums · #1\n\nThis view uses your staff session. Search engines are blocked, and this URL is never linked from the public site.\n\nBack to the editor\nView the live page\nSynthetic campus album (test data)\n\nSlug: synthetic-campus-album\n\nACADEMIC YEAR\n\n2026-27\n\nCATEGORY\n\ntechnical\n\nDESCRIPTION\n\nSynthetic album used to verify ordered gallery media and approval rules.\n\nCOVER\nPHOTOS\n\nSynthetic album image one\n\nSynthetic album image two",
+    "images": 3
+  },
+  "forgot": {
+    "page": "Already logged in\n\nTo change your password, go to your account and edit your password there.\n\nBack to Dashboard",
+    "afterSubmit": "Already logged in\n\nTo change your password, go to your account and edit your password there.\n\nBack to Dashboard"
+  },
+  "disabledAccount": {
+    "create": {
+      "status": 201,
+      "id": 76
+    },
+    "login": {
+      "status": 403,
+      "message": "This account has been disabled. Contact a technical administrator."
+    },
+    "cleanup": {
+      "status": 200
+    }
+  },
+  "publicAlbum": {
+    "url": "http://localhost:3001/gallery/synthetic-campus-album",
+    "heading": "Department of CSIT",
+    "images": 2,
+    "videos": 0,
+    "text": "Skip to main content\nDepartment of CSIT\nSRI INDU COLLEGE (AUTONOMOUS)\nHome\nAcademics\nInfrastructure\nFaculty\nStudent Corner\nPlacement Guide\nContact\nSynthetic campus album (test data)\n\nTechnical · 2026-27\n\nSynthetic album used to verify ordered gallery media and approval rules.\n\nSynthetic album image one\nSynthetic album image two\n\nAll albums\n\nDepartment of CSIT\n\nSri Indu College of Engineering and Technology (Autonomous). Committed to fostering academic distinction, cutting-edge research, and top global career placement.\n\nAcademics\nObjectives & Vision\nAcademic Calendar\nNotes & Q-Banks\nInfrastructure\nComputing Labs\nSmart Classrooms\nCentral Library\nAuditorium\nFaculty & Staff\nTeaching Faculty\nTechnical Support\nOffice Directory\nCareer Core\nPlacement Guide\nPlacement Records\nCampus Gallery\nContact"
+  },
+  "mobile": {},
+  "notes": [],
+  "sidebar": {
+    "text": "AdministrationUsersAudit LogsContentMediaAnnouncementsEventsAchievementsPagesAcademicsAcademic YearsProgramsRegulationsSubjectsResourcesPeopleFacultiesStaffMemoriesGallery AlbumsCampusFacilitiesPlacementsCompaniesPlacement ReportsConfigurationSite Settings",
+    "links": [
+      {
+        "text": "Users",
+        "href": "/admin/collections/users"
+      },
+      {
+        "text": "Audit Logs",
+        "href": "/admin/collections/audit-logs"
+      },
+      {
+        "text": "Media",
+        "href": "/admin/collections/media"
+      },
+      {
+        "text": "Announcements",
+        "href": "/admin/collections/announcements"
+      },
+      {
+        "text": "Events",
+        "href": "/admin/collections/events"
+      },
+      {
+        "text": "Achievements",
+        "href": "/admin/collections/achievements"
+      },
+      {
+        "text": "Pages",
+        "href": "/admin/collections/pages"
+      },
+      {
+        "text": "Academic Years",
+        "href": "/admin/collections/academic-years"
+      },
+      {
+        "text": "Programs",
+        "href": "/admin/collections/programs"
+      },
+      {
+        "text": "Regulations",
+        "href": "/admin/collections/regulations"
+      },
+      {
+        "text": "Subjects",
+        "href": "/admin/collections/subjects"
+      },
+      {
+        "text": "Resources",
+        "href": "/admin/collections/resources"
+      },
+      {
+        "text": "Faculties",
+        "href": "/admin/collections/faculty"
+      },
+      {
+        "text": "Staff",
+        "href": "/admin/collections/staff"
+      },
+      {
+        "text": "Gallery Albums",
+        "href": "/admin/collections/gallery-albums"
+      },
+      {
+        "text": "Facilities",
+        "href": "/admin/collections/facilities"
+      },
+      {
+        "text": "Companies",
+        "href": "/admin/collections/companies"
+      },
+      {
+        "text": "Placement Reports",
+        "href": "/admin/collections/placement-reports"
+      },
+      {
+        "text": "Site Settings",
+        "href": "/admin/globals/site-settings"
+      },
+      {
+        "text": "",
+        "href": "/admin/logout"
+      }
+    ]
+  },
+  "workflow": {
+    "present": true,
+    "text": "Published\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\nOpen staff preview\nArchive\nUnpublish to draft",
+    "buttons": [
+      {
+        "text": "Open staff preview",
+        "disabled": false,
+        "href": "/preview/gallery-albums/1"
+      },
+      {
+        "text": "Archive",
+        "disabled": false,
+        "href": null
+      },
+      {
+        "text": "Unpublish to draft",
+        "disabled": false,
+        "href": null
+      }
+    ]
+  },
+  "audit": {
+    "text": "Administration\nContent\nMedia\nAnnouncements\nEvents\nAchievements\nPages\nAcademics\nAcademic Years\nPrograms\nRegulations\nSubjects\nResources\nPeople\nFaculties\nStaff\nMemories\nGallery Albums\nCampus\nFacilities\nPlacements\nCompanies\nPlacement Reports\nConfiguration\nSite Settings\n/\nAudit Logs\nAudit Logs\nAppend-only record of publish, archive, submit and reject decisions. Publishers see every entry; editors and faculty see their own actions.\nColumns\nFilters\n\t\nAction\n\t\nCollection Slug\n\t\nSummary\n\t\nActor\n\t\nCreated At\n\n\n\t\nArchived\n\t\nannouncements\n\t\nannouncements 158: published -> archived\n\t\nwp2.publisher@example.test\n\t\nDecember 7th 2026, 1:02 AM\n\n\n\t\nPublished\n\t\nannouncements\n\t\nannouncements 158: in_review -> published\n\t\nwp2.publisher@example.test\n\t\nDecember 7th 2026, 1:02 AM\n\n\n\t\nWorkflow changed\n\t\nannouncements\n\t\nannouncements 158: draft -> in_review\n\t\nwp2.editor@example.test\n\t\nDecember 7th 2026, 1:01 AM\n\n\n\t\nArchived\n\t\nannouncements\n\t\nannouncements 157: published -> archived\n\t\nwp2.publisher@example.test\n\t\nDecember 7th 2026, 1:00 AM\n\n\n\t\nPublished\n\t\nannouncements\n\t\nannouncements 157: draft -> published\n\t\nwp2.publisher@example.test\n\t\nDecember 7th 2026, 1:00 AM\n\n\n\t\nArchived\n\t\ngallery-albums\n\t\ngallery-albu",
+    "rows": 10,
+    "entryText": "Administration\nContent\nMedia\nAnnouncements\nEvents\nAchievements\nPages\nAcademics\nAcademic Years\nPrograms\nRegulations\nSubjects\nResources\nPeople\nFaculties\nStaff\nMemories\nGallery Albums\nCampus\nFacilities\nPlacements\nCompanies\nPlacement Reports\nConfiguration\nSite Settings\n/\nAudit Logs\n/\nannouncements 158: published -> archived\nannouncements 158: published -> archived\nEdit\nAPI\nAppend-only record of publish, archive, submit and reject decisions. Publishers see every entry; editors and faculty see their own actions.\n\nLast Modified: \n\nDecember 7th 2026, 1:02 AM\n\nCreated: \n\nDecember 7th 2026, 1:02 AM\n\nAction\n*\nArchived\nCollection Slug\n*\nDocument Id\n*\nActor\nwp2.publisher@example.test\nFrom Status\nTo Status\nSummary\n*\nMetadata"
+  },
+  "editorAlbum": {
+    "url": "http://localhost:3001/admin/collections/gallery-albums/1",
+    "workflowText": "Published\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\nOpen staff preview",
+    "workflowButtons": [
+      {
+        "text": "Open staff preview",
+        "disabled": false,
+        "href": "/preview/gallery-albums/1"
+      }
+    ],
+    "editableFields": 4,
+    "saveVisible": 0,
+    "bodyText": "Administration\nUsers\nAudit Logs\nContent\nMedia\nAnnouncements\nEvents\nAchievements\nPages\nAcademics\nAcademic Years\nPrograms\nRegulations\nSubjects\nResources\nPeople\nFaculties\nStaff\nMemories\nGallery Albums\nCampus\nFacilities\nPlacements\nCompanies\nPlacement Reports\nConfiguration\nSite Settings\n/\nGallery Albums\n/\nSynthetic campus album (test data)\nSynthetic campus album (test data)\nEdit\nVersions \n2\nAPI\nApproved photos only. Set the cover, captions and order, then submit the album for review.\nStatus: Published\n\nLast Modified: \n\nDecember 5th 2026, 6:46 PM\n\nCreated: \n\nDecember 5th 2026, 12:34 AM\n\nPublished\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\nOpen staff preview\nTitle\n*\nSlug\n*\nStable, lowercase URL slug. Changing it changes the public URL.\n"
+  },
+  "facultyAlbum": {
+    "url": "http://localhost:3001/admin/collections/gallery-albums/1",
+    "workflowText": "Published\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\nOpen staff preview",
+    "workflowButtons": [
+      {
+        "text": "Open staff preview",
+        "disabled": false,
+        "href": "/preview/gallery-albums/1"
+      }
+    ],
+    "editableFields": 4,
+    "saveVisible": 0,
+    "bodyText": "Administration\nUsers\nAudit Logs\nContent\nMedia\nAnnouncements\nEvents\nAchievements\nPages\nAcademics\nAcademic Years\nPrograms\nRegulations\nSubjects\nResources\nPeople\nFaculties\nStaff\nMemories\nGallery Albums\nCampus\nFacilities\nPlacements\nCompanies\nPlacement Reports\nConfiguration\nSite Settings\n/\nGallery Albums\n/\nSynthetic campus album (test data)\nSynthetic campus album (test data)\nEdit\nVersions \n2\nAPI\nApproved photos only. Set the cover, captions and order, then submit the album for review.\nStatus: Published\n\nLast Modified: \n\nDecember 5th 2026, 6:46 PM\n\nCreated: \n\nDecember 5th 2026, 12:34 AM\n\nPublished\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\nOpen staff preview\nTitle\n*\nSlug\n*\nStable, lowercase URL slug. Changing it changes the public URL.\n"
+  },
+  "publisherAlbum": {
+    "url": "http://localhost:3001/admin/collections/gallery-albums/1",
+    "workflowText": "Published\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\nOpen staff preview\nArchive\nUnpublish to draft",
+    "workflowButtons": [
+      {
+        "text": "Open staff preview",
+        "disabled": false,
+        "href": "/preview/gallery-albums/1"
+      },
+      {
+        "text": "Archive",
+        "disabled": false,
+        "href": null
+      },
+      {
+        "text": "Unpublish to draft",
+        "disabled": false,
+        "href": null
+      }
+    ],
+    "editableFields": 22,
+    "saveVisible": 1,
+    "bodyText": "Administration\nUsers\nAudit Logs\nContent\nMedia\nAnnouncements\nEvents\nAchievements\nPages\nAcademics\nAcademic Years\nPrograms\nRegulations\nSubjects\nResources\nPeople\nFaculties\nStaff\nMemories\nGallery Albums\nCampus\nFacilities\nPlacements\nCompanies\nPlacement Reports\nConfiguration\nSite Settings\n/\nGallery Albums\n/\nSynthetic campus album (test data)\nSynthetic campus album (test data)\nEdit\nVersions \n2\nAPI\nApproved photos only. Set the cover, captions and order, then submit the album for review.\nStatus: Published\n\nLast Modified: \n\nDecember 5th 2026, 6:46 PM\n\nCreated: \n\nDecember 5th 2026, 12:34 AM\n\nPublished\nLive. Editing creates a draft revision; the published version stays live until a publisher approves it.\nOpen staff preview\nArchive\nUnpublish to draft\nSave Draft\nPublish changes\nTitle\n*\nSlug\n*\nStable, lo"
+  }
+}

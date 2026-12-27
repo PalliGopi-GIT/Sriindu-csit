@@ -1,0 +1,149 @@
+﻿
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+
+=== users (4 shown) ===
+{"id":1,"name":"WP2 Test Admin","role":"admin","status":"active","email":"wp2.admin@example.test","reset_password_token
+":"0a80ac70052b0708fc10a5a038fb6b50f30b78d6","reset_password_expiration":"2026-12-07T15:53:50.707Z","salt":"84559673c62
+a77edec708de43230512baaec24d8a5576142f7c87b80e6e966d6","hash":"pbkdf2-sha256-v1:566ee4936949b2b844d625c71b0675bbe456b58
+728c91843a25f91bce657b4be","reset_password_requested_at":"2026-12-07T14:53:50.707Z","login_attempts":"0"}
+{"id":2,"name":"WP2 Test Publisher","role":"publisher","status":"active","email":"wp2.publisher@example.test","salt":"c
+41cc2cc7787b917dae140d638a852fea95ebd10814bd37ef5eddf2dd9a0b2ba","hash":"pbkdf2-sha256-v1:44aab5726b87e6555702f1701c1cf
+5a040dfd1928260702710d84f2a61aa56fe","login_attempts":"0"}
+{"id":3,"name":"WP2 Test Editor","role":"editor","status":"active","email":"wp2.editor@example.test","salt":"7d3c19f099
+1d569e68c06d9c07f5220a8e96f505ba2e154e344aeee3a3ec04b2","hash":"pbkdf2-sha256-v1:2fcc0ba8cdf48f98e2314efea7eebe37e63d30
+704445a8e95f8ad382a346b8be","login_attempts":"0"}
+{"id":4,"name":"WP2 Test Faculty","role":"faculty","status":"active","email":"wp2.faculty@example.test","salt":"d8dfe0f
+fdc5f02656651593ab9da78bbd359c2914676c51d7b290a273589723e","hash":"pbkdf2-sha256-v1:bac1a257dca7874514f9713b061195c1913
+9115d2d6925a1c97836837d050a10","login_attempts":"0"}
+
+=== academic_years (1 shown) ===
+{"id":1,"label":"2026-27","start_date":"2026-06-01T00:00:00.000Z","end_date":"2027-05-31T00:00:00.000Z","is_current":tr
+ue,"notes":"Synthetic academic year created by the WP3 seed script."}
+
+=== programs (1 shown) ===
+{"id":1,"name":"Synthetic B.Tech CSIT Programme","slug":"synthetic-btech-csit","code":"SYN-CSIT","level":"ug","duration
+_years":"4","intake":"120","description":"Synthetic programme record used only to verify the WP3 
+schema.","verification_status":"verified","display_order":"1"}
+
+=== regulations (1 shown) ===
+{"id":1,"code":"SYN-R22","name":"Synthetic regulation 
+2022","program_id":1,"effective_from":"2022-23","description":"Synthetic regulation record used only to verify the WP3 
+schema."}
+
+=== subjects (1 shown) ===
+{"id":1,"name":"Synthetic Data 
+Structures","code":"SYN-DS","program_id":1,"regulation_id":1,"year":"2","semester":"3","credits":"3"}
+
+=== announcements (4 shown) ===
+{"id":1,"title":"Synthetic published notice (test data)","slug":"synthetic-published-notice","excerpt":"This notice 
+was created by the WP2 seed script to prove the publish pipeline. It is not a department announcement.","published_at":
+"2026-12-04T13:15:57.480Z","pinned":true,"priority":"10","workflow_status":"published","created_by_id":1}
+{"id":2,"title":"Synthetic draft notice (must stay private)","slug":"synthetic-draft-notice","excerpt":"If this text 
+is visible on the public site, the draft access rules are 
+broken.","pinned":false,"priority":"0","workflow_status":"draft","created_by_id":1}
+{"id":3,"title":"Synthetic expired notice (must stay hidden)","slug":"synthetic-expired-notice","excerpt":"This notice 
+expired and must not appear in public lists or search.","published_at":"2025-01-10T00:00:00.000Z","expires_at":"2025-02
+-10T00:00:00.000Z","pinned":false,"priority":"0","workflow_status":"published","created_by_id":1}
+{"id":8,"title":"Browser approval fixture","slug":"browser-notice-1796408362946","excerpt":"Synthetic WP2 notice.","pub
+lished_at":"2026-12-04T18:19:29.767Z","pinned":false,"priority":"0","workflow_status":"archived","created_by_id":2}
+
+=== events (1 shown) ===
+{"id":1,"title":"Synthetic event album (test data)","slug":"synthetic-event-album","description":"A synthetic album 
+with two generated images, used to verify the gallery and media reference rules.","academic_year":"2026-27","category":
+"technical","start_date":"2026-11-01T00:00:00.000Z","cover_id":2,"workflow_status":"published","created_by_id":1}
+
+=== faculty (2 shown) ===
+{"id":1,"name":"Synthetic Faculty Record A","slug":"synthetic-faculty-a","designation":"Test record ΓÇö not a real 
+appointment","specialization":"Synthetic test data","bio":"Created by the WP2 seed script to exercise the faculty 
+workflow. This is not a real staff profile.","email_approved":false,"photo_id":1,"verification_status":"verified","disp
+lay_order":"1","workflow_status":"published","published_at":"2026-12-03T16:40:50.414Z","created_by_id":1}
+{"id":2,"name":"Synthetic Faculty Record B","slug":"synthetic-faculty-b","designation":"Test record ΓÇö not a real 
+appointment","specialization":"Synthetic test data","bio":"Created by the WP2 seed script to exercise the faculty 
+workflow. This is not a real staff profile.","email_approved":false,"verification_status":"unverified","display_order":
+"1","workflow_status":"draft","created_by_id":1}
+
+=== staff (1 shown) ===
+{"id":1,"name":"Synthetic Lab Assistant (test data)","slug":"synthetic-lab-assistant","designation":"Synthetic 
+technical staff","role":"Synthetic laboratory support","email_approved":false,"display_order":"1","verification_status"
+:"verified","workflow_status":"published","published_at":"2026-12-04T19:04:54.150Z","created_by_id":1}
+
+=== pages (1 shown) ===
+{"id":1,"title":"Synthetic about page (test data)","slug":"synthetic-about","section":"about","excerpt":"Synthetic 
+page used only to verify the WP3 page 
+workflow.","workflow_status":"published","published_at":"2026-12-04T19:04:53.345Z","created_by_id":1}
+
+=== facilities (1 shown) ===
+{"id":1,"name":"Synthetic Computing Lab (test 
+data)","slug":"synthetic-computing-lab","category":"laboratory","summary":"Synthetic facility record used only to 
+verify the WP3 
+schema.","display_order":"1","workflow_status":"published","published_at":"2026-12-04T19:04:49.815Z","created_by_id":1}
+
+=== gallery_albums (4 shown) ===
+{"id":1,"title":"Synthetic campus album (test 
+data)","slug":"synthetic-campus-album","academic_year":"2026-27","category":"technical","description":"Synthetic album 
+used to verify ordered gallery media and approval rules.","cover_id":2,"workflow_status":"published","published_at":"20
+26-12-04T19:04:48.543Z","created_by_id":1,"list_on_campus_gallery":false}
+{"id":69,"title":"AD-7 upload flow check","slug":"ad-7-upload-flow-check","academic_year":"2026-27","category":"technic
+al","workflow_status":"draft","created_by_id":1,"list_on_campus_gallery":true}
+{"id":70,"title":"AD-7 distinct upload check","slug":"ad-7-distinct-upload-check","academic_year":"2026-27","category":
+"technical","workflow_status":"draft","created_by_id":1,"list_on_campus_gallery":true}
+{"id":71,"title":"AD-7 full workflow check","slug":"ad-7-full-workflow-check","academic_year":"2026-27","category":"tec
+hnical","cover_id":814,"workflow_status":"published","published_at":"2026-12-10T15:18:30.398Z","created_by_id":1,"list_
+on_campus_gallery":true}
+
+=== achievements (1 shown) ===
+{"id":1,"title":"Synthetic achievement (test data)","slug":"synthetic-achievement","category":"department","date":"2026
+-11-15T00:00:00.000Z","description":"Synthetic achievement used only to verify the WP3 schema.","verification_status":"
+verified","workflow_status":"published","published_at":"2026-12-04T19:04:52.546Z","created_by_id":1}
+
+=== companies (1 shown) ===
+{"id":1,"name":"Synthetic Recruiter (test data)","slug":"synthetic-recruiter","sector":"Synthetic 
+sector","verified":true,"display_order":"1"}
+
+=== placement_reports (1 shown) ===
+{"id":1,"academic_year":"2026-27","eligible_students":"100","placed_students":"80","offers_issued":"90","placement_perc
+entage":"80","highest_package_lpa":"20","average_package_lpa":"6.5","median_package_lpa":"6","source_note":"Synthetic 
+figures for testing only; not a real placement claim.","verification_status":"verified","workflow_status":"published","
+published_at":"2026-12-04T19:04:51.694Z","created_by_id":1}
+
+=== resources (1 shown) ===
+{"id":1,"title":"Synthetic Data Structures notes (test data)","slug":"synthetic-ds-notes","type":"notes","program_id":1
+,"regulation_id":1,"subject_id":1,"year":"2","semester":"3","academic_year":"2026-27","description":"Synthetic 
+resource used only to verify the WP3 resource workflow.","verified_source":true,"workflow_status":"published","publishe
+d_at":"2026-12-04T19:04:47.492Z","created_by_id":1}
+
+=== site_settings (1 shown) ===
+{"id":1,"department_name":"Department of Computer Science & Information Technology","college_name":"Sri Indu College 
+of Engineering & Technology","canonical_base_url":"http://localhost:3000","use_published_news":false,"use_published_fac
+ulty":false,"use_published_staff":false,"use_published_resources":false}
+<repository-root>\node_modules\pg\lib\client.js:694
+          Error.captureStackTrace(err)
+                ^
+System.Management.Automation.RemoteException
+error: column "id" does not exist
+    at <repository-root>\node_modules\pg\lib\client.js:694:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///<repository-root>/tmp-inventory.mjs:12:18 {
+  length: 102,
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '40',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_relation.c',
+  line: '3716',
+  routine: 'errorMissingColumn'
+}
+System.Management.Automation.RemoteException
+Node.js v22.23.2
+
+

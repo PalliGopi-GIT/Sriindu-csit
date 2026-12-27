@@ -1,0 +1,115 @@
+AD-7 synthetic-data cleanup — dry-run inventory
+Generated: 2026-12-10 (before any destructive operation)
+Branch: staff/portal-redesign
+Database: Neon main branch br-misty-night-bilimk2z (Singapore)
+Bucket: csit-media
+
+BACKUPS (verified before cleanup)
+- Full snapshot before the first AD-7 test uploads:
+  %TEMP%\csit-ad7-backup\csit-db-before-cleanup.dump
+  361,472 bytes; SHA-256 70FC999C8339889BEE78B61B2B6E46D434940DFC52A5121AA4FAE2B79987F592
+  Restored successfully into a scratch PostgreSQL 17 cluster: 51 tables, 7 users, 9 media, 32 announcements, 664 audit rows.
+- Current snapshot immediately before cleanup:
+  %TEMP%\csit-ad7-backup-current\csit-db-before-cleanup-current.dump
+  365,621 bytes; SHA-256 8457BE02A04F5DA5FD9741B1436371A1281DC2FF612718223829C092B2A4E0B9
+  Restored successfully into a scratch PostgreSQL 17 cluster: 51 tables, 7 users, 22 media, 5 albums, 666 audit rows.
+- Storage snapshot immediately before cleanup:
+  %TEMP%\csit-ad7-backup-current\storage (48 objects, 63,102 bytes)
+  Manifest SHA-256 CEE0E00A27305DDFA4E8137D8FDE69B704896B9D894A2D3741434A780C4451A2
+
+DATABASE CONTENT — ALL POSITIVELY IDENTIFIED AS SYNTHETIC/TEST DATA
+gallery-albums (5)
+  1  Synthetic campus album (test data)            published
+  69 AD-7 upload flow check                       draft
+  70 AD-7 distinct upload check                   draft
+  71 AD-7 full workflow check                     published (AD-7 verification)
+  72 AD-7 after-fix album check                   draft
+announcements (32)
+  1,2,3 synthetic notices; 8,17,18,21,24,57,60,61,64,67,82,94,97,100,103,106,109,130,136,139,142,147,154,157
+  browser/workflow/probe fixtures (all titles match Browser approval fixture / Workflow debug / Probe 3 / Synthetic...)
+events (1)
+  1 Synthetic event album (test data)             published
+faculty (2)
+  1 Synthetic Faculty Record A                    published
+  2 Synthetic Faculty Record B                    draft
+staff (1)
+  1 Synthetic Lab Assistant (test data)           published
+pages (1)
+  1 Synthetic about page (test data)              published
+facilities (1)
+  1 Synthetic Computing Lab (test data)           published
+achievements (1)
+  1 Synthetic achievement (test data)             published
+companies (1)
+  1 Synthetic Recruiter (test data)
+placement-reports (1)
+  1 academic year 2026-27                         published
+resources (1)
+  1 Synthetic Data Structures notes (test data)   published
+academic-years (1)
+  1 2026-27 (is_current)
+programs (1)
+  1 Synthetic B.Tech CSIT Programme
+regulations (1)
+  1 Synthetic regulation 2022
+subjects (1)
+  1 Synthetic Data Structures
+media (22)
+  1,2,3,66,67,68,514,515,691,808,809,810,811,812,813,814,815,816,817,818,819,820
+  All filenames, alt text and upload histories identify them as seed, WP2/WP5/WP7 or AD-7 test files.
+gallery_albums_items (4) and drafts in _gallery_albums_v_version_items (23)
+  All belong to the albums above (synthetic or AD-7).
+join tables: events_gallery (2), facilities_photos (1), facilities_features (2) — all synthetic parents.
+
+OPERATIONAL TEST DATA TO CLEAR
+igris_usage (7): test client/global/reserved counters from 2026-12-05
+upload_limits (3): test staff counters
+users_sessions (23): all test sessions (also forces re-authentication)
+payload_preferences (14) / payload_preferences_rels (14): test UI preferences
+payload_locked_documents (1) / payload_locked_documents_rels (2): stale lock metadata
+
+USERS — DISABLE, DO NOT DELETE (preserve references and audit history)
+  1  wp2.admin@example.test          admin      active -> disabled
+  2  wp2.publisher@example.test      publisher  active -> disabled
+  3  wp2.editor@example.test         editor     active -> disabled
+  4  wp2.faculty@example.test        faculty    active -> disabled
+  23 wp5.editor2.mxafb0sm@example.test editor   active -> disabled
+  39 wp5.editor2.mxapalte@example.test editor   active -> disabled
+  43 wp5.editor2.mxapso07@example.test editor   active -> disabled
+No user row is deleted. audit_logs.actor_id references remain valid.
+
+PRESERVE
+- audit_logs: 666 rows (published 404, workflow_changed 160, archived 102)
+- payload_migrations: 10 rows
+- site_settings: 1 row (department/college names and local canonical URL)
+- schema, tables, indexes, constraints
+- disabled user rows for historical attribution
+
+STORAGE — 48 OBJECTS, ALL SYNTHETIC TEST PLACEHOLDERS
+Referenced by the 22 media rows: 35 objects
+  originals + thumbnail/card variants under media/
+Already orphaned before cleanup: 13 objects (8,628 bytes initially)
+  03bbf257... 99 B  16x16 PNG, hash repeated 3x
+  2e0b8afd... 1024 B mock MP4
+  37351ea8... 482 B  320x180 PNG
+  3f4b46bd... 99 B  16x16 PNG, same hash as above
+  5d2810cc... 103 B  20x20 PNG, hash repeated 4x
+  6462601c... 99 B  16x16 PNG, same hash as above
+  896a9318... 103 B  20x20 PNG, same hash as above
+  98fe0841... 4096 B mock MP4
+  a497318b... 103 B  20x20 PNG, same hash as above
+  c9ad77ba... 103 B  20x20 PNG, same hash as above
+  0fdddd5e... 772 B  320x320 solid RAL-ish colour, entropy 0.000
+  55a6e30b... 773 B  320x320 solid colour, entropy 0.000
+  e51a7c2f... 772 B  320x320 solid colour, entropy 0.000
+The last three (uploaded 2026-12-10T13:39Z) were inspected: 320x320 solid-colour placeholders,
+not photographs; they match the synthetic seed image dimensions and byte sizes.
+
+ACTION
+1. Delete the content rows above in dependency order (albums/events/... before media).
+2. Let Payload delete media files, then delete any remaining bucket objects.
+3. Delete operational test rows.
+4. Disable all seven test users.
+5. Verify content/media counts are zero, storage is empty, audit_logs remains 666, and the
+   public site renders empty states without errors.
+No audit row, migration row, site setting or user row is deleted.

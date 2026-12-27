@@ -1,0 +1,157 @@
+<div id="gallery-page" class="page-view">
+    <section class="infra-section">
+      <div class="infra-title">
+        <h1>Campus Moments & Media Gallery</h1>
+        <p>Explore vibrant moments captured from our departmental technical symposiums, hackathons, guest workshops, and
+          campus celebrations.</p>
+      </div>
+
+      <div class="gallery-carousel-container">
+        <div class="gallery-slider" id="galSlider">
+          <img src="Assets/Gallery/Freshers Decoration.jpeg" class="gal-slide active" alt="Department Celebrations"
+            loading="lazy">
+          <img src="Assets/Gallery/Group Photo 2.jpeg" class="gal-slide" alt="Student Group Batch" loading="lazy">
+          <img src="Assets/Gallery/Group Photo 3.jpeg" class="gal-slide" alt="Technical Event Group" loading="lazy">
+          <img src="Assets/Gallery/Group Photo 4.jpeg" class="gal-slide" alt="Workshop Participants" loading="lazy">
+          <img src="Assets/Gallery/Faculty Group Photo.jpeg" class="gal-slide" alt="Faculty Group Photo" loading="lazy">
+          <img src="Assets/Gallery/Faculty AO.jpeg" class="gal-slide" alt="Department Coordination" loading="lazy">
+          <img src="Assets/Gallery/Hod Invitation.jpeg" class="gal-slide" alt="HOD Inauguration" loading="lazy">
+          <img src="Assets/Gallery/2nd Csit Group Photo(M).jpeg" class="gal-slide" alt="CSIT Batch Gathering"
+            loading="lazy">
+          <img src="Assets/Gallery/Boys Group Photo(M).jpeg" class="gal-slide" alt="Campus Life" loading="lazy">
+          <img src="Assets/Gallery/Group Photo 5.jpeg" class="gal-slide" alt="Annual Gathering" loading="lazy">
+
+          <!-- Video Slide 1 -->
+          <div class="gal-slide video-slide-container">
+            <video loop playsinline>
+              <source src="Assets/Gallery/Traditional day Video-1.mp4" type="video/mp4">
+            </video>
+            <div class="video-skip-controls">
+              <button class="skip-btn backward" onclick="skipVideo(this, -10)"><i class="fa-solid fa-backward"></i>
+                -10s</button>
+              <button class="skip-btn forward" onclick="skipVideo(this, 10)"><i class="fa-solid fa-forward"></i>
+                +10s</button>
+            </div>
+            <button class="volume-toggle-btn" onclick="toggleSliderAudio(this)" aria-label="Toggle Audio"><i
+                class="fa-solid fa-volume-xmark"></i></button>
+          </div>
+
+          <!-- Video Slide 2 -->
+          <div class="gal-slide video-slide-container">
+            <video loop playsinline>
+              <source src="Assets/Gallery/Traditional day Video-2.mp4" type="video/mp4">
+            </video>
+            <div class="video-skip-controls">
+              <button class="skip-btn backward" onclick="skipVideo(this, -10)"><i class="fa-solid fa-backward"></i>
+                -10s</button>
+              <button class="skip-btn forward" onclick="skipVideo(this, 10)"><i class="fa-solid fa-forward"></i>
+                +10s</button>
+            </div>
+            <button class="volume-toggle-btn" onclick="toggleSliderAudio(this)" aria-label="Toggle Audio"><i
+                class="fa-solid fa-volume-xmark"></i></button>
+          </div>
+
+          <!-- Video Slide 3 -->
+          <div class="gal-slide video-slide-container">
+            <video loop playsinline>
+              <source src="Assets/Gallery/Certificate Presentation.mp4" type="video/mp4">
+            </video>
+            <div class="video-skip-controls">
+              <button class="skip-btn backward" onclick="skipVideo(this, -10)"><i class="fa-solid fa-backward"></i>
+                -10s</button>
+              <button class="skip-btn forward" onclick="skipVideo(this, 10)"><i class="fa-solid fa-forward"></i>
+                +10s</button>
+            </div>
+            <button class="volume-toggle-btn" onclick="toggleSliderAudio(this)" aria-label="Toggle Audio"><i
+                class="fa-solid fa-volume-xmark"></i></button>
+          </div>
+        </div>
+
+        <button class="gallery-arrow-btn left-arrow" id="galPrev" aria-label="Previous Slide"><i
+            class="fa-solid fa-arrow-left"></i></button>
+        <button class="gallery-arrow-btn right-arrow" id="galNext" aria-label="Next Slide"><i
+            class="fa-solid fa-arrow-right"></i></button>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="gallery-filter-chips-row">
+        <button class="filter-chip active" data-filter="all">All Albums</button>
+        <button class="filter-chip" data-filter="traditional">Cultural & Traditional Day</button>
+        <button class="filter-chip" data-filter="fests">Technical Fests & Hackathons</button>
+        <button class="filter-chip" data-filter="workshops">Workshops & Seminars</button>
+      </div>
+
+      <!-- Album Cards -->
+      <div class="drive-links-grid" id="driveLinksGrid">
+        <a href="https://photos.app.goo.gl/zBYYXAuqBh8TJwnV8" target="_blank" class="drive-album-card"
+          data-category="fests">
+          <div class="album-image-box">
+            <img src="Assets/Campus/Campus3.JPG" alt="Campus Life Albums" loading="lazy">
+            <div class="drive-hover-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+          <div class="album-card-label">Sri Indu Campus Life Album</div>
+        </a>
+
+          <a href="https://photos.app.goo.gl/zBYYXAuqBh8TJwnV8" target="_blank" class="drive-album-card"
+          data-category="workshops">
+          <div class="album-image-box">
+            <img src="Assets/Laboratories/LAB-I.jpeg" alt="AI Workshops" loading="lazy">
+            <div class="drive-hover-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+          <div class="album-card-label">AI & Deep Learning Workshop</div>
+        </a>
+
+        <a href="https://photos.app.goo.gl/yxMgRu1By8AqQ8jK6" target="_blank" class="drive-album-card"
+          data-category="traditional">
+          <div class="album-image-box">
+            <img src="Assets/Laboratories/Lab-II.JPG" alt="Traditional Day Gallery" loading="lazy">
+            <div class="drive-hover-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+          <div class="album-card-label">Traditional Day Celebrations</div>
+        </a>
+
+        <a href="https://photos.app.goo.gl/zBYYXAuqBh8TJwnV8" target="_blank" class="drive-album-card"
+          data-category="fests">
+          <div class="album-image-box">
+            <img src="Assets/Campus/Campus2.JPG" alt="Hackathon" loading="lazy">
+            <div class="drive-hover-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+          <div class="album-card-label">National Level Coding Hackathon</div>
+        </a>
+
+      <div class="memory-contribution-board">
+        <div class="memory-board-icon">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h2>Preserve Our CSIT Journey</h2>
+        <p>
+          College life is defined by the memories we create together.
+          From intense coding debugging crunches to the vibrant
+          celebrations on Traditional Day, every moment matters.
+       </p>
+      <div class="memory-callout-box">
+      <p>
+       Have cool photos, group pictures, technical fest reels, or
+       classroom memory videos you want to share? If you feel
+       comfortable, send your campus captures to us at:
+      </p>
+      <a
+        href="mailto:csitdeptsriindu@gmail.com"
+        class="memory-email-btn">
+        <i class="fa-solid fa-envelope"></i>
+        csitdeptsriindu@gmail.com
+      </a>
+      <span>
+         Let's build a timeless memory wall for our department! ✨
+      </span>
+  </div>
+</div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==========================================================================
+       PAGE VIEW 11: PLACEMENTS PAGE
+       ========================================================================== -->
+  

@@ -1,0 +1,14 @@
+=== historical register (status column) ===
+{"PASS":25,"FAIL":21,"BLOCKED":16,"PARTIAL":10,"unknown":0,"total":72,"gates":72}
+
+=== AD-13 register (Now column) ===
+{"PASS":26,"FAIL":19,"BLOCKED":16,"PARTIAL":11,"unknown":0,"total":72,"gates":72}
+
+=== per-gate: was -> now ===
+P3    FAIL     -> PASS    
+P10   FAIL     -> PASS    
+S10   PASS     -> PARTIAL 
+
+"Was" column mismatches: 0
+missing from AD-13 register: none
+extra in AD-13 register: none

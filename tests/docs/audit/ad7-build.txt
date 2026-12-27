@@ -1,0 +1,90 @@
+
+> sriindu-csit@0.1.0 build
+> next build
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.local, .env
+✓ Running next.config.ts took 254ms
+- Experiments (use with caution):
+  ⨯ turbopackServerFastRefresh
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.7s
+  Running TypeScript ...
+  Finished TypeScript in 14.3s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/19) ...
+  Generating static pages using 11 workers (4/19) 
+  Generating static pages using 11 workers (9/19) 
+  Generating static pages using 11 workers (14/19) 
+✓ Generating static pages using 11 workers (19/19) in 1498ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /academics/calendar
+├ ○ /accessibility
+├ ƒ /achievements
+├ ƒ /admin/[[...segments]]
+├ ƒ /announcements
+├ ƒ /announcements/[slug]
+├ ƒ /api/[...slug]
+├ ƒ /api/chat/stream
+├ ƒ /api/graphql
+├ ƒ /api/graphql-playground
+├ ƒ /api/study/chat
+├ ○ /apple-icon.png
+├ ○ /contact
+├ ƒ /events
+├ ƒ /events/[slug]
+├ ƒ /faculty
+├ ƒ /faculty/[slug]
+├ ○ /faculty/publications
+├ ƒ /faculty/technical-staff
+├ ƒ /gallery
+├ ƒ /gallery/[slug]
+├ ○ /icon.png
+├ ƒ /igris
+├ ƒ /infrastructure/[slug]
+├ ○ /infrastructure/classrooms
+├ ○ /infrastructure/laboratories
+├ ○ /infrastructure/library
+├ ○ /infrastructure/seminar-hall
+├ ○ /objectives
+├ ƒ /pages/[slug]
+├ ○ /placement-guide
+├ ○ /placements
+├ ƒ /preview/[collection]/[id]
+├ ○ /privacy
+├ ƒ /resources
+├ ○ /robots.txt
+├ ƒ /search
+├ ○ /sitemap.xml
+├ ƒ /staff
+├ ƒ /staff/account
+├ ƒ /staff/albums
+├ ƒ /staff/albums/[id]
+├ ƒ /staff/albums/new
+├ ƒ /staff/announcements
+├ ƒ /staff/announcements/[id]
+├ ƒ /staff/announcements/new
+├ ƒ /staff/events
+├ ƒ /staff/events/[id]
+├ ƒ /staff/events/new
+├ ƒ /staff/login
+├ ƒ /staff/login/help
+├ ƒ /staff/manage/[collection]/[[...record]]
+├ ƒ /staff/media
+├ ƒ /staff/media/[id]
+├ ƒ /staff/media/review
+├ ƒ /staff/profile
+├ ƒ /staff/review
+├ ƒ /staff/review/[collection]/[id]
+├ ƒ /staff/settings
+└ ƒ /staff/upload
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

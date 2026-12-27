@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-12-07T15:16:45.701Z",
+  "base": "http://localhost:3001",
+  "results": [
+    {
+      "route": "/",
+      "totalBytes": 10818270,
+      "totalKiB": 10565,
+      "requests": 30,
+      "imageBytes": 6642972,
+      "mediaBytes": 0,
+      "mediaRequests": 0,
+      "largest": [
+        {
+          "url": "/Assets/Campus/Main%20Block.png",
+          "type": "image",
+          "KiB": 2641
+        },
+        {
+          "url": "/Assets/Campus/Campus3.JPG",
+          "type": "image",
+          "KiB": 1081
+        },
+        {
+          "url": "/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+          "type": "script",
+          "KiB": 1030
+        },
+        {
+          "url": "/Assets/Campus/Campus4.JPG",
+          "type": "image",
+          "KiB": 974
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+          "type": "script",
+          "KiB": 912
+        },
+        {
+          "url": "/Assets/Campus/Campus5.JPG",
+          "type": "image",
+          "KiB": 878
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js",
+          "type": "script",
+          "KiB": 867
+        },
+        {
+          "url": "/Assets/Campus/Campus2.JPG",
+          "type": "image",
+          "KiB": 789
+        }
+      ]
+    },
+    {
+      "route": "/gallery",
+      "totalBytes": 11934162,
+      "totalKiB": 11654,
+      "requests": 38,
+      "imageBytes": 7629747,
+      "mediaBytes": 0,
+      "mediaRequests": 0,
+      "largest": [
+        {
+          "url": "/Assets/Gallery/2nd%20Csit%20Group%20Photo(M).jpeg",
+          "type": "image",
+          "KiB": 2023
+        },
+        {
+          "url": "/Assets/Gallery/Group%20Photo%205.jpeg",
+          "type": "image",
+          "KiB": 1187
+        },
+        {
+          "url": "/Assets/Campus/Campus3.JPG",
+          "type": "image",
+          "KiB": 1081
+        },
+        {
+          "url": "/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+          "type": "script",
+          "KiB": 1030
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+          "type": "script",
+          "KiB": 912
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js",
+          "type": "script",
+          "KiB": 867
+        },
+        {
+          "url": "/Assets/Campus/Campus2.JPG",
+          "type": "image",
+          "KiB": 789
+        },
+        {
+          "url": "/Assets/Gallery/Group%20Photo%202.jpeg",
+          "type": "image",
+          "KiB": 643
+        }
+      ]
+    },
+    {
+      "route": "/faculty",
+      "totalBytes": 5593007,
+      "totalKiB": 5462,
+      "requests": 31,
+      "imageBytes": 1288046,
+      "mediaBytes": 0,
+      "mediaRequests": 0,
+      "largest": [
+        {
+          "url": "/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+          "type": "script",
+          "KiB": 1030
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+          "type": "script",
+          "KiB": 912
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js",
+          "type": "script",
+          "KiB": 867
+        },
+        {
+          "url": "/Assets/Faculty/Soujanya%20ma'am.png",
+          "type": "image",
+          "KiB": 301
+        },
+        {
+          "url": "/_next/static/chunks/_0fd51iaq5t_vm._.css",
+          "type": "stylesheet",
+          "KiB": 201
+        },
+        {
+          "url": "/Assets/Faculty/Manasa%20maam.jpeg",
+          "type": "image",
+          "KiB": 195
+        },
+        {
+          "url": "/Assets/Faculty/Sudha%20maam.png",
+          "type": "image",
+          "KiB": 194
+        },
+        {
+          "url": "/Assets/Faculty/Venu%20sir.png",
+          "type": "image",
+          "KiB": 179
+        }
+      ]
+    },
+    {
+      "route": "/announcements",
+      "totalBytes": 4210875,
+      "totalKiB": 4112,
+      "requests": 23,
+      "imageBytes": 50236,
+      "mediaBytes": 0,
+      "mediaRequests": 0,
+      "largest": [
+        {
+          "url": "/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+          "type": "script",
+          "KiB": 1030
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+          "type": "script",
+          "KiB": 912
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_client_0eb3my-z57ggn._.js",
+          "type": "script",
+          "KiB": 867
+        },
+        {
+          "url": "/_next/static/chunks/_0fd51iaq5t_vm._.css",
+          "type": "stylesheet",
+          "KiB": 201
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+          "type": "script",
+          "KiB": 178
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js",
+          "type": "script",
+          "KiB": 163
+        },
+        {
+          "url": "/_next/static/media/fa-solid-900.11z-uaf374ihm.woff2",
+          "type": "font",
+          "KiB": 153
+        },
+        {
+          "url": "/_next/static/chunks/node_modules_next_dist_compiled_0b8pxyeiy7d15._.js",
+          "type": "script",
+          "KiB": 139
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "recordedAt": "2026-12-08T17:19:28.159Z",
+  "expected": 17,
+  "unexpected": 0,
+  "flaky": 0,
+  "skipped": 0,
+  "durationMs": 354513.146
+}

@@ -1,0 +1,72 @@
+{
+  "/": {
+    "lcp": [
+      {
+        "t": 3280,
+        "size": 56160,
+        "tag": "P",
+        "cls": "hero-subheadline",
+        "src": null,
+        "id": ""
+      },
+      {
+        "t": 3336,
+        "size": 227636,
+        "tag": "IMG",
+        "cls": "hero-slide active",
+        "src": "http://localhost:3000/media-optimized/campus-main-block-768.9a2889a167.jpg",
+        "id": ""
+      }
+    ],
+    "painted": [
+      {
+        "n": "first-paint",
+        "t": 3280
+      },
+      {
+        "n": "first-contentful-paint",
+        "t": 3280
+      }
+    ],
+    "heroReady": {
+      "src": "campus-campus4-768.55dc9afb7d.jpg",
+      "complete": true,
+      "nw": 412
+    }
+  },
+  "/gallery": {
+    "lcp": [
+      {
+        "t": 908,
+        "size": 33792,
+        "tag": "H1",
+        "cls": "",
+        "src": null,
+        "id": ""
+      },
+      {
+        "t": 1864,
+        "size": 115692,
+        "tag": "IMG",
+        "cls": "gal-slide active",
+        "src": "http://localhost:3000/media-optimized/gallery-freshers-decoration-480.5ed85a1e05.jpg",
+        "id": ""
+      }
+    ],
+    "painted": [
+      {
+        "n": "first-paint",
+        "t": 580
+      },
+      {
+        "n": "first-contentful-paint",
+        "t": 908
+      }
+    ],
+    "heroReady": {
+      "src": "gallery-freshers-decoration-480.5ed85a1e05.jpg",
+      "complete": true,
+      "nw": 411
+    }
+  }
+}

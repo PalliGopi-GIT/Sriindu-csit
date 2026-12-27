@@ -1,0 +1,11 @@
+Direct-URL role matrix passed for editor, faculty, publisher and admin.
+Direct-API role matrix rejected editor company writes, account creation, faculty profile updates and publisher account access.
+Faculty create, edit, submit, publisher approval and public profile verified (id 3).
+Editor relationship picker saw own pending media and not another account's private media.
+Technical staff create, submit, publish and public switch verified (id 1).
+Least-privilege account creation and faculty sign-in verified (id 7).
+Reference-checked permanent deletion blocked, then succeeded after the regulation was removed.
+Achievement search, title sorting, category/status filters and empty state verified.
+Audit detail, action/collection/actor/date filters, yesterday empty state and editor audit scope verified.
+Rich-text heading, formatting, link and list structure survived an in-place text edit and paragraph append (page 1).
+Settings server validation, stale-version conflict, empty-collection warning and confirmation passed; canonical URL is not offered.

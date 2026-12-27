@@ -1,0 +1,200 @@
+{
+  "capturedAt": "2026-12-03T16:00:44.024Z",
+  "url": "https://sriindu-csit.vercel.app/",
+  "results": [
+    {
+      "route": "(home)",
+      "expectedActivePage": "home-page",
+      "status": 200,
+      "hash": "#/",
+      "activePage": "home-page",
+      "title": "Department of CSIT | Sri Indu College of Engineering & Technology",
+      "h1": [
+        "Department of \n            Computer Science & IT"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "objectives",
+      "expectedActivePage": "objectives-page",
+      "status": null,
+      "hash": "#/objectives",
+      "activePage": "objectives-page",
+      "title": "Vision, Mission & Objectives | CSIT, Sri Indu",
+      "h1": [
+        "Department Vision & Objectives"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "academic-calendar",
+      "expectedActivePage": "calendar-page",
+      "status": null,
+      "hash": "#/academic-calendar",
+      "activePage": "calendar-page",
+      "title": "Academic Calendar 2026-27 | CSIT, Sri Indu",
+      "h1": [
+        "Academic Calendar 2026-27"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "laboratories",
+      "expectedActivePage": "laboratories-page",
+      "status": null,
+      "hash": "#/laboratories",
+      "activePage": "laboratories-page",
+      "title": "Computing Laboratories | CSIT, Sri Indu",
+      "h1": [
+        "Department Laboratories"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "classrooms",
+      "expectedActivePage": "classrooms-page",
+      "status": null,
+      "hash": "#/classrooms",
+      "activePage": "classrooms-page",
+      "title": "Smart Classrooms | CSIT, Sri Indu",
+      "h1": [
+        "Classrooms & Smart Learning Spaces"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "library",
+      "expectedActivePage": "library-page",
+      "status": null,
+      "hash": "#/library",
+      "activePage": "library-page",
+      "title": "Central Library | CSIT, Sri Indu",
+      "h1": [
+        "Central Library & Knowledge Center"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "seminar-hall",
+      "expectedActivePage": "seminar-page",
+      "status": null,
+      "hash": "#/seminar-hall",
+      "activePage": "seminar-page",
+      "title": "Auditorium & Seminar Halls | CSIT, Sri Indu",
+      "h1": [
+        "Auditorium & Seminar Halls"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "faculty",
+      "expectedActivePage": "teaching-page",
+      "status": null,
+      "hash": "#/faculty",
+      "activePage": "teaching-page",
+      "title": "Faculty Directory | CSIT, Sri Indu",
+      "h1": [
+        "Department Faculty Directory"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "technical-staff",
+      "expectedActivePage": "non-teaching-page",
+      "status": null,
+      "hash": "#/technical-staff",
+      "activePage": "non-teaching-page",
+      "title": "Technical Staff | CSIT, Sri Indu",
+      "h1": [
+        "Technical & Laboratory Support Staff"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "gallery",
+      "expectedActivePage": "gallery-page",
+      "status": null,
+      "hash": "#/gallery",
+      "activePage": "gallery-page",
+      "title": "Campus Gallery | CSIT, Sri Indu",
+      "h1": [
+        "Campus Moments & Media Gallery"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "placements",
+      "expectedActivePage": "placements-page",
+      "status": null,
+      "hash": "#/placements",
+      "activePage": "placements-page",
+      "title": "Placement Records | CSIT, Sri Indu",
+      "h1": [
+        "Placement Achievements & Corporate Partners"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "notes",
+      "expectedActivePage": "notes-page",
+      "status": null,
+      "hash": "#/notes",
+      "activePage": "notes-page",
+      "title": "Notes & Resources | CSIT, Sri Indu",
+      "h1": [
+        "Academic Resources & Notes Portal"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "igris",
+      "expectedActivePage": "igris-page",
+      "status": null,
+      "hash": "#/igris",
+      "activePage": "igris-page",
+      "title": "IGRIS AI Study Assistant | CSIT, Sri Indu",
+      "h1": [
+        "IGRIS"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "placement-guide",
+      "expectedActivePage": "placement-guide-page",
+      "status": null,
+      "hash": "#/placement-guide",
+      "activePage": "placement-guide-page",
+      "title": "Placement Preparation Guide | CSIT, Sri Indu",
+      "h1": [
+        "CSIT Career & Placement Master Guide"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "contact",
+      "expectedActivePage": "contact-page",
+      "status": null,
+      "hash": "#/contact",
+      "activePage": "contact-page",
+      "title": "Contact Us | CSIT, Sri Indu",
+      "h1": [
+        "Connect with Department of CSIT"
+      ],
+      "consoleWarnings": []
+    },
+    {
+      "route": "faculty-publications",
+      "expectedActivePage": "home-page",
+      "status": null,
+      "hash": "#/faculty-publications",
+      "activePage": "home-page",
+      "title": "Department of CSIT | Sri Indu College of Engineering & Technology",
+      "h1": [
+        "Department of \n            Computer Science & IT"
+      ],
+      "consoleWarnings": [
+        "SPA Router: 'faculty-publications-page' has no matching .page-view — falling back to 'home-page'. If this route should exist, add its markup and register it in PAGE_ROUTES."
+      ]
+    }
+  ]
+}

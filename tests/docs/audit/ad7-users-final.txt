@@ -1,0 +1,16 @@
+﻿
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+{"id":1,"email":"wp2.admin@example.test","name":"WP2 Test Admin","role":"admin","status":"disabled"}
+{"id":2,"email":"wp2.publisher@example.test","name":"WP2 Test Publisher","role":"publisher","status":"disabled"}
+{"id":3,"email":"wp2.editor@example.test","name":"WP2 Test Editor","role":"editor","status":"disabled"}
+{"id":4,"email":"wp2.faculty@example.test","name":"WP2 Test Faculty","role":"faculty","status":"disabled"}
+{"id":23,"email":"wp5.editor2.mxafb0sm@example.test","name":"WP5 Second Editor","role":"editor","status":"disabled"}
+{"id":39,"email":"wp5.editor2.mxapalte@example.test","name":"WP5 Second Editor","role":"editor","status":"disabled"}
+{"id":43,"email":"wp5.editor2.mxapso07@example.test","name":"WP5 Second Editor","role":"editor","status":"disabled"}
+{"id":105,"email":"faculty@csit.web","name":"CSIT Faculty Uploader","role":"editor","status":"active"}
+{"id":106,"email":"palligopi1924@gmail.com","name":"Palli Gopi","role":"admin","status":"active"}
+ACTIVE 2 DISABLED 7
+SESSIONS 0
+
+
