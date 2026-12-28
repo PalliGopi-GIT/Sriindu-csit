@@ -10,6 +10,7 @@ import {
 } from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
 import {
+  guardDraftRead,
   legacySourceField,
   requireApprovedMedia,
   reviewNoteField,
@@ -179,6 +180,7 @@ export const Faculty: CollectionConfig = {
     legacySourceField,
   ],
   hooks: {
+    beforeOperation: [guardDraftRead],
     beforeChange: [
       setCreatedBy,
       enforceWorkflow,

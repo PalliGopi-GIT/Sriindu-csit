@@ -1,7 +1,9 @@
 import type {
   Access,
   CollectionBeforeChangeHook,
+  CollectionBeforeOperationHook,
   CollectionConfig,
+  CollectionSlug,
   Field,
   GeneratePreviewURL,
   Where,
@@ -9,7 +11,7 @@ import type {
 import { APIError } from 'payload'
 
 import { adminOnlyField, isAdmin } from '@/access'
-import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
+import { canEditContent, canPublish, canReadDrafts, isActive, type AuthUser } from '@/lib/roles'
 import { auditWorkflowChange } from '@/payload/hooks/auditWorkflowChange'
 import { enforceWorkflow, WORKFLOW_STATUSES } from '@/payload/hooks/enforceWorkflow'
 import { revalidateContent, revalidateDeletedContent } from '@/payload/hooks/revalidateContent'
@@ -56,6 +58,66 @@ export function workflowUpdate(): Access {
  */
 export function workflowReadVersions(): Access {
   return ({ req }) => canPublish(req.user as AuthUser | null)
+}
+
+/**
+ * Payload answers a `draft=true` read from the latest version snapshot. If a
+ * row was archived outside Payload, that snapshot can still say "published",
+ * so draft mode must never be available to anonymous visitors, disabled
+ * accounts or read-only viewers; those requests are downgraded to a normal
+ * main-table read where collection read access enforces the current published
+ * projection.
+ *
+ * Active editors and faculty keep draft previews for the rows their role can
+ * read. Those requests are scoped to parent rows that are readable in the main
+ * table right now, so an archived row cannot resurface through an older
+ * published version snapshot. Publishers and administrators already read every
+ * draft and archived row, so their draft reads need no extra filter.
+ */
+export const guardDraftRead: CollectionBeforeOperationHook = async ({
+  args,
+  collection,
+  operation,
+  overrideAccess,
+  req,
+}) => {
+  const noChange = () => undefined as unknown as typeof args
+  if (overrideAccess === true) return noChange()
+  if (operation !== 'read' && operation !== 'find' && operation !== 'findByID') return noChange()
+  const readArgs = args as unknown as { draft?: unknown; id?: number | string; where?: Where }
+  if (!readArgs.draft) return noChange()
+  const patchArgs = (updates: { draft?: false; where?: Where }) =>
+    ({ ...(args as Record<string, unknown>), ...updates }) as unknown as typeof args
+  const user = req.user as AuthUser | null
+  if (!canReadDrafts(user, collection.slug)) return patchArgs({ draft: false })
+  if (canPublish(user)) return noChange()
+
+  const targetId = readArgs.id
+  const mainDocs = await req.payload.find({
+    collection: collection.slug as CollectionSlug,
+    depth: 0,
+    limit: targetId !== undefined && targetId !== null ? 1 : 0,
+    pagination: false,
+    overrideAccess: false,
+    user: req.user as never,
+    where: targetId !== undefined && targetId !== null ? { id: { equals: targetId } } : undefined,
+    select: { id: true } as never,
+  })
+  const allowedIds = (mainDocs.docs as unknown as Array<{ id: number | string }>).map(
+    (doc) => doc.id,
+  )
+
+  if (targetId !== undefined && targetId !== null) {
+    const allowed = allowedIds.some((id) => String(id) === String(targetId))
+    return allowed ? noChange() : patchArgs({ draft: false })
+  }
+
+  if (allowedIds.length === 0) return patchArgs({ draft: false })
+  const parentFilter: Where = { id: { in: allowedIds } }
+  const existingWhere = readArgs.where
+  return patchArgs({
+    where: existingWhere ? { and: [existingWhere, parentFilter] } : parentFilter,
+  })
 }
 
 export function workflowAccess(publicWhere: () => Where): CollectionConfig['access'] {
@@ -155,6 +217,7 @@ export function workflowHooks(
   extraBeforeChange: CollectionBeforeChangeHook[] = [],
 ): CollectionConfig['hooks'] {
   return {
+    beforeOperation: [guardDraftRead],
     beforeChange: [setCreatedBy, enforceWorkflow, ...extraBeforeChange],
     afterChange: [auditWorkflowChange, revalidateContent],
     afterDelete: [revalidateDeletedContent],

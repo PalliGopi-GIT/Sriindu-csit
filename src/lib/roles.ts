@@ -38,6 +38,21 @@ export function canEditContent(user: AuthUser | null | undefined): boolean {
 }
 
 /**
+ * Whether the account may ask Payload for draft state (`draft: true` /
+ * `?draft=true`) on a collection. Active admins, publishers and editors may
+ * inspect drafts in every workflow collection; collection read access still
+ * limits editors to their own rows. Faculty may request draft state only on
+ * `faculty`, where their linked profile can be read. Anonymous, disabled,
+ * read-only viewer and cross-collection faculty requests fall back to the
+ * published main-row projection.
+ */
+export function canReadDrafts(user: AuthUser | null | undefined, collectionSlug: string): boolean {
+  if (canPublish(user)) return true
+  if (hasRole(user, 'editor')) return true
+  return collectionSlug === 'faculty' && hasRole(user, 'faculty')
+}
+
+/**
  * Whether the account may upload media. Every existing role keeps its upload
  * capability; the read-only viewer is explicitly excluded and denied by default.
  */
