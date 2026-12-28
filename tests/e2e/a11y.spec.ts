@@ -16,6 +16,7 @@ const pages = [
   { path: '/achievements', name: 'achievements' },
   { path: '/search?q=synthetic', name: 'search' },
   { path: '/igris', name: 'igris' },
+  { path: '/this-page-does-not-exist', name: 'not-found' },
 ]
 
 for (const target of pages) {

@@ -24,6 +24,38 @@ test.describe('public site', () => {
     await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
   })
 
+  test('an unknown URL renders the branded 404 page with working recovery links', async ({
+    page,
+  }) => {
+    const response = await page.goto('/this-page-does-not-exist')
+    expect(response?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
+    await expect(page.locator('.navbar-wrapper')).toBeVisible()
+    await expect(page.locator('.footer')).toBeVisible()
+
+    await expect(page.getByRole('link', { name: 'Go to the homepage' })).toHaveAttribute(
+      'href',
+      '/',
+    )
+    for (const href of [
+      '/announcements',
+      '/resources',
+      '/faculty',
+      '/placements',
+      '/academics/calendar',
+      '/contact',
+    ]) {
+      await expect(page.locator(`.not-found-links a[href="${href}"]`)).toBeVisible()
+    }
+
+    const search = page.getByRole('search')
+    await expect(search).toHaveAttribute('action', '/search')
+    await search.locator('input[name="q"]').fill('Calculus')
+    await search.getByRole('button', { name: /search/i }).click()
+    await expect(page).toHaveURL(/\/search\?q=Calculus$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Search' })).toBeVisible()
+  })
+
   test('the public REST API does not expose drafts', async ({ request }) => {
     const draft = await request.get('/api/announcements?where[slug][equals]=synthetic-draft-notice')
     expect(draft.ok()).toBeTruthy()
