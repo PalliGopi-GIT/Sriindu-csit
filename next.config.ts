@@ -71,6 +71,12 @@ const securityHeaders = httpsOrigin
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // The app has separate root layouts (public, staff, preview, Payload).
+    // `global-not-found` is the supported way to render one branded 404 for
+    // unmatched URLs without picking one group's layout.
+    globalNotFound: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [],
