@@ -4,6 +4,7 @@ import {
   canEditContent,
   canManageUsers,
   canPublish,
+  canReadDrafts,
   canUploadMedia,
   canViewContent,
   hasRole,
@@ -88,5 +89,22 @@ describe('role capabilities', () => {
     expect(canUploadMedia(editor)).toBe(true)
     expect(canUploadMedia(faculty)).toBe(true)
     expect(canUploadMedia(null)).toBe(false)
+  })
+
+  it('allows draft reads only for the roles and collections that can review them', () => {
+    for (const collection of ['announcements', 'faculty', 'staff', 'events']) {
+      expect(canReadDrafts(admin, collection), `admin ${collection}`).toBe(true)
+      expect(canReadDrafts(publisher, collection), `publisher ${collection}`).toBe(true)
+      expect(canReadDrafts(editor, collection), `editor ${collection}`).toBe(true)
+      expect(canReadDrafts(viewer, collection), `viewer ${collection}`).toBe(false)
+      expect(canReadDrafts(null, collection), `anonymous ${collection}`).toBe(false)
+    }
+    expect(canReadDrafts(faculty, 'faculty')).toBe(true)
+    expect(canReadDrafts(faculty, 'announcements')).toBe(false)
+    expect(canReadDrafts(faculty, 'staff')).toBe(false)
+    expect(canReadDrafts({ ...admin, status: 'disabled' }, 'announcements')).toBe(false)
+    expect(canReadDrafts({ ...editor, status: 'disabled' }, 'faculty')).toBe(false)
+    expect(canReadDrafts({ ...faculty, status: 'disabled' }, 'faculty')).toBe(false)
+    expect(canReadDrafts({ ...viewer, status: 'disabled' }, 'announcements')).toBe(false)
   })
 })

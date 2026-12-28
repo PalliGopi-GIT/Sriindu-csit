@@ -3,6 +3,7 @@ import type { Access, CollectionConfig, Where } from 'payload'
 import { adminOnlyField, isAdmin } from '@/access'
 import { canEditContent, canPublish, isActive, type AuthUser } from '@/lib/roles'
 import {
+  guardDraftRead,
   legacySourceField,
   requireApprovedMedia,
   reviewNoteField,
@@ -132,6 +133,7 @@ export const Announcements: CollectionConfig = {
     legacySourceField,
   ],
   hooks: {
+    beforeOperation: [guardDraftRead],
     beforeChange: [setCreatedBy, enforceWorkflow, requireApprovedMedia(['attachment'])],
     afterChange: [auditWorkflowChange, revalidateContent],
     afterDelete: [revalidateDeletedContent],
